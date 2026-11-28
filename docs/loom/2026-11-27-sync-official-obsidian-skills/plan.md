@@ -52,3 +52,4 @@ charter: 1.1
 ## Risks
 1. Upstream text may conflict with repo cross-references (obsidian-knowledge pointer in cli README); keep README links intact.
 2. user-decided — option A: merge upstream fixes, keep repo extensions, add headless and knap; add vault-listing rule to obsidian-cli.
+3. user-decided — second-vendor selection-confirmed: codex
