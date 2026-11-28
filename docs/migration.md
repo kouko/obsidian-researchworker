@@ -1,6 +1,6 @@
 # Installation, updates and transition
 
-The `obsidian` 5.0.0 package provides 15 skills. The independently installable
+The `obsidian` 5.1.0 package provides 17 skills. The independently installable
 `obsidian-finance` 0.2.1 package provides four skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
@@ -146,14 +146,16 @@ details.
 
 ## Verification status
 
-Candidate release verification on November 25, 2026 used isolated host configurations. Claude Code 2.1.332 and Codex 0.172.0 installed both local marketplace packages with 15 and 4 skill files. Antigravity CLI 1.5.16 converted both Claude plugins and reported the complete inventories. Local update tests also advanced both packages from the previous release versions using the commands above. OpenCode 2.4.1 loaded both local package directories, registered 19 namespaced skills, and registered no generated package commands; its TUI offered and completed both example @ mentions without submitting a prompt.
+Verification of version 5.0.0 (15 skills) on November 25, 2026 used isolated host configurations. Claude Code 2.1.332 and Codex 0.172.0 installed both local marketplace packages with 15 and 4 skill files. Antigravity CLI 1.5.16 converted both Claude plugins and reported the complete inventories. Local update tests also advanced both packages from the previous release versions using the commands above. OpenCode 2.4.1 loaded both local package directories, registered 19 namespaced skills, and registered no generated package commands; its TUI offered and completed both example @ mentions without submitting a prompt.
+
+Version 5.1.0 (17 skills, adding `obsidian-headless` and `knap`) was verified only by package tests and a fresh Claude Code session loading the plugin directory. Codex, Antigravity, and OpenCode installation of 5.1.0 were not re-verified.
 
 Model-backed automatic selection and skill execution, remote Git installation of the candidate, live-vault writes, and global installation refresh were not verified. See the [verification record](verification.md) for earlier host evidence.
 
 After installing or updating, check that the selected package is enabled, its
 version matches the source metadata, and the complete corresponding skill
 inventory is available in a fresh session. The combined OpenCode inventory
-should contain the 15 `obsidian:` skills and the four `obsidian-finance:`
+should contain the 17 `obsidian:` skills and the four `obsidian-finance:`
 skills, without generated slash commands from these packages. Scope this check
 to these packages so unrelated skills and commands are not counted.
 
