@@ -207,7 +207,7 @@ MIT — 詳細は repository root の [LICENSE](../LICENSE) を参照。
 
 import 済 skill は各 skill の `LICENSE` ファイルに原著作権表示を保持：
 
-- `defuddle`、`obsidian-bases`、`obsidian-cli`、`obsidian-markdown` — MIT,
+- `defuddle`、`knap`、`obsidian-bases`、`obsidian-cli`、`obsidian-headless`、`obsidian-markdown` — MIT,
   Copyright (c) 2026 Steph Ango。各 skill 配下の `LICENSE` 参照。
 - `obsidian-canvas`、`obsidian-excalidraw-diagram`、
   `obsidian-mermaid-visualizer` — MIT, Copyright (c) 2025 Axton Liu。

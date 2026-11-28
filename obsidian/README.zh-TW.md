@@ -205,7 +205,7 @@ MIT — 詳見 repository root 的 [LICENSE](../LICENSE)。
 
 引入的 skill 在各 skill 的 `LICENSE` 檔保留原著作權聲明：
 
-- `defuddle`、`obsidian-bases`、`obsidian-cli`、`obsidian-markdown` —— MIT,
+- `defuddle`、`knap`、`obsidian-bases`、`obsidian-cli`、`obsidian-headless`、`obsidian-markdown` —— MIT,
   Copyright (c) 2026 Steph Ango。詳見各 skill 內的 `LICENSE`。
 - `obsidian-canvas`、`obsidian-excalidraw-diagram`、
   `obsidian-mermaid-visualizer` —— MIT, Copyright (c) 2025 Axton Liu。

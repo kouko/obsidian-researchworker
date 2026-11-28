@@ -146,7 +146,9 @@ details.
 
 ## Verification status
 
-Candidate release verification on November 25, 2026 used isolated host configurations. Claude Code 2.1.332 and Codex 0.172.0 installed both local marketplace packages with 15 and 4 skill files. Antigravity CLI 1.5.16 converted both Claude plugins and reported the complete inventories. Local update tests also advanced both packages from the previous release versions using the commands above. OpenCode 2.4.1 loaded both local package directories, registered 19 namespaced skills, and registered no generated package commands; its TUI offered and completed both example @ mentions without submitting a prompt.
+Verification of version 5.0.0 (15 skills) on November 25, 2026 used isolated host configurations. Claude Code 2.1.332 and Codex 0.172.0 installed both local marketplace packages with 15 and 4 skill files. Antigravity CLI 1.5.16 converted both Claude plugins and reported the complete inventories. Local update tests also advanced both packages from the previous release versions using the commands above. OpenCode 2.4.1 loaded both local package directories, registered 19 namespaced skills, and registered no generated package commands; its TUI offered and completed both example @ mentions without submitting a prompt.
+
+Version 5.1.0 (17 skills, adding `obsidian-headless` and `knap`) was verified only by package tests and a fresh Claude Code session loading the plugin directory. Codex, Antigravity, and OpenCode installation of 5.1.0 were not re-verified.
 
 Model-backed automatic selection and skill execution, remote Git installation of the candidate, live-vault writes, and global installation refresh were not verified. See the [verification record](verification.md) for earlier host evidence.
 
