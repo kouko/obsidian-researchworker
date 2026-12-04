@@ -104,10 +104,11 @@ is missing. Then research the in-industry and direct supply-chain companies
 found in the industry study and in each company study's report, one level
 from the industry only, up to the limit. Fill the limit in discovery order,
 industry-study companies first; companies found in company studies count
-toward the same limit. Add each chosen company to `pending`
-as `Company quarter:` before researching it. List deeper or over-limit
-companies in the report and in `pending` as `Not expanded: <name>
-(<asset-id>)`; never research `Not expanded:` entries in this cycle.
+toward the same limit. Each company study names the in-industry and direct
+supply-chain companies it found in its industry and competition note. List
+deeper or over-limit companies in the report and, at the recap, write them to
+`pending` as `Not expanded: <name> (<asset-id>)`; never research
+`Not expanded:` entries in this cycle.
 
 After the selected company quarters are published, publish the next revision
 of the same quarter as the recap, with a later cutoff. If the user asks for
@@ -125,7 +126,9 @@ revision with the latest eligible data, keeping the earlier forecasts for
 later comparison. The next quarter's study starts from the recap.
 
 To continue a quarter, read the `Company quarter:` entries of `pending` from
-`resume`; only these count for resume and for the recap's all-done test.
+`resume` and, under automatic expansion, the companies named in researched
+companies' industry and competition notes, re-applying the limit in discovery
+order; only these count for resume and for the recap's all-done test.
 A company is done only when
 `investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a published
 review, where `<YYYYQq>` is the issuer fiscal quarter matching this

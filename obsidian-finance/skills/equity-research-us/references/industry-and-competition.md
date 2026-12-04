@@ -36,7 +36,8 @@ distinct from independent corroboration.
 Explain the peer set and comparison limits, the best evidence for and against
 the claimed position, and implications for the assumptions used downstream.
 Keep required conclusions pending when comparability or corroboration is
-insufficient.
+insufficient. When the study runs under industry-research automatic expansion,
+name the in-industry and direct supply-chain companies found.
 
 ## Adopt quarterly market evidence
 
