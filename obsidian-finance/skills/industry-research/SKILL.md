@@ -94,13 +94,17 @@ suppliers or customers from the supply-chain evidence, each with the claim IDs
 it will cite, and ask the user once which to research. Record each selected
 company in `pending` as `Company quarter: <name> (<asset-id>)`, then publish.
 If the user selects none, publish without company entries and start nothing.
+If the evidence identifies no company, ask nothing, publish without company
+entries, and say in the report why none was proposed.
 After publishing, run [equity-research-us](../equity-research-us/SKILL.md) for
 each selected company in order, each at its own issuer cutoff, without asking
 per company. Only when the user asks at the start for automatic expansion
 ("自動展開") with a company limit, skip the question; ask for the limit if it
 is missing. Then research the in-industry and direct supply-chain companies
 found in the industry study and in each company study's report, one level
-from the industry only, up to the limit. Add each chosen company to `pending`
+from the industry only, up to the limit. Fill the limit in discovery order,
+industry-study companies first; companies found in company studies count
+toward the same limit. Add each chosen company to `pending`
 as `Company quarter:` before researching it. List deeper or over-limit
 companies in the report and in `pending` as `Not expanded: <name>
 (<asset-id>)`; never research `Not expanded:` entries in this cycle.
