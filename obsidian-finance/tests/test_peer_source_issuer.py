@@ -6,6 +6,11 @@ issuer as "Invalid quarter source: source issuer mismatch"
 (obsidian-finance/scripts/research_store.py `_source_registration`).
 """
 
+# concern: A peer filing registered as the researched issuer's
+# `financial_original`, or registered with the peer as `issuer`, is rejected
+# by discover/publish with "source issuer mismatch" / "ambiguous original
+# filing identity" and the quarter silently loses its source.
+
 import re
 from pathlib import Path
 
