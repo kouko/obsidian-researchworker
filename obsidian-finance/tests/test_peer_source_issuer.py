@@ -17,7 +17,7 @@ same registration carrying the researched asset's issuer yields no gap
 import re
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[5]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 SKILL = REPO_ROOT / "obsidian-finance/skills/equity-research-us/SKILL.md"
 
 LITERAL = "`issuer`"
