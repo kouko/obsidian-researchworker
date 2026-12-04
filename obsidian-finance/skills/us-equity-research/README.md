@@ -1,4 +1,4 @@
-# equity-research-us
+# us-equity-research
 
 ## Quick start
 

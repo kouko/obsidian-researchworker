@@ -1,7 +1,7 @@
 # Installation, updates and transition
 
 The `obsidian` 5.1.0 package provides 17 skills. The independently installable
-`obsidian-finance` 0.2.1 package provides four skills, including
+`obsidian-finance` 1.0.0 package provides four skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
 are available in their respective packages.
@@ -172,6 +172,11 @@ The retained plugin name is `obsidian`. In OpenCode, update saved references
 from the former `obsidian-researchworker:<skill>` or earlier
 `monkey-skills-obsidian:*` prefix to the native `@obsidian:<skill>` form.
 Finance uses its own `obsidian-finance:<skill>` IDs.
+
+Finance 1.0.0 renames `obsidian-finance:equity-research-us` to
+`obsidian-finance:us-equity-research`, matching the market-first form of
+`tw-equity-research`. Update saved references to the new ID. Existing research
+notes and settings stay in place and need no migration.
 
 Check existing registrations before replacing an installed copy. Two copies with
 the same plugin name can cause duplicate skills, ambiguous routing or cache
