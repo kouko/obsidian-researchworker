@@ -100,8 +100,10 @@ per company. Only when the user asks at the start for automatic expansion
 ("自動展開") with a company limit, skip the question; ask for the limit if it
 is missing. Then research the in-industry and direct supply-chain companies
 found in the industry study and in each company study's report, one level
-from the industry only, up to the limit. List deeper or over-limit companies
-in the report and `pending` without researching them.
+from the industry only, up to the limit. Add each chosen company to `pending`
+as `Company quarter:` before researching it. List deeper or over-limit
+companies in the report and in `pending` as `Not expanded: <name>
+(<asset-id>)`; never research `Not expanded:` entries in this cycle.
 
 After the selected company quarters are published, publish the next revision
 of the same quarter as the recap, with a later cutoff. If the user asks for
@@ -112,16 +114,17 @@ which industry judgments it confirmed or contradicted; summarize them in the
 overview. Record disagreements as found rather than reconciling them. Cite the
 original company filings as sources; links to company notes are navigation
 only. Keep earlier content under the same-quarter rule above. Remove finished
-companies from `pending`; leave unfinished ones there and name them in the
-report. Do not write a separate cross-analysis note.
+`Company quarter:` entries from `pending`; leave unfinished ones there and
+name them in the report. Do not write a separate cross-analysis note.
 When the user asks before the next earnings release, publish an outlook
 revision with the latest eligible data, keeping the earlier forecasts for
 later comparison. The next quarter's study starts from the recap.
 
-To continue a quarter, read `pending` from `resume` and the reports of
-researched companies for expansion-found companies. A company is done only
-when `investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a
-published review, where `<YYYYQq>` is the issuer fiscal quarter matching this
+To continue a quarter, read the `Company quarter:` entries of `pending` from
+`resume`; only these count for resume and for the recap's all-done test.
+A company is done only when
+`investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a published
+review, where `<YYYYQq>` is the issuer fiscal quarter matching this
 study's results, not the calendar quarter. Continue with the first unfinished
 company; when all are done, publish the recap without being asked. Keep no
 separate progress file.
