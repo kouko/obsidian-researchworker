@@ -111,15 +111,17 @@ overview. Record disagreements as found rather than reconciling them. Cite the
 original company filings as sources; links to company notes are navigation
 only. Keep earlier content under the same-quarter rule above. Remove finished
 companies from `pending`; leave unfinished ones there and name them in the
-report. Do not write a separate cross-analysis note. When the user asks before the next earnings release,
-publish an outlook revision with the latest eligible data, keeping the earlier
-forecasts for later comparison. The next quarter's study starts from the recap.
+report. Do not write a separate cross-analysis note.
+When the user asks before the next earnings release, publish an outlook
+revision with the latest eligible data, keeping the earlier forecasts for
+later comparison. The next quarter's study starts from the recap.
 
 To continue a quarter, read `pending` from `resume` and the reports of
 researched companies for expansion-found companies. A company is done only
-when `investing/assets/equities/<asset-id>/cycles/<quarter>/` holds a
-published review. Continue with the first unfinished company; when all are
-done, publish the recap. Keep no separate progress file.
+when `investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a
+published review, where `<YYYYQq>` is the issuer fiscal quarter matching this
+study's results, not the calendar quarter. Continue with the first unfinished
+company; when all are done, publish the recap. Keep no separate progress file.
 
 For a company citation, call `cite VAULT MARKET QUARTER CLAIM_ID CUTOFF`
 with the same explicit destination if applicable. Return its exact claim,
