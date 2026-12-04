@@ -1,6 +1,8 @@
 # Industry and company quarterly chain docs — acceptance test evidence
 
-Tried on 2026-12-04, in a clean copy of the project at 6708f03 (a detached
+Tried on 2026-12-04, in a clean copy of the project at 5a8e3eb (re-run;
+first run at 6708f03, sections 1-10 below; the dated re-run section at the end
+records what was tried again at 5a8e3eb). First run used a detached
 `git worktree add` of HEAD in the session scratchpad; the branch checkout was
 not used to run anything).
 
@@ -113,3 +115,26 @@ Industry reader (S1-S6) and company reader (C1-C5), fresh `sonnet` agents, allow
 - :120-121 — whether a partial review counts as "published review" for resume.
 - :115-117 — which quarter's study receives the outlook revision.
 - equity-research-us SKILL.md:175-182 — the field naming the payload path (`raw_ref`) is not in the skill text itself (it is in the README the skill points to, which the reader was not allowed to open).
+
+## Re-run on 2026-12-04, at 5a8e3eb
+
+Fix range ba2db2a..5a8e3eb (`git diff --name-status`): `M obsidian-finance/skills/equity-research-us/SKILL.md` (only :33-41, the industry-study lookup), `M obsidian-finance/skills/industry-research/SKILL.md` (:96-134: no-company case, limit fill order, `Company quarter:` / `Not expanded:` entries, early recap, resume counting), `M obsidian-finance/tests/test_peer_source_issuer.py` (docstring only). Clean copy: detached `git worktree add` of 5a8e3eb. Two fresh `sonnet` cold readers, allowed only `obsidian-finance/skills/`: industry reader (S1-S6) and single-stock reader (C1-C4).
+
+- 1: re-tested — real publish, `probe/republish.py` (reads the current CSX 2026Q3 review r1 and calls the public `research_store.publish(root, "csx", review, {}, publication_snapshot(root), "probe-run-1", complete=False, storage="quarterly", company_name="CSX Corporation", ticker="CSX")` with id `r2probe`, predecessor r1, every unit retained). Fresh pilot copy plus the documented peer registration (`add_reg.py documented`): `PUBLISHED ['review', 'run', 'status']`. Fresh pilot copy plus the same peer registered `kind: financial_original` (`add_reg.py financial_original`): `REFUSED ValueError ambiguous original filing identity`. That closes the near-miss left open in run 1. Frozen identity: `_ANALYSIS_FIELDS` (`research_store.py:262`) still equals the list at equity-research-us SKILL.md (registration paragraph unchanged by the fix). Still not covered: a fresh session completing all three studies end to end, so `partly`.
+- 2: re-tested — after the successful publish above, `run_discover.py` on that copy: csx 2026Q3 `GAPS []`, csx 2026Q4 `GAPS []`. The payload-placement near-miss result from run 1 still stands (helper and placement text unchanged).
+- 3: re-tested — industry reader S1: propose with claim IDs and ask once (industry-research :94-95); `Company quarter: CSX (csx)` etc. then publish (:95); each company in order without asking (:99-101); CSX's study does not ask about the industry because "that originating industry quarter satisfies this check without a question" (equity-research-us :37-39); recap after both (:112-113).
+- 4: re-tested — S2 (limit 2, discovery order UNP, CSX, NSC, CPKC, WAB, TRN, then a new supplier from CSX's report and a supplier-of-a-supplier): researches UNP and CSX (`Company quarter:` added before researching, :105-108); NSC, CPKC, WAB, TRN, the new supplier (same limit, already full, :106-107) and the deeper company written `Not expanded: <name> (<asset-id>)`, never researched this cycle (:108-110). S3: asks only for the limit (:101-103).
+- 5: carried over — `references/industry-and-competition.md` is not in the fix range.
+- 6: re-tested — S5: after both, the next revision of the same quarter with a later cutoff; per-company summary, link and confirmed/contradicted judgments; overview summary; earlier content kept (:82-84, :112-122); "Do not write a separate cross-analysis note." (:122); when all are done, "publish the recap without being asked" (:133-134).
+- 7: carried over — both forecast-revision sentences (equity-research-us "When the user asks before the next earnings release, publish an updated forward forecast…" and industry-research "…publish an outlook revision…") are outside the changed hunks.
+- 8: re-tested — single-stock reader. C1 (nothing under `investing/industries/`): asks once; on decline, peer and demand-indicator comparison stating no industry study was available (equity-research-us :34-43). C2 (user-designated study folder holding a 2026Q3 study): no question (:36-37). C3 (started from an industry-research cycle): no question (:37-39). C4 (only a 2026Q2 industry study): asks once.
+- 9: re-tested — fix range touches only the two skill texts and the test docstring; no `scripts/`, skill or command added; `git grep -n "cross-analysis" -- obsidian-finance/skills` -> only industry-research SKILL.md:122 (the prohibition); version unchanged at 0.3.0 (no metadata in the fix range). `python3 -m pytest obsidian-finance/tests/test_peer_source_issuer.py obsidian/tests/test_vault_search.py -q -p no:cacheprovider` -> `46 passed in 4.90s`. Full package suite not run by me; it runs in the automated check before acceptance, which blocks the change on failure.
+- 10: re-tested — S6 (`pending`: `Company quarter: CSX (csx)`, `Company quarter: Wabtec (wab)`, `Not expanded: Trinity (trn)`; csx published, no wab/trn folder): reads only `Company quarter:` entries (:127-128); CSX done by the published-review test (:129-132); continues with Wabtec without asking; ignores Trinity (:110); publishes the recap without being asked once Wabtec is done (:133-134); "Keep no separate progress file." (:134).
+- UI flows re-tested (industry reader unless noted): Industry study (S1), Selection (S1), Automatic expansion with over-limit companies (S2), Automatic expansion no limit (S3), Resume (S6), Selection none (:96), No company identified (S4: ask nothing, publish without company entries, say why in the report, :96-98), Industry recap (S5), Recap with a company missing (S5: publish with CSX only and name Wabtec, :115-117), Single stock no industry study and User declines (single-stock C1-C4), Next quarter (discovery above; "The next quarter's study starts from the recap." unchanged).
+- UI flows carried over: Company study and Claim not yet public (industry-and-competition.md and the `cite` paragraph are outside the fix range); Pre-earnings update (as line 7).
+
+Ambiguities reported by the re-run readers (none blocks an Acceptance line):
+- industry-research :112-117 vs :133-134 — after an early recap at the user's request, whether a second recap is published automatically when the remaining companies finish.
+- industry-research :130-131 — whether a company quarter saved only as `partial` counts as done for resume.
+- industry-research :107-110 — when `pending` is rewritten for companies found in company studies (only the first publish and the recap are named publishes).
+- equity-research-us :35-37 — how an issuer maps to a `<market>` industry folder (e.g. whether a rail-equipment supplier belongs to a freight-rail study).
