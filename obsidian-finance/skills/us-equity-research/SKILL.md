@@ -33,9 +33,12 @@ otherwise ask in conversation and wait. Silence is not an answer. Do independent
 work that does not depend on that choice. Do not infer the user's holding period.
 Before starting a company quarter, check whether an
 [industry-research](../industry-research/SKILL.md) quarter exists for the
-issuer's industry under `investing/industries/<market>/`, for the calendar
-quarter containing the issuer's fiscal period end. If none exists, ask the user once whether to research the
-industry first; do not start an industry study unasked. If they decline,
+issuer's industry under `investing/industries/<market>/` or the study folder
+the user designated, for the calendar quarter containing the issuer's fiscal
+period end. When the company quarter runs from an industry-research cycle,
+that originating industry quarter satisfies this check without a question.
+If none exists, ask the user once whether to research the industry first; do
+not start an industry study unasked. If they decline,
 continue and make the peer and demand-indicator comparison in the industry and
 competition note, stating that no industry study was available.
 
