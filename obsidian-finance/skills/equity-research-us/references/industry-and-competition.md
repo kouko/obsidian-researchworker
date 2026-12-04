@@ -55,7 +55,8 @@ the issuer `cutoff`, the market review's `snapshot_cutoff`, the
 `retrospective` is true, describe the claim as a reconstruction from a
 market review with a later cutoff based on originals eligible at the issuer
 cutoff. Preserve the original sources and versions as evidence dependencies
-in the issuer workflow. When an industry quarter was published before the
+in the issuer workflow, registered with `issuer` set to the researched issuer
+as for any peer source. When an industry quarter was published before the
 issuer cutoff, cite its claims this way and state where the company is
 consistent with or diverges from the industry. List the adopted claims in one
 ordinary quarter note without `finance_role` (for example `market-claims.md`)

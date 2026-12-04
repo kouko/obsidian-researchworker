@@ -33,7 +33,8 @@ otherwise ask in conversation and wait. Silence is not an answer. Do independent
 work that does not depend on that choice. Do not infer the user's holding period.
 Before starting a company quarter, check whether an
 [industry-research](../industry-research/SKILL.md) quarter exists for the
-issuer's industry. If none exists, ask the user once whether to research the
+issuer's industry under `investing/industries/<market>/`, for the calendar
+quarter containing the issuer's fiscal period end. If none exists, ask the user once whether to research the
 industry first; do not start an industry study unasked. If they decline,
 continue and make the peer and demand-indicator comparison in the industry and
 competition note, stating that no industry study was available.
@@ -173,11 +174,12 @@ registration under `data/sources/` and a new method or assumption registration
 under `data/analysis/`. Create new evidence only under this quarter's `data/`.
 Use quarter-relative payload paths such as `data/raw/filing.html` in these
 registrations. `data/sources/` holds registration notes only; put every source
-payload under `data/raw/`, or the next quarter's discovery reports
-invalid-source gaps. Only the issuer's own original filing for the quarter uses
+payload under `data/raw/`, or discovery reports invalid-source gaps. Only the
+issuer's own original filing for the quarter uses
 `kind: financial_original`, because a quarter accepts one such fiscal identity.
 Register a peer's or other company's filing under a descriptive kind such as
-`peer_10q`.
+`peer_10q`. Keep every registration's `issuer` set to the researched issuer,
+even for a peer's filing; discovery rejects a mismatched issuer.
 Use the source and method templates, including their fenced metadata blocks.
 Every newly authored Markdown note, including a draft or calculation note,
 uses its bundled role template and flat Obsidian frontmatter. Make every note
