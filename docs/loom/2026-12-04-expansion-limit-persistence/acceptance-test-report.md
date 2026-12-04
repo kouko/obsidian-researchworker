@@ -1,6 +1,6 @@
 # 自動展開上限記入待辦清單、還原對抗程式的 concern 行 — 我試了什麼、發生了什麼
 
-Tried on 2026-12-04 at d66d44c, in a clean copy of the project. How I tried each line and what came back: docs/loom/2026-12-04-expansion-limit-persistence/evidence/acceptance-test-evidence.md.
+Tried on 2026-12-04, in a clean copy of the project at d66d44c. How I tried each line and what came back: docs/loom/2026-12-04-expansion-limit-persistence/evidence/acceptance-test-evidence.md.
 
 ## 你要的，逐行對照
 
