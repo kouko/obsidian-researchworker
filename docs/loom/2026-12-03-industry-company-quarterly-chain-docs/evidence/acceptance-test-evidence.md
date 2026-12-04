@@ -1,8 +1,8 @@
 # Industry and company quarterly chain docs — acceptance test evidence
 
-Tried on 2026-12-04, in a clean copy of the project at 5a8e3eb (re-run;
-first run at 6708f03, sections 1-10 below; the dated re-run section at the end
-records what was tried again at 5a8e3eb). First run used a detached
+Tried on 2026-12-04, in a clean copy of the project at b85e767 (third run;
+first run at 6708f03, sections 1-10 below; the dated re-run sections at the
+end record what was tried again at 5a8e3eb and at b85e767). First run used a detached
 `git worktree add` of HEAD in the session scratchpad; the branch checkout was
 not used to run anything).
 
@@ -138,3 +138,23 @@ Ambiguities reported by the re-run readers (none blocks an Acceptance line):
 - industry-research :130-131 — whether a company quarter saved only as `partial` counts as done for resume.
 - industry-research :107-110 — when `pending` is rewritten for companies found in company studies (only the first publish and the recap are named publishes).
 - equity-research-us :35-37 — how an issuer maps to a `<market>` industry folder (e.g. whether a rail-equipment supplier belongs to a freight-rail study).
+
+## Re-run on 2026-12-04, at b85e767
+
+Fix range 4947382..b85e767 (`git diff --name-status`): `M obsidian-finance/skills/equity-research-us/references/industry-and-competition.md` (:39-40 adds "When the study runs under industry-research automatic expansion, name the in-industry and direct supply-chain companies found."), `M obsidian-finance/skills/industry-research/SKILL.md` (:107-111 expansion naming and `Not expanded:` at the recap; :116-117 follow-up recap; :129-132 resume reads `Company quarter:` entries plus, under automatic expansion, companies named in notes, re-applying the limit; :135-136 partial review counts as done). The hunk at :107-111 also removed the sentence "Add each chosen company to `pending` as `Company quarter:` before researching it." (present at 4947382 SKILL.md:107). Clean copy: detached `git worktree add` of b85e767. One fresh `sonnet` cold reader, allowed only `obsidian-finance/skills/`, scenarios E1-E4.
+
+- 1: carried over — the registration and `analysis_inputs` paragraphs of equity-research-us SKILL.md are outside the fix range.
+- 2: carried over — placement text and helper unchanged. Spot check at b85e767: `run_discover.py` (b85e767 helper) on the published copy `p-documented`, csx 2026Q4 -> `GAPS []`.
+- 3: carried over — the ask-once paragraph (:92-101) is outside the changed hunks.
+- 4: re-tested — E1 ("自動展開, limit 3"; discovery order UNP, CSX, WAB, NSC; CSX's study finds direct supplier TRN and supplier-of-a-supplier XYZ). Researches UNP, CSX, WAB in order without asking (:99-107); NSC over limit; TRN over limit (company-study finds count toward the same limit, :106-108) and named in CSX's industry and competition note (industry-and-competition.md:39-40); XYZ deeper than one level; all three listed in the report and written `Not expanded: <name> (<asset-id>)` to `pending` at the recap (:108-111); recap published unprompted once the three are done (:138). The reader inferred `Company quarter:` entries for UNP/CSX/WAB at first publish and flagged that the text does not say so under automatic expansion (see 10).
+- 5: carried over — the added sentence (industry-and-competition.md:39-40) only adds expansion naming; the "Adopt quarterly market evidence" paragraph is unchanged.
+- 6: re-tested — E2 (ask-once, CSX and WAB; CSX done; "publish the industry recap now"; later WAB done). First recap with CSX's summary, link and confirmed/contradicted judgments, WAB named unfinished (:115-117); after WAB, "publish another recap revision that adds them" (:116-117); earlier content kept (:82-84, :123); no cross-analysis note (:124).
+- 7: carried over — forecast-revision sentences outside the fix range.
+- 8: carried over — equity-research-us SKILL.md is not in the fix range.
+- 9: carried over — fix range is two Markdown skill texts only; no script, skill, command, version or test change. `python3 -m pytest obsidian-finance/tests/test_peer_source_issuer.py obsidian/tests/test_vault_search.py -q -p no:cacheprovider` at b85e767 -> `46 passed in 5.53s`. Full suite left to the automated pre-acceptance check.
+- 10: re-tested — two settings.
+  - E4 (ask-once; `pending` = `Company quarter: CSX (csx)`, `Company quarter: Wabtec (wab)`; CSX review published as partial; no wab folder): CSX done ("A partial published review counts as done", :135-136); continue with WAB without asking; recap unprompted and names CSX's pending questions; no progress file (:139). Works.
+  - E3 (automatic expansion, limit 3, interrupted after UNP and CSX; TRN named in CSX's note): continues with WAB and creates no progress file, but the reader could not establish from the text that UNP/CSX/WAB are in `pending` (no instruction writes them there under automatic expansion since the removed sentence), and could not re-apply the limit (:130-131) because the limit is recorded nowhere and :139 forbids a progress file. It said it would "ask the user for the limit once, or leave TRN unresearched". Acceptance 10 requires continuing without the user explaining progress, so this setting is `partly`.
+- UI flows re-tested: Selection (E2), Automatic expansion with company-study and over-limit companies (E1), Resume (E3, E4 -> partly), Industry recap (E2), Recap with a company missing (E2). All other flows carried over: their sentences are outside the fix range.
+
+Other ambiguities the reader reported (not affecting a verdict): "the report" at :108-111 does not say industry or company report; after an early recap, the text does not say research of the unfinished companies continues automatically (:115-117, :137); where the recap names a partial company's pending questions (:135-136).
