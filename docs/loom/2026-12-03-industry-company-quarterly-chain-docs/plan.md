@@ -20,6 +20,11 @@ charter: 1.1
 - Test: A9 positive: test_package_identity_keeps_repository_and_other_hosts; negative: full_package_suite_no_new_scripts.
 - Risk: agent-decided — minor bump for new documented capability per AGENTS.md rule 6; no CHANGELOG exists.
 
+**W2-02 Graduate the peer-issuer probe into the package suite**  after: W2-01  acceptance: 1
+- Files: docs/loom/2026-12-03-industry-company-quarterly-chain-docs/evidence/probes/test_peer_source_issuer.py, `obsidian-finance/tests/test_peer_source_issuer.py`
+- Test: A1 positive: test_peerregistration_issuer_stayssubject; negative: test_issuerpin_negated_rejected.
+- Risk: agent-decided — probe caught a defect on this change (review.probe-graduation); move it unchanged except its repo-root path.
+
 ## Simplicity check
 - none found
 
