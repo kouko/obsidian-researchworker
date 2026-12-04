@@ -100,8 +100,11 @@ After publishing, run [equity-research-us](../equity-research-us/SKILL.md) for
 each selected company in order, each at its own issuer cutoff, without asking
 per company. Only when the user asks at the start for automatic expansion
 ("自動展開") with a company limit, skip the question; ask for the limit if it
-is missing. Then research the in-industry and direct supply-chain companies
-found in the industry study and in each company study's report, one level
+is missing. At the first publish under automatic expansion, record in
+`pending` a line `Expansion limit: <n>` and each industry-study company
+within the limit as a `Company quarter: <name> (<asset-id>)` entry. Then
+research the in-industry and direct supply-chain companies found in the
+industry study and in each company study's report, one level
 from the industry only, up to the limit. Fill the limit in discovery order,
 industry-study companies first; companies found in company studies count
 toward the same limit. Each company study names the in-industry and direct
@@ -128,8 +131,11 @@ later comparison. The next quarter's study starts from the recap.
 
 To continue a quarter, read the `Company quarter:` entries of `pending` from
 `resume` and, under automatic expansion, the companies named in researched
-companies' industry and competition notes, re-applying the limit in discovery
-order; only these count for resume and for the recap's all-done test.
+companies' industry and competition notes, re-applying the limit recorded in
+`pending` (the `Expansion limit:` line) in discovery order; only these count
+for resume and for the recap's all-done test. Resume does not ask the user
+for the limit or the progress; the limit comes from `pending` and progress
+from the published company quarters.
 A company is done only when
 `investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a published
 review, where `<YYYYQq>` is the issuer fiscal quarter matching this
