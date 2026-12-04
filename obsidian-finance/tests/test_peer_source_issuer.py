@@ -1,17 +1,9 @@
-"""Adversarial probe: equity-research-us now tells the agent to register a
-peer's or other company's filing in the company quarter under a descriptive
-kind such as `peer_10q`, but never says which `issuer` that registration
-carries. The natural reading -- the peer's filing names the peer as issuer --
-is rejected by the shipped helper: `research_store.discover` reports
-"Invalid quarter source: source issuer mismatch" for any quarter source whose
-`issuer` differs from the researched asset's issuer
-(obsidian-finance/scripts/research_store.py `_source_registration`), while the
-same registration carrying the researched asset's issuer yields no gap
-(trial run against fixture `two_issuers`, peer.md under cycles/2024Q2).
-
-# concern: a peer filing registered as the skill directs silently becomes an
-# invalid-source gap because the skill never says to keep the researched
-# issuer in the registration's `issuer` field.
+"""Regression: equity-research-us tells the agent to keep the researched
+issuer in the `issuer` field of a peer's or other company's filing
+registration (descriptive kind such as `peer_10q`). `research_store.discover`
+rejects a quarter source whose `issuer` differs from the researched asset's
+issuer as "Invalid quarter source: source issuer mismatch"
+(obsidian-finance/scripts/research_store.py `_source_registration`).
 """
 
 import re
