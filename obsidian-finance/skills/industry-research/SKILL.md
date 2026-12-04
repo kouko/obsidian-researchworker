@@ -113,7 +113,8 @@ deeper or over-limit companies in the report and, at the recap, write them to
 After the selected company quarters are published, publish the next revision
 of the same quarter as the recap, with a later cutoff. If the user asks for
 the recap before every selected company is done, publish it with the finished
-companies and name the unfinished ones. In each researched
+companies and name the unfinished ones. When the remaining companies finish,
+publish another recap revision that adds them. In each researched
 company's `companies` entry, summarize and link its company quarter and state
 which industry judgments it confirmed or contradicted; summarize them in the
 overview. Record disagreements as found rather than reconciling them. Cite the
@@ -132,9 +133,10 @@ order; only these count for resume and for the recap's all-done test.
 A company is done only when
 `investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a published
 review, where `<YYYYQq>` is the issuer fiscal quarter matching this
-study's results, not the calendar quarter. Continue with the first unfinished
-company; when all are done, publish the recap without being asked. Keep no
-separate progress file.
+study's results, not the calendar quarter. A partial published review counts
+as done; the recap names its pending questions. Continue with the first
+unfinished company; when all are done, publish the recap without being asked.
+Keep no separate progress file.
 
 For a company citation, call `cite VAULT MARKET QUARTER CLAIM_ID CUTOFF`
 with the same explicit destination if applicable. Return its exact claim,
