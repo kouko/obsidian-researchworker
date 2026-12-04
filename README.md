@@ -1,7 +1,7 @@
 # Obsidian ResearchWorker
 
 Seventeen agent skills in `obsidian` 5.1.0 for notes, research, diagrams, Canvas
-and daily work, plus four optional finance skills in `obsidian-finance` 0.2.1.
+and daily work, plus four optional finance skills in `obsidian-finance` 1.0.0.
 Version 5.1.0 adds `obsidian-headless` and `knap` and syncs the official Obsidian skills with upstream v1.2.3.
 Version 5.0.0 retires File Intel and uses native OpenCode skill selection.
 Version 4.2.0 introduced local vault search from any project through
@@ -53,8 +53,8 @@ former resume skill without migrating them. For a single research note, use
 
 ## Optional finance package
 
-The separate [obsidian-finance plugin](obsidian-finance/README.md) 0.2.1 provides
-[`equity-research-us`](obsidian-finance/skills/equity-research-us/README.md)
+The separate [obsidian-finance plugin](obsidian-finance/README.md) 1.0.0 provides
+[`us-equity-research`](obsidian-finance/skills/us-equity-research/README.md)
 for agent-led continuation from a designated managed version-1 equities folder,
 with source-linked SEC acquisition when required evidence is missing.
 It also provides [`tw-equity-research`](obsidian-finance/skills/tw-equity-research/SKILL.md)
@@ -68,7 +68,7 @@ checkpoints; horizon judgments remain conditional or insufficient when evidence
 is missing. Select its marketplace entry independently of `obsidian`.
 
 Runtime uses Python 3.11+ and the standard library. For live SEC acquisition,
-`equity-research-us` asks for an operator or organization name and contact email
+`us-equity-research` asks for an operator or organization name and contact email
 when setup is required, then reuses the private local record at
 `~/.config/obsidian-finance/sec-contact.json`. Local research and reuse checks
 need no SEC contact. [Acceptance evidence](docs/loom/2026-11-18-sec-contact-setup/evidence/acceptance-test-evidence.md)

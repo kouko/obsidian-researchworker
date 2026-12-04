@@ -47,7 +47,7 @@ def test_skill_entry_exposes_the_packaged_workflow():
     for name in (".codex-plugin", ".claude-plugin"):
         manifest = json.loads((PACKAGE / name / "plugin.json").read_text())
         assert "tw-equity-research" in json.dumps(manifest)
-    assert (PACKAGE / "skills/equity-research-us/SKILL.md").is_file()
+    assert (PACKAGE / "skills/us-equity-research/SKILL.md").is_file()
 
 
 def test_skill_drops_in_note_dated_revision_record():
