@@ -8,6 +8,11 @@ REQ-10 of the 2026-12-03-industry-company-quarterly-chain-docs spec
 expansion, and resume re-applies the recorded limit without asking.
 """
 
+# concern: industry-research drops or negates the sentence that records
+# `Expansion limit:` in `pending` at the first automatic-expansion publish
+# or re-applies it on resume, so a resumed session asks the user for the
+# company limit again, violating REQ-10 of the quarterly-chain spec.
+
 import re
 from pathlib import Path
 
