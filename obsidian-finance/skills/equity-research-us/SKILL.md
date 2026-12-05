@@ -31,6 +31,16 @@ for genuinely missing scope; explain plainly which files or judgment it affects.
 If the host has a structured question tool, use it for a material choice;
 otherwise ask in conversation and wait. Silence is not an answer. Do independent
 work that does not depend on that choice. Do not infer the user's holding period.
+Before starting a company quarter, check whether an
+[industry-research](../industry-research/SKILL.md) quarter exists for the
+issuer's industry under `investing/industries/<market>/` or the study folder
+the user designated, for the calendar quarter containing the issuer's fiscal
+period end. When the company quarter runs from an industry-research cycle,
+that originating industry quarter satisfies this check without a question.
+If none exists, ask the user once whether to research the industry first; do
+not start an industry study unasked. If they decline,
+continue and make the peer and demand-indicator comparison in the industry and
+competition note, stating that no industry study was available.
 
 Historical mode preserves its exact cutoff. An earlier-cutoff request is
 read-only for the current quarter's notes. Latest mode records the requested
@@ -166,7 +176,13 @@ In the selected quarter directory (`cycles/<YYYYQq>/`), save a new source
 registration under `data/sources/` and a new method or assumption registration
 under `data/analysis/`. Create new evidence only under this quarter's `data/`.
 Use quarter-relative payload paths such as `data/raw/filing.html` in these
-registrations.
+registrations. `data/sources/` holds registration notes only; put every source
+payload under `data/raw/`, or discovery reports invalid-source gaps. Only the
+issuer's own original filing for the quarter uses
+`kind: financial_original`, because a quarter accepts one such fiscal identity.
+Register a peer's or other company's filing under a descriptive kind such as
+`peer_10q`. Keep every registration's `issuer` set to the researched issuer,
+even for a peer's filing; discovery rejects a mismatched issuer.
 Use the source and method templates, including their fenced metadata blocks.
 Every newly authored Markdown note, including a draft or calculation note,
 uses its bundled role template and flat Obsidian frontmatter. Make every note
@@ -185,7 +201,10 @@ quarter-relative payload path and `content_digest` to the SHA-256 of its
 exact bytes. Bind the same payload and digest in the unit's `analysis_inputs`,
 using the research-root-relative path in the publication proposal. The helper
 captures the quarter-relative reference in the saved review. Do not save a
-second bare Markdown note as the payload.
+second bare Markdown note as the payload. Each `analysis_inputs` entry has
+exactly `kind` (`method` or `assumption`), `version` (the registration's
+`identity`), `authored_at`, `projection`, `content_ref` and `content_digest`;
+any other or missing key fails the frozen identity check.
 
 Do not author JSON or TOML method files, helper caches, journals, or
 verification sidecars. Retain external input bytes
@@ -310,6 +329,9 @@ changed price.
 For a forecast revision, re-evaluate valuation and synthesis that adopted the
 changed forecast or result. Refresh the technical price-versus-value comparison
 if its valuation range changes, and retain independent market signals.
+When the user asks before the next earnings release, publish an updated
+forward forecast with the latest eligible data as a new review of the same
+quarter. Keep the earlier forecast so it can be compared with actual results.
 For a valuation-only revision, refresh the technical comparison using the
 still-eligible quote and update dependent synthesis. Preserve unchanged price
 and volume signals.
