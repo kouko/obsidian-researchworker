@@ -66,7 +66,7 @@ python3 scripts/workflow.py '<取數結果 JSON>' --filed-ntd-thousands 1180 --f
 
 ## 保存與接續
 
-沿用 [共用筆記範本](../equity-research-us/templates/)的欄位與角色契約。新資料夾需獲准。新台股研究用可直接閱讀的 Markdown 寫研究入口、公司入口及問題。若建立全新的研究範圍，可用共用契約支援的 `investing/research.json` 及公司 `asset.json` 保存機器設定。已有共用入口時保留既有格式。
+沿用 [共用筆記範本](../us-equity-research/templates/)的欄位與角色契約。新資料夾需獲准。新台股研究用可直接閱讀的 Markdown 寫研究入口、公司入口及問題。若建立全新的研究範圍，可用共用契約支援的 `investing/research.json` 及公司 `asset.json` 保存機器設定。已有共用入口時保留既有格式。
 
 原始證據或擷取檔放入季目錄的 `data/raw/`。機器用來源、方法登記用版本 1 JSON 放入同季 `data/sources/` 和 `data/analysis/`。登記中的資料路徑從季目錄起算，例如 `data/raw/source.pdf`。以 `raw_ref` 和 `original_ref` 連接原始證據，以 `content_ref` 連接方法材料。保留原始網址、可得時間、版本、期間和檔案雜湊。分開資料取得日與原始公開日、管理層預期與實績。機器逐字稿登記為衍生資料，連回原影音的發布時間、網址及音檔雜湊，另記轉錄時間。
 
