@@ -53,7 +53,7 @@ former resume skill without migrating them. For a single research note, use
 
 ## Optional finance package
 
-The separate [obsidian-finance plugin](obsidian-finance/README.md) 1.0.0 provides
+The separate [obsidian-finance plugin](obsidian-finance/README.md) 1.1.0 provides
 [`us-equity-research`](obsidian-finance/skills/us-equity-research/README.md)
 for agent-led continuation from a designated managed version-1 equities folder,
 with source-linked SEC acquisition when required evidence is missing.
