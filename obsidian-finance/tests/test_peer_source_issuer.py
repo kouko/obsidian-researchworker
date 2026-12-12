@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SKILL = REPO_ROOT / "obsidian-finance/skills/equity-research-us/SKILL.md"
+SKILL = REPO_ROOT / "obsidian-finance/skills/us-equity-research/SKILL.md"
 
 LITERAL = "`issuer`"
 AFFIRMATIVE = re.compile(r"\b(keep|keeps|set|sets|use|uses|record|records|retain|retains|leave|leaves|write|writes)\b", re.I)

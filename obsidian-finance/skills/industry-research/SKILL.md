@@ -96,7 +96,7 @@ company in `pending` as `Company quarter: <name> (<asset-id>)`, then publish.
 If the user selects none, publish without company entries and start nothing.
 If the evidence identifies no company, ask nothing, publish without company
 entries, and say in the report why none was proposed.
-After publishing, run [equity-research-us](../equity-research-us/SKILL.md) for
+After publishing, run [us-equity-research](../us-equity-research/SKILL.md) for
 each selected company in order, each at its own issuer cutoff, without asking
 per company. Only when the user asks at the start for automatic expansion
 ("自動展開") with a company limit, skip the question; ask for the limit if it
