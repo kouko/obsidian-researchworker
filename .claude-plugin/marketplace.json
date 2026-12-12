@@ -9,7 +9,7 @@
   }, {
     "name": "obsidian-finance",
     "source": "./obsidian-finance",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "4 finance skills for quarterly U.S. equity research with SEC data, Taiwan-listed company research with tw-equity-research, quarterly market research, and standalone U.S. stock technical analysis in Obsidian."
   }]
 }
