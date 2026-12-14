@@ -1,6 +1,6 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 1.0.0 provides `us-equity-research` for agent-led
+Optional `obsidian-finance` 1.1.0 provides `us-equity-research` for agent-led
 research continuation from a designated folder, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing. The package also provides
 `tw-equity-research` for Taiwan Stock Exchange-listed companies,

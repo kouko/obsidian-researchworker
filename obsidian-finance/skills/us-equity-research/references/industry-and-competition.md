@@ -36,7 +36,8 @@ distinct from independent corroboration.
 Explain the peer set and comparison limits, the best evidence for and against
 the claimed position, and implications for the assumptions used downstream.
 Keep required conclusions pending when comparability or corroboration is
-insufficient.
+insufficient. When the study runs under industry-research automatic expansion,
+name the in-industry and direct supply-chain companies found.
 
 ## Adopt quarterly market evidence
 
@@ -55,7 +56,15 @@ the issuer `cutoff`, the market review's `snapshot_cutoff`, the
 `retrospective` is true, describe the claim as a reconstruction from a
 market review with a later cutoff based on originals eligible at the issuer
 cutoff. Preserve the original sources and versions as evidence dependencies
-in the issuer workflow. If lookup finds no eligible claim, continue with
+in the issuer workflow, registered with `issuer` set to the researched issuer
+as for any peer source. When an industry quarter was published before the
+issuer cutoff, cite its claims this way and state where the company is
+consistent with or diverges from the industry. List the adopted claims in one
+ordinary quarter note without `finance_role` (for example `market-claims.md`)
+with each claim ID, the issuer cutoff, `snapshot_cutoff` and `retrospective`.
+Point `candidate_notes` at that note, because role notes such as this
+industry and competition note cannot be candidate notes.
+If lookup finds no eligible claim, continue with
 independently eligible issuer evidence and report the market evidence gap.
 If a pending update blocks citation, report it and preserve the vault
 during the read-only lookup.
