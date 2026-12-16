@@ -35,6 +35,13 @@ Current state evidence and the confirmed behavior are in the spec. No runtime, s
 - Test: Run entry-link tests unchanged; resolve the new bundled example link and independently recompute tables/validate Mermaid. Run a fresh installed-session transfer exercise with another company/question, without the example answer. Preserve earlier failures and limits.
 - Risk: REQ-1–4; user approved examples 2026-12-16. Agent-decided: one fictional reference; unchanged behavior, boundaries and unreleased 1.1.1. No templates, private notes or runtime enforcement. Same episode, third functional digest; no fourth round.
 
+### Authorized trunk integration
+
+**W2-02 Integrate concurrent release** after: W1-03 acceptance: 4
+- Files: the W2-01 release surfaces, this plan, retained spec and `evidence/trunk-integration.md`.
+- Test: Observe stale version assertion fail, update to 1.2.1, rerun inventory, Markdown and oldest-first tests; independently check installed loading before final review.
+- Risk: user explicitly authorized round four on 2026-12-16; same episode, no reset. Preserve both branches and historical evidence; adoption remains unconfirmed.
+
 ## Simplicity check
 
 - Extend the existing Markdown contract test module instead of adding a separate link-test file — taken
@@ -48,6 +55,8 @@ Current state evidence and the confirmed behavior are in the spec. No runtime, s
 ② — behaviour — 這些就是你希望之後看到的報告行為嗎？
 
 ## Risks
+
+User-decided exception, 2026-12-16: “開第四輪重新驗證吧”. This explicitly overrides the earlier third-round limit for trunk integration and re-verification, without resetting earlier rounds or requirements. The W1-03 third-round statement above records the limit before this exception. Merge authorization (“合併吧”) remains applicable after passing verification.
 
 1. Shared instructions cannot guarantee arbitrary-model output quality; retain separate evidence for guide/link checks, representative writing samples, installed package state and fresh-session behavior.
 2. Technical analysis must not acquire context before its existing data prerequisites or broaden authorized local input search; missing context remains an explicit gap.

@@ -1,0 +1,79 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-16-multi-quarter-oldest-first",
+  "content_digest": "98d0e74ba6864bd2084605d260f1b9c61a3cad85",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "219c1de9381ef7e0660bbce3e414ae5dc8514fd9",
+        "ran_at": "2026-12-16T07:51:35.622863+00:00",
+        "content_digest": "98d0e74ba6864bd2084605d260f1b9c61a3cad85"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -v -p no:cacheprovider obsidian-finance/tests/test_multi_quarter_order_adversarial.py",
+      "artifact": "obsidian-finance/tests/test_multi_quarter_order_adversarial.py",
+      "result": "pass",
+      "command_digest": "a25a20754e321117c90cdf30cbcc28d119ee00fc7d40b8e33ac39b0fbe51c5c2"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-skill-a3b4eba",
+      "vendor": "claude",
+      "model": "claude-opus-5-5",
+      "lens": "skill",
+      "verdict": "PASS_WITH_NOTES",
+      "findings": []
+    },
+    {
+      "reviewer": "reviewer-code-acc3a35",
+      "vendor": "claude",
+      "model": "claude-opus-5-5",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "3296ec10abe26aeb6601b6a6aded1279b0b454fd",
+  "tested_commit": "219c1de",
+  "reviewed_commit": "4b965b4c06d25cdf2a9aab49052590e54d091f55",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    }
+  ]
+}

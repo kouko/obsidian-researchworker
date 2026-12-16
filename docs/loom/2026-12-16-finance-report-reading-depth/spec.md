@@ -73,6 +73,8 @@ The changed surface is authored research prose and its tables/diagrams, not a ne
 
 ## Dogfood repair continuity
 
+User-authorized integration, 2026-12-16 — “開第四輪重新驗證吧” permits a fourth verification round in this same episode after main advanced to 4127dd2 (#47). Combine oldest-first/default-cutoff guidance with the shared reading standard and examples; publish current records as finance 1.2.1. No requirements reset or existing-note migration. Earlier native runs establish only their tested 1.1.1 state; installed 1.2.1 loading needs new evidence, while actual example adoption remains unconfirmed.
+
 User-approved teaching aid — On 2026-12-16 the user approved a shared worked-example reference demonstrating numeric presentation, standalone reasoning and attributed Mermaid. Link it from the common guide; use explicitly fictional evidence and adaptable principles, not fixed chapters or research inputs. This implements existing REQ-1–4 and preserves the same bounded review episode. Earlier native acceptance remains valid for its tested version; transfer to a different company/question and example rendering require new evidence.
 
 Agent-decided — The first installed-session NVDA operating report failed the existing numerical-presentation requirement despite reading the guide. Strengthen the common pre-save content review under REQ-3, with the observed failure and pending experiment recorded in `evidence/dogfood-numeric-repair.md`. Requirements, acquisition, storage and template scope remain unchanged; this continues the same change and bounded review episode.
