@@ -46,21 +46,21 @@ RULES = {
                               "industry": "the last day of the second month after the quarter ends",
                               "tw": "財報發布日後 2 週"},
     "unverified_release_asks": {"us": "the user for that quarter's cutoff",
-                                "tw": "請使用者提供該季截至時間"},
-    "single_quarter_scoped": {"us": "existing steps", "industry": "existing steps", "tw": "照原流程處理"},
+                                "tw": "使用者提供該季截至時間"},
+    "single_quarter_scoped": {"us": "existing steps", "industry": "existing steps", "tw": "原流程處理"},
 }
 
 
 def _affirms(paragraph, literal, lang, scoped=False):
-    """True when one sentence has an affirmative verb before or within `literal`
-    and no negation."""
+    """True when one sentence has an affirmative verb before `literal` and no
+    negation."""
     for sentence in re.split(lang["split"], " ".join(paragraph.split())):
         position = sentence.find(literal)
         if position < 0 or lang["negation"].search(sentence):
             continue
         if scoped and lang["marker"] not in sentence:
             continue
-        if lang["verb"].search(sentence[:position + len(literal)]):
+        if lang["verb"].search(sentence[:position]):
             return True
     return False
 
@@ -106,6 +106,10 @@ def test_gap_fill_negated():
 def test_gap_fill_affirmative_accepted():
     sample = "Also research each quarter between the oldest and newest requested quarter."
     assert _affirms(sample, "between the oldest and newest requested quarter", EN)
+
+
+def test_verb_only_inside_literal_rejected():
+    assert not _affirms("多季時，只寫要求的季度。", "只寫要求的季度", ZH)
 
 
 def test_rule_unscoped_rejected():

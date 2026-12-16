@@ -36,7 +36,8 @@ research and save them from oldest to newest, starting each quarter only after
 the previous one is saved, so each newer quarter compares against the forecast
 saved by the previous quarter. Also research each quarter between the oldest
 and newest requested quarter that lacks saved research, and skip saved
-quarters that need nothing further. If the study already has a saved quarter
+quarters that need nothing further. A filled quarter is one with no saved
+research, written as a new quarter; saved quarters are not rewritten. If the study already has a saved quarter
 older than the requested ones, also research every quarter after the latest
 such saved quarter up to the requested quarters; when it has none, start at
 the oldest requested quarter and write only the requested quarters plus the
