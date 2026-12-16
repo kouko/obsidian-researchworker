@@ -8,6 +8,10 @@ paragraphs. It is an authoring standard, not a new data or save contract.
 
 ## Common reading standard
 
+Before authoring, read the applicable [worked examples](report-writing-examples.md).
+Adapt their evidence-to-reasoning approach to the question; their fictional
+facts and section sequence are not report inputs or a fixed template.
+
 Every analysis, including a quarterly update or partial report, must be
 understandable by a reader unfamiliar with the company or market. Introduce
 the subject in a compact verified profile table: identity, what it sells or

@@ -28,6 +28,13 @@ Current state evidence and the confirmed behavior are in the spec. No runtime, s
 - Test: Retain the installed-session NVDA prose-only comparisons as behavioral RED; run the existing Markdown contract tests, then repeat a fresh installed-session NVDA task and independently inspect material comparison and calculation placement. Do not count structural tests as behavioral GREEN.
 - Risk: REQ-3; agent-decided: replace generic guidance in the shared reference only; preserve numeric prose where needed for interpretation and keep the same requirements and review episode. No new runtime check or quotas.
 
+### Approved examples — W1 continuation
+
+**W1-03 Worked authoring examples** after: W1-02 acceptance: 1, 2, 3, 4
+- Files: `obsidian-finance/references/report-writing.md`, `obsidian-finance/references/report-writing-examples.md`, `docs/loom/2026-12-16-finance-report-reading-depth/spec.md`, `docs/loom/2026-12-16-finance-report-reading-depth/evidence/`
+- Test: Run entry-link tests unchanged; resolve the new bundled example link and independently recompute tables/validate Mermaid. Run a fresh installed-session transfer exercise with another company/question, without the example answer. Preserve earlier failures and limits.
+- Risk: REQ-1–4; user approved examples 2026-12-16. Agent-decided: one fictional reference; unchanged behavior, boundaries and unreleased 1.1.1. No templates, private notes or runtime enforcement. Same episode, third functional digest; no fourth round.
+
 ## Simplicity check
 
 - Extend the existing Markdown contract test module instead of adding a separate link-test file — taken
