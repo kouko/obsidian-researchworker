@@ -1,7 +1,7 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2026-12-16-finance-report-reading-depth",
-  "content_digest": "51c653a8ed16df8bfc6f1c0e7aec96f5d0174e7f",
+  "content_digest": "be7d6c584b443e5c6bb0969d4055233f9902bcd0",
   "executions": [
     {
       "kind": "package-tests",
@@ -10,9 +10,9 @@
       "result": "pass",
       "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
       "reused_run": {
-        "head_sha": "9dff1bfe0dc2676109a8f5d7eed284e137d1bd60",
-        "ran_at": "2026-12-16T12:00:04.101827+00:00",
-        "content_digest": "51c653a8ed16df8bfc6f1c0e7aec96f5d0174e7f"
+        "head_sha": "1f9d1f6f42b6520de7583f421e3621bd7c093f83",
+        "ran_at": "2026-12-16T12:34:26.662819+00:00",
+        "content_digest": "be7d6c584b443e5c6bb0969d4055233f9902bcd0"
       }
     },
     {
@@ -25,12 +25,12 @@
   ],
   "verdicts": [
     {
-      "verdict": "PASS",
+      "verdict": "PASS_WITH_NOTES",
       "lens": "skill",
       "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
-      "review_target_sha": "ddbba8d81bd280cf6890bfcfa7abe520926fc1e5",
+      "review_target_sha": "38e6b0b7d1dea8dea6a3b9407a885ab144e5f4fe",
       "dimension_scores": {
-        "omission": "PASS",
+        "omission": "PASS_WITH_NOTES — Source instructions and examples are complete; actual native consumption of the newly required examples remains unconfirmed, as disclosed in Acceptance 4.",
         "ambiguity": "PASS",
         "inconsistency": "PASS",
         "incorrect-fact": "PASS",
@@ -40,23 +40,23 @@
       },
       "findings": [],
       "notes": [
-        "Reviewed the numeric-repair delta and whole changed artifacts using the independently consulted reviewer and engineering-quality standards; no runtime parser, quota or acquisition expansion introduced.",
-        "Read the original isolated NVDA report: derived contributions and profit bridges appear in tables with interpretation and limitations retained. Prior failed native execution remains recorded; no full suite rerun or new probes performed.",
-        "Evidence supports one corrected US operating sample only; autonomous Mermaid choice, other roles or markets, repeatability and exhaustive source audit remain unverified."
+        "Scoped terminal-round review found no product defect: fictional evidence, derived numerical tables, developed reasoning and attributed Mermaid preserve existing boundaries and introduce no quota or runtime machinery.",
+        "Acceptance 4 remains partly; a good different-company report does not prove example consumption or causal benefit. Autonomous Mermaid use, all-role coverage, repeatability and exhaustive source audit remain unverified.",
+        "Previously independently consulted reviewer/lenses and engineering-quality standards remain applicable; no full suite rerun or new probes performed."
       ],
       "reviewer": "finance_skill_review",
       "vendor": "codex",
       "model": "inherited"
     },
     {
-      "verdict": "PASS",
+      "verdict": "PASS_WITH_NOTES",
       "lens": "code",
       "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
-      "review_target_sha": "ddbba8d81bd280cf6890bfcfa7abe520926fc1e5",
+      "review_target_sha": "38e6b0b7d1dea8dea6a3b9407a885ab144e5f4fe",
       "dimension_scores": {
         "security": "PASS",
         "architecture": "PASS",
-        "correctness": "PASS",
+        "correctness": "PASS_WITH_NOTES — Source integration and fictional arithmetic checked; native example adoption remains unconfirmed, matching Acceptance 4 partly",
         "naming": "PASS",
         "tests": "PASS",
         "refactoring": "PASS",
@@ -69,9 +69,9 @@
       },
       "findings": [],
       "notes": [
-        "Reviewed numeric-guidance repair and independent native acceptance evidence; original failed output remains recorded and the fresh report contains derived comparison and reconciliation tables.",
-        "Runtime and tests unchanged; carried prior independent 82-case focused pass. No full suite or stored adversarial probes rerun.",
-        "Observed GREEN is one US operating report; all-role repeatability, native Mermaid selection and exhaustive source audit remain explicitly unverified."
+        "User-approved examples preserve source boundaries and add no runtime, quota or fixed chapter sequence; fictional bridge arithmetic reconciles independently.",
+        "Runtime/tests unchanged; carried prior independent 82-case focused pass. No full suite or stored probes rerun.",
+        "Acceptance 4 remains partly: native example reading is unconfirmed. No causal benefit, all-role repeatability or native Mermaid proof is claimed."
       ],
       "reviewer": "finance_code_review",
       "vendor": "codex",
@@ -81,8 +81,8 @@
   "findings": [],
   "selection": null,
   "intent_confirmed_sha": "5b26b5398f65c17928271946cf407e956939fbe1",
-  "tested_commit": "9dff1bf",
-  "reviewed_commit": "ddbba8d81bd280cf6890bfcfa7abe520926fc1e5",
+  "tested_commit": "1f9d1f6",
+  "reviewed_commit": "38e6b0b7d1dea8dea6a3b9407a885ab144e5f4fe",
   "acceptance_status": [
     {
       "acceptance": 1,
@@ -98,7 +98,7 @@
     },
     {
       "acceptance": 4,
-      "status": "works"
+      "status": "partly"
     }
   ]
 }
