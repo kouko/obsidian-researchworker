@@ -1,8 +1,4 @@
 # concern: the Taiwan prose pin accepts a rewrite that drops "only" and tells the agent to infer an earlier starting quarter when nothing is saved (REQ-5, out of scope).
-from pathlib import Path
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "obsidian-finance/tests"))
 import test_multi_quarter_order as pin
 
 
