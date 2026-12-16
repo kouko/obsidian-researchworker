@@ -1,7 +1,7 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2026-12-16-finance-report-reading-depth",
-  "content_digest": "be7d6c584b443e5c6bb0969d4055233f9902bcd0",
+  "content_digest": "3fa40d76331d45cd13ae65456410fe0bd1561f73",
   "executions": [
     {
       "kind": "package-tests",
@@ -10,9 +10,9 @@
       "result": "pass",
       "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
       "reused_run": {
-        "head_sha": "1f9d1f6f42b6520de7583f421e3621bd7c093f83",
-        "ran_at": "2026-12-16T12:34:26.662819+00:00",
-        "content_digest": "be7d6c584b443e5c6bb0969d4055233f9902bcd0"
+        "head_sha": "13a928d46f7b61a68bde0e8d04fa67ca9c4a6432",
+        "ran_at": "2026-12-16T13:23:09.165710+00:00",
+        "content_digest": "3fa40d76331d45cd13ae65456410fe0bd1561f73"
       }
     },
     {
@@ -27,10 +27,10 @@
     {
       "verdict": "PASS_WITH_NOTES",
       "lens": "skill",
-      "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
-      "review_target_sha": "38e6b0b7d1dea8dea6a3b9407a885ab144e5f4fe",
+      "reviewed_sha": "4127dd2e3cbd3c829c45e98533492c2d28a7fada",
+      "review_target_sha": "feacf1722efd727aa991000127e5115539c0301a",
       "dimension_scores": {
-        "omission": "PASS_WITH_NOTES — Source instructions and examples are complete; actual native consumption of the newly required examples remains unconfirmed, as disclosed in Acceptance 4.",
+        "omission": "PASS_WITH_NOTES — Integrated instructions remain complete; current fresh-session adoption and actual example consumption remain unconfirmed, explicitly retained as partly in Acceptance 4.",
         "ambiguity": "PASS",
         "inconsistency": "PASS",
         "incorrect-fact": "PASS",
@@ -40,9 +40,9 @@
       },
       "findings": [],
       "notes": [
-        "Scoped terminal-round review found no product defect: fictional evidence, derived numerical tables, developed reasoning and attributed Mermaid preserve existing boundaries and introduce no quota or runtime machinery.",
-        "Acceptance 4 remains partly; a good different-company report does not prove example consumption or causal benefit. Autonomous Mermaid use, all-role coverage, repeatability and exhaustive source audit remain unverified.",
-        "Previously independently consulted reviewer/lenses and engineering-quality standards remain applicable; no full suite rerun or new probes performed."
+        "Reviewed authorized fourth-round integration and integrated entry interactions; oldest-first/default-cutoff instructions coexist with common reading standards, source eligibility and technical data-first boundaries.",
+        "Current isolated 1.2.1 installation evidence is distinguished from historical 1.1.1 research outputs; carried numerical and diagram evidence retains its original scope.",
+        "Previously independently consulted reviewer/lenses and engineering-quality standards remain applicable; no full suite or new probes run. No new product defect substantiated."
       ],
       "reviewer": "finance_skill_review",
       "vendor": "codex",
@@ -51,12 +51,12 @@
     {
       "verdict": "PASS_WITH_NOTES",
       "lens": "code",
-      "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
-      "review_target_sha": "38e6b0b7d1dea8dea6a3b9407a885ab144e5f4fe",
+      "reviewed_sha": "4127dd2e3cbd3c829c45e98533492c2d28a7fada",
+      "review_target_sha": "feacf1722efd727aa991000127e5115539c0301a",
       "dimension_scores": {
         "security": "PASS",
         "architecture": "PASS",
-        "correctness": "PASS_WITH_NOTES — Source integration and fictional arithmetic checked; native example adoption remains unconfirmed, matching Acceptance 4 partly",
+        "correctness": "PASS_WITH_NOTES — Integrated source and version parity checked; current fresh-session adoption remains unconfirmed, matching Acceptance 4 partly",
         "naming": "PASS",
         "tests": "PASS",
         "refactoring": "PASS",
@@ -69,9 +69,9 @@
       },
       "findings": [],
       "notes": [
-        "User-approved examples preserve source boundaries and add no runtime, quota or fixed chapter sequence; fictional bridge arithmetic reconciles independently.",
-        "Runtime/tests unchanged; carried prior independent 82-case focused pass. No full suite or stored probes rerun.",
-        "Acceptance 4 remains partly: native example reading is unconfirmed. No causal benefit, all-role repeatability or native Mermaid proof is claimed."
+        "Merge preserves main oldest-first/default-cutoff rules and shared writing guidance; all four release records and inventory expectation agree on 1.2.1.",
+        "Independently ran changed inventory and retained Markdown test files: 82 passed; multi-quarter ordinary file: 27 passed. No full suite or stored probes rerun.",
+        "Current isolated installation evidence is distinct from prior 1.1.1 native reports. Acceptance 4 remains partly; actual current fresh-session and example adoption are unconfirmed."
       ],
       "reviewer": "finance_code_review",
       "vendor": "codex",
@@ -81,8 +81,8 @@
   "findings": [],
   "selection": null,
   "intent_confirmed_sha": "5b26b5398f65c17928271946cf407e956939fbe1",
-  "tested_commit": "1f9d1f6",
-  "reviewed_commit": "38e6b0b7d1dea8dea6a3b9407a885ab144e5f4fe",
+  "tested_commit": "13a928d",
+  "reviewed_commit": "feacf1722efd727aa991000127e5115539c0301a",
   "acceptance_status": [
     {
       "acceptance": 1,
