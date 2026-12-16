@@ -65,4 +65,13 @@ Fix range 47bf50d..9ad5cc4 touches only the no-saved-history sentence and the si
 - 5: re-tested — S3 (saved to 2025Q1, ask 2025Q4) on all three: 2025Q2, Q3, Q4, listed first, no ask. S2 shows no quarter earlier than the oldest requested is added. Industry reader noted the fill rule sits in the multi-quarter paragraph while S3 names one quarter, but still filled via the closing "single-quarter request that has nothing to fill" sentence.
 - 6: re-tested — S5 single historical quarter, no cutoff: US release + 2 weeks, TW 財報發布日後 2 週, industry 2025-08-31; each quoted the new sentence ("this default cutoff also applies there when the requested quarter is historical..." / "要求的是歷史季度且使用者未給截至時間時，也套用上述預設截至時間"). Filled-quarter defaults as before (industry 2025-02-28/05-31/08-31/11-30/2026-02-28). User cutoff wins (US/TW S7, industry S6). Unverifiable release -> ask (US/TW S6).
 - 7: re-tested — S5 on all three: only 2025Q2, existing flow, no list-first step; only difference is the cutoff default from line 6.
+## Re-run on 2026-12-16, at 219c1de
+Fix range 7859ee1..219c1de: README.md:4 version, tw SKILL.md zero-saved sentence reworded (adds 請), industry SKILL.md adds "A filled quarter is one with no saved research, written as a new quarter; saved quarters are not rewritten.", test pins, probe re-anchor. Clean copy `git archive 219c1de | tar -x -C <scratchpad>/at-mq3`. README.md:4 reads "`obsidian-finance` 1.2.0"; plugin.json (claude, codex) and package.json read 1.2.0. Change tests on copy: 28 passed. Package suite at 219c1de: 633 passed (coordinator-reported). Two new fresh sonnet cold readers (tw, industry), scenarios S2/S3/S4.
+- 1, 2, 3: carried over — ordering/compare sentences unchanged in this diff.
+- 4: re-tested — tw and industry S2: write 2024Q4, 2025Q1, 2025Q2; S4: only 2025Q3, 2025Q4, saved Q1/Q2 not rewritten (industry quoted new "saved quarters are not rewritten"). US carried over — us-equity-research SKILL.md not in this diff.
+- 5: re-tested — tw and industry S3: 2025Q2, Q3, Q4, saved 2024Q4/2025Q1 not rewritten, listed first, no ask; tw S2 confirms nothing before 2024Q4 added via "最舊要求季度以前…已存季度為零時，請只寫要求的季度". US carried over (unchanged).
+- 6: carried over — cutoff sentences unchanged in this diff.
+- 7: carried over — single-quarter sentence unchanged in this diff.
+
+## Earlier-run note
 - Noted, not a failure: readers flagged unstated time of day for a date-only cutoff, and that one shared user cutoff lets an older quarter use later information (surfaced as an open question).
