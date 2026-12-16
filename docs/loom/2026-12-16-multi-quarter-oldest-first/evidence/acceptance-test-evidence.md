@@ -55,3 +55,14 @@ Version records: `obsidian-finance/.claude-plugin/plugin.json`, `.codex-plugin/p
 - How I tried it: all three readers, S5.
 - What came back: all three: "A single-quarter request that has nothing to fill follows the existing steps" / "單季請求在補季範圍為空時，照原流程處理".
 - Evidence: quoted sentences; no list-first step added for industry, existing flow otherwise.
+
+## Re-run on 2026-12-16, at 9ad5cc4
+Fix range 47bf50d..9ad5cc4 touches only the no-saved-history sentence and the single-quarter cutoff sentence in the three SKILL.md files. Clean copy: `git archive 9ad5cc4 | tar -x -C <scratchpad>/at-mq2`; three new fresh sonnet cold readers (one per skill), same read restriction. Change tests on the copy: 27 passed. Package suite at 9ad5cc4: 632 passed (coordinator-reported; finalize-review re-runs it).
+- 1: carried over — the ordering/compare sentence is unchanged in the fix diff.
+- 2: carried over — same; Taiwan ordering sentence unchanged.
+- 3: carried over — same; industry ordering sentence unchanged.
+- 4: re-tested — S2 (nothing saved, ask 2024Q4+2025Q2) on all three: US, TW and industry each write 2024Q4, 2025Q1, 2025Q2. TW quoted "也要研究最舊與最新要求季度之間尚缺研究的季度". S4 on all three: only 2025Q3, 2025Q4 written, Q1/Q2 skipped.
+- 5: re-tested — S3 (saved to 2025Q1, ask 2025Q4) on all three: 2025Q2, Q3, Q4, listed first, no ask. S2 shows no quarter earlier than the oldest requested is added. Industry reader noted the fill rule sits in the multi-quarter paragraph while S3 names one quarter, but still filled via the closing "single-quarter request that has nothing to fill" sentence.
+- 6: re-tested — S5 single historical quarter, no cutoff: US release + 2 weeks, TW 財報發布日後 2 週, industry 2025-08-31; each quoted the new sentence ("this default cutoff also applies there when the requested quarter is historical..." / "要求的是歷史季度且使用者未給截至時間時，也套用上述預設截至時間"). Filled-quarter defaults as before (industry 2025-02-28/05-31/08-31/11-30/2026-02-28). User cutoff wins (US/TW S7, industry S6). Unverifiable release -> ask (US/TW S6).
+- 7: re-tested — S5 on all three: only 2025Q2, existing flow, no list-first step; only difference is the cutoff default from line 6.
+- Noted, not a failure: readers flagged unstated time of day for a date-only cutoff, and that one shared user cutoff lets an older quarter use later information (surfaced as an open question).
