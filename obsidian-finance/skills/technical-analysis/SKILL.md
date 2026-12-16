@@ -127,6 +127,9 @@ historical provenance before relying on it.
 
 ## Present and save
 
+Before authoring or assessing the analysis, read the shared
+[report reading standard](../../references/report-writing.md) and apply its technical row. Preserve the data-first prerequisites above and authorized input/search boundaries; missing verified company context remains a gap, not permission to broaden acquisition.
+
 Use the current conversation language by default for both the reply and any
 saved note. Apply an explicitly requested language to its requested output.
 For example, if the user asks in Chinese for an English note, keep the reply

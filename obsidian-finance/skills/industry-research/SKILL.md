@@ -5,6 +5,9 @@ description: Analyze an industry or market quarter and continue its saved Obsidi
 
 # Quarterly industry and market research
 
+Before authoring or assessing reports, read the shared
+[report reading standard](../../references/report-writing.md) and apply its standalone-industry row alongside the methods below.
+
 Use for starting, updating, resuming or citing a quarterly market study.
 For single-issuer financial analysis use sibling `us-equity-research`. For
 one-off questions without a quarterly research record, answer directly.

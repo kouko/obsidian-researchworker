@@ -23,6 +23,15 @@ ROLES = {
 TEMPLATES = Path(__file__).parents[1] / "skills/us-equity-research/templates"
 
 
+@pytest.mark.parametrize("skill", ["us-equity-research", "tw-equity-research",
+                                   "industry-research", "technical-analysis"])
+def test_finance_skill_shared_reading_reference_resolves(skill):
+    entry = TEMPLATES.parents[1] / skill / "SKILL.md"
+    targets = re.findall(r"\]\(([^)]+report-writing\.md)\)", entry.read_text())
+    assert len(targets) == 1
+    assert (entry.parent / targets[0]).resolve().is_file()
+
+
 def test_equity_skill_uses_fixed_quarter_publication_and_recovery():
     skill = (TEMPLATES.parent / "SKILL.md").read_text()
     assert skill.count('storage="quarterly"') == 2

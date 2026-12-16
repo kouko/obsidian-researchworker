@@ -1,0 +1,105 @@
+# Independently readable finance reports
+
+Read this standard before authoring or assessing an analysis, together with
+the skill's methods and the applicable row below. It repairs the observed
+failure recorded in the confirmed finance-report-reading-depth intent:
+reports omitted company context and compressed several arguments into short
+paragraphs. It is an authoring standard, not a new data or save contract.
+
+## Common reading standard
+
+Every analysis, including a quarterly update or partial report, must be
+understandable by a reader unfamiliar with the company or market. Introduce
+the subject in a compact verified profile table: identity, what it sells or
+measures, customers or participants, and how revenue or market activity arises.
+Use only fields relevant to the question and supported by eligible evidence.
+A name and ticker alone do not explain a business. Industry reports introduce
+the market boundary and participants instead of inventing a company profile.
+
+Explain the business mechanisms, terminology and comparison basis needed to
+follow this report. Reintroduce necessary background each quarter and in each
+analysis role; links offer deeper reading rather than prerequisites. Do not
+copy a complete company history into every report. Preserve existing role
+headings and metadata, using the opening or suitable subsections for context.
+
+State the research question and supported conclusion. Develop each material
+argument through evidence, comparison, interpretation and consequence. Explain
+why the evidence favors the conclusion, its strongest competing explanation,
+and what would change the answer. Source links alone do not explain reasoning.
+Synthesis must carry enough key evidence to explain its own combined judgment,
+even when detailed calculations remain in linked reports.
+
+## Depth by report purpose
+
+| Report | Subject introduction | Necessary background | Analysis to develop |
+|---|---|---|---|
+| Financial | Business and major revenue sources | Business-to-accounting relationship, definitions, seasonality | Earnings quality, cash reconciliation, balance-sheet changes and alternative explanations |
+| Operating | Products, customers, delivery and revenue model in more depth | Product transitions, supply chain, customer adoption and cost mechanisms | How operating changes affect results and whether they can persist |
+| Company industry and competition | Company's role in its industry | Market boundary, value chain, competition and comparable peers | Relative position, changes, supporting and contrary evidence |
+| Forward forecast | Business and principal growth sources | Observable drivers, baseline, assumptions and constraints | How assumptions produce outcomes, coherent scenarios and verification conditions |
+| Valuation and risk | How the business generates revenue and cash | Business economics, model choice and material risks | Assumptions-to-value calculations, sensitivity and invalidation |
+| Technical | Company/business and traded instrument | Price/volume basis, relevant events and indicator meanings | Evidence-to-outlook reasoning, applicability and invalidation, not another fundamental study |
+| Synthesis | Company context sufficient for the overall investment question | Material opportunities, constraints and current changes | Integration of findings, conflicts, trade-offs and conditional judgments |
+| Standalone industry | Market definition, participants and economics | Value chain, supply, demand and cycle in more depth | Causes of industry changes, evidence disagreements and alternative paths |
+
+These rows set scope, not identical chapter sequences. Navigation overviews,
+source registrations and calculation attachments retain their navigation or
+evidence purpose; they need a useful description, not another full study.
+
+## Numbers, tables and diagrams
+
+Prefer tables for material numbers, comparisons and calculations. Give the
+period, units, denominator, comparison basis and sources in or beside each
+table. Separate reported values, recalculations, management guidance and
+analyst assumptions. Show material inputs and formulas so results can be
+recomputed. Distinguish period flows from closing balances, percentages from
+percentage points, and subcomponents from totals to prevent double counting.
+
+Use prose to explain implications, mechanisms and uncertainty rather than
+recite each cell. Numbers may remain in a sentence when needed for a definition,
+qualification or argument; this is not a ban on numeric prose.
+
+Use Mermaid when relationships, causal explanations or conditional scenarios
+become easier to understand in a diagram. Identify company explanations and
+unverified hypotheses in labels or captions, not color alone. Cite supporting
+evidence; an arrow cannot establish causation. Retain qualifications in prose.
+For measured quantities or trends, use a suitable numerical chart rather than
+force a flowchart to encode amounts. Validate diagram syntax and links using
+the applicable authoring tools; rendering success is not evidence verification.
+There is no fixed word count, table count, diagram quota or numerical quality score.
+
+## Evidence boundaries and partial work
+
+Apply the originating skill's source, historical cutoff, acquisition, privacy,
+local-input and save boundaries. This reference does not authorize additional
+searches or change acquisition order. In standalone technical analysis, finish
+eligible data acquisition and the computed report before existing permitted
+external lookups; context requirements do not permit searching other local
+folders or inventing company facts. Without eligible observations, retain the
+skill's existing insufficient-data response rather than manufacture a report.
+
+If required context or analysis cannot be supported, state the missing evidence
+and the conclusion it prevents. Preserve verified useful findings as partial;
+partial status does not excuse shallow explanation of supported work. Do not
+claim independent completeness while necessary context remains unsupported.
+Keep future observations as proposed tests, not historical facts. Preserve
+existing research-completion rules; no new research budget or stopping rule is
+introduced here. Do not automatically rewrite reusable reports or user notes.
+
+## Reader-facing acceptance
+
+Before saving or declaring the affected analysis complete, check the actual
+report, not just its headings:
+
+- Can a first-time reader identify the subject and understand how it operates?
+- Are necessary concepts and comparison conditions explained in this report?
+- Can the reader follow each important conclusion from evidence through reasoning?
+- Are material numbers efficiently comparable and calculations reproducible?
+- Are counterevidence, rival explanations and uncertainty consequential rather than decorative?
+- Do diagrams preserve evidence attribution and distinguish hypotheses?
+- Does a quarterly revision explain how new evidence changes earlier findings,
+  or explicitly identify a missing prior comparison?
+- Are missing inputs and their impact visible without overstating completion?
+
+Correct failures or retain the affected scope as pending. Structural validation,
+source hashes and a successful save do not establish analytical depth.

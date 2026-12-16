@@ -97,6 +97,9 @@ excess returns.
 
 ## Output acceptance
 
+Also apply the [shared reading standard](../../../references/report-writing.md)
+and the appropriate report-type row to the actual output.
+
 Apply these checks to each of the seven reports, including a standalone or
 partial report. Use the role's own minimum output alongside these checks.
 The shared checks draw on [CFA Institute V(A)](https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-a),
