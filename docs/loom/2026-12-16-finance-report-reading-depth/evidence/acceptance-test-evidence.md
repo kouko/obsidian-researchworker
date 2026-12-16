@@ -84,3 +84,7 @@ Evidence: bounded walkthrough above. No vault or settings were opened or mutated
 
 Limitations: source guidance, package-relative loading and focused tests verified. Host installation, autonomous fresh-session adherence, actual saved reports for all eight roles, and live acquisition remain unverified. Existing demonstration samples were not counted as independent results. Version parity not independently executed in this run.
 
+## Publication-format recovery
+
+Finalization rejected eight UI-flow table rows numbered 5–12 as nonexistent intent Acceptance IDs. A scoped search of changed Markdown, evidence and the guide found those eight numbered table instances in the acceptance report. They now reside in a separate table labeled A–H; Acceptance rows 1–4, witness results, verdicts and tested commit remain unchanged. This is a report-format correction, not a new acceptance execution or functional change.
+
