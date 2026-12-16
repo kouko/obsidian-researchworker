@@ -17,6 +17,11 @@ Wave 1 — skill wording, its pin tests, and the version bump (W1-02).
 - Test: A7 positive: full_package_suite_passes; negative: version_records_consistent.
 - Risk: minor bump because agent now writes unnamed quarters and applies a default cutoff (AGENTS.md rule 6); a missed record leaves installs stale. agent-decided.
 
+**W1-03 Graduate the tw only-requested probe test into the package suite**  after: W1-01  acceptance: 5
+- Files: docs/loom/2026-12-16-multi-quarter-oldest-first/evidence/probes/test_tw_only_requested_pin.py, `obsidian-finance/tests/test_multi_quarter_order_adversarial.py`
+- Test: A5 positive: test_tw_no_saved_history_backfill_rewrite_rejected; boundary: package_suite_collects_graduated_probe.
+- Risk: probe caught a weak zh pin (fixed c1019e3); move it unchanged so later changes keep the regression check (closing-review probe graduation). agent-decided.
+
 ## Simplicity check
 - Parametrize each rule's pin over the three SKILL.md paths instead of separate per-skill tests — taken
 - Drop the separate version wave; bump becomes W1-02 in wave 1 — taken
