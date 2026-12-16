@@ -41,25 +41,26 @@ RULES = {
                             "tw": "之後、直到要求季度"},
     "no_saved_history_only_requested": {"us": "only the requested quarters",
                                         "industry": "only the requested quarters",
-                                        "tw": "要求的季度"},
+                                        "tw": "只寫要求的季度"},
     "default_cutoff_stated": {"us": "two weeks after the company's earnings release",
                               "industry": "the last day of the second month after the quarter ends",
                               "tw": "財報發布日後 2 週"},
     "unverified_release_asks": {"us": "the user for that quarter's cutoff",
-                                "tw": "該季截至時間"},
-    "single_quarter_scoped": {"us": "existing steps", "industry": "existing steps", "tw": "原流程"},
+                                "tw": "請使用者提供該季截至時間"},
+    "single_quarter_scoped": {"us": "existing steps", "industry": "existing steps", "tw": "照原流程處理"},
 }
 
 
 def _affirms(paragraph, literal, lang, scoped=False):
-    """True when one sentence has an affirmative verb before `literal` and no negation."""
+    """True when one sentence has an affirmative verb before or within `literal`
+    and no negation."""
     for sentence in re.split(lang["split"], " ".join(paragraph.split())):
         position = sentence.find(literal)
         if position < 0 or lang["negation"].search(sentence):
             continue
         if scoped and lang["marker"] not in sentence:
             continue
-        if lang["verb"].search(sentence[:position]):
+        if lang["verb"].search(sentence[:position + len(literal)]):
             return True
     return False
 

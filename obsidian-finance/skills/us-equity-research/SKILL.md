@@ -71,7 +71,10 @@ research and save them from oldest to newest, starting each quarter only after
 the previous one is saved, so each newer quarter compares against the forecast
 saved by the previous quarter. Also research each quarter between the oldest
 and newest requested quarter that lacks saved research, and skip saved
-quarters that need nothing further. If the issuer already has a saved quarter
+quarters that need nothing further. A filled quarter is one with no saved
+research, written as a new quarter; saved quarters are not rewritten, and
+re-viewing a saved quarter at an earlier cutoff stays read-only as stated
+above. If the issuer already has a saved quarter
 older than the requested ones, also research every quarter after the latest
 such saved quarter up to the requested quarters; when it has none, write only
 the requested quarters. Before starting, list the quarters you will write and
