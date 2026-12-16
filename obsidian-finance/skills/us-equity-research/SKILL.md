@@ -76,8 +76,9 @@ research, written as a new quarter; saved quarters are not rewritten, and
 re-viewing a saved quarter at an earlier cutoff stays read-only as stated
 above. If the issuer already has a saved quarter
 older than the requested ones, also research every quarter after the latest
-such saved quarter up to the requested quarters; when it has none, write only
-the requested quarters. Before starting, list the quarters you will write and
+such saved quarter up to the requested quarters; when it has none, start at
+the oldest requested quarter and write only the requested quarters plus the
+quarters between them that lack saved research. Before starting, list the quarters you will write and
 proceed. For an added quarter, or a historical quarter whose cutoff the user
 left unstated, set the timezone-aware cutoff to two weeks after the company's
 earnings release for that quarter; a user-given cutoff takes precedence. If
@@ -86,7 +87,8 @@ rather than inferring it. Information published after the cutoff stays out of
 that quarter's analysis and forecast. A quarter saved as partial research
 counts as saved: continue to the next quarter and leave dependent comparisons
 pending. A single-quarter request that has nothing to fill follows the
-existing steps.
+existing steps; this default cutoff also applies there when the requested
+quarter is historical and the user gives no cutoff.
 
 If the request covers multiple periods, identify affected issuer/quarter scopes
 first and apply the candidate check before deciding no work for each of them.

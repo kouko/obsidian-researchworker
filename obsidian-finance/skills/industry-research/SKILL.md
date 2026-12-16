@@ -38,15 +38,17 @@ saved by the previous quarter. Also research each quarter between the oldest
 and newest requested quarter that lacks saved research, and skip saved
 quarters that need nothing further. If the study already has a saved quarter
 older than the requested ones, also research every quarter after the latest
-such saved quarter up to the requested quarters; when it has none, write only
-the requested quarters. Before starting, list the quarters you will write and
+such saved quarter up to the requested quarters; when it has none, start at
+the oldest requested quarter and write only the requested quarters plus the
+quarters between them that lack saved research. Before starting, list the quarters you will write and
 proceed. For an added quarter, or a historical quarter whose cutoff the user
 left unstated, set the cutoff to the last day of the second month after the
 quarter ends; a user-given cutoff takes precedence. Information published
 after the cutoff stays out of that quarter's analysis and forecast. A quarter
 saved as partial research counts as saved: continue to the next quarter and
 leave dependent comparisons pending. A single-quarter request that has
-nothing to fill follows the existing steps.
+nothing to fill follows the existing steps; this default cutoff also applies
+there when the requested quarter is historical and the user gives no cutoff.
 
 An interrupted write can block resume and citation. Report the block without
 writing during a read-only request. `recover VAULT` is vault-wide and takes
