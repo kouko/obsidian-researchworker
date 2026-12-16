@@ -17,9 +17,9 @@ Current state evidence and the confirmed behavior are in the spec. No runtime, s
 ### Wave 2 — Release consistency
 
 **W2-01 Publishable finance patch metadata** after: W1-01 acceptance: 4
-- Files: `obsidian-finance/.claude-plugin/plugin.json`, `obsidian-finance/.codex-plugin/plugin.json`, `obsidian-finance/package.json`, `.claude-plugin/marketplace.json`, `obsidian-finance/README.md`, `README.md`, `docs/migration.md`
+- Files: `obsidian-finance/.claude-plugin/plugin.json`, `obsidian-finance/.codex-plugin/plugin.json`, `obsidian-finance/package.json`, `.claude-plugin/marketplace.json`, `obsidian-finance/README.md`, `README.md`, `docs/migration.md`, `obsidian/tests/test_vault_search.py`
 - Test: A4 positive: version-parity; boundary: historical-version-preserved. Reuse package/skill inventory tests; verify current finance version mentions and packaged reference resolution in an isolated copy.
-- Risk: REQ-4; agent-decided: patch bump for instruction repair; preserve historical migration descriptions and other plugin versions. No finance changelog currently exists, so do not create one solely for this patch.
+- Risk: REQ-4; agent-decided: patch bump for instruction repair; preserve historical migration descriptions and other plugin versions. Update the existing cross-package version inventory assertion without weakening coverage. No finance changelog currently exists; do not create one for this patch.
 
 ## Simplicity check
 
@@ -40,3 +40,4 @@ Current state evidence and the confirmed behavior are in the spec. No runtime, s
 3. The accepted NVDA sample is private user material; use public or synthetic examples for committed evidence and retain the existing vault unchanged.
 4. The user confirmed package sharing and independently readable reports with purpose-specific depth. Research cost caps, stopping rules, template redesign and runtime changes remain outside this change.
 5. Documentation volume is an explicit cost: one shared reference replaces duplicated guidance; no quality scoring engine, parser or diagram quota is introduced.
+6. Integration exposed a stale finance-version expectation in the cross-package inventory test; W2 now includes that existing assertion. Mermaid tests require a writable task-local cache; use the installed pinned renderer without changing product code or global settings.
