@@ -1,0 +1,42 @@
+# Finance report reading depth — plan
+intent: 2026-12-16-finance-report-reading-depth@d9c5a30
+spec: docs/loom/2026-12-16-finance-report-reading-depth/spec.md@b308f1f
+charter: 1.1
+
+Current state evidence and the confirmed behavior are in the spec. No runtime, storage, acquisition or full-template redesign belongs to this change.
+
+## Task DAG
+
+### Wave 1 — Shared authoring contract
+
+**W1-01 Shared reading standard and entry integration** after: none acceptance: 1, 2, 3, 4
+- Files: `obsidian-finance/references/report-writing.md`, `obsidian-finance/skills/us-equity-research/SKILL.md`, `obsidian-finance/skills/tw-equity-research/SKILL.md`, `obsidian-finance/skills/industry-research/SKILL.md`, `obsidian-finance/skills/technical-analysis/SKILL.md`, `obsidian-finance/skills/us-equity-research/references/research-method.md`, `obsidian-finance/tests/test_research_markdown_templates.py`, `docs/loom/2026-12-16-finance-report-reading-depth/evidence/`
+- Test: Reuse `test_research_markdown_templates.py`; A1 positive: standalone-reader; boundary: missing-context. A2 positive: eight-role-depth; boundary: navigation-only. A3 positive: numeric-tables; negative: asserted-causality. A4 positive: shipped-links; boundary: technical-prerequisites. Add link-resolution regression; evaluate public/synthetic samples independently.
+- Risk: REQ-1–4; agent-decided: one packaged reference, preserving existing headings and source boundaries. Read existing template and technical tests before changes; preserve their coverage. Never copy private vault material into evidence.
+
+### Wave 2 — Release consistency
+
+**W2-01 Publishable finance patch metadata** after: W1-01 acceptance: 4
+- Files: `obsidian-finance/.claude-plugin/plugin.json`, `obsidian-finance/.codex-plugin/plugin.json`, `obsidian-finance/package.json`, `.claude-plugin/marketplace.json`, `obsidian-finance/README.md`, `README.md`, `docs/migration.md`
+- Test: A4 positive: version-parity; boundary: historical-version-preserved. Reuse package/skill inventory tests; verify current finance version mentions and packaged reference resolution in an isolated copy.
+- Risk: REQ-4; agent-decided: patch bump for instruction repair; preserve historical migration descriptions and other plugin versions. No finance changelog currently exists, so do not create one solely for this patch.
+
+## Simplicity check
+
+- Extend the existing Markdown contract test module instead of adding a separate link-test file — taken
+- One shared reference with short entry links rather than per-skill copies or eight new templates — taken
+
+## Questions asked
+
+① — what — 請確認：這就是本輪要做的改版嗎？
+① — what — 你希望的是哪一種獨立？
+① — what — 整體改版就照這個範圍開始嗎？
+② — behaviour — 這些就是你希望之後看到的報告行為嗎？
+
+## Risks
+
+1. Shared instructions cannot guarantee arbitrary-model output quality; retain separate evidence for guide/link checks, representative writing samples, installed package state and fresh-session behavior.
+2. Technical analysis must not acquire context before its existing data prerequisites or broaden authorized local input search; missing context remains an explicit gap.
+3. The accepted NVDA sample is private user material; use public or synthetic examples for committed evidence and retain the existing vault unchanged.
+4. The user confirmed package sharing and independently readable reports with purpose-specific depth. Research cost caps, stopping rules, template redesign and runtime changes remain outside this change.
+5. Documentation volume is an explicit cost: one shared reference replaces duplicated guidance; no quality scoring engine, parser or diagram quota is introduced.
