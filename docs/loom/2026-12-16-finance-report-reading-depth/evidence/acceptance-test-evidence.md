@@ -1,5 +1,17 @@
 # Finance reading-depth acceptance evidence
 
+## Fourth re-run on 2026-12-16 at 13a928d46f7b61a68bde0e8d04fa67ca9c4a6432
+
+- Clean source: `git archive 13a928d46f7b61a68bde0e8d04fa67ca9c4a6432 | tar -x -C /tmp/finance-round4-accept/source`.
+- README-linked migration setup, isolated `CODEX_HOME=/tmp/finance-round4-accept/home`: `codex plugin marketplace add /tmp/finance-round4-accept/source --json` succeeded; `codex plugin add obsidian-finance@obsidian-researchworker --json` returned version `1.2.1` and installedPath `/private/tmp/finance-round4-accept/home/plugins/cache/obsidian-researchworker/obsidian-finance/1.2.1`.
+- `diff -qr` archived versus installed finance package found only source test-created `__pycache__`; all shipped bytes match, including integrated US/Taiwan/industry skills, technical skill, guide/examples and metadata.
+- 1–2: installed four-entry guide/example links and eight-role matrix re-tested. Earlier bounded role exercises carried over after checking fix diff: scheduling/cutoff/version changes do not change shared writing requirements or examples.
+- 3: carried over numerical and diagram exercises, which retain their earlier tested-version scope. Fix does not alter numeric presentation, attribution or examples. Four-entry Markdown integration retested below.
+- 4: re-tested all four installed entries. Oldest-first/default-cutoff rules coexist with writing links; explicit user cutoff precedence, exclusion of later publications, and technical snapshot/data-first boundaries remain. Installation establishes current bytes, not fresh model adoption. Verdict partly retained.
+- UI A–G: carried over after diff check; additions change scheduling/cutoff, not role templates, shared writing guide, examples or reading exercises. H re-tested using isolated archive/app state only; no credentials, private vault or user settings accessed.
+- Clean-copy command `python3 -m pytest -q obsidian-finance/tests/test_multi_quarter_order.py obsidian-finance/tests/test_multi_quarter_order_adversarial.py obsidian-finance/tests/test_research_markdown_templates.py`: **67 passed in 0.20s**. Initial unittest attempt collected zero pytest tests; initial pytest typo used the wrong plugin path and collected none; corrected command above passed.
+- Full package suite left to acceptance-blocking finalization, not skipped. No product/test edits or commits. No functional findings or dismissed important findings. No full research rerun; prior native 1.1.1 sessions are historical only. Current fresh-session adherence and actual example reading remain unconfirmed.
+
 ## Re-run on 2026-12-16, at 1f9d1f6f42b6520de7583f421e3621bd7c093f83
 
 Independent installed acceptance-tester witness; inherited profile, overrides null, reason unobservable-main-profile. Fix range e4dbae3..1f9d1f6 adds shared fictional examples and guide linkage, plus repository evidence/spec records. No product or native-output edits. Prior failed NVDA and subsequent successful NVDA records below remain historical evidence, not overwritten results.
