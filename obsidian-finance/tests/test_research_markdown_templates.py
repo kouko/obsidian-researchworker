@@ -1,4 +1,5 @@
 """Exercises bundled note templates and Obsidian property contracts."""
+# concern: Broken shared reading-standard links can bypass finance authoring guidance.
 
 from pathlib import Path
 import re
