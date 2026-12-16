@@ -21,6 +21,13 @@ Current state evidence and the confirmed behavior are in the spec. No runtime, s
 - Test: A4 positive: version-parity; boundary: historical-version-preserved. Reuse package/skill inventory tests; verify current finance version mentions and packaged reference resolution in an isolated copy.
 - Risk: REQ-4; agent-decided: patch bump for instruction repair; preserve historical migration descriptions and other plugin versions. Update the existing cross-package version inventory assertion without weakening coverage. No finance changelog currently exists; do not create one for this patch.
 
+### Dogfood correction — W1 continuation
+
+**W1-02 Numeric pre-save review repair** after: W1-01 acceptance: 3
+- Files: `obsidian-finance/references/report-writing.md`, `docs/loom/2026-12-16-finance-report-reading-depth/spec.md`, `docs/loom/2026-12-16-finance-report-reading-depth/evidence/dogfood-numeric-repair.md`
+- Test: Retain the installed-session NVDA prose-only comparisons as behavioral RED; run the existing Markdown contract tests, then repeat a fresh installed-session NVDA task and independently inspect material comparison and calculation placement. Do not count structural tests as behavioral GREEN.
+- Risk: REQ-3; agent-decided: replace generic guidance in the shared reference only; preserve numeric prose where needed for interpretation and keep the same requirements and review episode. No new runtime check or quotas.
+
 ## Simplicity check
 
 - Extend the existing Markdown contract test module instead of adding a separate link-test file — taken

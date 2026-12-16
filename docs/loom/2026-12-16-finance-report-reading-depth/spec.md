@@ -70,3 +70,7 @@ The changed surface is authored research prose and its tables/diagrams, not a ne
 - Error: existing source, cutoff and save failures retain their current messages and recovery paths; the common guide cannot override them to complete a section.
 - Success: applicable analysis reports meet the relevant row and common reading checks. A partial report may contain supported conclusions but cannot claim unverified scope complete.
 - Paths: direct entry and resumed authoring use the same reading standard; reusable reports are not automatically rewritten. Optional links lead to deeper material, while the current report retains the context and reasoning necessary to understand its conclusion.
+
+## Dogfood repair continuity
+
+Agent-decided — The first installed-session NVDA operating report failed the existing numerical-presentation requirement despite reading the guide. Strengthen the common pre-save content review under REQ-3, with the observed failure and pending experiment recorded in `evidence/dogfood-numeric-repair.md`. Requirements, acquisition, storage and template scope remain unchanged; this continues the same change and bounded review episode.

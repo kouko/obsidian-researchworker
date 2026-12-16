@@ -48,7 +48,10 @@ evidence purpose; they need a useful description, not another full study.
 
 ## Numbers, tables and diagrams
 
-Prefer tables for material numbers, comparisons and calculations. Give the
+Present material numerical comparisons and calculation sequences in tables.
+This includes revenue mix and growth contributions, profit reconciliations,
+working-capital changes and capital allocation when material to the question.
+Give the
 period, units, denominator, comparison basis and sources in or beside each
 table. Separate reported values, recalculations, management guidance and
 analyst assumptions. Show material inputs and formulas so results can be
@@ -94,7 +97,14 @@ report, not just its headings:
 - Can a first-time reader identify the subject and understand how it operates?
 - Are necessary concepts and comparison conditions explained in this report?
 - Can the reader follow each important conclusion from evidence through reasoning?
-- Are material numbers efficiently comparable and calculations reproducible?
+- Inspect every numerical paragraph before saving: can the reader find each
+  material comparison or calculation in a table, with its inputs, result,
+  period, units, basis and source? Move prose-only comparison sets and chained
+  arithmetic into an existing suitable table or a focused new one. Keep the
+  interpretation and uncertainty in prose; a nearby raw-data table alone
+  does not present a derived contribution or reconciliation. Retain a number
+  in prose when it is needed for a definition, qualification or argument,
+  rather than repeating the table cells.
 - Are counterevidence, rival explanations and uncertainty consequential rather than decorative?
 - Do diagrams preserve evidence attribution and distinguish hypotheses?
 - Does a quarterly revision explain how new evidence changes earlier findings,
