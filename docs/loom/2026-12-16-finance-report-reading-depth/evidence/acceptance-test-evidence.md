@@ -1,5 +1,36 @@
 # Finance reading-depth acceptance evidence
 
+## Re-run on 2026-12-16, at 9dff1bfe0dc2676109a8f5d7eed284e137d1bd60
+
+Fresh independent witness; profile inherited, overrides null, reason unobservable-main-profile. No product edits, native-output edits, coaching, private vault or credentials. No dismissed important findings supplied. Package-tests and finalize-review are not skipped.
+
+Setup: `git archive 9dff1bfe0dc2676109a8f5d7eed284e137d1bd60` extracted to `/private/tmp/finance-acceptance-clean-3vGmMC`. Read README setup and package structure. Ran `python3 -m pytest obsidian-finance/tests/test_research_markdown_templates.py -q -p no:cacheprovider`: 39 passed in 0.18s. Full suite was not run by this witness; the automated test suite runs before acceptance and blocks acceptance on failure. Parent reports its passing full run separately.
+
+Installed-state check: byte-compared common reference and all four skill entries against `/private/tmp/finance-dogfood-r2-k_722eez/codex-state/plugins/cache/finance-dogfood-r2/obsidian-finance/1.1.1`: all five MATCH. An initial assumed global-cache 1.1.1 path did not exist; no repeated command or alteration followed. The isolated installed copy is the relevant tested installation.
+
+### Prior native failure and corrected native outcome
+
+The first native run at `/private/tmp/finance-dogfood-20261216-62z48cex` exited 0 but its unedited output kept material growth contributions, profit bridge, working capital and capital allocation in prose. Its `dogfood-review.md` records a behavioral failure; the earlier synthetic PASS did not establish autonomous production compliance.
+
+After parent confirmed native completion, read original `/private/tmp/finance-dogfood-r2-k_722eez/run/final.md` and saved `vault/investing/assets/equities/nvda/cycles/2025Q4/2025Q4 NVDA NVIDIA - 02 Operating Analysis.md`. Exit 0 reported by parent. Original report is partial, uses cutoff 2025-03-12T23:59:59-04:00 and FY2025Q4 ending 2025-01-26. No manual beautification counted.
+
+Actual content, not table count: market-platform table separates subcomponents and totals; derived table shows growth denominators and data-center contribution; profit tables distinguish displayed percentages from recomputed margins and reconcile revenue effect, margin effect and operating-expense increase; operating table distinguishes quarter cash flows, closing inventory/receivables, obligations, prepaid balances and future guidance. Tables cite local source registrations; prose explains procurement bunching, alternative demand interpretations, uncertain product margins and conditions that would change the conclusion.
+
+Independent Python recomputation from displayed inputs: 4809/4249*100 = 113.1795717%; 17176/17228*100 = 99.6981658%; sequential revenue effect 4249*26156/35082 = 3167.916424; margin effect 28723-39331*26156/35082 = -600.916424 million USD; annual effects 13087.605664 and -1155.605664. Rounded tables reconcile to operating-profit increases 2165 and 10419 million USD. No discrepancy found in these samples.
+
+Source-boundary sample: saved cfo-2025Q4 registration and raw extract support revenue, platform and margin inputs; available_at 2025-02-26T16:21:32-05:00. Annual registration 2025-02-26T16:48:33-05:00 supports annual customer shares 12+11+11=34%, explicitly not quarterly shares. Microsoft release 2025-01-29 and AMD release 2025-02-04 precede cutoff; report explicitly notes nonmatching fiscal quarters and CPU inclusion. These checks inspect retained public-source extracts, not an independent exhaustive current-web audit. Report acknowledges SEC 403, selected annual excerpts and missing complete Q&A; historical byte identity is not claimed.
+
+No Mermaid was generated. Text distinguishes company attribution, analyst hypotheses and conditional tests adequately for this bounded report; no quota imposed. Prior synthetic labeled-diagram and renderer evidence remains scoped evidence, not proof of native diagram selection.
+
+### Acceptance and scenario disposition
+
+- 1, 2, 4: carried over — diff 0aae804..9dff1bf only changes shared numeric wording and change documents, not profile/purpose matrix, acquisition, cutoff, retention or save rules. All four shipped surfaces additionally rechecked by focused tests and installed byte equality. Original synthetic role evidence remains bounded, not eight production outputs.
+- 3: re-tested in full across the shared four-entry numerical contract, original real saved US report, arithmetic and attribution checks above, with prior diagram evidence preserved. Works for the observed sample; repeatability is unverified.
+- A, B, C, E, F, G, H: carried over for their original scoped exercises; fix does not change those purposes or boundary rules. Native company introduction, rival explanations and partial limitations add evidence for A/F without asserting coverage of all roles.
+- D: re-tested — derived numerical tables and recomputations above resolve the observed prose-only failure.
+
+Limits: one autonomous US operating report after correction; no autonomous Taiwan, industry, standalone technical, synthesis or other-role run, and no repeated-run consistency claim. No real user notes/settings accessed.
+
 ## Follow-up on 2026-12-16, at 4f6d64352647fb5d370568895c8f19398cd78c17
 Created another clean worktree at /private/tmp/finance-acceptance-final (detached HEAD 4f6d643).
 Executed JSON assertions on both finance manifests, package.json and the marketplace finance entry: PASS, all four 1.1.1. Asserted docs/migration.md retains “Finance 1.0.0 renames”: PASS.
