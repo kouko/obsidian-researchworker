@@ -1,7 +1,7 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2026-12-16-finance-report-reading-depth",
-  "content_digest": "0937c4e04fe9a8c6f1906e706a4e3c94f2e173e9",
+  "content_digest": "51c653a8ed16df8bfc6f1c0e7aec96f5d0174e7f",
   "executions": [
     {
       "kind": "package-tests",
@@ -10,9 +10,9 @@
       "result": "pass",
       "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
       "reused_run": {
-        "head_sha": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
-        "ran_at": "2026-12-16T09:28:43.494692+00:00",
-        "content_digest": "0937c4e04fe9a8c6f1906e706a4e3c94f2e173e9"
+        "head_sha": "9dff1bfe0dc2676109a8f5d7eed284e137d1bd60",
+        "ran_at": "2026-12-16T12:00:04.101827+00:00",
+        "content_digest": "51c653a8ed16df8bfc6f1c0e7aec96f5d0174e7f"
       }
     },
     {
@@ -28,7 +28,7 @@
       "verdict": "PASS",
       "lens": "skill",
       "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
-      "review_target_sha": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
+      "review_target_sha": "ddbba8d81bd280cf6890bfcfa7abe520926fc1e5",
       "dimension_scores": {
         "omission": "PASS",
         "ambiguity": "PASS",
@@ -40,9 +40,9 @@
       },
       "findings": [],
       "notes": [
-        "Verified only the evidence-format fix delta: Acceptance 1–4 unchanged; all eight UI scenarios preserved as A–H without new execution claims.",
-        "Prior independent standards consultation and 82 passing focused tests remain applicable; unchanged tests were not rerun.",
-        "Installed-host loading, fresh-session adherence and all-role production output remain explicitly unverified; synthetic exercises establish only their declared bounded scope."
+        "Reviewed the numeric-repair delta and whole changed artifacts using the independently consulted reviewer and engineering-quality standards; no runtime parser, quota or acquisition expansion introduced.",
+        "Read the original isolated NVDA report: derived contributions and profit bridges appear in tables with interpretation and limitations retained. Prior failed native execution remains recorded; no full suite rerun or new probes performed.",
+        "Evidence supports one corrected US operating sample only; autonomous Mermaid choice, other roles or markets, repeatability and exhaustive source audit remain unverified."
       ],
       "reviewer": "finance_skill_review",
       "vendor": "codex",
@@ -52,7 +52,7 @@
       "verdict": "PASS",
       "lens": "code",
       "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
-      "review_target_sha": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
+      "review_target_sha": "ddbba8d81bd280cf6890bfcfa7abe520926fc1e5",
       "dimension_scores": {
         "security": "PASS",
         "architecture": "PASS",
@@ -69,9 +69,9 @@
       },
       "findings": [],
       "notes": [
-        "Reviewed evidence-only fix delta: formal Acceptance IDs remain 1–4; eight reading scenarios now use A–H without changing witness results.",
-        "Carried unchanged code/test evidence: both changed test files independently passed all 82 cases at the prior target; no unnecessary rerun.",
-        "Product and tests are unchanged; installed-host and fresh-session behavior remain explicitly unverified."
+        "Reviewed numeric-guidance repair and independent native acceptance evidence; original failed output remains recorded and the fresh report contains derived comparison and reconciliation tables.",
+        "Runtime and tests unchanged; carried prior independent 82-case focused pass. No full suite or stored adversarial probes rerun.",
+        "Observed GREEN is one US operating report; all-role repeatability, native Mermaid selection and exhaustive source audit remain explicitly unverified."
       ],
       "reviewer": "finance_code_review",
       "vendor": "codex",
@@ -81,8 +81,8 @@
   "findings": [],
   "selection": null,
   "intent_confirmed_sha": "5b26b5398f65c17928271946cf407e956939fbe1",
-  "tested_commit": "4f6d643",
-  "reviewed_commit": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
+  "tested_commit": "9dff1bf",
+  "reviewed_commit": "ddbba8d81bd280cf6890bfcfa7abe520926fc1e5",
   "acceptance_status": [
     {
       "acceptance": 1,
