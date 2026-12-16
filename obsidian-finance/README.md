@@ -1,6 +1,6 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 1.2.0 provides `us-equity-research` for agent-led
+Optional `obsidian-finance` 1.2.1 provides `us-equity-research` for agent-led
 research continuation from a designated folder, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing. The package also provides
 `tw-equity-research` for Taiwan Stock Exchange-listed companies,
@@ -14,6 +14,10 @@ The package contains four skills and its own distribution metadata. Follow the
 Codex, Antigravity CLI and OpenCode, including current verification status.
 In OpenCode, select a skill such as `@obsidian-finance:tw-equity-research` or
 describe the task for automatic selection.
+
+All four skills use the shared [report-writing standard](references/report-writing.md)
+for independently readable analysis, purpose-specific context and numerical
+tables. Existing data, cutoff and save contracts still apply.
 
 Earlier revisions were verified in isolated Codex installations and fresh sessions.
 The evidence below describes those revisions.

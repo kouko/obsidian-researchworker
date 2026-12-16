@@ -5,6 +5,9 @@ description: Start or continue quarterly equity research for U.S.-listed compani
 
 # Quarterly equity research
 
+Before authoring or assessing reports, read the shared
+[report reading standard](../../references/report-writing.md) and apply the relevant report-type row alongside the methods below.
+
 Continue the research that the selected folder actually needs, preserving prior
 reports and user edits. This skill supplies agent instructions, not a scheduler
 or an autonomous service. Ordinary notes, diary summaries and unrelated research
