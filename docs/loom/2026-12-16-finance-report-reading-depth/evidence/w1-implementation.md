@@ -8,7 +8,7 @@ logic, templates, acquisition behavior or private vault content changed.
 - RED: `python3 -m pytest obsidian-finance/tests/test_research_markdown_templates.py -q -p no:cacheprovider` — 4 failed, 35 passed. Each new entry-resolution case failed because no common-reference link existed.
 - GREEN: same command — 39 passed in 0.16s after integration.
 - New coverage: four packaged entry links must each resolve to an existing reference; the test does not score prose quality or pin policy sentences.
-- Net test lines: 10 added. Existing role-heading and metadata cases retained.
+- Net test lines: 9 added. Existing role-heading and metadata cases retained.
 
 The following samples are authored demonstrations from synthetic supplied
 fixtures, not independent acceptance evidence or installed-host runs. All
