@@ -31,6 +31,23 @@ recover forecasts from the note prose or its history block. Leave dependent
 comparisons pending and continue work supported by independently eligible
 sources. Published partial research is resumable.
 
+When one request names multiple quarters of the same study, in any order,
+research and save them from oldest to newest, starting each quarter only after
+the previous one is saved, so each newer quarter compares against the forecast
+saved by the previous quarter. Also research each quarter between the oldest
+and newest requested quarter that lacks saved research, and skip saved
+quarters that need nothing further. If the study already has a saved quarter
+older than the requested ones, also research every quarter after the latest
+such saved quarter up to the requested quarters; when it has none, write only
+the requested quarters. Before starting, list the quarters you will write and
+proceed. For an added quarter, or a historical quarter whose cutoff the user
+left unstated, set the cutoff to the last day of the second month after the
+quarter ends; a user-given cutoff takes precedence. Information published
+after the cutoff stays out of that quarter's analysis and forecast. A quarter
+saved as partial research counts as saved: continue to the next quarter and
+leave dependent comparisons pending. A single-quarter request that has
+nothing to fill follows the existing steps.
+
 An interrupted write can block resume and citation. Report the block without
 writing during a read-only request. `recover VAULT` is vault-wide and takes
 no `--destination`. Run it only for an authorized pending update after

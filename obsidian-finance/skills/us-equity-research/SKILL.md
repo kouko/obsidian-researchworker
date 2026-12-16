@@ -66,6 +66,25 @@ result = research_store.discover(
 )
 ```
 
+When one request names multiple quarters of the same issuer, in any order,
+research and save them from oldest to newest, starting each quarter only after
+the previous one is saved, so each newer quarter compares against the forecast
+saved by the previous quarter. Also research each quarter between the oldest
+and newest requested quarter that lacks saved research, and skip saved
+quarters that need nothing further. If the issuer already has a saved quarter
+older than the requested ones, also research every quarter after the latest
+such saved quarter up to the requested quarters; when it has none, write only
+the requested quarters. Before starting, list the quarters you will write and
+proceed. For an added quarter, or a historical quarter whose cutoff the user
+left unstated, set the timezone-aware cutoff to two weeks after the company's
+earnings release for that quarter; a user-given cutoff takes precedence. If
+that release date is unverifiable, ask the user for that quarter's cutoff
+rather than inferring it. Information published after the cutoff stays out of
+that quarter's analysis and forecast. A quarter saved as partial research
+counts as saved: continue to the next quarter and leave dependent comparisons
+pending. A single-quarter request that has nothing to fill follows the
+existing steps.
+
 If the request covers multiple periods, identify affected issuer/quarter scopes
 first and apply the candidate check before deciding no work for each of them.
 Read decisions, reusable units, gaps, exclusions and unfinished runs. Before
