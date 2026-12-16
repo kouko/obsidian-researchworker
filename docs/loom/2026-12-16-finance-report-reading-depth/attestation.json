@@ -1,0 +1,104 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-16-finance-report-reading-depth",
+  "content_digest": "0937c4e04fe9a8c6f1906e706a4e3c94f2e173e9",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
+        "ran_at": "2026-12-16T09:28:43.494692+00:00",
+        "content_digest": "0937c4e04fe9a8c6f1906e706a4e3c94f2e173e9"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_research_markdown_templates.py",
+      "artifact": "obsidian-finance/tests/test_research_markdown_templates.py",
+      "result": "pass",
+      "command_digest": "b1274d9a7ca3eb9f73a58233950cb1c1d35a53bae753eed1615a71cd63251cf3"
+    }
+  ],
+  "verdicts": [
+    {
+      "verdict": "PASS",
+      "lens": "skill",
+      "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
+      "review_target_sha": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "notes": [
+        "Verified only the evidence-format fix delta: Acceptance 1–4 unchanged; all eight UI scenarios preserved as A–H without new execution claims.",
+        "Prior independent standards consultation and 82 passing focused tests remain applicable; unchanged tests were not rerun.",
+        "Installed-host loading, fresh-session adherence and all-role production output remain explicitly unverified; synthetic exercises establish only their declared bounded scope."
+      ],
+      "reviewer": "finance_skill_review",
+      "vendor": "codex",
+      "model": "inherited"
+    },
+    {
+      "verdict": "PASS",
+      "lens": "code",
+      "reviewed_sha": "747a633d6ecf5b288a86b217e1b1875ae81508ec",
+      "review_target_sha": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS",
+        "principles-conformance": "PASS",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS",
+        "architecture-conformance": "N/A — No ratified ARCHITECTURE.md exists"
+      },
+      "findings": [],
+      "notes": [
+        "Reviewed evidence-only fix delta: formal Acceptance IDs remain 1–4; eight reading scenarios now use A–H without changing witness results.",
+        "Carried unchanged code/test evidence: both changed test files independently passed all 82 cases at the prior target; no unnecessary rerun.",
+        "Product and tests are unchanged; installed-host and fresh-session behavior remain explicitly unverified."
+      ],
+      "reviewer": "finance_code_review",
+      "vendor": "codex",
+      "model": "inherited"
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "5b26b5398f65c17928271946cf407e956939fbe1",
+  "tested_commit": "4f6d643",
+  "reviewed_commit": "b386b0ccc730fe9548c294933b5b9814d7e1e34d",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    }
+  ]
+}
