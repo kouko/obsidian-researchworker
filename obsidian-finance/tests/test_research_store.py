@@ -1,3 +1,4 @@
+# concern: Listing collisions, duplicate identities, and legacy continuation must preserve saved studies.
 import hashlib
 import importlib.util
 import json
