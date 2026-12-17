@@ -163,8 +163,8 @@ companies' industry and competition notes, re-applying the limit recorded in
 for resume and for the recap's all-done test. Resume does not ask the user
 for the limit or the progress; the limit comes from `pending` and progress
 from the published company quarters.
-A company is done only when
-the location returned by `research_store.resolve_asset_path(root, asset)`
+Use `research_store.resolve_asset_path(root, asset)` to locate the company.
+A company is done only when that location
 contains `cycles/<YYYYQq>/` with a published
 review, where `<YYYYQq>` is the issuer fiscal quarter matching this
 study's results, not the calendar quarter. A partial published review counts
