@@ -3,7 +3,7 @@ originator: kouko
 kind: product
 needs-design: yes — 使用者依賴的研究目錄、公司入口與跨研究接續行為改變，需要明確定義新舊資料的可見行為
 status: confirmed 2026-12-17
-intent_confirmed_sha: d5417b38c3193b40ba88a46d6c2a25e90a9bcbd3
+intent_confirmed_sha: ce93bd0cb593f3e87ab71a3e5d5555d8f963e344
 publication: automatic — authorized 2026-12-17 by kouko
 
 ## Problem
