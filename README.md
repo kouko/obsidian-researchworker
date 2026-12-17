@@ -85,3 +85,5 @@ python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider
 ```
 
 Passing existing tests does not prove host installation or live vault usage.
+
+Research storage follows the packaged [research paths](obsidian-finance/references/research-paths.md) contract: new stocks use `investing/assets/stocks/<listing-market>/<local-symbol>/`; existing legacy studies continue in place. Generic research retains designated destinations. Asset categories are stocks, etfs, funds (excluding ETFs for filing), commodities, fx and bonds. Industry studies remain topic-global.

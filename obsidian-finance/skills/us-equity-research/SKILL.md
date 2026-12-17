@@ -3,6 +3,10 @@ name: us-equity-research
 description: Start or continue quarterly equity research for U.S.-listed companies in a managed Obsidian folder, including missing analysis and conditional investment judgments. 美股公司季度研究・跨季接續。
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Quarterly equity research
 
 Before authoring or assessing reports, read the shared

@@ -785,3 +785,5 @@ previous research notes stay in their original folders. Save a cited prior
 conclusion with `excerpt`, `origin`, and `revision` in
 `research.adopted_conclusions`. The verifier does not judge the financial
 conclusions.
+
+Research storage follows the packaged [research paths](references/research-paths.md) contract: new stocks use `investing/assets/stocks/<listing-market>/<local-symbol>/`; existing legacy studies continue in place. Generic research retains designated destinations. Asset categories are stocks, etfs, funds (excluding ETFs for filing), commodities, fx and bonds. Industry studies remain topic-global.

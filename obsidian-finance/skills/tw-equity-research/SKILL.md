@@ -3,6 +3,10 @@ name: tw-equity-research
 description: 在指定的 Obsidian 研究資料夾建立或接續台灣上市公司的季度研究，取得月營收、財報、重大訊息與法說會資料，並用新證據檢視先前的預測。
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # 台股公司季度研究
 
 撰寫或評估報告前，讀取[共用報告閱讀標準](../../references/report-writing.md)，並將相應報告類型的深度要求與本技能方法一起採用。
