@@ -3,6 +3,10 @@ name: obsidian-tldr
 description: Save a conversation summary to the Obsidian vault. Use when ending a session, wanting to record decisions, or preserving context for next time. 会話まとめ・保存。對話摘要・儲存。
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 Summarize this conversation:
 1. What was decided or figured out
 2. Key things to remember

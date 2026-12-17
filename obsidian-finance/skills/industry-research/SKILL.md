@@ -3,6 +3,10 @@ name: industry-research
 description: Analyze an industry or market quarter and continue its saved Obsidian research. 產業分析、市場研究、季度追蹤。業界分析・市場調査・四半期レビュー。
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Quarterly industry and market research
 
 Before authoring or assessing reports, read the shared
@@ -159,8 +163,9 @@ companies' industry and competition notes, re-applying the limit recorded in
 for resume and for the recap's all-done test. Resume does not ask the user
 for the limit or the progress; the limit comes from `pending` and progress
 from the published company quarters.
-A company is done only when
-`investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a published
+Use `research_store.resolve_asset_path(root, asset)` to locate the company.
+A company is done only when that location
+contains `cycles/<YYYYQq>/` with a published
 review, where `<YYYYQq>` is the issuer fiscal quarter matching this
 study's results, not the calendar quarter. A partial published review counts
 as done; the recap names its pending questions. Continue with the first

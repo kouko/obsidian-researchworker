@@ -1,6 +1,6 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 1.2.1 provides `us-equity-research` for agent-led
+Optional `obsidian-finance` 1.3.0 provides `us-equity-research` for agent-led
 research continuation from a designated folder, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing. The package also provides
 `tw-equity-research` for Taiwan Stock Exchange-listed companies,
@@ -627,7 +627,7 @@ unexpected edit or addition requires inspection, not an automatic refresh.
 `publish(root, asset, review, files, expected, run_id, *, complete=True) -> dict`
 accepts the saved-review contract above. `asset` must be configured; `run_id`
 is a new stable ASCII ID. The review directory is derived as
-`investing/assets/equities/{asset}/cycles/{YYYYQn}/{cutoff-date}-{review-id}`.
+`<resolved-asset-path>/cycles/{YYYYQn}/{cutoff-date}-{review-id}` via `research_store.resolve_asset_path`.
 An existing quarter requires the current eligible leaf as `predecessor`;
 a first review has no predecessor. `files` maps plain filenames ending in
 `.md` or `.json` to UTF-8 text, without subdirectories or reserved marker names.
@@ -785,3 +785,5 @@ previous research notes stay in their original folders. Save a cited prior
 conclusion with `excerpt`, `origin`, and `revision` in
 `research.adopted_conclusions`. The verifier does not judge the financial
 conclusions.
+
+Research storage follows the packaged [research paths](references/research-paths.md) contract: new stocks use `investing/assets/stocks/<listing-market>/<local-symbol>/`; existing legacy studies continue in place. Generic research retains designated destinations. Asset categories are stocks, etfs, funds (excluding ETFs for filing), commodities, fx and bonds. Industry studies remain topic-global.

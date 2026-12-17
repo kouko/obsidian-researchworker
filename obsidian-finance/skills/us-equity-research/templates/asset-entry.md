@@ -7,6 +7,12 @@ asset_id: ${asset_id_yaml}
 
 # ${title}
 
+<!-- Before creating new stock research, add verified listing_market and ticker
+as quoted text properties above. Optional verified text properties are exchange,
+currency, tradingview_symbol and yahoo_symbol. Omit unknown values. Keep asset_id
+as the logical identity; the directory uses stocks/<listing_market>/<ticker>,
+all lowercase. Continue an existing legacy location in place. -->
+
 ## Quarter research
 
 Use these links to find the saved research and evidence gaps for each fiscal quarter.

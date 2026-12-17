@@ -4,6 +4,10 @@ description: Search the user's local Obsidian notes read-only, from any project,
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/vault.sh *), Read
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Obsidian vault search (read-only)
 
 Answer from the user's own notes, citing each note by its absolute path.

@@ -3,6 +3,10 @@ name: obsidian-research-project
 description: Start or update saved Obsidian research projects. Use for 「建立研究專案」「接續主題研究」, 「調査プロジェクトを開始」「既存の調査を再開」, or wording that suggests ongoing tracking. Initial step is proposal only. Load this skill by itself (no evidence reads in the same tool call), then wait for a separate user reply confirming the proposal before reading evidence. Standalone research, note lookup, source summaries, and workflow assessments use their usual paths.
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Manage an Obsidian research project
 
 On a new request, load this skill in its own tool call. For either an explicit

@@ -3,6 +3,10 @@ name: technical-analysis
 description: Analyze the price trend, volume, and key levels of one U.S. stock from recent completed daily bars or a local historical snapshot. Reports dated short-, medium-, and long-term outlooks and can save a new Obsidian note. 美股技術分析・價量分析・日線走勢。米国株のテクニカル分析・日足。
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Standalone stock technical analysis
 
 Use for a single U.S. stock's price and volume. For quarterly financial
