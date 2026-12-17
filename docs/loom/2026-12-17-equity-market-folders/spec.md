@@ -1,6 +1,6 @@
 # Equity listing-market folders — spec
 intent: 2026-12-17-equity-market-folders@48f2bf5
-confirmed-behavior: 2026-12-17 @e7707ec
+confirmed-behavior: 2026-12-17 @ad9ada2
 pre-build-review: required — Changes the public on-disk research contract and discovery across company and industry studies.
 
 ## Requirements
