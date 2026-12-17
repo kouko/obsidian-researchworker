@@ -16,8 +16,8 @@ REQ-5 — Industry scope independent of listing
   The skills shall retain topic-based industry destinations and select relevant industry studies by business and geographic coverage rather than requiring the company's listing market to match an industry folder → Acceptance #5
 REQ-6 — Consistent shipped contract
   The plugin shall ship mutually consistent skills, storage tools, documentation and version records with verification evidence for new paths, legacy continuation and industry-to-company continuation → Acceptance #6
-REQ-7 — Self-contained skill guidance
-  The US equity, Taiwan equity, industry research and technical analysis skills shall each contain the path and identity rules needed for their own operation without requiring runtime reading of the repository README or an unloaded shared reference → Acceptance #6
+REQ-7 — Shared research-path rules
+  Every research skill that reads, creates or cites saved research shall load and follow one packaged shared path contract at runtime, and the repository README shall document the same contract for people → Acceptance #6
 
 ## Design decision
 - user-decided — Listing market refers to the listed security rather than issuer nationality; US/TW/JP naming examples describe organization, not acquisition support.
@@ -31,7 +31,7 @@ REQ-7 — Self-contained skill guidance
 - agent-decided — One shared location resolver serves discovery, publication, recovery and downstream traversal; use the existing bounded secure path access instead of a new registry or provider lookup service.
 - agent-decided — Existing legacy-only locations win for continuation; coexisting marked claims for one identity fail rather than silently choosing a preferred copy.
 - agent-decided — New locations require verified listing_market and ticker metadata. Missing listing identity blocks initialization, not independent reading of legacy notes. US and Taiwan skills supply eligible listing evidence; no new Japan acquisition workflow is introduced.
-- agent-decided — Put executable path rules directly in each affected installed skill. A shared repository reference may document the broader taxonomy for maintainers, but skills must remain operational without loading it at runtime.
+- user-decided — All research-analysis skills use one shared packaged path contract, so cross-research references resolve consistently. Skills load that contract; the repository README is for human documentation, not runtime authority.
 - agent-decided — Same-market symbol collisions fail visibly; no speculative exchange subfolder convention is introduced.
 - agent-decided — Retain old saved source references and review identities. New source payloads follow the selected company's existing quarter-owned evidence rules.
 - agent-decided — Provider codes and exchange labels are optional verified metadata, never calculated by replacing a suffix or assuming a universal namespace.
@@ -64,5 +64,5 @@ REQ-7 — Self-contained skill guidance
 - Abandon or retry → existing saved research remains in place; retry resolves identity and location again and preserves normal concurrent-edit checks.
 - New naming and metadata guidance → users can read market, exchange, ticker, currency and verified provider symbols separately; unknown values are not invented.
 - Browse the documented asset categories → stocks, etfs, funds, commodities, fx and bonds are siblings; etfs is not nested under funds, and funds is explicitly defined to exclude ETFs for filing purposes.
-- Invoke a shipped research skill in a clean installation → it states its own applicable paths, legacy behavior and supported scope without asking the agent to open a repository README.
+- Invoke any shipped research skill in a clean installation → it loads the shared packaged path contract and uses the same categories, legacy behavior and cross-research references as every other research skill.
 - Installation and delivery → version records advance together; the acceptance report distinguishes source tests, installed-plugin state and fresh-session observations.
