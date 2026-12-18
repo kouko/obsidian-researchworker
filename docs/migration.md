@@ -1,6 +1,6 @@
 # Installation, updates and transition
 
-The `obsidian` 5.2.0 package provides 17 skills. The independently installable
+The `obsidian` 5.2.1 package provides 17 skills. The independently installable
 `obsidian-finance` 1.3.1 package provides four skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
@@ -186,6 +186,6 @@ the previous registration and disables the replacement. Installation,
 replacement and rollback do not require deleting or migrating vault data.
 Existing notes, prior wiki/news outputs, scripts and settings remain local.
 
-The 5.2.0 / 1.3.0 research-path release is verified from repository source tests only. Installed plugin copies and fresh-session loading for these versions remain unverified; prior release observations above do not establish current installation state.
+The 5.2.1 / 1.3.1 research-path and search-scope release is verified from repository source tests only. Installed plugin copies and fresh-session loading for these versions remain unverified; prior release observations above do not establish current installation state.
 
 The `obsidian-finance` 1.3.1 patch requires the research search scope to be covered before conclusions. It is verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
