@@ -11,6 +11,8 @@ Before reading, saving or citing research, load and follow the packaged
 
 Before authoring or assessing reports, read the shared
 [report reading standard](../../references/report-writing.md) and apply the relevant report-type row alongside the methods below.
+Before stating conclusions, complete the required search in the shared
+[search scope](../../references/search-scope.md).
 
 Continue the research that the selected folder actually needs, preserving prior
 reports and user edits. This skill supplies agent instructions, not a scheduler
@@ -41,8 +43,8 @@ work that does not depend on that choice. Do not infer the user's holding period
 Before starting a company quarter, check whether an
 [industry-research](../industry-research/SKILL.md) quarter exists for the
 issuer's industry under `investing/industries/<market>/` or the study folder
-the user designated, for the calendar quarter containing the issuer's fiscal
-period end. When the company quarter runs from an industry-research cycle,
+the user designated, for the industry quarter selected by the search scope's
+company-triggered rule. When the company quarter runs from an industry-research cycle,
 that originating industry quarter satisfies this check without a question.
 If none exists, ask the user once whether to research the industry first; do
 not start an industry study unasked. If they decline,
@@ -303,10 +305,9 @@ full investment case. Read notes, risks, MD&A and governance/proxy material when
 claims depend on them; do not claim a mandatory word-for-word full reading was
 performed or user-required when it was not.
 
-When management commentary or analyst Q&A could change the analysis, use
-[earnings-call-sources.md](references/earnings-call-sources.md) to look up
-optional evidence for the issuer and fiscal quarter. Continue independently
-supported work when call material is unavailable.
+Earnings-call material is part of the required search; use
+[earnings-call-sources.md](references/earnings-call-sources.md) to look it up
+for the issuer and fiscal quarter.
 
 Keep economic source identity, publication/observation time, raw hash, relevant
 typed projection, units and fiscal identity separate. Preserve later comparative

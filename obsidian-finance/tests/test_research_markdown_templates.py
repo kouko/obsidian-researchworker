@@ -33,6 +33,35 @@ def test_finance_skill_shared_reading_reference_resolves(skill):
     assert (entry.parent / targets[0]).resolve().is_file()
 
 
+SEARCH_SCOPE = TEMPLATES.parents[2] / "references/search-scope.md"
+
+
+@pytest.mark.parametrize("skill", ["us-equity-research", "tw-equity-research",
+                                   "industry-research"])
+def test_research_skill_requires_search_scope_reference(skill):
+    entry = TEMPLATES.parents[1] / skill / "SKILL.md"
+    targets = re.findall(r"\]\(([^)]+search-scope\.md)\)", entry.read_text())
+    assert len(targets) == 1
+    assert (entry.parent / targets[0]).resolve() == SEARCH_SCOPE.resolve()
+
+
+def test_search_scope_rules_live_once_in_reference():
+    rules = ("earnings-call content", "analyst expectations", "peer or competitor",
+             "upstream and downstream supply-chain", "news and policy events",
+             "published after the cutoff is excluded",
+             "Never write a gap without a search record",
+             "overlaps the issuer's fiscal quarter most",
+             "A user-named industry quarter takes precedence")
+    reference = SEARCH_SCOPE.read_text()
+    shipped = [p.read_text() for p in SEARCH_SCOPE.parents[1].rglob("*.md")]
+    for rule in rules:
+        assert reference.count(rule) == 1
+        assert sum(text.count(rule) for text in shipped) == 1
+    for retired in ("Continue independently supported work when call material is unavailable",
+                    "narrow the conclusion and leave required work pending"):
+        assert not any(retired in text for text in shipped)
+
+
 def test_equity_skill_uses_fixed_quarter_publication_and_recovery():
     skill = (TEMPLATES.parent / "SKILL.md").read_text()
     assert skill.count('storage="quarterly"') == 2

@@ -11,6 +11,8 @@ Before reading, saving or citing research, load and follow the packaged
 
 Before authoring or assessing reports, read the shared
 [report reading standard](../../references/report-writing.md) and apply its standalone-industry row alongside the methods below.
+Before stating conclusions, complete the required search in the shared
+[search scope](../../references/search-scope.md).
 
 Use for starting, updating, resuming or citing a quarterly market study.
 For single-issuer financial analysis use sibling `us-equity-research`. For
@@ -76,7 +78,8 @@ tracking.
    quarter. Pick metrics appropriate to the market. Record units, denominator
    and how each series is collected. Distinguish shipments from end-customer
    sales, registrations from sales, and revenue from volumes.
-2. Acquire and read eligible originals. For each material claim save all
+2. Search the source types the search scope requires, then acquire and read
+   eligible originals. For each material claim save all
    source-version identifiers, original URLs and locators, observation period,
    publication date or timestamp, and status such as preliminary or revised.
    Keep unknown or late releases out of historical claims. Label a modern
