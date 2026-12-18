@@ -21,7 +21,7 @@ REQ-5 — Vault topic research axis at investing/research/
   WHEN a user-triggered event or topic study is written in the vault, the taxonomy shall place it as a flat single note under `investing/research/` named `<YYYYMMDD>-<topic-kebab>` with the event date, alongside an optional same-level `data/` subfolder for its originals, upgrading to a same-named topic folder when notes grow to three or more, while quarterly company and industry studies stay in their existing structures and nothing existing is migrated → Acceptance #5
 
 REQ-6 — Vault notes and summaries are clues, citable only after verification
-  WHEN a company or industry study runs, its guidance shall direct the agent to search the finance-related vault note areas — `investing/research/` and the finance, economy and watch-later summaries under `references/` — treat what they contain as leads pointing to original documents rather than as evidence, and cite a vault-note claim only when it carries an original URL and publication date that the agent re-verified; summary text itself is never cited as evidence → Acceptance #5
+  WHEN a company or industry study runs, its guidance shall direct the agent to search the finance-related vault note areas — `investing/research/` and the finance, economy and watch-later summaries under `references/` — treat what they contain as leads pointing to original documents rather than as evidence, and cite a vault-note claim only when it carries an original URL and publication date that the agent re-verified; summary text itself is never cited as evidence → Acceptance #6
 
 ## Design decision
 
