@@ -1,6 +1,6 @@
 # Finance research search scope — spec
 intent: 2026-12-18-finance-research-search-scope@6ae243f
-confirmed-behavior: 2026-12-18 @339482f
+confirmed-behavior: 2026-12-18 @56c6c1c
 pre-build-review: not-required — bounded authoring guidance inside one existing package; no schema, acquisition script, security, irreversible-data or cross-system architecture change
 
 ## Requirements
