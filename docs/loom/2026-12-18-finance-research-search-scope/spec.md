@@ -17,6 +17,12 @@ REQ-3 — Company-triggered industry quarter with complete data
 REQ-4 — One shared requirement, existing safeguards kept
   WHEN the US equity, Taiwan equity or industry research skill is used, its shipped entry shall require the same search-scope reference, while the existing cutoff, source-retention and continuation rules continue to apply and existing user notes and settings are not rewritten → Acceptance #4
 
+REQ-5 — Vault topic research axis at investing/research/
+  WHEN a user-triggered event or topic study is written in the vault, the taxonomy shall place it as a flat single note under `investing/research/` named `<YYYYMMDD>-<topic-kebab>` with the event date, alongside an optional same-level `data/` subfolder for its originals, upgrading to a same-named topic folder when notes grow to three or more, while quarterly company and industry studies stay in their existing structures and nothing existing is migrated → Acceptance #5
+
+REQ-6 — Vault notes and summaries are clues, citable only after verification
+  WHEN a company or industry study runs, its guidance shall direct the agent to search the finance-related vault note areas — `investing/research/` and the finance, economy and watch-later summaries under `references/` — treat what they contain as leads pointing to original documents rather than as evidence, and cite a vault-note claim only when it carries an original URL and publication date that the agent re-verified; summary text itself is never cited as evidence → Acceptance #5
+
 ## Design decision
 
 - agent-decided — Add one package-local reference, `obsidian-finance/references/search-scope.md`, beside `report-writing.md`; the three skill entries link to it with a short line. Critique (complexity mode) verdict PROCEED with this smallest shape: prose only, no new script, field or checker.
@@ -28,6 +34,10 @@ REQ-4 — One shared requirement, existing safeguards kept
 - agent-decided — The quarter selection rule changes only the company-triggered default in `us-equity-research/SKILL.md`; a user-named industry quarter still takes precedence, and standalone industry research keeps its existing quarter rules.
 - user-decided — A company-triggered industry study is held to the same search scope and depth as a standalone industry study (decision point ②, 2026-12-18).
 - agent-decided — Paid or login-only sources are out of scope; the reference names only publicly reachable kinds of sources.
+- user-decided — Folder name is `research/`, not `topics/`, accepting the name overlap with the vault's top-level research/ (kouko, 2026-12-18).
+- user-decided — The finance skills actively search `references/` finance-related folders as leads (kouko, 2026-12-18); the author had considered scanning only investing/ and leaving references/ manual.
+- agent-decided — One taxonomy section added to `research-paths.md` (both packaged copies) covers the axis, naming, data/ placement and the grow-to-folder rule; no new skill is authored — single-note topic studies are written by the user or the general obsidian research tooling, and finance skills only read and cite them.
+- agent-decided — Credibility tiers: original documents are directly citable; investing/research/ notes are leads whose URL-and-date-carrying passages become citable after re-verification; references/ summaries point to original material (video/article + date) but their summary text is never evidence.
 - agent-decided — Patch release bump of obsidian-finance with all recorded version locations synchronized (AGENTS.md rule 6), because shipped instructions change but no capability is added or removed. Minor would also be defensible; patch matches the 2026-12-16 reading-depth precedent.
 
 ## Alternatives considered
@@ -55,3 +65,5 @@ The changed surface is authored research notes; request commands and save prompt
 | Company quarter, something not found | Same request | The gap list names each missing item, where it was searched, and what is still missing |
 | Industry study started from a company quarter | Agrees to research the industry first | The industry study uses the calendar quarter with complete data at the cutoff (NVDA FY2025Q4 → 2024Q4) and cites several kinds of industry sources, at the same depth as an industry study requested on its own |
 | Information published after the cutoff | Same request | It does not appear in that quarter's analysis or forecast |
+| Writing a special-topic study | Asks for an event study (e.g. an export-control impact) | A single dated note is created under `investing/research/<YYYYMMDD>-<topic>.md`, with originals beside it under `data/`; it grows into a same-named folder only when notes accumulate |
+| Company or industry study, vault material exists | Runs the study | The agent checks `investing/research/` and finance-related `references/` summaries for leads, then verifies any lead against an original document before citing it; unverified summary text stays out of citations |
