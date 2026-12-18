@@ -1,4 +1,7 @@
 """Adversarial probes for the required search scope (change 2026-12-18)."""
+# concern: The earnings-call lookup must never regress to a conditional search
+# that lets an agent skip the call material and keep it as a gap without a
+# search record.
 
 from pathlib import Path
 
