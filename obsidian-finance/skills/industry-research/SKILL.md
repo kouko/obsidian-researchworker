@@ -56,7 +56,8 @@ left unstated, set the cutoff to the last day of the second month after the
 quarter ends; a user-given cutoff takes precedence. Information published
 after the cutoff stays out of that quarter's analysis and forecast. A quarter
 saved as partial research counts as saved: continue to the next quarter and
-leave dependent comparisons pending. A single-quarter request that has
+leave dependent comparisons pending; items reachable by web search follow the
+search scope's gap rule instead. A single-quarter request that has
 nothing to fill follows the existing steps; this default cutoff also applies
 there when the requested quarter is historical and the user gives no cutoff.
 

@@ -34,7 +34,8 @@ source types rather than a single month of data.
 
 When an industry study is started from a company quarter, select the calendar
 quarter that overlaps the issuer's fiscal quarter most and whose data are
-complete by the cutoff. Example: NVDA FY2025Q4 with cutoff 2025-03-12 selects
+complete by the cutoff; it uses the company quarter's cutoff, not the
+industry skill's default cutoff. Example: NVDA FY2025Q4 with cutoff 2025-03-12 selects
 calendar 2024Q4. A user-named industry quarter takes precedence. A
 company-triggered industry study meets the same search scope and depth as a
 standalone industry study; it is not a lighter prerequisite pass.

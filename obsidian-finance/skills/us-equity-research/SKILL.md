@@ -296,7 +296,8 @@ If required SEC evidence is missing, follow
 private contact setup and acquisition status. Run the bundled CLI for the missing
 evidence and continue supported analysis in the same request. If acquisition is
 partial or fails, report the missing evidence, leave affected questions pending
-and continue work supported by eligible evidence.
+and continue work supported by eligible evidence. Items reachable by web search
+follow the search scope's gap rule instead.
 
 Retained HTML is available evidence. Use appropriate original filing passages
 for each claimed dimension; record sections actually read, passage references and
