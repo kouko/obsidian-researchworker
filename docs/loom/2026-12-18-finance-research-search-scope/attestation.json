@@ -1,0 +1,131 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-18-finance-research-search-scope",
+  "content_digest": "021eb52319d2c67b9f6b440dcb7f8e504ccf1a84",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -q obsidian-finance/tests/test_search_scope_adversarial.py -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_search_scope_adversarial.py",
+      "result": "pass",
+      "command_digest": "ea68128067fc3c2d7c0403ab82ab944c2f8a362a4574019e8f207a7b7d45f78c"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -q obsidian-finance/tests/test_search_scope_topic_adversarial.py -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_search_scope_topic_adversarial.py",
+      "result": "pass",
+      "command_digest": "a86b8760665a886500511a729e420457c164a9048dd2ec3132286cb8b369c5b6"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-r1-code",
+      "vendor": "claude",
+      "model": "standard",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "10e244b",
+      "review_target_sha": "6a6bf10",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — repo has no ARCHITECTURE.md, ratified or draft",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "obsidian-finance/tests/test_search_scope_topic_adversarial.py:124",
+          "text": "nitpick: test_vault_clue_leads_do_not_bypass_the_cutoff feeds whitespace-collapsed text to `_section`, whose \"\\n## \" boundary split can never match; the prefix assertion still checks the intended span but a vault-exemption clause placed after the exclusion sentence inside '## Dates and the cutoff' would evade both assertions.",
+          "fix": "Extract the section from the raw (non-collapsed) text and assert the bounded section carries no vault exemption.",
+          "status": "unfixed"
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "obsidian-finance/tests/test_research_paths_contract.py:73",
+          "text": "nitpick: 'nothing existing is migrated' is asserted in three tests; the standalone no-migration test adds only the negative 'migrate existing notes' beyond the taxonomy test's pin, so it remains a consolidation candidate.",
+          "fix": "Fold the two negative assertions into the taxonomy test loop and delete the standalone test.",
+          "status": "unfixed"
+        }
+      ],
+      "notes": [
+        "Round 2 re-review of fix delta 3cf5f75..6a6bf10: ran the three named finance test files (62 passed) plus the graduated adversarial file (1 passed) at 6a6bf10; no skips.",
+        "Routing-sentence interaction checked: all pinned phrases count exactly once per copy; twin-copy byte parity holds.",
+        "Version parity after the fix: obsidian 5.2.1 synced in all five locations with CHANGELOG entry; obsidian-finance stays 1.3.1."
+      ]
+    },
+    {
+      "reviewer": "reviewer-r1-skill",
+      "vendor": "claude",
+      "model": "standard",
+      "lens": "skill",
+      "verdict": "PASS",
+      "reviewed_sha": "10e244b",
+      "review_target_sha": "6a6bf10",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS_WITH_NOTES",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "notes": [
+        "Round 1 found one important omission (obsidian plugin version not bumped despite shipped research-paths.md change) and one nit (routing fork against generic research-folder save path); both fixed in 8cdfd20 and 6a6bf10.",
+        "Round 2 re-ran the full package suite independently at HEAD: 667 passed.",
+        "Carried limitation: unchanged external example URLs in earnings-call-sources.md not re-fetched."
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "ee87b93d7dd0ce380a3b6319e4f3ffbd26df1c71",
+  "tested_commit": "2942054",
+  "reviewed_commit": "94820e6f663f42954b9f9bf7090969e93d6fdf9b",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "partly"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    }
+  ]
+}
