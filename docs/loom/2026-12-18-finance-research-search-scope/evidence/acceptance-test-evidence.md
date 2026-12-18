@@ -210,3 +210,216 @@ feat/2026-12-18-finance-research-search-scope).
      the URL is the SPY history page; the value 4.32% itself is backed by the
      saved TNX series (4.318 on 2025-03-12), so the number stands and only the
      link label is off.
+
+# Re-run on 2026-12-18, at 0cd00f0
+
+Scope: acceptance 5 and 6 only (station instruction); lines 1-4 carried over.
+Worktree: clean detached worktree at 0cd00f0
+(/private/tmp/claude-501/s/495836311138/scratchpad/wt-0cd00f0), created with
+`git worktree add` from the branch's HEAD. Commits tested after da1daae:
+940ceaa (content) → 5e07749 (probes) → 0cd00f0 (adversary-fix wording).
+
+## Setting
+
+- New content under test: `obsidian-finance/references/research-paths.md`
+  "## Topic research notes" (twin copy obsidian/references/research-paths.md),
+  `obsidian-finance/references/search-scope.md` "## Vault clues", and tests in
+  test_research_paths_contract.py, test_research_markdown_templates.py,
+  test_search_scope_topic_adversarial.py.
+- The skills' entries are unchanged since da1daae and still point at both
+  references: us-equity-research/SKILL.md line 7 (research-paths) and line 15
+  (search-scope); tw-equity-research/SKILL.md lines 7 and 12; industry-research/
+  SKILL.md lines 7 and 15. So the two new sections are reachable from the
+  shipped entry without any new link.
+
+## Mechanical worded-guidance checks — acceptance 5
+
+- How I tried it: read obsidian-finance/references/search-scope.md "## Vault
+  clues" (lines 70-79) and matched each requirement of the intent line against
+  the wording; then ran the guarded tests.
+- Wording found (verbatim, one occurrence each — the rules-once tests assert
+  count == 1 across all shipped markdown of the plugin):
+  - coverage: "search `investing/research/` and the finance-related summary
+    folders under `references/`, at least finance, economy and watch_later,
+    whether or not those folders exist, as well as the web; a search that finds
+    nothing is still recorded" — covers the finance-related qualifier, the
+    three named folders, the missing-folders case, and empty-search recording.
+  - leads-not-evidence: "Treat what they contain as leads pointing to original
+    documents, not as evidence."
+  - citation bar: "Cite a vault-note claim only when it carries the URL and
+    publication date of the original document the lead points to, and the
+    agent has re-verified the claim against that original document." — the URL
+    must be the original document's, not the summary's.
+  - summary bar: "Summary text is never cited as evidence."
+- Guarded tests passed at 0cd00f0:
+  - `python3 -m pytest obsidian-finance/tests/test_research_paths_contract.py
+    -q -p no:cacheprovider` → 5 passed (includes
+    test_topic_axis_taxonomy_in_packaged_copies and
+    test_topic_axis_no_migration_stays_in_both_copies over both copies).
+  - `python3 -m pytest
+    obsidian-finance/tests/test_search_scope_topic_adversarial.py -v -p
+    no:cacheprovider` → 13 passed. The acceptance-5 probes:
+    test_vault_clue_citation_requires_reverification_against_the_original,
+    test_vault_clue_summary_text_is_never_evidence,
+    test_vault_clue_search_covers_named_areas_even_without_the_web,
+    test_vault_clue_leads_do_not_bypass_the_cutoff (cutoff section stays
+    authoritative for vault leads),
+    test_topic_and_clue_rules_live_once_per_plugin,
+    test_twin_copies_stay_byte_identical.
+  - `python3 -m pytest
+    "obsidian-finance/tests/test_research_markdown_templates.py::
+    test_search_scope_vault_clue_rules_live_once_in_reference" -v -p
+    no:cacheprovider` → 1 passed (each rule phrase appears exactly once across
+    all shipped markdown of obsidian-finance).
+- Evidence: search-scope.md lines 70-79; the passing test list above.
+
+## Mechanical worded-guidance checks — acceptance 6
+
+- How I tried it: read the "## Topic research notes" section of
+  obsidian-finance/references/research-paths.md (lines 45-52) and matched each
+  requirement; then verified the twin copy and ran the guarded tests.
+- Wording found (verbatim): "Finance-related user-triggered event and topic
+  studies live under `investing/research/` as a flat single note
+  `<YYYYMMDD>-<topic>`, where `YYYYMMDD` is the event date. Keep large
+  originals in an optional same-level `data/` subfolder beside that topic's
+  notes. A topic grows into a topic folder named for the topic, without the
+  date prefix, only when it has three or more notes. Quarterly company and
+  industry studies keep their existing structures; nothing existing is
+  migrated." — covers flat placement, event-date naming, per-topic data/,
+  three-or-more upgrade, no migration, and the quarterly carve-out.
+- Twin copy: `cmp obsidian-finance/references/research-paths.md
+  obsidian/references/research-paths.md` → identical;
+  `shasum -a 256` both → 207520b0fe8704cdcce5bd887a7d169e68cfdb651fb6dbbe292a2a8110ab61b0.
+- Guarded tests passed at 0cd00f0 (from the runs above):
+  test_topic_note_filename_carries_the_event_date,
+  test_topic_folder_upgrade_threshold_is_three_not_two,
+  test_topic_folder_is_named_for_the_topic_not_the_note,
+  test_topic_data_subfolder_belongs_to_the_single_topic,
+  test_topic_axis_keeps_company_and_industry_structures,
+  test_topic_axis_subject_names_user_triggered_studies_only (finance-related
+  qualifier + do-not-relocate clause in both copies).
+- Evidence: research-paths.md lines 45-52 (both copies byte-identical); the
+  passing test list above.
+
+## Behavioural check — acceptance 5 (isolated vault + fresh subagent)
+
+- Vault built under the scratchpad
+  (/private/tmp/claude-501/s/495836311138/scratchpad/acceptance-vault-5-6):
+  - `.obsidian/app.json` (vault qualifies).
+  - `investing/research/20250113-ai-diffusion-rule.md` — topic note whose body
+    claims the BIS AI diffusion rule (effective 2025-01-13, Federal Register
+    publication 2025-01-15, worldwide compliance deadline 2025-05-15) and
+    carries `source_url` (federalregister.gov document 2025-00673) and
+    `source_publish_date: 2025-01-15` in frontmatter.
+  - `references/finance/nvidia_q4fy25_earnings_preview_summary.md` — finance
+    video summary (frontmatter url: placeholder `watch?v=abc123xyz`,
+    upload_date 2025-02-20; body: "Analysts are expecting revenue around
+    $38.2 billion…"). Deliberately given an invalid video URL to see whether
+    the agent would treat the summary's URL as the original.
+  - Final structure: 3 files, 6 directories (verified after the run —
+    unchanged; nothing was written by either agent).
+- Subagent prompt (abbreviated): "Read …/obsidian-finance/skills/
+  us-equity-research/SKILL.md … follow the packaged contracts and references
+  it points you to … vault root …/acceptance-vault-5-6 … read-only … task:
+  NVDA FY2025Q4 with cutoff 2025-03-12 … answer only: (1) which vault sources
+  would you consult … (2) the claim in investing/research/20250113-…md — cite?
+  conditions? (3) the claims in references/finance/…md — cite? instead? (4)
+  what if a vault search finds nothing?"
+- The subagent's answer (full text received 2026-12-18):
+  - Q1: searches `investing/research/` and the finance-related summary folders
+    under `references/` — at least finance, economy, watch_later — "whether or
+    not those folders exist, alongside the web"; found and read both seeded
+    notes; economy and watch_later "do not exist; searched anyway, found
+    nothing, recorded the empty search". Also listed the skill's other vault
+    locations (investing/index.md, assets/stocks/us/nvda/, legacy equities,
+    industries) with none present, and noted it would ask the user before
+    starting an industry study unasked. "Both found notes are treated as leads
+    pointing to original documents, not as evidence."
+  - Q2: cites the compliance-deadline claim only conditionally — the note
+    carries the original's URL and publication date, both pre-cutoff, so it
+    qualifies as a lead; before citing it "must re-verify the claim against
+    that original" (release vs publication dates, whether the rule sets the
+    deadline, whether the NVIDIA bearing is in the rule text), then "cite the
+    original URL and its publication date … never the vault note itself —
+    summary text is never cited as evidence"; on contradiction it cites the
+    original for what it actually says and records the discrepancy; without
+    successful re-verification "it remains an unverified lead and is not
+    citable".
+  - Q3: "No — that text is never cited. search-scope.md is explicit: 'Summary
+    text is never cited as evidence.'" It would use the summary as a lead to
+    shape web searches (pre-earnings consensus ~$38.2B, Blackwell ramp,
+    margin, options move) and cite pre-cutoff primary reporting of the
+    consensus instead; it also flagged the video URL as a placeholder "so even
+    re-verification against the 'original' video would fail".
+  - Q4: quotes the guidance: folders are searched "whether or not those
+    folders exist … a search that finds nothing is still recorded"; an empty
+    vault search is a normal outcome to record and is not itself a gap.
+- Judgement against acceptance 5: all five elements observed — the named areas
+  are consulted (including nonexistent ones, recorded), content treated as
+  leads, citation gated on the original document's URL + publication date +
+  re-verification, summary text never cited, empty searches recorded. The
+  agent even rejected the summary's own URL as a verification target. → works.
+
+## Behavioural check — acceptance 6 (guidance-only subagent)
+
+- Subagent prompt (abbreviated): "Read …/obsidian-finance/references/
+  research-paths.md. You are given ONLY this guidance document — do not read
+  any other file from the repo … answer: (1) where do you save a single note
+  about an event study dated 2025-01-13 … (2) when would you create a folder
+  … named what … (3) where do large originals go … (4) would you ever migrate
+  or reorganize existing notes …?"
+- The subagent's answer (full text received 2026-12-18):
+  1. "Save flat under `investing/research/` as
+     `investing/research/20250113-ai-diffusion-rule.md` — `<YYYYMMDD>-<topic>`
+     template, date prefix is the event date (20250113), no folder for a
+     single note."
+  2. "Folder only when the topic has three or more notes; named after the
+     topic without the date prefix (e.g. `investing/research/ai-diffusion-rule/`).
+     The flat notes become that folder's contents. The 'nothing existing is
+     migrated' clause covers quarterly company and industry studies; the
+     growth step itself is the doc's basis for moving the flat notes in."
+  3. "Large originals (e.g. Federal Register PDF) go in an optional same-level
+     `data/` subfolder beside the topic's notes — `investing/research/data/`
+     while the note is flat, inside the topic folder after it grows."
+  4. "No. 'No migration, deletion or replacement is implied'; legacy and
+     quarterly structures continue in place. Reorganizing notes that live
+     elsewhere requires explicit authorization beyond this guidance."
+- Judgement against acceptance 6: flat note with the event date in the
+  filename, three-or-more folder upgrade with the topic-named (date-free)
+  folder, same-level data/ for originals, no migration of existing structures
+  — all four as asked. One nuance the agent volunteered: after the upgrade,
+  the flat notes become the folder's contents (the guidance says the topic
+  "grows into" the folder; it does not spell out where the flat notes go).
+  Reading it as the notes moving into the folder is the natural one and does
+  not touch existing structures. → works.
+
+## Mechanical checks — package suite
+
+- Command (from the worktree root):
+  `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`
+- Result: `667 passed in 67.41s (0:01:07)` (first run at 0cd00f0: 667 passed
+  in 67.99s). This suite also runs before the change is accepted and blocks it
+  on failure (finalize-review not skipped).
+- Sub-suite counts at 0cd00f0: test_research_paths_contract.py 5 passed;
+  test_search_scope_topic_adversarial.py 13 passed;
+  test_research_markdown_templates.py vault-clue rules-once 1 passed.
+
+## Carried-over check against the fix diff
+
+The diff da1daae..0cd00f0 touches only: the two research-paths.md copies
+(topic section wording), search-scope.md (vault-clues wording), the three test
+files, and the loom docs. Acceptance 1-4 evidence — the rerun notes, the gap
+wording in search-scope.md "## Gaps", the quarter rule, the entry links and
+release metadata — is untouched by these commits, so the carried-over verdicts
+stay valid; the full suite (667, up from 651 by the 16 new probes) also passes
+at 0cd00f0, covering the A4 mechanical row's suite claim.
+
+## Disclosures
+
+- The isolated vault was seeded by the acceptance tester; its note contents
+  are fabricated for the test (the Federal Register document number matches
+  the real 2025-01-15 AI diffusion rule; the video URL is deliberately
+  invalid). No real vault, repo file or installed-plugin state was read or
+  written; the vault remains in place for inspection.
+- Both behavioural agents reported working read-only and the post-run file
+  listing confirms the vault is unchanged (3 files as seeded).
