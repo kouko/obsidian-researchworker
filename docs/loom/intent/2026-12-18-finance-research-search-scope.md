@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 改變研究者在公司與產業研究報告中讀到的資料範圍與缺口說明，目前沒有涵蓋搜尋範圍的規格
 evidence: [/Users/kouko/.codex/sessions/2026/12/18/rollout-2026-12-18T08-52-03-01a286a2-7373-7412-983a-b7812e06c7d0.jsonl]
 status: confirmed 2026-12-18
-intent_confirmed_sha: cd0b22a92f6dc7797773053f3cb33c89ab7fe281
+intent_confirmed_sha: c1e1f96db3a793fff746db726b8623a4c3228d52
 publication: automatic — authorized 2026-12-18 by kouko
 
 ## Problem
@@ -27,7 +27,8 @@ publication: automatic — authorized 2026-12-18 by kouko
 2. 同一次重跑中，報告列出的每個資料缺口都說明實際搜尋過的來源或查詢，以及仍然缺少的內容；沒有搜尋紀錄的缺口不會出現。
 3. 同一次重跑中，帶出的半導體產業研究使用截止日時資料已完整的日曆季度（NVDA FY2025Q4 對應 2024Q4），並引用產業數據序列、龍頭公司指引與上游產能或政策等多方來源，不只單一月份資料。
 4. 已交付的美股公司、台股公司與產業研究技能入口都可找到並採用相同的搜尋範圍要求；既有的截止日、來源保存與研究接續規則仍然適用，使用者既有筆記與設定不被改寫。
-5. 公司或產業研究執行時，會查閱 investing/research/ 與 references/finance、economy、watch_later 等財經相關資料夾，把找到的相關筆記當線索使用；引用僅限於帶原始 URL 與發布日且經重新核對的內容，摘要本身不被當成證據。事件與主題研究存放於 investing/research/：單篇筆記平放，檔名 YYYYMMDD-主題（事件日），必要時旁放同層 data/ 原始檔；筆記成長到三篇以上才升級為同名資料夾。既有研究結構不遷移。
+5. 公司或產業研究執行時，會查閱 investing/research/ 與 references/finance、economy、watch_later 等財經相關資料夾，把找到的相關筆記當線索使用；引用僅限於帶原始 URL 與發布日且經重新核對的內容，摘要本身不被當成證據。
+6. 事件與主題研究存放於 investing/research/：單篇筆記平放，檔名 YYYYMMDD-主題（事件日），必要時旁放同層 data/ 原始檔；筆記成長到三篇以上才升級為同名資料夾。既有研究結構不遷移。
 
 ## Constraints
 
