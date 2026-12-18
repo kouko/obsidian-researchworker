@@ -42,6 +42,13 @@ the company resolver rather than constructing a fixed company path. Read the
 published issuer fiscal-quarter review to assess completion; preserve original
 source versions, publication times and cutoff rules.
 
+## Topic research notes
+User-triggered event and topic studies live under `investing/research/` as a
+flat single note `<YYYYMMDD>-<topic>` with the event date. Keep large originals
+in an optional same-level `data/` subfolder. A topic grows into a same-named
+topic folder only when it has three or more notes. Quarterly company and
+industry studies keep their existing structures; nothing existing is migrated.
+
 ## Packaging and maintenance
 Canonical authoring source: `obsidian-finance/references/research-paths.md` in the
 repository. Copy it byte-for-byte to `obsidian/references/research-paths.md` when

@@ -62,6 +62,22 @@ def test_search_scope_rules_live_once_in_reference():
         assert not any(retired in text for text in shipped)
 
 
+def test_search_scope_vault_clue_rules_live_once_in_reference():
+    rules = ("## Vault clues",
+             "search `investing/research/` and the finance, economy and watch_later "
+             "summary folders under `references/`",
+             "Treat what they contain as leads pointing to original documents",
+             "not as evidence",
+             "carries an original URL and a publication date",
+             "and the agent has re-verified the claim against that original",
+             "Summary text is never cited as evidence")
+    reference = ' '.join(SEARCH_SCOPE.read_text().split())
+    shipped = [' '.join(p.read_text().split()) for p in SEARCH_SCOPE.parents[1].rglob("*.md")]
+    for rule in rules:
+        assert reference.count(rule) == 1
+        assert sum(text.count(rule) for text in shipped) == 1
+
+
 def test_equity_skill_uses_fixed_quarter_publication_and_recovery():
     skill = (TEMPLATES.parent / "SKILL.md").read_text()
     assert skill.count('storage="quarterly"') == 2

@@ -67,6 +67,15 @@ pages; pre-cutoff consensus remains missing."
 There is no fixed number of searches or sources. A quota can be met without
 depth; the search record behind each gap is the observable proof of effort.
 
+## Vault clues
+
+When a company or industry study runs, search `investing/research/` and the
+finance, economy and watch_later summary folders under `references/` as well
+as the web. Treat what they contain as leads pointing to original documents,
+not as evidence. Cite a vault-note claim only when it carries an original URL
+and a publication date, and the agent has re-verified the claim against that
+original. Summary text is never cited as evidence.
+
 ## Public sources only
 
 Use publicly reachable sources. Paid or login-only material is out of scope;
