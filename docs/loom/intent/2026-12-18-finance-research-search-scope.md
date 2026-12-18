@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 改變研究者在公司與產業研究報告中讀到的資料範圍與缺口說明，目前沒有涵蓋搜尋範圍的規格
 evidence: [/Users/kouko/.codex/sessions/2026/12/18/rollout-2026-12-18T08-52-03-01a286a2-7373-7412-983a-b7812e06c7d0.jsonl]
 status: confirmed 2026-12-18
-intent_confirmed_sha: c1e1f96db3a793fff746db726b8623a4c3228d52
+intent_confirmed_sha: ee87b93d7dd0ce380a3b6319e4f3ffbd26df1c71
 publication: automatic — authorized 2026-12-18 by kouko
 
 ## Problem
@@ -58,3 +58,4 @@ publication: automatic — authorized 2026-12-18 by kouko
 ## Open questions
 
 - none
+
