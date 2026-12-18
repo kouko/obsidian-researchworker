@@ -70,11 +70,13 @@ depth; the search record behind each gap is the observable proof of effort.
 ## Vault clues
 
 When a company or industry study runs, search `investing/research/` and the
-finance, economy and watch_later summary folders under `references/` as well
-as the web. Treat what they contain as leads pointing to original documents,
-not as evidence. Cite a vault-note claim only when it carries an original URL
-and a publication date, and the agent has re-verified the claim against that
-original. Summary text is never cited as evidence.
+finance-related summary folders under `references/`, at least finance, economy
+and watch_later, whether or not those folders exist, as well as the web; a
+search that finds nothing is still recorded. Treat what they contain as leads
+pointing to original documents, not as evidence. Cite a vault-note claim only
+when it carries the URL and publication date of the original document the lead
+points to, and the agent has re-verified the claim against that original
+document. Summary text is never cited as evidence.
 
 ## Public sources only
 

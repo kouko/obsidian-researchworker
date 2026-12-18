@@ -64,12 +64,14 @@ def test_search_scope_rules_live_once_in_reference():
 
 def test_search_scope_vault_clue_rules_live_once_in_reference():
     rules = ("## Vault clues",
-             "search `investing/research/` and the finance, economy and watch_later "
-             "summary folders under `references/`",
+             "search `investing/research/` and the finance-related summary folders "
+             "under `references/`, at least finance, economy and watch_later",
+             "whether or not those folders exist",
+             "a search that finds nothing is still recorded",
              "Treat what they contain as leads pointing to original documents",
              "not as evidence",
-             "carries an original URL and a publication date",
-             "and the agent has re-verified the claim against that original",
+             "carries the URL and publication date of the original document the lead points to",
+             "the agent has re-verified the claim against that original document",
              "Summary text is never cited as evidence")
     reference = ' '.join(SEARCH_SCOPE.read_text().split())
     shipped = [' '.join(p.read_text().split()) for p in SEARCH_SCOPE.parents[1].rglob("*.md")]

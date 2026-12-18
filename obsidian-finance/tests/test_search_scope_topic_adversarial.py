@@ -26,20 +26,15 @@ def _section(text, heading):
 
 def test_topic_note_filename_carries_the_event_date():
     """Near-miss: naming the note with the writing date while keeping the event
-    date only in the body still looks compliant with '<YYYYMMDD>-<topic>` with
-    the event date' unless the wording binds the filename prefix to the event
-    date. The intent acceptance names the filename date as the event date."""
+    date only in the body still looks compliant unless the wording binds the
+    filename prefix to the event date. The intent acceptance names the
+    filename date as the event date."""
     for copy in RESEARCH_PATHS:
-        text = copy.read_text()
-        assert "flat single note `<YYYYMMDD>-<topic>` with the event date" in text
-        # The pinned sentence must attach the event date to the named note itself,
-        # not to a separate record: reject any reading where the event date lives
-        # elsewhere by requiring the two parts in one sentence.
-        sentence = next(
-            line for line in text.splitlines()
-            if "flat single note" in line
-        )
-        assert "` with the event date" in " ".join(sentence.split()), copy
+        text = " ".join(copy.read_text().split())
+        # The pinned phrase must attach the event date to the named note
+        # itself, not to a separate record: reject any reading where the event
+        # date lives elsewhere by requiring both parts in one phrase.
+        assert "flat single note `<YYYYMMDD>-<topic>`, where `YYYYMMDD` is the event date" in text, copy
 
 
 # --- Attack A3: exactly two notes stay flat; three upgrades — and the folder
@@ -63,7 +58,7 @@ def test_topic_folder_is_named_for_the_topic_not_the_note():
     Pinned in the affirmative form the tests standard §5 requires."""
     for copy in RESEARCH_PATHS:
         text = " ".join(copy.read_text().split())
-        assert "A topic grows into a same-named topic folder" in text
+        assert "A topic grows into a topic folder named for the topic, without the date prefix" in text
 
 
 # --- Attack A4: the data/ subfolder is per-topic, not one shared dump.
@@ -87,12 +82,12 @@ def test_topic_data_subfolder_belongs_to_the_single_topic():
 def test_vault_clue_citation_requires_reverification_against_the_original():
     """Near-miss: citing a summary's own URL (or a URL to another summary) as
     the 'original URL' and re-verifying summary-against-summary passes the
-    citation rule unless the wording demands re-verification against the
-    original the lead points to. The pinned sentence requires both the URL and
-    the re-verification against that original."""
+    citation rule unless the wording demands the URL of the original the lead
+    points to and re-verification against that document. The pinned sentence
+    requires both."""
     text = " ".join(SEARCH_SCOPE.read_text().split())
-    assert "carries an original URL and a publication date" in text
-    assert "and the agent has re-verified the claim against that original" in text
+    assert "carries the URL and publication date of the original document the lead points to" in text
+    assert "the agent has re-verified the claim against that original document" in text
 
 
 def test_vault_clue_summary_text_is_never_evidence():
@@ -109,11 +104,12 @@ def test_vault_clue_summary_text_is_never_evidence():
 def test_vault_clue_search_covers_named_areas_even_without_the_web():
     """Near-miss: an agent under time pressure reads the vault search as
     optional-when-folders-exist and skips it silently. The wording must name
-    the search as part of the same run that searches the web, and name every
-    clue area, so a skipped area is a visible omission rather than a choice."""
+    the search as part of the same run that searches the web, cover a
+    finance-related catch-all across the references tree, and still run when
+    the folders do not exist, so a skipped area is a visible omission rather
+    than a choice."""
     text = " ".join(SEARCH_SCOPE.read_text().split())
-    assert "search `investing/research/` and the finance, economy and watch_later " \
-        "summary folders under `references/` as well as the web" in text
+    assert "search `investing/research/` and the finance-related summary folders under `references/`, at least finance, economy and watch_later, whether or not those folders exist, as well as the web; a search that finds nothing is still recorded" in text
 
 
 # --- Attack B4: vault leads stay subject to the cutoff rule.
@@ -140,21 +136,21 @@ def test_topic_axis_keeps_company_and_industry_structures():
         assert "nothing existing is migrated" in text
 
 
-# --- Attack C3: the unqualified 'User-triggered event and topic studies'
-# --- subject, shipped in the generic obsidian plugin's copy, can be read as
-# --- relocating generic vault topic notes into the finance investing subtree.
+# --- Attack C3: the unqualified 'event and topic studies' subject, shipped in
+# --- the generic obsidian plugin's copy, can be read as relocating generic
+# --- vault topic notes into the finance investing subtree.
 
 def test_topic_axis_subject_names_user_triggered_studies_only():
     """Near-miss: an obsidian-research agent following its required
-    research-paths load reads 'User-triggered event and topic studies live
-    under investing/research/' as the home for every vault topic note,
+    research-paths load reads 'event and topic studies live under
+    investing/research/' as the home for every vault topic note,
     contradicting that skill's own <vault-root>/research/ convention. The
-    pinned subject phrase must stay scoped to user-triggered studies, and the
+    pinned subject phrase must carry the finance-related qualifier, and the
     Destination section's do-not-relocate clause must stay present, so the two
     readings collide visibly instead of silently."""
     for copy in RESEARCH_PATHS:
         text = " ".join(copy.read_text().split())
-        assert "User-triggered event and topic studies live under `investing/research/`" in text
+        assert "Finance-related user-triggered event and topic studies live under `investing/research/`" in text
         assert "do not relocate generic projects" in text
 
 
@@ -166,8 +162,8 @@ def test_topic_and_clue_rules_live_once_per_plugin():
     plugins' research-paths.md, so the count is scoped per plugin and the twin
     copy is not a duplicate."""
     topic_rules = (
-        "User-triggered event and topic studies live under `investing/research/`",
-        "flat single note `<YYYYMMDD>-<topic>` with the event date",
+        "Finance-related user-triggered event and topic studies live under `investing/research/`",
+        "flat single note `<YYYYMMDD>-<topic>`, where `YYYYMMDD` is the event date",
         "only when it has three or more notes",
     )
     clue_rules = (
@@ -177,7 +173,7 @@ def test_topic_and_clue_rules_live_once_per_plugin():
     )
     plugins = {"obsidian-finance": FINANCE, "obsidian": REPO / "obsidian"}
     for plugin, root in plugins.items():
-        shipped = [p.read_text() for p in root.rglob("*.md")
+        shipped = [' '.join(p.read_text().split()) for p in root.rglob("*.md")
                    if "__pycache__" not in p.parts and ".pytest_cache" not in p.parts]
         rules = topic_rules if plugin == "obsidian-finance" else ()
         assert root == FINANCE or not any(

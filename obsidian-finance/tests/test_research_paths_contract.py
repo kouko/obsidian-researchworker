@@ -57,11 +57,11 @@ def test_topic_axis_taxonomy_in_packaged_copies():
                  'obsidian/references/research-paths.md'):
         text = ' '.join((ROOT / copy).read_text().split())
         assert '## Topic research notes' in text
-        assert 'User-triggered event and topic studies live under `investing/research/`' in text
-        assert 'flat single note `<YYYYMMDD>-<topic>` with the event date' in text
-        assert 'same-level `data/` subfolder' in text
+        assert 'Finance-related user-triggered event and topic studies live under `investing/research/`' in text
+        assert 'flat single note `<YYYYMMDD>-<topic>`, where `YYYYMMDD` is the event date' in text
+        assert 'same-level `data/` subfolder beside that topic\'s notes' in text
         assert 'only when it has three or more notes' in text
-        assert 'same-named topic folder' in text
+        assert 'grows into a topic folder named for the topic, without the date prefix' in text
         assert 'keep their existing structures' in text
         assert 'nothing existing is migrated' in text
 
