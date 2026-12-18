@@ -240,6 +240,24 @@ explicitly, not differently. The canonical Tried-on line therefore names
 e40991d, the tree whose functional content the reviews and finalization
 attest to.
 
+## Provenance update: tested commit re-bound to 2942054
+
+After e40991d the only functional-content commit is the intent
+reconfirmation 2942054 (one trailing newline inside the intent file plus its
+recomputed pin; no requirement text changed). The worded-guidance checks
+were re-run at 2942054: the three finance test files plus the graduated
+adversarial file — 63 passed (`python3 -m pytest
+obsidian-finance/tests/test_research_paths_contract.py
+obsidian-finance/tests/test_research_markdown_templates.py
+obsidian-finance/tests/test_search_scope_topic_adversarial.py
+obsidian-finance/tests/test_search_scope_adversarial.py -q -p
+no:cacheprovider`), and finalize-review's own mechanical runs of the
+complete package suite and both adversarial programs passed at 2942054.
+The behavioural checks (acceptance 5/6 subagent runs at 0cd00f0) judged
+wording byte-identical at 2942054 except the intent's trailing newline,
+which the shipped references do not carry. The canonical Tried-on line
+names 2942054.
+
 ## Setting
 
 - New content under test: `obsidian-finance/references/research-paths.md`

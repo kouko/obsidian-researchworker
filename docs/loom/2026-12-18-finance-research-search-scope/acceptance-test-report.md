@@ -1,6 +1,6 @@
 # 財務研究下結論前的搜尋範圍 — 實際驗收結果
 
-Tried on 2026-12-18, in a clean copy of the project at e40991d. 逐項操作與結果：`docs/loom/2026-12-18-finance-research-search-scope/evidence/acceptance-test-evidence.md`。
+Tried on 2026-12-18, in a clean copy of the project at 2942054. 逐項操作與結果：`docs/loom/2026-12-18-finance-research-search-scope/evidence/acceptance-test-evidence.md`。
 
 ## 逐項驗收
 
