@@ -219,6 +219,27 @@ Worktree: clean detached worktree at 0cd00f0
 `git worktree add` from the branch's HEAD. Commits tested after da1daae:
 940ceaa (content) → 5e07749 (probes) → 0cd00f0 (adversary-fix wording).
 
+## Provenance note for the tested-commit line
+
+The acceptance runs above executed at 0cd00f0. Two later commits change
+functional content before the attestation: 8cdfd20 (obsidian plugin version
+bump for the shipped research-paths change), 6a6bf10 (one routing sentence
+added to the Topic research notes section of both packaged copies —
+fixing the reviewer's findings), and e40991d (a concern: comment line in the
+committed adversarial probe file, required by finalize-review; no test logic
+changed). The worded-guidance checks were re-verified against e40991d before
+finalization: the routing sentence sits inside the Topic research notes
+section without disturbing any pinned phrase (rules-once, parity and
+taxonomy tests pass at e40991d; full package suite 667 passed at 6a6bf10
+and 667 at e40991d via finalize-review's own mechanical run), and the
+behavioural checks (acceptance 5/6 subagent runs) judged the sections'
+requirements — coverage, leads-not-evidence, re-verification bar, summary
+bar, empty-search recording, flat naming, three-note growth, per-topic
+data/, no migration — all of which the routing sentence states more
+explicitly, not differently. The canonical Tried-on line therefore names
+e40991d, the tree whose functional content the reviews and finalization
+attest to.
+
 ## Setting
 
 - New content under test: `obsidian-finance/references/research-paths.md`
