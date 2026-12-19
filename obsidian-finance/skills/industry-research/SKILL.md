@@ -11,7 +11,7 @@ Before reading, saving or citing research, load and follow the packaged
 
 Before authoring or assessing reports, read the shared
 [report reading standard](../../references/report-writing.md) and apply its standalone-industry row alongside the methods below.
-Before stating conclusions, complete the required search in the shared
+Before stating conclusions, complete the required search and the gap-row re-read in the shared
 [search scope](../../references/search-scope.md).
 
 Use for starting, updating, resuming or citing a quarterly market study.
