@@ -50,3 +50,25 @@ def test_affirmative_instruction_examples():
     assert affirmative_instruction(f'Use `{resolver}(root, asset)` for company locations.', resolver, ('use',))
     assert not affirmative_instruction(f'Never use `{resolver}(root, asset)`.', resolver, ('use',))
     assert not affirmative_instruction(f'Use `{resolver}(root, asset)` only if not forbidden.', resolver, ('use',))
+
+
+def test_topic_axis_taxonomy_in_packaged_copies():
+    for copy in ('obsidian-finance/references/research-paths.md',
+                 'obsidian/references/research-paths.md'):
+        text = ' '.join((ROOT / copy).read_text().split())
+        assert '## Topic research notes' in text
+        assert 'Finance-related user-triggered event and topic studies live under `investing/research/`' in text
+        assert 'flat single note `<YYYYMMDD>-<topic>`, where `YYYYMMDD` is the event date' in text
+        assert 'same-level `data/` subfolder beside that topic\'s notes' in text
+        assert 'only when it has three or more notes' in text
+        assert 'grows into a topic folder named for the topic, without the date prefix' in text
+        assert 'keep their existing structures' in text
+        assert 'nothing existing is migrated' in text
+
+
+def test_topic_axis_no_migration_stays_in_both_copies():
+    for copy in ('obsidian-finance/references/research-paths.md',
+                 'obsidian/references/research-paths.md'):
+        text = (ROOT / copy).read_text()
+        assert 'nothing existing is migrated' in text
+        assert 'migrate existing notes' not in text

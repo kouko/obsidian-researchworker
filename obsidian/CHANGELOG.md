@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.2.1
+
+- Package the finance topic-research axis (flat notes under `investing/research/`, event-date naming, three-note folder growth) in the shared research path rules.
+
 ## 5.2.0
 
 - Share packaged research path rules and market-qualified stock storage guidance.

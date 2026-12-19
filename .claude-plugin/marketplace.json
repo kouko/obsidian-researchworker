@@ -4,12 +4,12 @@
   "plugins": [{
     "name": "obsidian",
     "source": "./obsidian",
-    "version": "5.2.0",
+    "version": "5.2.1",
     "description": "17 Obsidian skills for notes, research, diagrams and local vault search from any project, extracted from Monkey Skills."
   }, {
     "name": "obsidian-finance",
     "source": "./obsidian-finance",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "description": "4 finance skills for quarterly U.S. equity research with SEC data, Taiwan-listed company research with tw-equity-research, quarterly market research, and standalone U.S. stock technical analysis in Obsidian."
   }]
 }
