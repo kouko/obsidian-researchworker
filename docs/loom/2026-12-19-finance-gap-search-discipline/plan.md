@@ -17,7 +17,12 @@ charter: 1.1
 - Test: A1 positive: table rows name source and schedule per type; negative: invented schedule fails the pin. A3 positive: blocked-vs-missing wording present; negative: next-step-only row fails the grammar. A5 positive: three discipline sentences present once.
 - Risk: agent-decided — all wording in the existing search-scope.md, zero new files (critique verdict); schedules verified against each source's own published rule, unverifiable ones omitted; gap-review pass written once here, not per skill.
 
-**W2-01 Extend skill entry sentences and pin wording with tests** after: W1-01 acceptance: 2,4
+**W4-01 Add Japan stocks block to the data-source table** after: W1-01 acceptance: 1
+- Files: obsidian-finance/references/search-scope.md, obsidian-finance/tests/test_research_markdown_templates.py, obsidian-finance/tests/test_search_scope_adversarial.py
+- Test: A1 positive: Japan rows present (TDnet, EDINET securities report, investor-type trading) with verified schedules; negative: invented schedule fails the pin; boundary: rules-once counts stay == 1.
+- Risk: agent-decided — user decision 「日股也納入」(2026-12-19); only legally scheduled rows ship (TDnet immediate disclosure; EDINET 3-month rule, FIEA art. 24; investor-type weekly pending fetch); unverifiable schedules carry "verify" cells; the survey's unconfirmed claims are omitted.
+
+**W2-01 Extend skill entry sentences and pin wording with tests** after: W1-01, W4-01 acceptance: 2,4
 - Files: obsidian-finance/skills/us-equity-research/SKILL.md, obsidian-finance/skills/tw-equity-research/SKILL.md, obsidian-finance/skills/industry-research/SKILL.md, obsidian-finance/tests/test_research_markdown_templates.py, obsidian-finance/tests/test_search_scope_adversarial.py, obsidian-finance/tests/test_search_scope_topic_adversarial.py
 - Test: A2 positive: probe asserts the table's source is consulted before a listed gap row; negative: row without the check fails. A4 positive: entry sentences resolve to the standard; negative: missing link fails. A1 boundary: rules-once counts == 1.
 - Risk: agent-decided — entries carry at most one added binding phrase, rules live once in the standard; rules-once lists extended in place; probes reuse the two existing adversarial files' concern-header convention.
