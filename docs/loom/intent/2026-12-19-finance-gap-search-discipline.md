@@ -4,7 +4,7 @@ kind: engineering
 needs-design: no — wording-only changes to shipped references and skill flow text; no user-visible surface changes
 evidence: [obsidian-finance/references/search-scope.md, docs/loom/2026-12-18-finance-research-search-scope/evidence/acceptance-test-evidence.md]
 status: confirmed 2026-12-19
-intent_confirmed_sha: 01da873
+intent_confirmed_sha: 885ea32
 publication: automatic — authorized 2026-12-19 by kouko
 
 ## Problem
@@ -54,10 +54,12 @@ search-engine AI summary.
    macro series; and for Taiwan stocks the TWSE public-observation-station
    disclosures (material information, monthly revenue, financial-report
    schedule), TWSE short selling, Taifex options, and foreign-investor
-   net trading; each entry names the primary source and its publication
-   schedule where one is predictable; the table and its rules appear
-   exactly once per shipped plugin copy, and the section is reachable from
-   all three finance skill entry points.
+   net trading; and for Japan stocks timely corporate disclosures (TDnet),
+   securities reports and large-shareholder reports (EDINET), and
+   investor-type trading; each entry names the primary source and its
+   publication schedule where one is predictable; the table and its rules
+   appear exactly once per shipped plugin copy, and the section is
+   reachable from all three finance skill entry points.
 2. A company or industry research run, given a gap of a table-listed type,
    consults the table's source first before writing the gap row; when the
    listed source was not consulted, the row does not appear until it is.
@@ -80,6 +82,8 @@ search-engine AI summary.
 - user-decided — the table uses the standard coverage tier (US stocks plus
   Taiwan stocks; industry-specific series stay on the grow-as-you-hit
   mechanism, not the initial table), confirmed 2026-12-19 by kouko (「B＋好」).
+- user-decided — Japan coverage added to the table (2026-12-19 kouko:
+  「日股也納入」).
 - This change amends the shipped search-scope standard and skill flow
   wording; it adds no script, no data fetcher, and no new file beyond what
   tests require.
