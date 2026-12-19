@@ -4,7 +4,7 @@ kind: engineering
 needs-design: no — wording-only changes to shipped references and skill flow text; no user-visible surface changes
 evidence: [obsidian-finance/references/search-scope.md, docs/loom/2026-12-18-finance-research-search-scope/evidence/acceptance-test-evidence.md]
 status: confirmed 2026-12-19
-intent_confirmed_sha: 885ea32
+intent_confirmed_sha: 52739ce
 publication: automatic — authorized 2026-12-19 by kouko
 
 ## Problem
@@ -50,9 +50,12 @@ search-engine AI summary.
    per the user's chosen coverage (standard tier, 2026-12-19), lists for
    US stocks at least short interest, options data, exchange statistics,
    issuer filings, insider transactions (Form 4), institutional holdings
-   (13F/13D), futures positioning (COT), buyback authorizations, and core
-   macro series; and for Taiwan stocks the TWSE public-observation-station
-   disclosures (material information, monthly revenue, financial-report
+   (13F/13D), futures positioning (COT), buyback authorizations, core
+   macro series, earnings-call transcripts, corporate-bond trade data
+   (FINRA TRACE), government contract awards (USAspending.gov), and
+   options-sentiment indices (CBOE VIX and put/call ratios); and for
+   Taiwan stocks the TWSE public-observation-station disclosures
+   (material information, monthly revenue, financial-report
    schedule), TWSE short selling, Taifex options, and foreign-investor
    net trading; and for Japan stocks timely corporate disclosures (TDnet),
    securities reports and large-shareholder reports (EDINET), and
@@ -84,6 +87,9 @@ search-engine AI summary.
   mechanism, not the initial table), confirmed 2026-12-19 by kouko (「B＋好」).
 - user-decided — Japan coverage added to the table (2026-12-19 kouko:
   「日股也納入」).
+- user-decided — all four US corroborating types added to the table
+  (earnings-call transcripts, FINRA TRACE, USAspending.gov, CBOE VIX and
+  put/call ratios), confirmed 2026-12-19 by kouko (「全加」).
 - This change amends the shipped search-scope standard and skill flow
   wording; it adds no script, no data fetcher, and no new file beyond what
   tests require.
