@@ -97,6 +97,15 @@ def test_search_scope_gap_source_rules_live_once_in_reference():
         "prefer fetching the primary source directly over relying on search results",
         "Use dated archive snapshots (such as web.archive.org captures) to establish what was available by the cutoff",
         "Never take a number from a search-engine AI summary",
+        "**Japan stocks:**",
+        "TDnet, operated by the Tokyo Stock Exchange",
+        "disclosed when the issuer files; no fixed legal time",
+        "within 3 months after fiscal year end for domestic issuers (Financial Instruments and Exchange Act art. 24)",
+        "within 5 days excluding Sundays and specified holidays",
+        "FIA, the known aggregator for Japan short-interest data",
+        "verify the source's own rule",
+        "weekly; posted the 4th business day after the data week (usually Thursday)",
+        "disclosed upon each acquisition; no fixed schedule",
     )
     reference = ' '.join(SEARCH_SCOPE.read_text().split())
     shipped = [' '.join(p.read_text().split()) for p in SEARCH_SCOPE.parents[1].rglob("*.md")]

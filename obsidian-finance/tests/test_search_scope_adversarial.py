@@ -53,6 +53,56 @@ def test_no_shipped_wording_permits_a_listed_gap_row_without_the_table_check():
         assert not any(permitting in text for text in shipped), permitting
 
 
+# --- Attack A2 (Japan block): a Japan schedule cell carries a specific rule
+# --- only when verified against the source's own published rule; the survey's
+# --- unconfirmed claims (a TDnet clock time, a 決算短信 day count, an
+# --- abolition year, a 5-business-day misreading) must not appear as rules.
+
+JAPAN_BLOCK_END = "The table grows as research encounters new authoritative sources"
+
+
+def _japan_block():
+    """The Japan stocks table of the shipped reference, sliced out so its
+    schedule cells are probed alone: the US table's own verified 45-day 13F
+    rule must not mask a 決算短信-style misreading shipped in Japan cells."""
+    text = " ".join(SEARCH_SCOPE.read_text().split())
+    start = text.index("**Japan stocks:**") + len("**Japan stocks:**")
+    return text[start:text.index(JAPAN_BLOCK_END)]
+
+
+def test_japan_rows_name_their_sources_and_obey_the_schedule_rule():
+    """Near-miss: Japan rows shipped with invented schedules (the survey's
+    unconfirmed TDnet 17:00 preference or a 5-business-day misreading of
+    FIEA arts. 27-23/27-25) would state rules the sources never published.
+    Verified rows carry their rule; unverified rows carry the verify cell."""
+    block = _japan_block()
+    # every row from the task ships
+    for phrase in ("TDnet", "EDINET", "FIA", "投資部門別売買動向",
+                   "大量保有報告書", "有価証券報告書"):
+        assert phrase in block, phrase
+    # the two fetched-and-confirmed statute schedules may be stated
+    assert "within 3 months after fiscal year end" in block
+    assert "within 5 days excluding Sundays and specified holidays" in block
+    # the weekly JPX schedule fetched from the JPX page itself
+    assert "posted the 4th business day after the data week" in block
+    # unverified rows obey the schedule rule
+    assert "verify the source's own rule" in block
+    assert "disclosed when the issuer files; no fixed legal time" in block
+
+
+def test_no_unverified_japan_claim_ships_as_a_rule():
+    """Near-miss: the survey's UNCONFIRMED candidates shipping as schedule
+    facts in Japan cells — a TDnet clock time, a 決算短信 45-day deadline,
+    a quarterly-report abolition year, or the 5-business-day misreading of
+    FIEA arts. 27-23/27-25 (the statute says 5 days excluding Sundays and
+    holidays). None may appear in the Japan block."""
+    block = _japan_block()
+    for unverified in ("17:00", "45 days", "45日", "5 business days", "5営業日",
+                       "abolished", "廃止",
+                       "relayed by the exchange", "relays", "relayed"):
+        assert unverified not in block, unverified
+
+
 # --- Attack A4: each research entry binds the gap-row re-read, not only the
 # --- required search; the link resolution itself stays pinned by
 # --- test_research_skill_requires_search_scope_reference.

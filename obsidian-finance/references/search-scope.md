@@ -92,6 +92,17 @@ does not state one, the cell says so instead of giving a date.
 | options data | Taifex (期交所) daily market data | after session close |
 | foreign-investor net trading (外資買賣超) | TWSE daily trading data | after session close |
 
+**Japan stocks:**
+
+| Data type | Primary source | Publication schedule |
+| --- | --- | --- |
+| timely corporate disclosures (適時開示) | TDnet, operated by the Tokyo Stock Exchange | disclosed when the issuer files; no fixed legal time |
+| securities reports (有価証券報告書) | EDINET (Financial Services Agency) | within 3 months after fiscal year end for domestic issuers (Financial Instruments and Exchange Act art. 24) |
+| large-shareholder reports (大量保有報告書) | EDINET | initial report within 5 days excluding Sundays and specified holidays, change reports the same (Financial Instruments and Exchange Act arts. 27-23/27-25) |
+| short-selling balances (空売り残高) | FIA, the known aggregator for Japan short-interest data | verify the source's own rule |
+| investor-type trading (投資部門別売買動向) | JPX market statistics (投資部門別売買状況) | weekly; posted the 4th business day after the data week (usually Thursday) |
+| buyback disclosures (自己株式の取得状況) | TDnet | disclosed upon each acquisition; no fixed schedule |
+
 The table grows as research encounters new authoritative sources; an entry
 added during a run must follow the same verification rule.
 
