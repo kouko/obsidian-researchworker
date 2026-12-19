@@ -103,6 +103,49 @@ def test_no_unverified_japan_claim_ships_as_a_rule():
         assert unverified not in block, unverified
 
 
+# --- Attack A1 (US corroborating rows): the four rows obey the schedule rule —
+# --- a specific schedule cell ships only where the source's own published rule
+# --- supports it, event-driven types say so, and no permitting phrasing ships.
+
+def _us_block():
+    """The US stocks table of the shipped reference, sliced out so its
+    schedule cells are probed alone (same shape as _japan_block)."""
+    text = " ".join(SEARCH_SCOPE.read_text().split())
+    start = text.index("**US stocks:**") + len("**US stocks:**")
+    return text[start:text.index("**Taiwan stocks:**")]
+
+
+def test_us_rows_name_their_sources_and_obey_the_schedule_rule():
+    """Near-miss: US corroborating rows shipped with invented fixed-clock
+    schedules would state rules the sources never published. Each verified
+    row carries its source-anchored rule; the event-driven row says so."""
+    block = _us_block()
+    for phrase in ("earnings-call transcripts",
+                   "the issuer's investor-relations page and SEC 8-K exhibits",
+                   "event-driven; published around the earnings call, no fixed schedule",
+                   "FINRA TRACE (the Trade Reporting and Compliance Engine)",
+                   "reported as soon as practicable under FINRA Rule 6730",
+                   "some categories carry delays, verify the rule's own wording",
+                   "USAspending.gov",
+                   "contract data refreshed daily; financial-assistance data monthly",
+                   "CBOE (VIX index and put/call ratio data)",
+                   "published daily after market close"):
+        assert phrase in block, phrase
+
+
+def test_no_unverified_us_claim_ships_as_a_rule():
+    """Near-miss: specific claims the sources did not publish must not appear
+    in the US block — an exact TRACE reporting clock (minutes), an invented
+    USAspending refresh hour, an exact CBOE posting time, or any permitting
+    phrasing that would excuse skipping the table's source."""
+    block = _us_block()
+    for unverified in ("90 seconds", "90-second", "10 minutes", "60 minutes",
+                       "within one minute", "refreshed hourly", "5:00", "4:00 p.m.",
+                       "posted at 6", "may declare a gap for a listed type",
+                       "the table is advisory"):
+        assert unverified not in block, unverified
+
+
 # --- Attack A4: each research entry binds the gap-row re-read, not only the
 # --- required search; the link resolution itself stays pinned by
 # --- test_research_skill_requires_search_scope_reference.

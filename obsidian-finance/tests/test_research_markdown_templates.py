@@ -106,6 +106,18 @@ def test_search_scope_gap_source_rules_live_once_in_reference():
         "verify the source's own rule",
         "weekly; posted the 4th business day after the data week (usually Thursday)",
         "disclosed upon each acquisition; no fixed schedule",
+        "earnings-call transcripts",
+        "the issuer's investor-relations page and SEC 8-K exhibits",
+        "event-driven; published around the earnings call, no fixed schedule",
+        "corporate-bond trade data",
+        "FINRA TRACE (the Trade Reporting and Compliance Engine)",
+        "reported as soon as practicable under FINRA Rule 6730; some categories carry delays, verify the rule's own wording",
+        "government contract awards",
+        "USAspending.gov",
+        "contract data refreshed daily; financial-assistance data monthly",
+        "options-sentiment indices",
+        "CBOE (VIX index and put/call ratio data)",
+        "published daily after market close",
     )
     reference = ' '.join(SEARCH_SCOPE.read_text().split())
     shipped = [' '.join(p.read_text().split()) for p in SEARCH_SCOPE.parents[1].rglob("*.md")]

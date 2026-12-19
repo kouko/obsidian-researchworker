@@ -80,6 +80,10 @@ does not state one, the cell says so instead of giving a date.
 | futures positioning | CFTC Commitments of Traders | published Fridays for the previous Tuesday |
 | buyback authorizations | issuer press releases and 10-Q/10-K disclosures | none fixed; disclosed when announced |
 | core macro series | FRED, BLS, BEA and Census releases | each series' own agency calendar; cite the agency's calendar, not a memorized day |
+| earnings-call transcripts | the issuer's investor-relations page and SEC 8-K exhibits | event-driven; published around the earnings call, no fixed schedule |
+| corporate-bond trade data | FINRA TRACE (the Trade Reporting and Compliance Engine) | reported as soon as practicable under FINRA Rule 6730; some categories carry delays, verify the rule's own wording |
+| government contract awards | USAspending.gov | contract data refreshed daily; financial-assistance data monthly |
+| options-sentiment indices | CBOE (VIX index and put/call ratio data) | published daily after market close |
 
 **Taiwan stocks:**
 
