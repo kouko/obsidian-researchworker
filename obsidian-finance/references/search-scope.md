@@ -91,7 +91,7 @@ does not state one, the cell says so instead of giving a date.
 | --- | --- | --- |
 | material information (重大訊息) | TWSE 公開資訊觀測站 (mops.twse.com.tw) | real-time as disclosed |
 | monthly revenue (月營收) | TWSE 公開資訊觀測站 | by the 10th day of the following month |
-| financial-report schedule (財報時程) | TWSE 公開資訊觀測站 | quarterly within 45 days after quarter end; annual within 75 days after year end |
+| financial-report schedule (財報時程) | TWSE 公開資訊觀測站 | quarterly within 45 days after quarter end; annual within 3 months after fiscal year end (證券交易法 §36) |
 | short selling (融券餘額) | TWSE 公開資訊觀測站 daily files | published daily; verify the site's own wording for the day lag |
 | options data | Taifex (期交所) daily market data | after session close |
 | foreign-investor net trading (外資買賣超) | TWSE daily trading data | after session close |
@@ -103,9 +103,7 @@ does not state one, the cell says so instead of giving a date.
 | timely corporate disclosures (適時開示) | TDnet, operated by the Tokyo Stock Exchange | disclosed when the issuer files; no fixed legal time |
 | securities reports (有価証券報告書) | EDINET (Financial Services Agency) | within 3 months after fiscal year end for domestic issuers (Financial Instruments and Exchange Act art. 24) |
 | large-shareholder reports (大量保有報告書) | EDINET | initial report within 5 days excluding Sundays and specified holidays, change reports the same (Financial Instruments and Exchange Act arts. 27-23/27-25) |
-| short-selling balances (空売り残高) | FIA, the known aggregator for Japan short-interest data | verify the source's own rule |
-| investor-type trading (投資部門別売買動向) | JPX market statistics (投資部門別売買状況) | weekly; posted the 4th business day after the data week (usually Thursday) |
-| buyback disclosures (自己株式の取得状況) | TDnet | disclosed upon each acquisition; no fixed schedule |
+| investor-type trading (投資部門別売買動向) | JPX market statistics (投資部門別売買状況) | weekly; published the Thursday after the data week; verify JPX's page for holiday weeks |
 
 The table grows as research encounters new authoritative sources; an entry
 added during a run must follow the same verification rule.

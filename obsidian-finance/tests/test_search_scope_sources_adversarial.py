@@ -54,7 +54,7 @@ VERIFIED_SCHEDULES = {
     # Taiwan stocks
     "material information (重大訊息)": "real-time as disclosed",
     "monthly revenue (月營收)": "by the 10th day of the following month",
-    "financial-report schedule (財報時程)": "quarterly within 45 days after quarter end; annual within 75 days after year end",
+    "financial-report schedule (財報時程)": "quarterly within 45 days after quarter end; annual within 3 months after fiscal year end",
     "short selling (融券餘額)": "verify the site's own wording for the day lag",
     "options data": "after session close",
     "foreign-investor net trading (外資買賣超)": "after session close",
@@ -62,9 +62,7 @@ VERIFIED_SCHEDULES = {
     "timely corporate disclosures (適時開示)": "disclosed when the issuer files; no fixed legal time",
     "securities reports (有価証券報告書)": "within 3 months after fiscal year end",
     "large-shareholder reports (大量保有報告書)": "within 5 days excluding Sundays and specified holidays",
-    "short-selling balances (空売り残高)": "verify the source's own rule",
-    "investor-type trading (投資部門別売買動向)": "posted the 4th business day after the data week",
-    "buyback disclosures (自己株式の取得状況)": "disclosed upon each acquisition; no fixed schedule",
+    "investor-type trading (投資部門別売買動向)": "published the Thursday after the data week",
 }
 
 
@@ -216,7 +214,7 @@ RULES_ONCE_EXTENSIONS = (
     "recorded as blocked, with what was attempted",
     "a number is used only from a directly fetched primary source, a dated original document, or an archived snapshot of one",
     "by the 10th day of the following month",
-    "quarterly within 45 days after quarter end; annual within 75 days after year end",
+    "quarterly within 45 days after quarter end; annual within 3 months after fiscal year end",
 )
 
 

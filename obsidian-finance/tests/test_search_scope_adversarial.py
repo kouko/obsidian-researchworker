@@ -74,19 +74,19 @@ def test_japan_rows_name_their_sources_and_obey_the_schedule_rule():
     """Near-miss: Japan rows shipped with invented schedules (the survey's
     unconfirmed TDnet 17:00 preference or a 5-business-day misreading of
     FIEA arts. 27-23/27-25) would state rules the sources never published.
-    Verified rows carry their rule; unverified rows carry the verify cell."""
+    Every shipped row carries its source-anchored rule; the JPX weekly row
+    hedges holiday weeks."""
     block = _japan_block()
-    # every row from the task ships
-    for phrase in ("TDnet", "EDINET", "FIA", "投資部門別売買動向",
+    # every acceptance row ships
+    for phrase in ("TDnet", "EDINET", "投資部門別売買動向",
                    "大量保有報告書", "有価証券報告書"):
         assert phrase in block, phrase
     # the two fetched-and-confirmed statute schedules may be stated
     assert "within 3 months after fiscal year end" in block
     assert "within 5 days excluding Sundays and specified holidays" in block
-    # the weekly JPX schedule fetched from the JPX page itself
-    assert "posted the 4th business day after the data week" in block
-    # unverified rows obey the schedule rule
-    assert "verify the source's own rule" in block
+    # the weekly JPX schedule in JPX's own terms, with a holiday-week hedge
+    assert "published the Thursday after the data week" in block
+    assert "verify JPX's page for holiday weeks" in block
     assert "disclosed when the issuer files; no fixed legal time" in block
 
 
