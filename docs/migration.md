@@ -1,7 +1,7 @@
 # Installation, updates and transition
 
 The `obsidian` 5.2.1 package provides 17 skills. The independently installable
-`obsidian-finance` 1.3.2 package provides four skills, including
+`obsidian-finance` 1.4.0 package provides eighteen skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
 are available in their respective packages.
@@ -155,7 +155,7 @@ Model-backed automatic selection and skill execution, remote Git installation of
 After installing or updating, check that the selected package is enabled, its
 version matches the source metadata, and the complete corresponding skill
 inventory is available in a fresh session. The combined OpenCode inventory
-should contain the 17 `obsidian:` skills and the four `obsidian-finance:`
+should contain the 17 `obsidian:` skills and the 18 `obsidian-finance:`
 skills, without generated slash commands from these packages. Scope this check
 to these packages so unrelated skills and commands are not counted.
 
@@ -191,3 +191,5 @@ The 5.2.1 / 1.3.1 research-path and search-scope release is verified from reposi
 The `obsidian-finance` 1.3.1 patch requires the research search scope to be covered before conclusions. It is verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
 
 The `obsidian-finance` 1.3.2 release adds a data-source table and gap-row grammar to the finance search scope, and binds the skill entries to a gap-row re-read. It is verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
+
+The `obsidian-finance` 1.4.0 release moves the investing-toolkit skills, docs and data-fetcher agent into the package, merges the indicator computation into `technical-analysis` and the equity memo workflow into `us-equity-research`, and renames the router to `using-obsidian-finance` covering all 18 skills. It is verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
