@@ -1,0 +1,175 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-19-finance-gap-search-discipline",
+  "content_digest": "cf0dc89831f104ee63355d96bd937b58a903cdd7",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_search_scope_adversarial.py -q -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_search_scope_adversarial.py",
+      "result": "pass",
+      "command_digest": "647770808ac9ff38cf4723e0edaa5e2b47928ce930c2a01c01c5f3faa7366e7d"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_search_scope_topic_adversarial.py -q -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_search_scope_topic_adversarial.py",
+      "result": "pass",
+      "command_digest": "c678486507e0c51a4f73a5dc6e7d66596b5c204f953c5cad14e38b9530adab93"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_search_scope_sources_adversarial.py -q -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_search_scope_sources_adversarial.py",
+      "result": "pass",
+      "command_digest": "5abe0a1a1c9587336fd2d9d9df432b35973700bf4c257c1ab465238d66f29772"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-docs-skill-r2",
+      "vendor": "claude",
+      "model": "standard",
+      "lens": "docs+skill",
+      "verdict": "PASS",
+      "reviewed_sha": "0322833",
+      "review_target_sha": "3bff5f0",
+      "dimension_scores": {
+        "omission": "PASS — Japan block now exactly the four acceptance types; census and entry links confirmed at d471d98",
+        "ambiguity": "PASS — JPX cell now JPX's own terms plus a holiday-week hedge; no other wording changed",
+        "inconsistency": "PASS — all three test pins match the shipped cells byte-for-byte; 65 passed across the three changed files",
+        "incorrect-fact": "PASS — all three facts corrected and independently re-verified (§36 fetch, JPX fetch, grep)",
+        "missing-population": "PASS — delta touches only table cells and test pins; no population-bearing prose changed",
+        "user-judgment-leak": "PASS — delta ships no rule text deferring a decision to user preference",
+        "deletion-first": "PASS — both excess Japan rows deleted; no replacement added"
+      },
+      "findings": [
+        {
+          "severity": "important",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/references/search-scope.md:94",
+          "text": "issue (blocking): the Taiwan cell states 'annual within 75 days after year end', but the source's own rule (證券交易法 §36) sets the annual report at 三個月 after fiscal year end for listed companies — 75 days is the financial-sector schedule — and the adversarial tests pin the wrong number.",
+          "status": "fixed",
+          "fix": "applied in d471d98: cell now 'annual within 3 months after fiscal year end (證券交易法 §36)'; re-verified today by fetching law.moj.gov.tw art. 36 (會計年度終了後三個月內…年度財務報告, and 四十五日 for quarterly); both test pins updated (test_search_scope_sources_adversarial.py:57,217)"
+        },
+        {
+          "severity": "important",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/references/search-scope.md:106",
+          "text": "issue (blocking): the Japan short-selling row's primary source 'FIA, the known aggregator for Japan short-interest data' does not check out — FIA (fia.org) is the global futures-industry trade body publishing no Japan equity short-interest data — while the exchanges' 空売り残高報告 disclosures are the actual home; the row misdirects the consultation the table exists to force.",
+          "status": "fixed",
+          "fix": "applied in d471d98: row deleted (the acceptance list's remedy); grep confirms FIA/空売り残高 survive only in the test cross-bleed token list and docs/loom evidence, not in shipped content"
+        },
+        {
+          "severity": "important",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/references/search-scope.md:107",
+          "text": "issue (blocking): 'posted the 4th business day after the data week' is a derived count I could not trace to JPX's own published wording (page fetch blocked; retrieved JPX wording is 'every Thursday' and one secondary source gives a different count), breaching the section's own rule that a cell carries the source's rule or says so.",
+          "status": "fixed",
+          "fix": "applied in d471d98: cell now 'weekly; published the Thursday after the data week; verify JPX's page for holiday weeks'; re-verified today by fetching the JPX page (毎週第4営業日（通常は木曜日、祝日等非営業日がある場合はその分後ろ倒し）), whose own hedge the cell's holiday clause mirrors"
+        },
+        {
+          "severity": "nit",
+          "dimension": "deletion-first",
+          "anchor": "obsidian-finance/references/search-scope.md:108",
+          "text": "nitpick: two Japan rows (short-selling balances, buyback disclosures) ship beyond the acceptance list's four Japan types without a cited observed failure; the buyback row is otherwise sound.",
+          "status": "fixed",
+          "fix": "applied in d471d98: both rows deleted; Japan block reduced to the four acceptance-listed types (search-scope.md:103-106)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "reviewer": "reviewer-code-r2",
+      "vendor": "claude",
+      "model": "standard",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "0322833",
+      "review_target_sha": "3bff5f0",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS_WITH_NOTES — 65 tests green in the three changed files at 3bff5f0; the TW §36 three-month cell and JPX Thursday hedge pins match the shipped cells (reverting the TW cell to 75 days turns the pin RED); source pages not re-fetched, as in R1",
+        "naming": "PASS",
+        "tests": "PASS_WITH_NOTES — R1 cell-key nit unfixed: the delta did not touch the matching loop or add a _schedule_cells self-test; changed pins are green",
+        "refactoring": "PASS_WITH_NOTES — R1 wrapper nit unfixed: _us_block/_tw_block/_jp_block still duplicate _block",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS — no code call sites; TW cell now cites 證券交易法 §36, JPX cell hedges holiday weeks",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md in repo",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS — R1 nit fixed: the two excess Japan rows are deleted, the Japan block is now exactly Acceptance 1's four rows"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "deletion-first",
+          "anchor": "obsidian-finance/references/search-scope.md:106",
+          "text": "issue (non-blocking): two Japan rows (short-selling balances/FIA, buyback disclosures/TDnet) exceeded Acceptance 1's four-row Japan list; fixed in d471d98 — both rows deleted and the Japan block now carries exactly TDnet, EDINET securities/large-shareholder and investor-type rows.",
+          "status": "fixed",
+          "fix": "delete the two rows, or record them in the plan as user-sanctioned additions"
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "obsidian-finance/tests/test_search_scope_sources_adversarial.py:107",
+          "text": "issue: unfixed — d471d98 left the cell test matching any verified value whose key appears anywhere in the block (swapping two TW schedule cells stays green, confirmed in memory) and _schedule_cells returning [] still passes it vacuously.",
+          "status": "unfixed",
+          "fix": "pair each row's first-column key with its own schedule cell, and add one affirmative and one rejected self-test for _schedule_cells"
+        },
+        {
+          "severity": "nit",
+          "dimension": "refactoring",
+          "anchor": "obsidian-finance/tests/test_search_scope_sources_adversarial.py:170",
+          "text": "issue: unfixed — _us_block, _tw_block and _jp_block still re-implement the slicing that _block already performs in the same file; d471d98 did not touch them.",
+          "status": "unfixed",
+          "fix": "call _block(text, start, end) at the three call sites and delete the wrappers"
+        }
+      ],
+      "notes": [
+        "Fix delta d471d98 touches exactly search-scope.md and the three finance test files (13 insertions, 20 deletions); 3bff5f0 is publication-only (acceptance re-test report and evidence under docs/loom/2026-12-19-finance-gap-search-discipline/).",
+        "Ran the three changed test files at 3bff5f0: 65 passed; four fix-related tests pass individually; in-memory mutations confirm the TW 75-day revert turns test_verified_schedule_values_match_sources_published_rules RED, while the cell-swap and empty-_schedule_cells mutations stay green (R1 tests nit confirmed unfixed).",
+        "No stale '75 days', '4th business day' or 'verify the source's own rule' strings remain in obsidian-finance; JAPAN_SOURCE_TOKENS keeps FIA/空売り残高/自己株式の取得状況 as bleed guards, harmless since those rows no longer ship."
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "52739ce",
+  "tested_commit": "d471d98",
+  "reviewed_commit": "3bff5f055d27dc646c29c238c0794a9218acab54",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    }
+  ]
+}

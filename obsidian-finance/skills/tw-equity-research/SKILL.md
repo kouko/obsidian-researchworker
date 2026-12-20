@@ -9,7 +9,7 @@ Before reading, saving or citing research, load and follow the packaged
 
 # 台股公司季度研究
 
-撰寫或評估報告前，讀取[共用報告閱讀標準](../../references/report-writing.md)，並將相應報告類型的深度要求與本技能方法一起採用。提出結論前，完成[共用搜尋範圍](../../references/search-scope.md)要求的搜尋。
+撰寫或評估報告前，讀取[共用報告閱讀標準](../../references/report-writing.md)，並將相應報告類型的深度要求與本技能方法一起採用。提出結論前，完成[共用搜尋範圍](../../references/search-scope.md)要求的搜尋與缺口列覆核。
 
 在使用者指定的研究資料夾接續台灣證券交易所上市公司的研究。保留使用者的編輯及可回查的財務資料。單純找股價、下載資料或研究其他市場時，依該請求另行處理。
 

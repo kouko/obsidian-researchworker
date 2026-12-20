@@ -80,6 +80,49 @@ def test_search_scope_vault_clue_rules_live_once_in_reference():
         assert sum(text.count(rule) for text in shipped) == 1
 
 
+def test_search_scope_gap_source_rules_live_once_in_reference():
+    """Rules-once: each gap-discipline phrase from the amended search-scope.md
+    appears exactly once across all shipped markdown of obsidian-finance."""
+    rules = (
+        "## Data sources",
+        "Before declaring a gap for a data type this table lists",
+        "the search must have consulted that type's listed primary source",
+        "A gap row for a listed type without consulting its listed source does not meet the standard",
+        "A schedule cell carries the source's own published rule",
+        "A row that names only the missing fact and where to look next, without naming the sources or queries actually searched, is not a gap row",
+        "blocked is not the same as missing",
+        "re-read every gap row once",
+        "gets one added by searching, not by editing the row",
+        "the pass runs once per report",
+        "prefer fetching the primary source directly over relying on search results",
+        "Use dated archive snapshots (such as web.archive.org captures) to establish what was available by the cutoff",
+        "Never take a number from a search-engine AI summary",
+        "**Japan stocks:**",
+        "TDnet, operated by the Tokyo Stock Exchange",
+        "disclosed when the issuer files; no fixed legal time",
+        "within 3 months after fiscal year end for domestic issuers (Financial Instruments and Exchange Act art. 24)",
+        "within 5 days excluding Sundays and specified holidays",
+        "weekly; published the Thursday after the data week; verify JPX's page for holiday weeks",
+        "earnings-call transcripts",
+        "the issuer's investor-relations page and SEC 8-K exhibits",
+        "event-driven; published around the earnings call, no fixed schedule",
+        "corporate-bond trade data",
+        "FINRA TRACE (the Trade Reporting and Compliance Engine)",
+        "reported as soon as practicable under FINRA Rule 6730; some categories carry delays, verify the rule's own wording",
+        "government contract awards",
+        "USAspending.gov",
+        "contract data refreshed daily; financial-assistance data monthly",
+        "options-sentiment indices",
+        "CBOE (VIX index and put/call ratio data)",
+        "published daily after market close",
+    )
+    reference = ' '.join(SEARCH_SCOPE.read_text().split())
+    shipped = [' '.join(p.read_text().split()) for p in SEARCH_SCOPE.parents[1].rglob("*.md")]
+    for rule in rules:
+        assert reference.count(rule) == 1
+        assert sum(text.count(rule) for text in shipped) == 1
+
+
 def test_equity_skill_uses_fixed_quarter_publication_and_recovery():
     skill = (TEMPLATES.parent / "SKILL.md").read_text()
     assert skill.count('storage="quarterly"') == 2

@@ -56,6 +56,58 @@ original documents. Report them as what a named party said or reported, with
 the date. They are not independent verification of issuer figures or of each
 other; several articles repeating one statement remain one source.
 
+## Data sources
+
+Known data types live in authoritative sources. Before declaring a gap for
+a data type this table lists, the search must have consulted that type's
+listed primary source and checked whether the data should already be
+published by the cutoff. A gap row for a listed type without consulting its
+listed source does not meet the standard.
+
+A schedule cell carries the source's own published rule; where the source
+does not state one, the cell says so instead of giving a date.
+
+**US stocks:**
+
+| Data type | Primary source | Publication schedule |
+| --- | --- | --- |
+| short interest | FINRA consolidated equity short interest, the cdn.finra.org biweekly file | 7th business day after the reporting settlement date |
+| options data | listed options chains from OCC-listed exchanges, as shown on public quote sites | intraday and real-time, as of the trading session; no predictable schedule |
+| exchange statistics | the exchange or the consolidated tape provider | varies by exchange; verify the exchange's own rule |
+| issuer filings | SEC EDGAR (official filings) | by SEC rules: 10-K within 60 days of fiscal year end and 10-Q within 40 days of quarter end for large accelerated filers; Form 4 within 2 business days |
+| insider transactions | SEC EDGAR Form 4 | within 2 business days of the transaction |
+| institutional holdings | SEC EDGAR 13F quarterly filings; 13D/G amendments | 13F within 45 days after quarter end; for 13D/G, verify the filing's own schedule |
+| futures positioning | CFTC Commitments of Traders | published Fridays for the previous Tuesday |
+| buyback authorizations | issuer press releases and 10-Q/10-K disclosures | none fixed; disclosed when announced |
+| core macro series | FRED, BLS, BEA and Census releases | each series' own agency calendar; cite the agency's calendar, not a memorized day |
+| earnings-call transcripts | the issuer's investor-relations page and SEC 8-K exhibits | event-driven; published around the earnings call, no fixed schedule |
+| corporate-bond trade data | FINRA TRACE (the Trade Reporting and Compliance Engine) | reported as soon as practicable under FINRA Rule 6730; some categories carry delays, verify the rule's own wording |
+| government contract awards | USAspending.gov | contract data refreshed daily; financial-assistance data monthly |
+| options-sentiment indices | CBOE (VIX index and put/call ratio data) | published daily after market close |
+
+**Taiwan stocks:**
+
+| Data type | Primary source | Publication schedule |
+| --- | --- | --- |
+| material information (重大訊息) | TWSE 公開資訊觀測站 (mops.twse.com.tw) | real-time as disclosed |
+| monthly revenue (月營收) | TWSE 公開資訊觀測站 | by the 10th day of the following month |
+| financial-report schedule (財報時程) | TWSE 公開資訊觀測站 | quarterly within 45 days after quarter end; annual within 3 months after fiscal year end (證券交易法 §36) |
+| short selling (融券餘額) | TWSE 公開資訊觀測站 daily files | published daily; verify the site's own wording for the day lag |
+| options data | Taifex (期交所) daily market data | after session close |
+| foreign-investor net trading (外資買賣超) | TWSE daily trading data | after session close |
+
+**Japan stocks:**
+
+| Data type | Primary source | Publication schedule |
+| --- | --- | --- |
+| timely corporate disclosures (適時開示) | TDnet, operated by the Tokyo Stock Exchange | disclosed when the issuer files; no fixed legal time |
+| securities reports (有価証券報告書) | EDINET (Financial Services Agency) | within 3 months after fiscal year end for domestic issuers (Financial Instruments and Exchange Act art. 24) |
+| large-shareholder reports (大量保有報告書) | EDINET | initial report within 5 days excluding Sundays and specified holidays, change reports the same (Financial Instruments and Exchange Act arts. 27-23/27-25) |
+| investor-type trading (投資部門別売買動向) | JPX market statistics (投資部門別売買状況) | weekly; published the Thursday after the data week; verify JPX's page for holiday weeks |
+
+The table grows as research encounters new authoritative sources; an entry
+added during a run must follow the same verification rule.
+
 ## Gaps
 
 A category or fact may be listed as a gap only together with the sources or
@@ -66,6 +118,26 @@ pages; pre-cutoff consensus remains missing."
 
 There is no fixed number of searches or sources. A quota can be met without
 depth; the search record behind each gap is the observable proof of effort.
+
+A row that names only the missing fact and where to look next, without
+naming the sources or queries actually searched, is not a gap row. A source
+that refused access — an error, paywall or login requirement — is recorded
+as blocked, with what was attempted; blocked is not the same as missing, and
+a blocked source is followed up with dated republications or archived
+snapshots when available.
+
+Before stating conclusions, re-read every gap row once; a row without a
+search record gets one added by searching, not by editing the row; the pass
+runs once per report.
+
+## Searching for numbers
+
+For a known data type, prefer fetching the primary source directly over
+relying on search results. Use dated archive snapshots (such as
+web.archive.org captures) to establish what was available by the cutoff, and
+distinguish "data as of" from "page published". Never take a number from a
+search-engine AI summary; a number is used only from a directly fetched
+primary source, a dated original document, or an archived snapshot of one.
 
 ## Vault clues
 
