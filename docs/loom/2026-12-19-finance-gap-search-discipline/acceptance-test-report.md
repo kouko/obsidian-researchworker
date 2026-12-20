@@ -1,35 +1,39 @@
-# Finance gap search discipline — what I tried and what happened
+# 財務缺口搜尋紀律 — 我試了什麼、結果如何
 
-Tried on 2026-12-20, in a clean copy of the project at 1040623. How I tried each line and what came back: `docs/loom/2026-12-19-finance-gap-search-discipline/evidence/acceptance-test-evidence.md`.
+Tried on 2026-12-20, in a clean copy of the project at d471d98. 每行怎麼試、得到什麼：`docs/loom/2026-12-19-finance-gap-search-discipline/evidence/acceptance-test-evidence.md`。
+
+這是修正後的複驗。修正只改了資料來源表的台灣年報時程一格、刪掉日股兩列、改寫日股一列的時程說法，以及對應的測試；所以第 1、6 條在修正後的版本整條重測，第 2 到 5 條沿用上一輪的結果（理由寫在 Re-run 欄）。
 
 ## What you asked for, one line at a time
 
 | # | What you asked for | Verdict | What happened | Re-run |
 |---|---|---|---|---|
-| 1 | The search-scope reference carries a data-type-to-source table that, per the user's chosen coverage (standard tier, 2026-12-19), lists for US stocks at least short interest, options data, exchange statistics, issuer filings, insider transactions (Form 4), institutional holdings (13F/13D), futures positioning (COT), buyback authorizations, core macro series, earnings-call transcripts, corporate-bond trade data (FINRA TRACE), government contract awards (USAspending.gov), and options-sentiment indices (CBOE VIX and put/call ratios); and for Taiwan stocks the TWSE public-observation-station disclosures (material information, monthly revenue, financial-report schedule), TWSE short selling, Taifex options, and foreign-investor net trading; and for Japan stocks timely corporate disclosures (TDnet), securities reports and large-shareholder reports (EDINET), and investor-type trading; each entry names the primary source and its publication schedule where one is predictable; the table and its rules appear exactly once per shipped plugin copy, and the section is reachable from all three finance skill entry points. | works | The table covers all 13 US, 6 Taiwan and 6 Japan types, each with a primary source and a schedule (or a stated "no fixed schedule / verify with the source" cell); the table and its rules exist once in the plugin, and all three skill entries link to it and the links resolve. | — |
-| 2 | A company or industry research run, given a gap of a table-listed type, consults the table's source first before writing the gap row; when the listed source was not consulted, the row does not appear until it is. | works | A fresh read-only agent given only the skill and the standard, facing a missing short-interest figure at cutoff 2025-03-12, named FINRA's consolidated short-interest file and the 7th-business-day rule, said no gap row may be written before that check, and wrote an example row with the search record included. | — |
-| 3 | The gap rules distinguish a blocked source (refused access or paywalled) from a missing fact, and a next-step-only row (missing fact plus a named next source but no searched sources) is not accepted as a gap row. | works | Asked how a refused/paywalled source is recorded, the read-only agent answered "blocked", quoting the rule; asked whether a row naming only the missing fact and the next place to look is a gap row, it answered no and quoted the rule that such a row is not a gap row. | — |
-| 4 | Before stating conclusions, the run re-reads its gap rows once and adds a live search record for any row missing one; a run that skips this pass does not state conclusions. | works | The standard says to re-read every gap row once, that a row without a search record gets one added by searching rather than by editing the row, and that the pass runs once per report; the read-only agent reproduced all three and said confidence gives no way to skip it; all three skill entries bind the re-read in their opening instruction. | — |
-| 5 | The standard's search-discipline wording names all three: prefer direct fetches of primary sources for a known data type, dated archive snapshots as the way to establish cutoff availability, and search-engine AI summaries never used as a number source. | works | The "Searching for numbers" section states all three in one paragraph: fetch the primary source directly, use dated archive snapshots to establish what was available by the cutoff, and never take a number from a search-engine AI summary. | — |
-| 6 | Tests pin the new sections' wording (rules-once and twin-copy parity where applicable), and the full package suite passes with the version bump recorded in every versioned location per AGENTS.md rule 6. | works | The 79 tests that pin the new wording, the single-copy rule and the version number all passed; 1.3.2 matches across the plugin manifests, package file, marketplace entry, both READMEs and the migration notes (this plugin has no changelog); the full automated test suite, which runs before the change is accepted and blocks it on failure, runs at the next acceptance step. | — |
+| 1 | 搜尋範圍標準裡有一張「資料類型對照來源」的表，照你選的涵蓋範圍（標準層級，2026-12-19）：美股至少包含融券餘額（short interest）、選擇權資料、交易所統計、發行人申報文件、內部人交易（Form 4）、機構持股（13F/13D）、期貨部位（COT）、買回庫藏股授權、核心總體經濟序列、法說會逐字稿、公司債成交資料（FINRA TRACE）、政府合約得標（USAspending.gov）、選擇權情緒指數（CBOE VIX 與 put/call 比率）；台股包含公開資訊觀測站的揭露（重大訊息、月營收、財報時程）、TWSE 融券、期交所選擇權、外資買賣超；日股包含即時企業揭露（TDnet）、有價證券報告書與大量保有報告書（EDINET）、投資人類別買賣；每一項都寫出主要來源，以及可預測時的發布時程；表格與規則在每份出貨外掛只出現一次，而且三個財務技能入口都找得到這一節。 | works | 表格涵蓋美股 13 種、台股 6 種、日股 4 種資料類型，每一項都有主要來源與時程（來源沒有公布規則的，格子寫明「向來源查證」或「無固定時程」）；台灣年報時程是「會計年度結束後 3 個月內（證券交易法 §36）」，日股只留驗收列出的四種（適時開示、有價證券報告書、大量保有報告書、投資人類別買賣），原本多出的兩列已移除；表格與規則在外掛只出現一次，三個技能入口的連結都有效。 | re-tested |
+| 2 | 公司或產業研究遇到表上列出的資料類型缺口時，先查表上列的來源，才寫缺口列；表上列的來源沒查過，那一列就不能出現。 | works | 讓一個只讀了技能與標準、沒看過變更的唯讀助理，面對截止日 2025-03-12 缺少的融券餘額資料：它說出 FINRA 的合併融券檔案與第 7 個營業日規則，並說在查過之前不能寫缺口列，之後才寫出一列帶搜尋紀錄的例子。 | carried over — 修正只動了表格的台灣年報時程格與日本列（刪兩列、改一列）及對應測試，第 2 條測的「先查表列來源才能寫缺口列」規則文字與三個入口的連結沒有改動 |
+| 3 | 缺口規則要區分被擋住的來源（拒絕存取或要付費）和缺少的事實；只寫缺少的事實加下一個該查的來源、卻沒寫實際搜過哪些來源的列，不算缺口列。 | works | 問被拒絕存取或要付費的來源要怎麼記錄，唯讀助理回答「blocked（被擋住）」並引用了規則；問只寫缺少的事實和下一個該看的地方、沒有搜尋紀錄的列算不算缺口列，它回答不算，並引用規則。 | carried over — 修正只動表格儲存格與測試釘選，第 3 條測的「被擋住的來源」與「只有下一步的列不算缺口列」規則文字沒有改動 |
+| 4 | 下結論之前，要把缺口列重讀一次，沒有搜尋紀錄的列要補上一次實際搜尋；跳過這一步的執行不能下結論。 | works | 標準要求下結論前把每個缺口列重讀一次、沒有搜尋紀錄的列要補一次實際搜尋而不是改字、這個動作每份報告跑一次；唯讀助理重述了這三點，並說有信心也不能跳過；三個技能入口的開頭指示都綁了這個覆核。 | carried over — 修正只動表格儲存格與測試釘選，第 4 條測的「下結論前重讀缺口列」規則文字與三個入口的綁定句沒有改動 |
+| 5 | 標準裡的搜尋紀律文字要寫到三件事：已知資料類型優先直接抓主要來源、用有日期的封存快照確認截止日前有什麼、搜尋引擎的 AI 摘要永遠不當數字來源。 | works | 「Searching for numbers」一節用一段寫到三件事：直接抓主要來源、用有日期的封存快照確認截止日前有什麼、絕不從搜尋引擎的 AI 摘要取數字。 | carried over — 修正只動表格儲存格與測試釘選，第 5 條測的「Searching for numbers」段落文字沒有改動 |
+| 6 | 測試釘住新章節的措辭（適用時包含規則只出現一次、雙份副本一致），且完整測試套件通過、版本升級照專案規則記錄在每個有版本的地方。 | works | 修正後，釘住新措辭、規則只出現一次與版本號的 79 項測試全部通過（其中三個測試檔已跟著修正更新）；1.3.2 在外掛清單、套件檔、市集條目、兩份 README 與遷移說明都一致（這個外掛沒有 changelog）；完整自動測試套件——在變更被接受前執行、失敗就擋下——會在下一個驗收步驟執行。 | re-tested |
 
 ## 對你既有的資料做了什麼 (what this did to data you already had)
 
-Nothing — it only touched wording, version numbers and tests inside the project's shipped files; no vault note, setting, saved research folder or other file you own was read, changed or moved.
+沒有動到你既有的任何資料 — 這次（含修正）只改專案出貨檔案裡的文字、版本號與測試；你的 vault 筆記、設定、已存的研究資料夾或其他檔案都沒有被讀取、修改或搬動。
 
 ## I decided for you
 
-- **Where the new rules live** — the wording went into the existing search-scope standard as one file, with no new file added, because the review favoured keeping all rule text in one place. Changing it later means editing one file.
-- **Unpredictable schedules** — where a source publishes no rule of its own, the schedule cell says "verify with the source" or "no fixed schedule" instead of a guessed date, because the standard requires each time to come from the source's own published rule. Filling one in later means changing one cell.
-- **One copy of the shared rule** — the gap-review pass is written once in the standard and each of the three skill entries gained only one short pointer sentence, so the rule is not duplicated and cannot drift between copies.
-- **Patch version bump** — the version went from 1.3.1 to 1.3.2 (and no changelog was created, because this plugin has none), following the project's rule that wording-only shipped changes take a patch bump.
-- **Unconfirmed schedule claims left out** — specific times not published by a source (for example a TDnet clock time, a TRACE reporting seconds figure, a USAspending refresh hour) were kept out of the table; only rules the sources themselves publish were written, so nothing in the table rests on an unverified survey claim.
-- No finding of severity important or worse was dismissed.
+- **新規則放在哪裡** — 文字寫進既有的搜尋範圍標準這一份檔案，沒有新增檔案，因為審查傾向把所有規則文字集中在同一處。之後要改就是改這一個檔案。
+- **沒有固定時程的來源** — 來源自己沒有公布規則的，時程格子就寫「向來源查證」或「無固定時程」，不猜日期，因為標準要求每個時程都要來自來源自己公布的規則。之後要補就是改一個格子。
+- **共用規則只寫一份** — 結論前的缺口列覆核在標準裡寫一次，三個技能入口各只加一句簡短指向，規則不會有兩份副本互相漂移。
+- **版本號小版升級** — 版本從 1.3.1 升到 1.3.2（沒有另建 changelog，因為這個外掛本來就沒有），照專案「只改出貨文字就升小版」的規則。
+- **未經查證的時程主張不寫進表格** — 來源沒有公布的具體時間（例如 TDnet 的截止時刻、TRACE 的申報秒數、USAspending 的更新時點）都不進表格；只寫來源自己公布的規則，表格裡沒有任何一格建立在未經查證的說法上。
+- **日股表格只留驗收列出的四種** — 第一版多列了「放空餘額」與「買回揭露」兩列日股資料；它們不在你的驗收清單裡，而且來源說法查證不實，所以修正時整列移除。之後要加回，得先找到來源自己公布的規則。
+- **台灣年報時程照法條改成 3 個月** — 原本寫「年度結束後 75 天」，修正為證券交易法 §36 的「會計年度結束後 3 個月內」。之後要改就是改一個格子。
+- 沒有嚴重度為 important 或更高的發現被駁回。
 
 ## Steps you told me to skip
 
-Nothing — no step was skipped.
+沒有 — 沒有任何步驟被跳過。
 
 ## Things I am not sure you want
 
-- The publication schedules were checked against the wording and the pinning tests, not by visiting each source's website on this run; do you want a separate spot-check of a few of those dates (for example FINRA's 7th business day or the 13F 45-day rule)?
+- 表格裡的時程是照文字與釘選測試檢查的，這次沒有逐一造訪來源網站；修正已把審查抓到的三處不實說法改掉（台灣年報時程、日股放空餘額的來源、JPX 發布日的說法），其餘時程（例如 FINRA 第 7 個營業日、13F 的 45 天規則）要不要再單獨抽查幾個？

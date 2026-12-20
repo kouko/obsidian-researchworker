@@ -183,3 +183,120 @@ All exact commands below ran from
     failure), from the README: `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`.
 - Evidence: the pytest output line `79 passed in 0.29s`; the grep output above;
   test pin `obsidian/tests/test_vault_search.py:562-579`.
+
+## Re-run on 2026-12-20, at d471d98
+
+Re-run after the fix commit `d471d98` (range `1040623..d471d98`). The fix
+touches four files (13 insertions, 20 deletions): `obsidian-finance/references/search-scope.md`
+(Taiwan annual-report cell corrected to 3 months per 證券交易法 §36; the FIA
+short-selling-balances row and the buyback-disclosures row deleted; the
+investor-type row reworded to JPX's own terms with a holiday-week hedge) and
+three test files re-pinned to that wording
+(`test_research_markdown_templates.py`, `test_search_scope_adversarial.py`,
+`test_search_scope_sources_adversarial.py`). The other two files in the range
+are the first run's own report and evidence (commit `0322833`).
+`git diff 1040623..d471d98 --stat -- obsidian-finance/skills/` is empty — the
+skill entries are untouched.
+
+Clean copy: `git worktree add --detach /private/tmp/claude-501/s/115009177689/scratchpad/at-d471d98 d471d98`
+(full sha `d471d98209c3c001fb7df1b0c7a1b54b020149de`; worktree clean, no
+uncommitted files). Setup check repeated on this run: `python3 --version` ->
+`Python 3.15.3`; `python3 -m pytest --version` -> `pytest 9.1.1`; no
+installation needed (the change ships markdown and tests only). All commands
+below ran from the worktree root.
+
+- 1: re-tested — re-inspected every surface the line names in the clean copy:
+  - Single copy: `find . -name search-scope.md -not -path './.git/*'` ->
+    `./obsidian-finance/references/search-scope.md` only.
+  - Headings once each: `## Data sources` :59, `**US stocks:**` :70,
+    `**Taiwan stocks:**` :88, `**Japan stocks:**` :99, `## Gaps` :111,
+    `## Searching for numbers` :133.
+  - Row census (script listing every row per market block with source and
+    schedule cells):
+    - US: 13 rows — short interest, options data, exchange statistics, issuer
+      filings, insider transactions, institutional holdings, futures
+      positioning, buyback authorizations, core macro series, earnings-call
+      transcripts, corporate-bond trade data, government contract awards,
+      options-sentiment indices; every acceptance type present, each with a
+      primary source and a schedule cell.
+    - Taiwan: 6 rows — material information (重大訊息), monthly revenue
+      (月營收), financial-report schedule (財報時程), short selling (融券餘額),
+      options data (Taifex), foreign-investor net trading (外資買賣超); the
+      annual cell reads "quarterly within 45 days after quarter end; annual
+      within 3 months after fiscal year end (證券交易法 §36)"
+      (`search-scope.md:94`).
+    - Japan: 4 rows — exactly the acceptance-listed types: timely corporate
+      disclosures (適時開示, TDnet), securities reports (有価証券報告書,
+      EDINET), large-shareholder reports (大量保有報告書, EDINET),
+      investor-type trading (投資部門別売買動向, JPX) (`search-scope.md:103-106`);
+      the investor-type schedule reads "weekly; published the Thursday after
+      the data week; verify JPX's page for holiday weeks" (`:106`).
+  - Deleted rows absent from shipped content:
+    `grep -rn 'FIA\|空売り残高\|自己株式の取得状況\|buyback disclosures\|75 days after year end\|4th business day' --include='*.md' obsidian obsidian-finance docs README.md | grep -v /tests/ | grep -v docs/loom`
+    -> no matches.
+  - Entry links resolve to `obsidian-finance/references/search-scope.md`:
+    us-equity-research -> True (`obsidian-finance/skills/us-equity-research/SKILL.md:15`),
+    tw-equity-research -> True (`obsidian-finance/skills/tw-equity-research/SKILL.md:12`),
+    industry-research -> True (`obsidian-finance/skills/industry-research/SKILL.md:15`).
+  - Criterion tests (the three files changed by the fix):
+    `python3 -m pytest obsidian-finance/tests/test_research_markdown_templates.py obsidian-finance/tests/test_search_scope_adversarial.py obsidian-finance/tests/test_search_scope_sources_adversarial.py -q -p no:cacheprovider`
+    -> `65 passed in 0.19s`; individually `45 passed in 0.21s`,
+    `10 passed in 0.02s`, `10 passed in 0.02s`. These pin the corrected cells:
+    `test_search_scope_adversarial.py::test_japan_rows_name_their_sources_and_obey_the_schedule_rule`
+    (JPX own-terms wording + holiday hedge, no FIA),
+    `::test_no_unverified_japan_claim_ships_as_a_rule`,
+    `test_search_scope_sources_adversarial.py::test_verified_schedule_values_match_sources_published_rules`
+    (Taiwan annual = "annual within 3 months after fiscal year end"),
+    `::test_every_schedule_cell_carries_verified_value_or_hedge_or_no_schedule_marker`,
+    `::test_extended_rules_appear_once_per_shipped_plugin`,
+    `test_research_markdown_templates.py::test_search_scope_gap_source_rules_live_once_in_reference`.
+  - Evidence: row census above; `search-scope.md:94`, `:103-106`; pytest
+    output `65 passed in 0.19s`.
+- 2: carried over — the consult-before-gap rule this line tested
+  (`search-scope.md:61-65`) is byte-identical before and after the fix:
+  `git show 1040623:obsidian-finance/references/search-scope.md | sed -n '59,69p' | shasum`
+  and the same lines at d471d98 both give `6b622a7f59f3b2919d295de4e57314404d0aea08`;
+  the diff's search-scope hunks touch only table rows inside the Taiwan and
+  Japan blocks. The first run's probe scenario (US short interest, cutoff
+  2025-03-12) uses a row the fix did not touch, and its pins
+  (`test_data_source_table_requires_consultation_before_a_listed_gap_row`,
+  `test_no_shipped_wording_permits_a_listed_gap_row_without_the_table_check`)
+  pass at d471d98.
+- 3: carried over — the blocked-source and next-step-shape rules (now
+  `search-scope.md:122-127`, shifted two lines by the two deleted Japan rows)
+  are inside the `## Gaps` section, byte-identical before and after:
+  `git show 1040623:obsidian-finance/references/search-scope.md | sed -n '/^## Gaps/,$p' | shasum`
+  and the same at d471d98 both give `80397962b8adac5e805f2e6fdd10de561e26b692`;
+  pin `test_search_scope_sources_adversarial.py::test_no_shipped_wording_defines_a_next_steps_gap_shape`
+  passes at d471d98.
+- 4: carried over — the re-read-pass rule (now `search-scope.md:129-131`) is
+  inside the byte-identical `## Gaps` tail (`80397962...`), and the three
+  skill-entry binding sentences are untouched
+  (`git diff 1040623..d471d98 --stat -- obsidian-finance/skills/` empty); pins
+  `test_search_scope_adversarial.py::test_skill_entry_binds_the_gap_row_re_read`
+  (3 params) and
+  `test_search_scope_sources_adversarial.py::test_no_shipped_wording_gives_a_confidence_escape_from_the_gap_review_pass`
+  pass at d471d98.
+- 5: carried over — the `## Searching for numbers` section (now
+  `search-scope.md:133-140`) is inside the byte-identical `## Gaps` tail
+  (`80397962...`); its pinned sentences pass in
+  `test_research_markdown_templates.py::test_search_scope_gap_source_rules_live_once_in_reference`
+  at d471d98.
+- 6: re-tested — the three changed test files: `65 passed in 0.19s`
+  (45 + 10 + 10). The first run's full criterion set re-run unchanged:
+  `python3 -m pytest obsidian-finance/tests/test_research_markdown_templates.py obsidian-finance/tests/test_search_scope_adversarial.py obsidian-finance/tests/test_search_scope_sources_adversarial.py obsidian-finance/tests/test_search_scope_topic_adversarial.py obsidian/tests/test_vault_search.py::test_inventory_includes_obsidian_knowledge -q -p no:cacheprovider`
+  -> `79 passed in 0.24s` (`test_search_scope_topic_adversarial.py` alone
+  `13 passed in 0.03s`, incl. `test_twin_copies_stay_byte_identical`, which
+  compares the two `research-paths.md` copies — untouched by the fix; version
+  pin test alone `1 passed in 0.03s`). Version parity re-check (no version
+  file changed in the fix): `grep -rn '1\.3\.2' <the eight locations>` ->
+  1.3.2 at `obsidian-finance/.claude-plugin/plugin.json:3`,
+  `obsidian-finance/.codex-plugin/plugin.json:3`,
+  `obsidian-finance/package.json:3`, `.claude-plugin/marketplace.json:12`,
+  `README.md:4`, `README.md:56`, `obsidian-finance/README.md:3`,
+  `docs/migration.md:4`, `docs/migration.md:193`; `docs/migration.md:189,191`
+  still name 1.3.1 (historical release notes, correctly left untouched);
+  `ls obsidian-finance/CHANGELOG*` -> no match (this plugin has none). Full
+  package suite command (run by `finalize-review`, which blocks acceptance on
+  failure): `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`.
+  Evidence: pytest outputs above; grep output above.
