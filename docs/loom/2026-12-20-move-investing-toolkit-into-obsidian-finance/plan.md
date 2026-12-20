@@ -6,7 +6,7 @@ charter: 1.1
 ## Task DAG
 ### Wave 1 — Land the moved content verbatim
 **W1-01 Move standalone skills, report skills, investing-team and data-fetcher agent verbatim** after: none acceptance: 5, 7
-- Files: `obsidian-finance/skills/` (17 moved directories: data-markets; analysis-comps; analysis-dcf; analysis-kpi; analysis-macro-regime; analysis-portfolio; analysis-screener; analysis-xval; report-kpi-tearsheet; report-portfolio-review; report-screener-list; report-stock-snapshot; investing-team), `obsidian-finance/agents/data-fetcher.md`
+- Files: `obsidian-finance/skills/` (13 moved directories: data-markets; analysis-comps; analysis-dcf; analysis-kpi; analysis-macro-regime; analysis-portfolio; analysis-screener; analysis-xval; report-kpi-tearsheet; report-portfolio-review; report-screener-list; report-stock-snapshot; investing-team), `obsidian-finance/agents/data-fetcher.md`
 - Test: A5 positive: standalone-skills-land-verbatim; boundary: internal-paths-intact. A5 positive: report-skills-land-verbatim; boundary: agent-reference-resolves. A7 positive: source-pin-hash-matches; boundary: source-content-unmodified.
 - Risk: agent-decided — REQ-5, REQ-7: verbatim copy from pinned sources monkey-skills 02b7581 (investing-toolkit) and domain-teams investing-team; ${CLAUDE_PLUGIN_ROOT}/${CLAUDE_SKILL_DIR} paths keep resolving; source trees untouched, hash-verified.
 
