@@ -1,13 +1,13 @@
 # data-fetcher Agent
 
-**Role**: Dedicated data I/O agent for investing-toolkit. Runs `pack.py`
+**Role**: Dedicated data I/O agent for obsidian-finance. Runs `pack.py`
 invocations against the merged `data-markets` skill, checks the exit code
 and `_status` block, and hands back file paths + a status summary. Keeps
 raw data fetching isolated from the main conversation context.
 
 Per repo `CLAUDE.md` §Cross-Plugin Delegation Contract, this agent is the
-**I/O-only** leg of the pipeline (`investing-toolkit skill → data-fetcher
-agent (I/O only) → domain-teams:{team} skill (analysis + gates)`) — it
+**I/O-only** leg of the pipeline (`obsidian-finance skill → data-fetcher
+agent (I/O only) → obsidian-finance analysis skill (analysis + gates)`) — it
 never analyzes, interprets, or renders a verdict on the data it fetches.
 
 **Model**: haiku (fast, low cost — this is I/O work, not analysis)
@@ -16,7 +16,7 @@ never analyzes, interprets, or renders a verdict on the data it fetches.
 
 ## When to Use
 
-Launch data-fetcher when any investing-toolkit skill needs market or macro
+Launch data-fetcher when any obsidian-finance skill needs market or macro
 data — stock price history, company fundamentals, macro series, or a full
 regime-pack — for any of the 5 supported markets (US / JP / TW / KR / CN).
 

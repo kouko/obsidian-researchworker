@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "investing-toolkit/skills/report-equity-memo/references/schema-phase4-input-bundle.json",
-  "title": "report-equity-memo Phase 4 input bundle",
+  "title": "us-equity-research Phase 4 input bundle",
   "description": "Documents the 4 required JSON files us-equity-research Phase 4 hands to the packaged sibling skill investing-team, plus the OPTIONAL kpi_quarterly_feed (Phase 3.5, US tickers only). Each JSON is produced by an upstream Layer 1 or Layer 2 step. Schema enforced by tests/integration/test_cross_layer_chains.py::test_phase4_bundle_validates_against_schema.",
   "type": "object",
   "required": ["fetch", "regime_card", "comps", "dcf"],

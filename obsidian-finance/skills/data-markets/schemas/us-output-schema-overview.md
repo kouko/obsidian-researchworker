@@ -19,7 +19,7 @@ and we want forward compatibility, not lockdown.
 | Pack | Schema file | Tier | Use case |
 |------|-------------|------|----------|
 | `snapshot` | [`us-schema-snapshot.json`](us-schema-snapshot.json) | 2 | Quick yfinance overview (info + 2y price) for a single ticker. Feeds `analysis-screener` lightweight paths and `report-stock-snapshot`. |
-| `memo-fetch` | [`us-schema-memo-fetch.json`](us-schema-memo-fetch.json) | A + 2 | Heavy bundle: yfinance + SEC EDGAR (10-K/10-Q/8-K filings index + XBRL facts + filed narrative sections). Feeds `analysis-dcf` and `report-equity-memo`. |
+| `memo-fetch` | [`us-schema-memo-fetch.json`](us-schema-memo-fetch.json) | A + 2 | Heavy bundle: yfinance + SEC EDGAR (10-K/10-Q/8-K filings index + XBRL facts + filed narrative sections). Feeds `analysis-dcf` and `us-equity-research`. |
 | `comps-multiples` | [`us-schema-comps-multiples.json`](us-schema-comps-multiples.json) | 2 | Multiples-only filter on yfinance info. Single (anchor) or batch (peers). Feeds `analysis-comps`. |
 | `screener-batch` | [`us-schema-screener-batch.json`](us-schema-screener-batch.json) | 2 | Lightweight screener-input fields, batch only (≥2 tickers). Feeds `analysis-screener`. |
 | `regime-pack` | [`us-schema-regime-pack.json`](us-schema-regime-pack.json) | A | FRED macro indicator groups, no ticker dimension. Feeds `analysis-macro-regime`. |
@@ -171,14 +171,14 @@ Subprocess timeouts produce
 ## Cross-skill consumers
 
 ```
-data-us  ──┬─→  analysis-dcf            ──→  report-equity-memo
+data-us  ──┬─→  analysis-dcf            ──→  us-equity-research
            │    (reads memo-fetch)
            │
-           ├─→  analysis-comps          ──→  report-equity-memo
+           ├─→  analysis-comps          ──→  us-equity-research
            │    (reads comps-multiples)        report-stock-snapshot
            │
            ├─→  analysis-macro-regime   ──→  report-portfolio-review
-           │    (reads regime-pack)            report-equity-memo (macro section)
+           │    (reads regime-pack)            us-equity-research (macro section)
            │
            └─→  analysis-screener       ──→  report-screener-list
                 (reads screener-batch + snapshot)
@@ -187,4 +187,4 @@ data-us  ──┬─→  analysis-dcf            ──→  report-equity-memo
 Layer 2 `analysis-*` skills are **pure compute** (no I/O); they consume
 the JSON output documented here verbatim. Layer 3 `report-*` skills
 compose narrative on top of Layer 2 output and delegate verdict logic to
-`domain-teams:investing-team`.
+`investing-team`.

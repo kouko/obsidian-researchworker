@@ -539,7 +539,7 @@ def pack_memo_fetch(ticker: str, period: str = "2y") -> dict[str, Any]:
         # Coherence fix (Task 12): forward sector_class/taxonomy to the TOP
         # level of the memo-fetch payload — this is the exact level
         # dcf_compute.py reads (`data.get("sector_class")`), since
-        # report-equity-memo passes the whole fetch.json straight to
+        # us-equity-research passes the whole fetch.json straight to
         # `dcf_compute.py --input`. Without this the financial-sector DCF
         # guard (dcf_compute.py:419) never fires and DCF would still try
         # (and fail) on a bank/insurer's missing revenue field. Absent for

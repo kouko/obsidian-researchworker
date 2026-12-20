@@ -74,7 +74,7 @@ LABELS: dict[str, dict[str, str]] = {
         ),
         "footer_route": (
             "For deeper analysis route top candidates to "
-            "`report-stock-snapshot` or `report-equity-memo`."
+            "`report-stock-snapshot` or `us-equity-research`."
         ),
         "asof": "As of",
         "and_more": "and {n} more",
@@ -121,7 +121,7 @@ LABELS: dict[str, dict[str, str]] = {
         ),
         "footer_route": (
             "如需深入分析，可將前段個股交給 `report-stock-snapshot` 或 "
-            "`report-equity-memo`。"
+            "`us-equity-research`。"
         ),
         "asof": "更新時間",
         "and_more": "以及其他 {n} 檔",
@@ -170,7 +170,7 @@ LABELS: dict[str, dict[str, str]] = {
         ),
         "footer_route": (
             "詳細分析が必要な場合は上位銘柄を `report-stock-snapshot` や "
-            "`report-equity-memo` にルーティングしてください。"
+            "`us-equity-research` にルーティングしてください。"
         ),
         "asof": "更新日時",
         "and_more": "他 {n} 銘柄",

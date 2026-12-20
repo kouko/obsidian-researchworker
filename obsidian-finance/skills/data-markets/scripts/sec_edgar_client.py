@@ -2113,7 +2113,7 @@ def fetch_narrative_sections(accession: str) -> dict:
     # pipeline embedding this result) never reaches them — a one-level classifier
     # only walks a dict's dict-valued sub-fields, and `sections` is a LIST. Derive
     # the partial/failed state HERE from the section list (NO pack.py import — data
-    # layer must not depend on the report-equity-memo facade) and surface it as
+    # layer must not depend on the us-equity-research facade) and surface it as
     # top-level, non-`_`-prefixed fields so the failure state travels WITH the
     # wrapper: `narrative_status` (ok/partial/failed, pack.py's vocabulary) plus
     # `failed_items` naming each erroring item id. A downstream consumer reads THIS

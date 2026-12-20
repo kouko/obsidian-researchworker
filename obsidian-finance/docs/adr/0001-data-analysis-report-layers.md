@@ -32,7 +32,7 @@ The 16-skill final list (15 → 16; gains `analysis-comps` + `report-screener-li
 |---|---|---|---|---|
 | **Data** (`data-*`) | Network I/O, tier routing (e.g. EDINET key check), cache, batch dispatch (`pack.py --ticker AAPL` single, `--tickers AAPL,MSFT,GOOGL` batch). Country-bundled: 1 skill = 1 country = all clients for that country. | Computing indicators, ranking, formatting Markdown | yes (HTTP, file cache) | **none** — leaf nodes |
 | **Analysis** (`analysis-*`) | Pure functions: input JSON → output JSON. RSI/MACD/BB compute, DCF iteration, comps multiples median/mean/quartile + anchor delta, screener filter+score+rank, portfolio P&L, IC+GIP regime classification. | Network I/O, file fetch, sub-agent dispatch | **none — zero exceptions** | none |
-| **Report** (`report-*`) | Orchestration (call data skills via Bash, write JSON to temp file, call analysis skills via Bash, read result), country routing (ticker suffix → which `data-{country}` to call), Markdown formatting. May delegate to `domain-teams:investing-team` / `domain-teams:docs-team`. | Re-implementing a multiple, hand-rolling RSI inline, calling yfinance directly | yes (read/write temp files; subprocess) | yes (cross-plugin via plugin-name path) |
+| **Report** (`report-*`) | Orchestration (call data skills via Bash, write JSON to temp file, call analysis skills via Bash, read result), country routing (ticker suffix → which `data-{country}` to call), Markdown formatting. May delegate to `investing-team` / `domain-teams:docs-team`. | Re-implementing a multiple, hand-rolling RSI inline, calling yfinance directly | yes (read/write temp files; subprocess) | yes (cross-plugin via plugin-name path) |
 
 ### Cross-skill data passing
 

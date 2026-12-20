@@ -219,7 +219,7 @@ score of 70 means this ticker ranks well against the others in your input list
 **After screening**: route top candidates to:
 
 - `report-stock-snapshot` for a deeper data card
-- `report-equity-memo` (which delegates to `domain-teams:investing-team`) for
+- `us-equity-research` (which delegates to `investing-team`) for
   an investment verdict
 
 ---

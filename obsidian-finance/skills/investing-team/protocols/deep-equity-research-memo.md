@@ -151,7 +151,7 @@ margin trajectory): the company's quarterly operational-KPI trends
 (segment / product revenue from 10-Q/10-K XBRL), consumed from the kpi
 memo-feed JSON listed in the seed context's `### Resource Paths`
 (`_memo_feed_schema_version` "1.1", status `TRUSTED`, produced by
-`investing-toolkit` analysis-kpi `kpi_memo_feed.py build-quarterly`).
+obsidian-finance `analysis-kpi` `kpi_memo_feed.py build-quarterly`).
 Distinct from the Taiwan 月營收 check below (monthly MOPS cadence,
 different market — do not merge the two treatments).
 

@@ -160,7 +160,7 @@
     },
     "history": {
       "type": "array",
-      "description": "T1 canonical OHLCV alias — same list reference as price_history.data. Top-level for analysis-technical. See docs/normalization-contract.md.",
+      "description": "T1 canonical OHLCV alias — same list reference as price_history.data. Top-level for technical-analysis. See docs/normalization-contract.md.",
       "items": {
         "type": "object",
         "required": ["date", "open", "high", "low", "close", "volume"],

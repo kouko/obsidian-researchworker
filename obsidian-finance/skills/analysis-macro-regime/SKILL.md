@@ -23,13 +23,13 @@ decomposition (breakeven + TIPS). Input JSONs follow the regime-pack
 contract from `data-markets` (one call per market, `--market <cc>`).
 Output is a structured
 regime-card JSON suitable for downstream report skills (e.g.
-`report-equity-memo`, `report-portfolio-review`).
+`us-equity-research`, `report-portfolio-review`).
 
 Framework + per-country threshold details:
 `references/investment-clock-cheatsheet.md` + `references/thresholds-{country}.md`.
 
 This skill is the **classification layer** — analysis conviction, ISQ
-gating, and memo-grade commentary belong in `domain-teams:investing-team`.
+gating, and memo-grade commentary belong in `investing-team`.
 
 ---
 
@@ -321,7 +321,7 @@ non-US countries, US in v2.0.0 always supported).
 ## Attribution
 
 IC + GIP framework details and regime playbooks are maintained in:
-`domain-teams:investing-team` → `standards/investment-macro-regime.md`.
+`investing-team` → `standards/investment-macro-regime.md`.
 
 Real-rate / signal-label pattern inspired by the LSEG partner-built
 `macro-rates-monitor` skill in Anthropic's financial-services-plugins
@@ -329,7 +329,7 @@ repo (ported from paid MCP to free FRED data).
 
 This skill is the classification layer. For full analysis, conviction
 ratings, ISQ gating, and portfolio-level implications, route to
-`domain-teams:investing-team` via a `report-*` skill.
+`investing-team` via a `report-*` skill.
 
 ---
 

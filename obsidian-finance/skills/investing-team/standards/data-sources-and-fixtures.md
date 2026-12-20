@@ -199,7 +199,7 @@ Data needed?
     |       YES → main agent may fetch before invoking worker;
     |             worker ingests result as fixture
     |
-    +-- Available via investing-toolkit/scripts/*_client.py
+    +-- Available via obsidian-finance data-markets scripts (data-markets/scripts/*_client.py)
     |   AND user has explicitly consented to script execution?
     |       YES → worker MAY run targeted fetch;
     |             MUST record in provenance footer
@@ -229,7 +229,7 @@ memo with hallucinated figures is worse than a BLOCKED status.
 
 ### Bash/Python escape hatch
 
-If `investing-toolkit/scripts/*_client.py` scripts are available
+If obsidian-finance `data-markets/scripts/*_client.py` scripts are available
 (FRED client, EDGAR client, TWSE client) and the user has explicitly
 granted consent to run them in this session, the worker may invoke
 a targeted fetch. Conditions:

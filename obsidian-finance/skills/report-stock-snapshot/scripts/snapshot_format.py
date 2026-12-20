@@ -213,7 +213,7 @@ def _adapt_us(pack: dict[str, Any]) -> Card:
     card.disclosures = []  # snapshot pack does not carry SEC filings
     card.tier_footer = (
         "yfinance Tier 2 (price + valuation). "
-        "For SEC filings (10-K / 10-Q / 8-K) and XBRL facts, run report-equity-memo "
+        "For SEC filings (10-K / 10-Q / 8-K) and XBRL facts, run us-equity-research "
         "or data-us --pack memo-fetch."
     )
     return card
@@ -262,7 +262,7 @@ def _adapt_jp(pack: dict[str, Any]) -> Card:
     tier_label = prov.get("tier_label") or "Tier 1 (yfinance + TDnet)"
     card.tier_footer = (
         f"yfinance .T + TDnet ({tier_label}). "
-        "For full EDINET 有報 / 四半期 fundamentals, run report-equity-memo "
+        "For full EDINET 有報 / 四半期 fundamentals, run us-equity-research "
         "or data-jp --pack memo-fetch (set EDINET_API_KEY for Tier A primary)."
     )
     return card
@@ -384,7 +384,7 @@ def _adapt_tw(pack: dict[str, Any]) -> Card:
     card.tier_footer = (
         "MOPS Tier A (公司揭露) + TWSE/TPEx OpenAPI Tier A (交易) + "
         "FinMind Tier 2-gap (T86 三大法人). For full BS/IS/CF + 月營收 + 重大訊息, "
-        "run report-equity-memo or data-tw --pack memo-fetch."
+        "run us-equity-research or data-tw --pack memo-fetch."
     )
     return card
 
@@ -540,7 +540,7 @@ LABELS: dict[str, dict[str, str]] = {
         "disclosures_tdnet": "Recent Disclosures (TDnet)",
         "disclosures_mops": "三大法人 30d Net Flow",
         "disclosures_none": "Recent Disclosures",
-        "no_disclosures": "Snapshot pack does not include disclosure listings — use --pack memo-fetch via report-equity-memo for SEC / EDINET / MOPS filings.",
+        "no_disclosures": "Snapshot pack does not include disclosure listings — use --pack memo-fetch via us-equity-research for SEC / EDINET / MOPS filings.",
         "data": "Data",
         "warning": "⚠ Notice",
     },
@@ -561,7 +561,7 @@ LABELS: dict[str, dict[str, str]] = {
         "disclosures_tdnet": "近期適時揭露（TDnet）",
         "disclosures_mops": "三大法人 30 日累計買賣超",
         "disclosures_none": "近期揭露",
-        "no_disclosures": "Snapshot pack 不含揭露清單 — 完整揭露請改走 report-equity-memo（--pack memo-fetch）。",
+        "no_disclosures": "Snapshot pack 不含揭露清單 — 完整揭露請改走 us-equity-research（--pack memo-fetch）。",
         "data": "資料來源",
         "warning": "⚠ 注意",
     },
@@ -582,7 +582,7 @@ LABELS: dict[str, dict[str, str]] = {
         "disclosures_tdnet": "最近の適時開示（TDnet）",
         "disclosures_mops": "三大法人 30日累計買越/売越",
         "disclosures_none": "最近の開示",
-        "no_disclosures": "Snapshot パックには開示一覧が含まれません — 完全な開示は report-equity-memo（--pack memo-fetch）を使用してください。",
+        "no_disclosures": "Snapshot パックには開示一覧が含まれません — 完全な開示は us-equity-research（--pack memo-fetch）を使用してください。",
         "data": "データ",
         "warning": "⚠ 注意",
     },

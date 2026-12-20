@@ -23,6 +23,9 @@ SOURCE_COMMIT = "02b7581440f89d0ea91d0b6d83ec45d5811918a2"
 
 # sha256 of each blob at monkey-skills commit 02b7581, as produced by
 # `git -C <monkey-skills> cat-file blob 02b7581:investing-toolkit/docs/<rel>`.
+# Docs whose cross-skill references were rewritten in-package (W2-03) carry
+# their post-rewrite sha under EXPECTED_DOCS_SHIPPED_SHA256 instead; the
+# source pin below stays as the origin record.
 EXPECTED_DOCS_SHA256 = {
     "adr/0001-data-analysis-report-layers.md":
         "e15375eb70de927759421ad77c5f01e557215a0ac074b69874313a4413c6583f",
@@ -48,6 +51,17 @@ EXPECTED_DOCS_SHA256 = {
         "e178100d0b1dbcd69fb0040b5e97698d47a14655631ab97d33a87ead25e57945",
     "normalization-contract.md":
         "7c470e5af92adb12727939dc4ffd057f4aff8abe8541cf8eda1d814faef28a5d",
+}
+
+# Post-W2-03 shipped sha256 for docs edited in-package (source pin above is
+# the unchanged origin record).
+EXPECTED_DOCS_SHIPPED_SHA256 = {
+    "adr/0001-data-analysis-report-layers.md":
+        "0fe61168ecede70ab7155d86e845852a587058d9c69b2b98e5ea802b8abb3ef4",
+    "design-principles.md":
+        "f82f7c9f83cf4453aaaef8971113359b5b149f748e50ffbd2401566c7045cc1b",
+    "industry-indicator-cadence.md":
+        "b965d2637f487ee5d5d069511349095118590ae05812a7832843ffd8ebbd2bbb",
 }
 
 # Links in the moved docs whose normalized target lies outside
@@ -83,15 +97,19 @@ def _inside(path, root):
 
 def test_docs_tree_complete_and_verbatim():
     """Each of the 12 source docs exists under obsidian-finance/docs/ with the
-    sha256 recorded for the pinned monkey-skills commit."""
+    sha256 recorded for the pinned monkey-skills commit (or, for docs whose
+    cross-skill references were rewritten in W2-03, the recorded shipped sha)."""
     mismatched = []
     for rel, expected in EXPECTED_DOCS_SHA256.items():
         shipped = DOCS / rel
         if not shipped.is_file():
             mismatched.append(f"{rel}: missing")
-        elif hashlib.sha256(shipped.read_bytes()).hexdigest() != expected:
+            continue
+        actual = hashlib.sha256(shipped.read_bytes()).hexdigest()
+        expected_sha = EXPECTED_DOCS_SHIPPED_SHA256.get(rel, expected)
+        if actual != expected_sha:
             mismatched.append(f"{rel}: sha256 differs")
-    assert not mismatched, f"moved docs differ from the pinned source commit: {mismatched}"
+    assert not mismatched, f"moved docs differ from the pinned manifest entry: {mismatched}"
 
 
 def test_docs_relative_links_resolve():

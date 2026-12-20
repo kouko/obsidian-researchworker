@@ -89,7 +89,7 @@ Before starting work:
 2. Confirm available inputs: ticker / ISIN, date range, existing position size
 3. Detect Taiwan scope: ticker ends in `.TW` / `.TWO`, or user mentions
    台股 / 三大法人 / 月營收 / 董監持股 / 融資融券 → enable MAY Taiwan gate
-4. Check for upstream data fixture (from investing-toolkit or data-fetcher agent)
+4. Check for upstream data fixture (from obsidian-finance skills or the data-fetcher agent)
 
 ## Empty Invocation Fallback
 

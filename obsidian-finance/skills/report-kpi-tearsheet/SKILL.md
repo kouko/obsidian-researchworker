@@ -120,8 +120,8 @@ Mirrors the brainstorming brief (`docs/loom/specs/2026-07-23-kpi-tearsheet.md`
   pool the memo pipeline consumes (TRUSTED quarterly feed); this skill reads
   the CURATED confirmed store instead.
 - Issue any analysis or verdict — it reads the store, it does not judge;
-  Buy/Hold/Sell-shaped verdicts belong to `report-equity-memo` /
-  `domain-teams:investing-team`.
+  Buy/Hold/Sell-shaped verdicts belong to `us-equity-research` /
+  `investing-team`.
 - Apply a retention/lookback policy, or switch to a periods-as-rows layout
   (a documented conditional reversal for a future JP-market variant only).
 
@@ -139,7 +139,7 @@ Mirrors the brainstorming brief (`docs/loom/specs/2026-07-23-kpi-tearsheet.md`
   renders TW multi-period series (TWD amounts) with no code change.
 - `report-stock-snapshot` — pure-formatter precedent this skill's
   `tearsheet_format.py` follows.
-- `report-equity-memo` — full investment memo with verdicts; the destination
+- `us-equity-research` — full investment memo with verdicts; the destination
   for analysis this skill deliberately omits.
 
 ---

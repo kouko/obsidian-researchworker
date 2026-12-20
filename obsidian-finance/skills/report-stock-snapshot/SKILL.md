@@ -1,7 +1,7 @@
 ---
 name: report-stock-snapshot
 description: |
-  Layer-3 single-page Markdown snapshot card for any equity (US/JP/TW/KR/CN/HK). Auto-detects market by suffix, dispatches data-markets snapshot (disclosures + price + valuation), renders a card. No analysis; hands off to report-equity-memo.
+  Layer-3 single-page Markdown snapshot card for any equity (US/JP/TW/KR/CN/HK). Auto-detects market by suffix, dispatches data-markets snapshot (disclosures + price + valuation), renders a card. No analysis; hands off to us-equity-research.
 ---
 
 # report-stock-snapshot
@@ -10,7 +10,7 @@ description: |
 (Data → Analysis → Report). This skill is **orchestration + formatting** only:
 it routes the ticker to the right country data skill, runs the snapshot pack,
 then renders a Markdown card. It does **not** call any analysis-* skill, does
-**not** invoke `domain-teams:investing-team`, and does **not** issue verdicts.
+**not** invoke `investing-team`, and does **not** issue verdicts.
 
 Replaces three v1 skills (`us-stock-snapshot`, `japan-stock-snapshot`,
 `taiwan-stock-snapshot`) with a single 5-market entry point.
@@ -122,8 +122,8 @@ The footer reflects what the pack actually carried:
 
 | Country | Footer text |
 |---|---|
-| US | `Data: yfinance Tier 2 (price + valuation). For SEC filings, see report-equity-memo.` |
-| JP, EDINET key set | `Data: yfinance .T (price) + TDnet (disclosures, Tier A index). For full EDINET filings, see report-equity-memo.` |
+| US | `Data: yfinance Tier 2 (price + valuation). For SEC filings, see us-equity-research.` |
+| JP, EDINET key set | `Data: yfinance .T (price) + TDnet (disclosures, Tier A index). For full EDINET filings, see us-equity-research.` |
 | JP, no key | `Data: yfinance .T + TDnet. ⚠ Set EDINET_API_KEY for primary-source 金融庁 fundamentals (free 5-min registration).` |
 | TW | `Data: MOPS Tier A (公司揭露) + TWSE/TPEx OpenAPI Tier A (交易) + FinMind Tier 2-gap (T86 三大法人).` |
 | KR | `Data: yfinance Tier 2 (.KS/.KQ price + valuation). DART primary-source integration deferred.` |
@@ -137,10 +137,10 @@ The exact provenance is read from the pack JSON's `_provenance` block (US/JP/KR/
 
 Snapshot card is a leaf output. For deeper analysis, hand off to:
 
-- `report-equity-memo` — full investment memo via `domain-teams:investing-team`
+- `us-equity-research` — full investment memo via `investing-team`
 - `analysis-dcf` — 3-stage DCF valuation
 - `analysis-comps` — relative valuation against peer set
-- `domain-teams:investing-team` directly — Buy/Hold/Sell verdict with primary-source anchoring
+- `investing-team` directly — Buy/Hold/Sell verdict with primary-source anchoring
 
 This skill does NOT call any of the above. Orchestration is the user / parent agent's responsibility.
 
@@ -148,7 +148,7 @@ This skill does NOT call any of the above. Orchestration is the user / parent ag
 
 ## Limitations
 
-- **Snapshot is light by design** — for SEC filings / EDINET 有報 narrative / MOPS BS-IS-CF / FRED macro, use `--pack memo-fetch` via `report-equity-memo`.
+- **Snapshot is light by design** — for SEC filings / EDINET 有報 narrative / MOPS BS-IS-CF / FRED macro, use `--pack memo-fetch` via `us-equity-research`.
 - **KR / CN primary-source** — DART (Korea), cninfo (China), HKEX (HK) integrations are deferred to a future minor version. KR/CN/HK snapshots are yfinance-only (Tier 2).
 - **Market suffix is the source of truth** — the auto-router never guesses across markets. If the user passes `0700` (a bare 4-digit), JP wins (assumed 証券コード). For HK Tencent, pass `0700.HK` explicitly.
 - **Cross-listed tickers** — if a company trades on multiple exchanges (e.g. `BABA` on NYSE + `9988.HK`), the user picks which listing to snapshot. This skill does not unify cross-listed views.
@@ -158,7 +158,7 @@ This skill does NOT call any of the above. Orchestration is the user / parent ag
 ## See also
 
 - `data-markets` — Layer 1 fetch packs (5 markets, auto-detected)
-- `report-equity-memo` — full memo orchestrator (memo-fetch pack → analysis-* → investing-team)
+- `us-equity-research` — full memo orchestrator (memo-fetch pack → analysis-* → investing-team)
 - `report-portfolio-review` — multi-position review with country-grouped fetches
 - `docs/superpowers/specs/2026-05-01-investing-toolkit-v2.0.0-three-layer-design.md` §4.4
 

@@ -3,7 +3,7 @@
 Cross-country comparison of **industry-level** (sector) indicator coverage,
 release frequencies, and publication lags across the five macro skills
 (US / JP / TW / KR / CN). Complements the
-[Monthly GDP Proxy Framework](../skills/using-investing-toolkit/SKILL.md#cross-market-monthly-gdp-proxy-framework)
+[Monthly GDP Proxy Framework](../skills/using-obsidian-finance/SKILL.md#cross-market-monthly-gdp-proxy-framework)
 which covers aggregate macro; this document is about **sector-level
 granularity**.
 
@@ -192,4 +192,4 @@ Priority recommendation:
   - `skills/korea-macro/docs/bok-ecos-keystat-catalog.md` — K202-K210 candidates
   - `skills/china-macro/docs/nbs-indicator-catalog.md` — 2908-leaf full tree
 - Aggregate monthly-GDP-proxy counterpart:
-  - `skills/using-investing-toolkit/SKILL.md` § Cross-market Monthly GDP Proxy Framework
+  - `skills/using-obsidian-finance/SKILL.md` § Cross-market Monthly GDP Proxy Framework

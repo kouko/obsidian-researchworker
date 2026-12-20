@@ -74,7 +74,7 @@
     },
     "history": {
       "type": "array",
-      "description": "T1 canonical OHLCV alias — flat list of OHLCV rows (same content as price_history.data). Top-level for analysis-technical. Cross-country symmetric with data-us per docs/normalization-contract.md.",
+      "description": "T1 canonical OHLCV alias — flat list of OHLCV rows (same content as price_history.data). Top-level for technical-analysis. Cross-country symmetric with data-us per docs/normalization-contract.md.",
       "items": {
         "type": "object",
         "required": ["date", "open", "high", "low", "close", "volume"],

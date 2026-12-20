@@ -194,8 +194,8 @@ upstream:
 ```
 data-markets:sec_edgar_client.py (extract_statement_cells + summarize_concept)
   → analysis-xval (this skill, pure compute)
-  → report-equity-memo (orchestrates the xval findings into the memo narrative)
-       → domain-teams:investing-team (variant perception, conviction)
+  → us-equity-research (orchestrates the xval findings into the memo narrative)
+       → investing-team (variant perception, conviction)
        → domain-teams:docs-team (formatting, optional)
 ```
 

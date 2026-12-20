@@ -105,15 +105,18 @@ def test_agent_reference_resolves():
 
 
 def test_source_pin_hash_matches():
-    """sha256 of every moved file equals the manifest entry recorded for it."""
+    """sha256 of every moved file matches its manifest entry: the source pin
+    for verbatim-landed files, the shipped pin (shipped_sha256) for files
+    whose cross-skill references were rewritten in-package (W2-03)."""
     manifest = _manifest()
     mismatched = []
     for rel_path, entry in manifest["files"].items():
         shipped = REPO_ROOT / rel_path
         assert shipped.is_file(), f"manifest-recorded file missing on disk: {rel_path}"
-        if hashlib.sha256(shipped.read_bytes()).hexdigest() != entry["sha256"]:
+        expected = entry.get("shipped_sha256", entry["sha256"])
+        if hashlib.sha256(shipped.read_bytes()).hexdigest() != expected:
             mismatched.append(rel_path)
-    assert not mismatched, f"sha256 differs from the pinned source commit for: {mismatched[:5]}"
+    assert not mismatched, f"sha256 differs from the pinned manifest entry for: {mismatched[:5]}"
 
 
 def test_source_content_complete():

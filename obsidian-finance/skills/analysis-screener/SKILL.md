@@ -87,7 +87,7 @@ Per-record fields (all optional except `ticker`):
   `revenueGrowth`, `earningsGrowth`, `regularMarketPrice`,
   `twoHundredDayAverage`, `volume`
 - `rsi_14`, `macd_crossover`, `price_vs_sma200` (from
-  `analysis-technical` if pack stitches it; otherwise inferred from
+  `technical-analysis` if pack stitches it; otherwise inferred from
   price vs `twoHundredDayAverage`)
 
 Missing fields are handled gracefully: filters become **soft** (do not
@@ -221,7 +221,7 @@ Score 70 means "this ticker ranks well against the others in your input";
 it does NOT mean "buy". Route top candidates to:
 
 - `report-stock-snapshot` for deeper data card
-- `report-equity-memo` (which delegates to `domain-teams:investing-team`)
+- `us-equity-research` (which delegates to `investing-team`)
   for an investment verdict
 
 ---
@@ -231,7 +231,7 @@ it does NOT mean "buy". Route top candidates to:
 - Pure compute: garbage-in-garbage-out. Stale or partial input data is
   surfaced via `warnings` per ticker, not corrected.
 - `rsi_14` / `macd_crossover` / `price_vs_sma200` are expected from the
-  upstream pack (data layer + analysis-technical). When absent,
+  upstream pack (data layer + technical-analysis). When absent,
   conservative neutral defaults apply.
 - Cross-country group orchestration (parsing tickers, dispatching per
   country, concatenating batches) is **not** this skill's job — see

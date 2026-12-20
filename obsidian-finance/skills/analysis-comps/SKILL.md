@@ -30,7 +30,7 @@ data-markets/scripts/pack.py --ticker <t> --pack comps-multiples (anchor + N pee
                                        comps table JSON
 ```
 
-Callers (e.g. `report-equity-memo`) compose this skill with the data layer.
+Callers (e.g. `us-equity-research`) compose this skill with the data layer.
 
 ## Peer-Discovery is NOT this skill's job
 
@@ -379,8 +379,8 @@ upstream:
 ```
 data-markets:scripts/pack.py --pack comps-multiples (anchor + N peers)
   → analysis-comps (this skill, pure compute)
-  → report-equity-memo (orchestrates Comps section into full memo)
-       → domain-teams:investing-team (variant perception, conviction)
+  → us-equity-research (orchestrates Comps section into full memo)
+       → investing-team (variant perception, conviction)
        → domain-teams:docs-team (formatting, optional)
 ```
 

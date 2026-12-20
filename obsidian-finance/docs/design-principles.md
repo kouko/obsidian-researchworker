@@ -70,7 +70,7 @@ with overlapping concerns. Two structural problems became blocking:
 |---|---|---|---|
 | **Data** (`data-*`) | Network I/O, tier routing, cache, batch dispatch. Country-bundled (1 skill = 1 country = all clients for that country). | Computing indicators, ranking, formatting Markdown | **none** — leaf nodes |
 | **Analysis** (`analysis-*`) | Pure functions: input JSON → output JSON. RSI/MACD/BB, DCF, comps multiples, screener filter+score+rank, portfolio P&L, IC+GIP regime. | Network I/O, file fetch, sub-agent dispatch — **zero exceptions** | none |
-| **Report** (`report-*`) | Orchestration, country routing (ticker suffix → which `data-{country}`), Markdown formatting. May delegate to `domain-teams:investing-team` / `domain-teams:docs-team`. | Re-implementing a multiple, hand-rolling RSI inline, calling yfinance directly | yes (cross-plugin via plugin-name path) |
+| **Report** (`report-*`) | Orchestration, country routing (ticker suffix → which `data-{country}`), Markdown formatting. May delegate to `investing-team` / `domain-teams:docs-team`. | Re-implementing a multiple, hand-rolling RSI inline, calling yfinance directly | yes (cross-plugin via plugin-name path) |
 
 ### Cross-skill data passing
 
@@ -97,7 +97,7 @@ single canonical copy each, imported by the market-specific
 | `fred_client.py` | 1 | `pack_us`, `pack_cn` |
 | `nbs_client.py` | 1 | `pack_cn` |
 | `akshare_client.py` | 1 | `pack_cn` |
-| `ta_client.py` | canonical only | `analysis-technical` (no second consumer yet) |
+| `ta_client.py` | canonical only | `technical-analysis` (no second consumer yet) |
 
 Cache handling is likewise one shared `cache_util.py` in
 `skills/data-markets/scripts/`, imported by every client in that same

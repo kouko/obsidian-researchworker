@@ -115,5 +115,5 @@ Naming follows the pattern already established in v1.10.0
   - Tankan 5Y inflation expectation series confirmed available in
     BOJ Tankan API extracts.
 - **Owner**: investing-toolkit (data layer) + analysis-macro-regime
-  (compute layer); `domain-teams:investing-team` reviews the JP
+  (compute layer); `investing-team` reviews the JP
   threshold calibration.

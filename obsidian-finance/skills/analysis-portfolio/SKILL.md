@@ -19,7 +19,7 @@ This skill does **NO I/O**:
 - No macro overlay (delegated to `analysis-macro-regime` and composed by
   `report-portfolio-review`)
 - No rebalance recommendation (delegated to
-  `domain-teams:investing-team` Portfolio Review workflow by the report
+  `investing-team` Portfolio Review workflow by the report
   layer)
 
 ---
@@ -135,7 +135,7 @@ Pipe into `report-portfolio-review` (Layer 3) which composes:
 2. concatenate price packs
 3. `analysis-portfolio --holdings ... --prices <combined>`
 4. `analysis-macro-regime` overlay
-5. `domain-teams:investing-team` Portfolio Review for rebalance memo
+5. `investing-team` Portfolio Review for rebalance memo
 
 ---
 
@@ -144,7 +144,7 @@ Pipe into `report-portfolio-review` (Layer 3) which composes:
 - Pure point-in-time snapshot; no historical performance tracking.
 - No FX conversion across currencies.
 - No regime / sector / Kelly-sizing logic — those are deliberately in
-  `analysis-macro-regime` and `domain-teams:investing-team`.
+  `analysis-macro-regime` and `investing-team`.
 - Tickers in `--holdings` without a corresponding price entry are
   surfaced via `_provenance.missing_prices` and excluded from totals.
 
@@ -156,5 +156,5 @@ This skill is the analysis layer only. Per repo `CLAUDE.md` §Cross-Plugin
 Delegation Contract:
 - Data fetch lives in `data-{country}` skills (Layer 1).
 - Analysis math lives here (Layer 2).
-- Orchestration + delegation to `domain-teams:investing-team` lives in
+- Orchestration + delegation to `investing-team` lives in
   `report-portfolio-review` (Layer 3).

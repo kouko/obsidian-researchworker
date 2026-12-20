@@ -13,7 +13,7 @@ Layer 3 (Report) orchestrator for portfolio review. Composes:
 - **Layer 3** — `report-portfolio-review/scripts/review_format.py` (pure Markdown formatter)
 
 Rebalance / Kelly-sizing / sector concentration narrative are out of scope here —
-delegate to `domain-teams:investing-team` Portfolio Review workflow when needed
+delegate to `investing-team` Portfolio Review workflow when needed
 (see "Optional follow-up" below).
 
 ---
@@ -141,7 +141,7 @@ formatting fractional ratios as percentages.
 
 For Kelly-sizing / sector-concentration / rebalance recommendations, hand
 the rendered review + the `/tmp/portfolio-review.json` + `/tmp/regime-card.json`
-paths to `domain-teams:investing-team` Portfolio Review workflow as seed
+paths to `investing-team` Portfolio Review workflow as seed
 context. That delegation is **not** automatic — invoke only when the user
 explicitly requests rebalance recommendations (gate verdicts, Kelly memo,
 etc.). See repo CLAUDE.md §Cross-Plugin Delegation Contract.
@@ -179,7 +179,7 @@ Per repo `CLAUDE.md` §Cross-Plugin Delegation Contract:
   `data-markets`; pure compute lives in `analysis-portfolio` and
   `analysis-macro-regime`.
 - Rebalance / Kelly-sizing / regime-aligned sector tilts are
-  `domain-teams:investing-team` territory — pass paths (not file content)
+  `investing-team` territory — pass paths (not file content)
   and let the team enforce its own gates.
 - Gate verdicts from delegated work flow back to this skill for delivery.
 

@@ -19,7 +19,7 @@ yfinance) evolve and we want forward compatibility, not lockdown.
 | Pack | Schema file | Tier | Use case |
 |------|-------------|------|----------|
 | `snapshot` | [`cn-schema-snapshot.json`](cn-schema-snapshot.json) | 2 | Quick yfinance overview (info + 6mo daily) for a single .SS / .SZ / .HK ticker. Feeds `analysis-screener` lightweight paths and `report-stock-snapshot`. |
-| `memo-fetch` | [`cn-schema-memo-fetch.json`](cn-schema-memo-fetch.json) | **2 only** | Equity memo bundle (yfinance info + 2y price + annual + quarterly financials). **Tier 2 floor — CN primary-source disclosure (cninfo / HKEXnews) deferred from v2.0.0.** Feeds `analysis-dcf` and `report-equity-memo` with explicit tier-status warning. |
+| `memo-fetch` | [`cn-schema-memo-fetch.json`](cn-schema-memo-fetch.json) | **2 only** | Equity memo bundle (yfinance info + 2y price + annual + quarterly financials). **Tier 2 floor — CN primary-source disclosure (cninfo / HKEXnews) deferred from v2.0.0.** Feeds `analysis-dcf` and `us-equity-research` with explicit tier-status warning. |
 | `comps-multiples` | [`cn-schema-comps-multiples.json`](cn-schema-comps-multiples.json) | 2 | Multiples-only filter on yfinance info. Single (anchor) or batch (peers); both modes uniformly shaped as `tickers: []`. Feeds `analysis-comps`. |
 | `screener-batch` | [`cn-schema-screener-batch.json`](cn-schema-screener-batch.json) | 2 | Lightweight screener-input fields, batch only (≥2 tickers). Feeds `analysis-screener`. |
 | `regime-pack` | [`cn-schema-regime-pack.json`](cn-schema-regime-pack.json) | A + 2 | NBS (21) + akshare (8) + FRED (2) + market indices (5) = **36 series**. Feeds `analysis-macro-regime`. No ticker dimension. |
@@ -209,15 +209,15 @@ to match sibling shapes).
 ## Cross-skill consumers
 
 ```
-data-cn  ──┬─→  analysis-dcf            ──→  report-equity-memo
+data-cn  ──┬─→  analysis-dcf            ──→  us-equity-research
            │    (reads memo-fetch)              (with explicit Tier-2
            │                                     warning surfaced)
            │
-           ├─→  analysis-comps          ──→  report-equity-memo
+           ├─→  analysis-comps          ──→  us-equity-research
            │    (reads comps-multiples)        report-stock-snapshot
            │
            ├─→  analysis-macro-regime   ──→  report-portfolio-review
-           │    (reads regime-pack)            report-equity-memo (macro section)
+           │    (reads regime-pack)            us-equity-research (macro section)
            │
            └─→  analysis-screener       ──→  report-screener-list
                 (reads screener-batch + snapshot)
@@ -226,7 +226,7 @@ data-cn  ──┬─→  analysis-dcf            ──→  report-equity-memo
 Layer 2 `analysis-*` skills are **pure compute** (no I/O); they consume
 the JSON output documented here verbatim. Layer 3 `report-*` skills
 compose narrative on top of Layer 2 output and delegate verdict logic
-to `domain-teams:investing-team` — which **must** surface the CN
+to `investing-team` — which **must** surface the CN
 memo-fetch Tier 2 status as a memo-footer disclosure (see
 `tier_note` field).
 

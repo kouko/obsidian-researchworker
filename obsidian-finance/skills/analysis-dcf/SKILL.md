@@ -31,7 +31,7 @@ data-markets/scripts/pack.py --ticker <t> --pack memo-fetch  →  pre-fetched JS
                                        intrinsic value JSON
 ```
 
-Callers (e.g. `report-equity-memo`) compose this skill with the data layer.
+Callers (e.g. `us-equity-research`) compose this skill with the data layer.
 
 ## Input Contract
 
@@ -183,7 +183,7 @@ MoS_factor:
   Grade C conviction → 0.50
 ```
 
-Conviction grade is set by the `domain-teams:investing-team` analyst
+Conviction grade is set by the `investing-team` analyst
 during memo generation, not by this skill. All three thresholds are
 emitted; the caller selects.
 
@@ -225,8 +225,8 @@ upstream:
 ```
 data-markets:scripts/pack.py --pack memo-fetch
   → analysis-dcf (this skill, pure compute)
-  → report-equity-memo (orchestrates full memo)
-       → domain-teams:investing-team (variant perception, conviction)
+  → us-equity-research (orchestrates full memo)
+       → investing-team (variant perception, conviction)
        → domain-teams:docs-team (formatting, optional)
 ```
 

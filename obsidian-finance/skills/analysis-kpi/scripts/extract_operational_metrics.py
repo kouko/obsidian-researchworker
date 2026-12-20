@@ -9,7 +9,7 @@ Analysis layer: takes prose text from SEC filings (MD&A, Business Description, R
 earnings releases) and extracts operational metrics with confidence scoring and source attribution.
 
 This is the Analysis layer (Layer 2) — pure computation, no I/O. Data layer (data-markets)
-provides the raw prose text; Report layer (report-equity-memo) consumes the structured output.
+provides the raw prose text; Report layer (us-equity-research) consumes the structured output.
 
 Three-level extraction pipeline:
   Level 1 (data-markets): Mechanical table parsing (_parse_segment_revenue_table, _parse_tesla_operational_summary)
