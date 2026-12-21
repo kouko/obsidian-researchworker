@@ -203,4 +203,4 @@ The `obsidian-finance` 2.0.0 release saves quarterly company and industry resear
 - Protection against two runs on the same study, detection of altered originals and automatic older copies are gone.
 - The documented Python interfaces and commands in `obsidian-finance/scripts/` (`research_store`, `market_research`, `research_markdown`, `industry_notes`, `industry_update`, `work_assessment`, `assess_work` and `market_evidence`) are removed without a replacement, together with the U.S. note templates. The SEC acquisition command is unchanged.
 
-The accompanying `obsidian` 5.2.3 patch updates its copy of the research path rules. Both are verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
+The accompanying `obsidian` 5.2.3 patch updates its copy of the research path rules. Verification covers repository source tests and skill runs on source copies in isolated vaults; installed plugin copies and fresh-session loading remain unverified.

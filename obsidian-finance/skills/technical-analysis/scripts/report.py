@@ -224,9 +224,13 @@ def _link_files(parent, stage, payloads):
         raise
 
 
-def _publish(parent, payloads):
+def _publish(parent, payloads, note):
     stage_name = ".technical-stage-" + uuid4().hex
-    os.mkdir(stage_name, 0o700, dir_fd=parent)
+    try:
+        os.mkdir(stage_name, 0o700, dir_fd=parent)
+    except OSError as exc:
+        exc.filename = str(note)
+        raise
     try:
         stage = os.open(stage_name, DIRECTORY_FLAGS, dir_fd=parent)
         try:
@@ -271,7 +275,7 @@ def save_report(report, snapshot, vault, note, *, note_markdown, retain_snapshot
         if chart:
             payloads[chart] = _render_chart(report)
         payloads[name] = _attachment_links(note_markdown, chart, source).encode("utf-8")
-        _publish(parent, payloads)
+        _publish(parent, payloads, Path(vault) / note)
     return Path(vault) / note
 
 

@@ -224,6 +224,15 @@ def test_default_note_and_svg(report, tmp_path):
     assert (vault / "routine.md").read_text() == text.replace("{{chart}}", "routine.chart.svg")
     assert sorted(path.name for path in vault.iterdir()) == ["routine.chart.svg", "routine.md"]
 
+    if os.geteuid():  # Root ignores folder permissions.
+        vault.chmod(0o500)
+        try:
+            blocked = subprocess.run([*command, "blocked.md"], capture_output=True, text=True)
+        finally:
+            vault.chmod(0o700)
+        assert blocked.returncode == 1
+        assert str(vault / "blocked.md") in blocked.stderr
+
     markdown.write_text(text + "[快照]({{source}})\n", encoding="utf-8")
     stale = subprocess.run([*command, "stale.md"], capture_output=True, text=True)
     assert stale.returncode == 1

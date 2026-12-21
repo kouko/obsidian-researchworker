@@ -131,9 +131,14 @@ forecast, say so beside that forecast without stating or using the value.
 
 The next quarter copies into its overview, once each, the prior quarter's forecast
 rows and every row still open in the previous overview, then fills in the rest. A row
-stays open until it is compared or closed with a stated reason. Close a row as
-`superseded` when its publisher replaced it before the actual came out and the
-replacement has its own row.
+stays open until it is compared or closed with a stated reason.
+
+Close a row as `superseded` when the same author (the researcher or an outside
+publisher) has a later row for the same metric, basis, target period and kind (base
+or range), and step 3 would choose that later row. Never close a row written before
+the actual's publication in favour of one written after it; when that order is
+unknown, keep both open. Mark the closed row once in the overview, then stop
+carrying it to later quarters; it stays in its original forecast note.
 
 1. Match metric, measurement basis, target period and unit with an actual published
    by the new cutoff. Until one exists, mark the row `open: not yet published`. A
@@ -160,8 +165,8 @@ to continue; earlier conversations are not needed.
 
 An old-format quarter has notes with a `finance_schema` property or machine-data
 blocks. Use its readable text, including dated subfolders and the readable part of
-its source notes, which hold links and dates. Never edit, move or delete the
-old files. To update such a quarter, add one note,
+its source notes, which hold links and dates. Leave every old
+file unedited, in place and undeleted. To update such a quarter, add one note,
 `<existing prefix> - Update <YYYY-MM-DD>.md`, in the note form above; if today's
 already exists, update that one.
 

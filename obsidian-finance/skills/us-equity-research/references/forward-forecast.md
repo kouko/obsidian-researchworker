@@ -70,7 +70,8 @@ using the convention's selection rule. Label a row written after the actual was
 published as `reconstructed`. Such a comparison does not show forecasting skill.
 When also showing other rows, do not choose among them by how close they came.
 
-Use the first public comparable actual and its release date. Compare on the same
+Choose the actual, including a restated one, by the convention's
+[forecast rules](../../../references/research-notes.md#forecasts). Compare on the same
 metric definition, units, currency and fiscal period, with a reconciliation for
 scope or accounting changes when supported. Explain known drivers of the
 difference, changed assumptions and any unexplained residual. If the prior

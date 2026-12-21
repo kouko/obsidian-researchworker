@@ -162,7 +162,9 @@ Locate each company with the company lookup in research-paths.
 A company is done only when `cycles/<YYYYQq>/` in its folder contains an overview note,
 in the new or old format. `<YYYYQq>` is the issuer fiscal quarter matching this
 study's results, not the calendar quarter. A `partial` overview counts
-as done; the recap names its open questions. Continue with the first
+as done, and the recap names its open questions, unless the convention's
+[saving rules](../../references/research-notes.md#saving-and-updating) call that
+quarter unfinished. Continue with the first
 unfinished supported company; when all supported ones are done, save the recap
 without being asked.
 Keep no separate progress file.

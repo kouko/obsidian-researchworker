@@ -44,7 +44,7 @@ You are the entry point for **obsidian-finance** (three-layer architecture: Data
 
 | Skill | Capability | Output |
 |---|---|---|
-| `us-equity-research` | Quarterly U.S. company research in a managed Obsidian folder (research folder, cross-quarter continuation, gap search) and the one-off equity memo workflow: data-markets memo-fetch + regime-pack → analysis-dcf + analysis-comps + analysis-macro-regime (+ analysis-xval for US tickers) → `investing-team` protocol and gates | Quarterly research notes; full equity memo (Markdown) |
+| `us-equity-research` | Quarterly U.S. company research saved as plain Obsidian notes (research folder, cross-quarter continuation, gap search) and the one-off equity memo workflow: data-markets memo-fetch + regime-pack → analysis-dcf + analysis-comps + analysis-macro-regime (+ analysis-xval for US tickers) → `investing-team` protocol and gates | Quarterly research notes; full equity memo (Markdown) |
 | `tw-equity-research` | Quarterly Taiwan listed-company research in a designated Obsidian folder (月營收, financial statements, material announcements, conference calls) | Quarterly research notes (Markdown) |
 | `industry-research` | Quarterly industry or market study with continuation of its saved Obsidian research | Industry / market research notes (Markdown) |
 | `technical-analysis` | U.S. stock price/volume trend and key levels from recent daily bars (dated short-, medium- and long-term outlooks, saveable as an Obsidian note) and indicator computation (RSI-14, MACD-12-26-9, Bollinger-20, ATR-14, SMA-20-50-200 from OHLCV JSON, no network) | Outlook note (Markdown) / indicators JSON |

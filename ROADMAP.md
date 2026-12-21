@@ -72,7 +72,7 @@ Still required: the user's manual edits, source links and data cutoff dates.
 
 | Stage | Result | Status |
 |---|---|---|
-| 4a. Plain notes | U.S., Taiwan, industry and technical research save only notes, originals and reader-usable data files; the next quarter continues from them | [Intent](docs/loom/intent/2026-12-21-save-finance-research-as-plain-notes.md) implemented on its branch, verification pending |
+| 4a. Plain notes | U.S., Taiwan, industry and technical research save only notes, originals and reader-usable data files; the next quarter continues from them | [Intent](docs/loom/intent/2026-12-21-save-finance-research-as-plain-notes.md) implemented and acceptance-tested on its branch, merge pending |
 | 4b. One company flow | Valuation and peer comparison are part of U.S. and Taiwan company research, with a short version for a quick look; technical indicator errors fixed | Not started |
 | 4c. Remove the rest | Proposed: screener, portfolio review, KPI store, Korea and China code, shared cache | Not started; list needs confirmation |
 | 4d. Japan | Japanese companies in the same flow; the EDINET key leak is fixed before the key is used | Not started |
