@@ -5,7 +5,7 @@ quarters first, so a newer quarter could not compare against the forecast saved
 by the previous one.
 """
 
-# concern: a quarterly skill drops or negates its multiple-quarters rule
+# Guards against: a quarterly skill drops or negates its multiple-quarters rule
 # (oldest-first order, gap filling, default cutoff, single-quarter scope), so
 # an agent writes newer quarters first or invents a cutoff, violating REQ-1..REQ-7.
 

@@ -1,7 +1,7 @@
 # Obsidian ResearchWorker
 
-Seventeen agent skills in `obsidian` 5.2.2 for notes, research, diagrams, Canvas
-and daily work, plus the optional 18-skill finance package `obsidian-finance` 1.4.0.
+Seventeen agent skills in `obsidian` 5.2.3 for notes, research, diagrams, Canvas
+and daily work, plus the optional 18-skill finance package `obsidian-finance` 2.0.0.
 Version 5.1.0 added `obsidian-headless` and `knap` and syncs the official Obsidian skills with upstream v1.2.3.
 Version 5.0.0 retires File Intel and uses native OpenCode skill selection.
 Version 4.2.0 introduced local vault search from any project through
@@ -53,10 +53,10 @@ former resume skill without migrating them. For a single research note, use
 
 ## Optional finance package
 
-The separate [obsidian-finance plugin](obsidian-finance/README.md) 1.4.0 provides
+The separate [obsidian-finance plugin](obsidian-finance/README.md) 2.0.0 provides
 [`us-equity-research`](obsidian-finance/skills/us-equity-research/README.md)
-for agent-led continuation from a designated managed version-1 equities folder,
-with source-linked SEC acquisition when required evidence is missing.
+for quarterly research on U.S.-listed companies, with source-linked SEC
+acquisition when required evidence is missing.
 It also provides [`tw-equity-research`](obsidian-finance/skills/tw-equity-research/SKILL.md)
 for quarterly research on Taiwan-listed companies with public disclosure and
 investor conference evidence, [`industry-research`](obsidian-finance/skills/industry-research/SKILL.md)
@@ -68,15 +68,16 @@ moved from the Monkey Skills investing-toolkit plugin (`data-markets`, the
 seven analysis skills, the four report skills), the `investing-team`
 framework skill moved from domain-teams, and the `using-obsidian-finance`
 router covering all 18 skills.
-Research discovers required work, reuses valid analysis and saves protected
-checkpoints; horizon judgments remain conditional or insufficient when evidence
-is missing. Select its marketplace entry independently of `obsidian`.
+Research is saved as [plain Obsidian notes](obsidian-finance/references/research-notes.md)
+with the originals they cite, and the next quarter continues from those notes;
+horizon judgments remain conditional or insufficient when evidence is missing.
+Select its marketplace entry independently of `obsidian`.
 
 Runtime uses Python 3.11+ and the standard library. For live SEC acquisition,
 `us-equity-research` asks for an operator or organization name and contact email
 when setup is required, then reuses the private local record at
-`~/.config/obsidian-finance/sec-contact.json`. Local research and reuse checks
-need no SEC contact. [Acceptance evidence](docs/loom/2026-11-18-sec-contact-setup/evidence/acceptance-test-evidence.md)
+`~/.config/obsidian-finance/sec-contact.json`. Local research needs
+no SEC contact. [Acceptance evidence](docs/loom/2026-11-18-sec-contact-setup/evidence/acceptance-test-evidence.md)
 records isolated Codex installation and contact setup in fresh conversations.
 That evidence applies to the tested contact setup revision. The finance plugin
 does not run a daemon or place trades.

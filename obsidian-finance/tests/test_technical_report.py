@@ -1,3 +1,4 @@
+# concern: a default technical-analysis save must not leave a raw price snapshot or any other machine file in the vault
 """Publication and date evidence for standalone technical analysis."""
 
 import json
@@ -11,6 +12,9 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/technical-analysis/scripts"))
 
 from report import render_report, save_report
+
+NOTE = "# Outlook\n\n![Price and volume]({{chart}})\n"
+NOTE_WITH_SOURCE = NOTE + "[Snapshot]({{source}})\n"
 
 
 @pytest.fixture
@@ -64,7 +68,9 @@ def test_renders_distinct_pattern_evidence_gaps(report):
 
 def test_save_note_chart_and_source(report, tmp_path):
     evidence = {**report, "evidence": "Captured at source"}
-    note = save_report(report, evidence, tmp_path, "research.md")
+    note = save_report(
+        report, evidence, tmp_path, "research.md", note_markdown=NOTE_WITH_SOURCE, retain_snapshot=True,
+    )
     assert note == tmp_path / "research.md"
     assert "research.chart.svg" in note.read_text()
     chart = tmp_path / "research.chart.svg"
@@ -78,7 +84,7 @@ def test_note_collision_keeps_existing_content_and_cleans_own_assets(report, tmp
     note = tmp_path / "research.md"
     note.write_text("keep me")
     with pytest.raises(FileExistsError):
-        save_report(report, report, tmp_path, note.name)
+        save_report(report, report, tmp_path, note.name, note_markdown=NOTE)
     assert note.read_text() == "keep me"
     assert list(tmp_path.iterdir()) == [note]
 
@@ -87,7 +93,9 @@ def test_attachment_collision_preserves_existing_asset(report, tmp_path):
     asset = tmp_path / "research.chart.svg"
     asset.write_text("keep me")
     with pytest.raises(FileExistsError):
-        save_report(report, report, tmp_path, "research.md")
+        save_report(
+            report, report, tmp_path, "research.md", note_markdown=NOTE_WITH_SOURCE, retain_snapshot=True,
+        )
     assert asset.read_text() == "keep me"
     assert list(tmp_path.iterdir()) == [asset]
 
@@ -97,9 +105,9 @@ def test_vault_confinement_skips_symlinks(report, tmp_path):
     vault.mkdir()
     (vault / "escape").symlink_to(tmp_path, target_is_directory=True)
     with pytest.raises(OSError):
-        save_report(report, report, vault, "escape/research.md")
+        save_report(report, report, vault, "escape/research.md", note_markdown=NOTE)
     with pytest.raises(ValueError):
-        save_report(report, report, vault, "../research.md")
+        save_report(report, report, vault, "../research.md", note_markdown=NOTE)
     assert not (tmp_path / "research.md").exists()
 
 
@@ -115,7 +123,9 @@ def test_interrupted_publication_cleans_only_its_assets(report, tmp_path, monkey
 
     monkeypatch.setattr(os, "link", fail_on_chart)
     with pytest.raises(OSError, match="interrupted publication"):
-        save_report(report, report, tmp_path, "research.md")
+        save_report(
+            report, report, tmp_path, "research.md", note_markdown=NOTE_WITH_SOURCE, retain_snapshot=True,
+        )
     assert list(tmp_path.iterdir()) == [existing]
     assert existing.read_text() == "prior note"
 
@@ -140,7 +150,7 @@ def test_cli_retains_original_snapshot_for_exact_cutoff_replay(tmp_path):
     command = [sys.executable, str(cli)]
     first = subprocess.run(
         [*command, str(original), "--vault", str(tmp_path.resolve()), "--note", "outlook.md",
-         "--note-markdown", str(markdown)],
+         "--note-markdown", str(markdown), "--keep-snapshot"],
         check=True, capture_output=True, text=True,
     )
     retained = tmp_path / "outlook.source.json"
@@ -165,7 +175,9 @@ def test_save_localized_note_keeps_prose_and_linked_evidence(
         f"![{chart_label}]({{{{chart}}}})\n"
         f"[{source_label}]({{{{source}}}})\n"
     )
-    note = save_report(report, source, tmp_path, "research notes.md", note_markdown=markdown)
+    note = save_report(
+        report, source, tmp_path, "research notes.md", note_markdown=markdown, retain_snapshot=True,
+    )
     assert note.read_text() == markdown.replace(
         "{{chart}}", "research%20notes.chart.svg",
     ).replace("{{source}}", "research%20notes.source.json")
@@ -177,7 +189,7 @@ def test_save_localized_note_with_no_chart_uses_only_source(report, tmp_path):
     report["bars"] = []
     note = save_report(
         report, report, tmp_path, "research.md",
-        note_markdown="# 技術分析\n\n[原始快照]({{source}})\n",
+        note_markdown="# 技術分析\n\n[原始快照]({{source}})\n", retain_snapshot=True,
     )
     assert "[原始快照](research.source.json)" in note.read_text()
     assert sorted(path.name for path in tmp_path.iterdir()) == ["research.md", "research.source.json"]
@@ -185,11 +197,14 @@ def test_save_localized_note_with_no_chart_uses_only_source(report, tmp_path):
 
 def test_localized_note_missing_attachment_is_not_published(report, tmp_path):
     with pytest.raises(ValueError, match="Markdown link"):
-        save_report(report, report, tmp_path, "research.md", note_markdown="# Missing links\n")
+        save_report(
+            report, report, tmp_path, "research.md", note_markdown="# Missing links\n", retain_snapshot=True,
+        )
     assert list(tmp_path.iterdir()) == []
 
 
-def test_cli_routine_save_omits_snapshot_and_rejects_stale_placeholder(report, tmp_path):
+# Guards against: a default save leaving raw price data beside the note and its chart.
+def test_default_note_and_svg(report, tmp_path):
     report["bars"][0].update(date="2024-02-28", session_close="2024-02-28T16:00:00-05:00")
     report["evidence"] = "Test capture"
     original = tmp_path / "input.json"
@@ -202,15 +217,52 @@ def test_cli_routine_save_omits_snapshot_and_rejects_stale_placeholder(report, t
     cli = Path(__file__).resolve().parents[1] / "skills/technical-analysis/scripts/report.py"
     command = [
         sys.executable, str(cli), str(original), "--vault", str(vault),
-        "--omit-snapshot", "--note-markdown", str(markdown), "--note",
+        "--note-markdown", str(markdown), "--note",
     ]
     first = subprocess.run([*command, "routine.md"], capture_output=True, text=True)
     assert first.returncode == 0, first.stderr
     assert (vault / "routine.md").read_text() == text.replace("{{chart}}", "routine.chart.svg")
     assert sorted(path.name for path in vault.iterdir()) == ["routine.chart.svg", "routine.md"]
 
+    if os.geteuid():  # Root ignores folder permissions.
+        vault.chmod(0o500)
+        try:
+            blocked = subprocess.run([*command, "blocked.md"], capture_output=True, text=True)
+        finally:
+            vault.chmod(0o700)
+        assert blocked.returncode == 1
+        assert str(vault / "blocked.md") in blocked.stderr
+
     markdown.write_text(text + "[快照]({{source}})\n", encoding="utf-8")
     stale = subprocess.run([*command, "stale.md"], capture_output=True, text=True)
     assert stale.returncode == 1
     assert "{{source}}" in stale.stderr
+    for draft in ("# 技術分析\n", text + "![價量圖]({{chart}})\n"):
+        markdown.write_text(draft, encoding="utf-8")
+        miscounted = subprocess.run([*command, "stale.md"], capture_output=True, text=True)
+        assert miscounted.returncode == 1
+        assert "{{chart}} exactly once" in miscounted.stderr
     assert sorted(path.name for path in vault.iterdir()) == ["routine.chart.svg", "routine.md"]
+
+
+# Guards against: a save that falls back to the machine-rendered report when no note was prepared.
+def test_save_without_prepared_note_rejected(report, tmp_path):
+    report["bars"][0]["session_close"] = "2024-02-29T16:00:00-05:00"
+    report["evidence"] = "Test capture"
+    original = tmp_path / "input.json"
+    original.write_text(json.dumps(report))
+    vault = tmp_path / "vault"
+    vault.mkdir()
+    cli = Path(__file__).resolve().parents[1] / "skills/technical-analysis/scripts/report.py"
+    result = subprocess.run(
+        [sys.executable, str(cli), str(original), "--vault", str(vault), "--note", "research.md"],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 2
+    assert "--note-markdown" in result.stderr
+    assert list(vault.iterdir()) == []
+    unsaved = subprocess.run(
+        [sys.executable, str(cli), str(original), "--keep-snapshot"], capture_output=True, text=True,
+    )
+    assert unsaved.returncode == 2
+    assert "--keep-snapshot requires" in unsaved.stderr

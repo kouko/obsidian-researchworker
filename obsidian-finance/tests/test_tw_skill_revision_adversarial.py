@@ -5,24 +5,13 @@ from pathlib import Path
 import test_tw_equity_workflow as workflow_tests
 
 SKILL_FILE = Path(__file__).resolve().parents[1] / "skills/tw-equity-research/SKILL.md"
-NEGATIONS = ("不", "無須", "毋須", "勿", "免", "沒有", "非")
 CORRECTION = "原值、原始來源及當時判斷"
 AFFIRMATIVE = ("寫明", "記錄", "保留", "列出")
 IN_NOTE_HISTORY = re.compile(r"同一份(報告|筆記)(內|中)?保存前一版|修訂(紀錄|記錄|歷程|歷史)|變更(紀錄|記錄)")
 
 
-def _sentences(text):
-    return [s for s in re.split(r"[。\n]", text) if s.strip()]
-
-
 def _affirms(text, literal):
-    for sentence in _sentences(text):
-        if literal not in sentence:
-            continue
-        head = sentence[: sentence.index(literal)]
-        if any(verb in head for verb in AFFIRMATIVE) and not any(n in sentence for n in NEGATIONS):
-            return True
-    return False
+    return workflow_tests.affirms(text, literal, AFFIRMATIVE)
 
 
 def test_affirms_selfcheck_affirmative_accepted():
@@ -42,7 +31,7 @@ def test_skill_correction_sentence_affirmed():
 
 def test_skill_whole_text_no_in_note_history():
     """No sentence asks the agent to keep a prior version or revision log inside the note."""
-    hits = [s for s in _sentences(SKILL_FILE.read_text()) if IN_NOTE_HISTORY.search(s)]
+    hits = [s for s in workflow_tests.sentences(SKILL_FILE.read_text()) if IN_NOTE_HISTORY.search(s)]
     assert hits == []
 
 

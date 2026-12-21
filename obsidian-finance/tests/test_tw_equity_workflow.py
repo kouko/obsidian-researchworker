@@ -50,6 +50,50 @@ def test_skill_entry_exposes_the_packaged_workflow():
     assert (PACKAGE / "skills/us-equity-research/SKILL.md").is_file()
 
 
+# Guards against: the Taiwan skill returning to the removed storage code, writing
+# machine records into the vault, or refusing to compare a reconstructed forecast.
+NEGATIONS = ("不", "無須", "毋須", "勿", "免", "沒有", "非")
+REMOVED_STORAGE = re.compile(
+    r"research_store|publication_snapshot|verify_quarter|recover_quarterly"
+    r"|research\.json|asset\.json|research\.changes|templates/"
+    r"|data/(raw|sources|analysis)|(raw|original|content)_ref"
+    r"|來源綁定|登記|雜湊|存檔流程|另存備份"
+)
+
+
+def sentences(text):
+    return [s for s in re.split(r"[。\n]", text) if s.strip()]
+
+
+def affirms(text, literal, verbs):
+    """True when a Chinese sentence has one of `verbs` before `literal` and no negation."""
+    return any(
+        literal in s
+        and any(verb in s[: s.index(literal)] for verb in verbs)
+        and not any(n in s for n in NEGATIONS)
+        for s in sentences(text)
+    )
+
+
+def test_tw_links_convention():
+    link = "[共用研究筆記慣例](../../references/research-notes.md)"
+    assert affirms((SKILL / "SKILL.md").read_text(), link, ("依",))
+    assert (SKILL / "../../references/research-notes.md").resolve().is_file()
+
+
+def test_tw_storage_call():
+    for path in [SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")]:
+        found = [m.group() for m in REMOVED_STORAGE.finditer(path.read_text())]
+        assert found == [], path.name
+    # The references once required extra coded note properties beyond the convention's list.
+    for path in (SKILL / "references").glob("*.md"):
+        assert re.findall(r"新增屬性|unresolved|\b[a-z]+(?:_[a-z]+)+\b", path.read_text()) == [], path.name
+
+
+def test_tw_reconstructed_forecast_is_compared():
+    assert affirms((SKILL / "SKILL.md").read_text(), "標示為「事後重建」", ("比較",))
+
+
 def test_skill_drops_in_note_dated_revision_record():
     skill = (SKILL / "SKILL.md").read_text()
     assert not re.search(r"修訂(紀錄|記錄|歷程|歷史)|變更[紀記]錄|保存前一版", skill)

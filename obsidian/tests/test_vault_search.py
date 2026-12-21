@@ -562,7 +562,10 @@ SHIPPED = [p for d in (SKILL.parent, HOOKS_DIR) for p in d.rglob("*") if p.is_fi
 def test_inventory_includes_obsidian_knowledge():
     marketplace = json.loads((REPO_ROOT / ".claude-plugin/marketplace.json").read_text())
     entries = {entry["name"]: entry for entry in marketplace["plugins"]}
-    for name, version, count in (("obsidian", "5.2.2", 17), ("obsidian-finance", "1.4.0", 18)):
+    # Guards against: version records disagreeing, or current docs naming the previous release.
+    migration_opening = (REPO_ROOT / "docs/migration.md").read_text().split("\n\n")[1]
+    for name, version, previous, count in (("obsidian", "5.2.3", "5.2.2", 17),
+                                           ("obsidian-finance", "2.0.0", "1.4.0", 18)):
         package_dir = REPO_ROOT / name
         skills = {path.parent.name for path in (package_dir / "skills").glob("*/SKILL.md")}
         assert len(skills) == count
@@ -577,6 +580,9 @@ def test_inventory_includes_obsidian_knowledge():
             assert f"{count} " in plugin["description"]
         package = json.loads((package_dir / "package.json").read_text())
         assert package["version"] == version
+        for current in ((REPO_ROOT / "README.md").read_text(), migration_opening,
+                        *(p.read_text() for p in package_dir.glob("README*.md"))):
+            assert version in current and previous not in current
 
 
 def test_routing_table_lists_obsidian_knowledge():

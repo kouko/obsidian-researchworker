@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.2.3
+
+- Research path rules describe finding a company's folder from its notes instead of a removed finance helper.
+
 ## 5.2.2
 
 - Use native summary callouts for research conclusions, keeping the short explanatory paragraph outside the callout.

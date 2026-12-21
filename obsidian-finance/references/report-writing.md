@@ -4,7 +4,7 @@ Read this standard before authoring or assessing an analysis, together with
 the skill's methods and the applicable row below. It repairs the observed
 failure recorded in the confirmed finance-report-reading-depth intent:
 reports omitted company context and compressed several arguments into short
-paragraphs. It is an authoring standard, not a new data or save contract.
+paragraphs. It is an authoring standard; [research notes](research-notes.md) governs saving.
 
 ## Common reading standard
 
@@ -46,9 +46,9 @@ even when detailed calculations remain in linked reports.
 | Synthesis | Company context sufficient for the overall investment question | Material opportunities, constraints and current changes | Integration of findings, conflicts, trade-offs and conditional judgments |
 | Standalone industry | Market definition, participants and economics | Value chain, supply, demand and cycle in more depth | Causes of industry changes, evidence disagreements and alternative paths |
 
-These rows set scope, not identical chapter sequences. Navigation overviews,
-source registrations and calculation attachments retain their navigation or
-evidence purpose; they need a useful description, not another full study.
+These rows set scope, not identical chapter sequences. Overviews and data files
+retain their navigation or evidence purpose; they need a useful description, not
+another full study.
 
 ## Numbers, tables and diagrams
 
@@ -115,5 +115,5 @@ report, not just its headings:
   or explicitly identify a missing prior comparison?
 - Are missing inputs and their impact visible without overstating completion?
 
-Correct failures or retain the affected scope as pending. Structural validation,
-source hashes and a successful save do not establish analytical depth.
+Correct failures or retain the affected scope as pending. A successful save
+does not establish analytical depth.

@@ -19,7 +19,9 @@ Record the instrument, listing, currency, trading session and timezone, data
 frequency, observation and availability times, adjustment basis, and coverage.
 Retain benchmark data if used. Keep all consumed observations within the
 assessment cutoff, including any information used for corporate-action
-adjustments. Do not treat a partial bar as a completed session.
+adjustments. Historical prices downloaded after the cutoff may be used when
+labelled with their source and download date. Do not treat a partial bar as a
+completed session.
 
 For the price-versus-value comparison use an eligible range from
 [valuation and risk](valuation-and-risk.md). Record the quote and valuation
@@ -44,7 +46,7 @@ supported market observations.
 
 ## Completion
 
-Bind material observations and calculations to their sources. State the
+Cite the source of material observations and calculations. State the
 supported observation, counterevidence and the next observable change that
 would invalidate the interpretation. Recalculate affected metrics when price
 or volume changes. When the quote changes, refresh the price-versus-value

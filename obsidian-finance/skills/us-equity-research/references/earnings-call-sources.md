@@ -26,9 +26,8 @@ transcribed, keep timecodes, and verify material numbers, units, names, and
 guidance against the recording or filing. A playback link alone does not
 establish that an audio file is downloadable.
 
-When adopting evidence, use the existing quarterly source registration. Record
-the issuer, fiscal quarter, call time, source URL, verified public availability,
-and whether it is a full transcript, excerpt, prepared remarks, or summary.
+When citing a call, state in the note the issuer, fiscal quarter, call time,
+source URL, verified public availability, and whether it is a full transcript, excerpt, prepared remarks, or summary.
 Keep retrieval and transcription dates separate from historical availability.
 Locate each material claim by speaker and section or timecode. Distinguish
 management guidance, analyst questions, and realized results. Attribute a

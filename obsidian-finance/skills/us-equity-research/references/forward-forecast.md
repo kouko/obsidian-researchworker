@@ -4,7 +4,7 @@ Apply the shared evidence and time rules in [research-method.md](research-method
 
 ## Minimum output
 
-Present management guidance separately from your own forecast. For each supported scenario, show the horizon, assumptions, effects on the target metrics, and observable conditions that would change it. Compare a genuinely prior forecast with actuals where eligible. When only qualitative scenarios can be supported, state which inputs prevent a numeric range or a forecast-error calculation.
+Present management guidance separately from your own forecast. For each supported scenario, show the horizon, assumptions, effects on the target metrics, and observable conditions that would change it. When only qualitative scenarios can be supported, state which inputs prevent a numeric range or a forecast comparison.
 
 ## Research questions
 
@@ -45,7 +45,7 @@ analyst consensus distinct. Compare only matching metrics, fiscal periods and sc
 recording each source's publication time and definitions. If only a current
 consensus snapshot is available for a historical cutoff, leave a gap. Exclude
 actuals, revisions, comparative figures and consensus published after the cutoff.
-Label historical reconstructions with actual authorship. Price-implied
+Say when a historical reconstruction was actually written. Price-implied
 expectations depend on valuation assumptions and belong downstream in valuation
 as a comparison. Never use them to set the operating drivers of a valuation
 that will use that same price.
@@ -58,73 +58,26 @@ supported, or name the evidence gap. A one-input sensitivity is a separate check
 from a scenario. Use event branches only where identifiable events change the
 path and assign probabilities only with supporting evidence.
 
-## Save and reconcile forecast versions
+## Record and compare forecasts
 
-For each reviewed quarter, save the forecast with a version identity,
-timezone-aware information cutoff, actual authorship, target fiscal periods,
-assumptions, evidence, calculations, results or gaps and observable triggers.
-Use the existing version-1 review/output and local input contracts. Store
-the forecast in the scoped analysis, together with other questions when
-appropriate. Bind economic inputs in `consumed` and authored methods and
-assumptions in `analysis_inputs`. Preserve the prior forecast and its exact
-cutoff when a material revision produces a new version. Record what changed
-and why in the new review, following the existing same-quarter predecessor
-rules.
+Record each forecast as a row in the convention's
+[forecast table](../../../references/research-notes.md#forecasts), with its
+assumptions, evidence, calculations and observable triggers in the analysis. When
+a material revision adds a dated row, say what changed and why.
 
-To retain proof for a later score, finalize the exact UTF-8 output and compute
-its SHA-256 as for the review's unit `output.digest`. Where an authorized local
-version history or audit already records the final bytes and when they were
-retained, check the retained content and timestamp before adding the record.
-In the same version-1 publication, supply
-`files["forecast-retention.json"]` as UTF-8 JSON text with `forecast_version`,
-`output_path` (the final root-relative path), `output_digest` (SHA-256),
-`retained_at` (the recorded timezone-aware timestamp), and `evidence_ref` (a
-stable reference to that original evidence available within the authorized
-scope). Use the existing flat accompanying-file contract. The forecast digest
-covers only forecast output bytes. The evidence must already exist when
-described, so the record never asserts a future commit or hashes itself.
-If trustworthy evidence only becomes available from a later snapshot of the
-successful publication, retain its reference and checked details in the scoring
-review instead. Preserve the original forecast review and its artifacts.
-Without such evidence, save the forecast and leave realized scoring unresolved.
+Each quarter, compare the prior quarter's forecast rows against the published actual,
+using the convention's selection rule. Label a row written after the actual was
+published as `reconstructed`. Such a comparison does not show forecasting skill.
+When also showing other rows, do not choose among them by how close they came.
 
-## Score the prior quarter
+Choose the actual, including a restated one, by the convention's
+[forecast rules](../../../references/research-notes.md#forecasts). Compare on the same
+metric definition, units, currency and fiscal period, with a reconciliation for
+scope or accounting changes when supported. Explain known drivers of the
+difference, changed assumptions and any unexplained residual. If the prior
+forecast, actual or comparable basis is missing, identify the gap and do not
+invent a comparison. Never feed later actuals back into the earlier forecast.
 
-Each quarter, locate the saved forecasts from the prior quarter for the
-period now reported. For each metric, identify the first public comparable actual
-and its release time. To score a forecast, verify that its exact version was
-both authored and retained before that release and that its information cutoff
-also preceded the release. Recompute the saved output digest, match its path,
-version and digest against the frozen review and referenced evidence, and
-verify the timestamp in the original retention evidence. Record the release
-source and the verified retention details in the scoring review. Together the
-original record and verified digest must jointly prove content and timing. The
-accompanying JSON indexes the evidence. A self-declared timestamp, file
-modification time, review cutoff or publication journal alone cannot establish
-original retention. Retroactive reconstructions, post-release versions and
-versions with unverifiable pre-release retention are ineligible for realized
-scoring. If useful, report a reconstructed comparison separately and label its
-actual authorship and limitations.
-
-Use the latest eligible frozen version by default. If comparing earlier saved
-versions, identify each version and explain the comparison without selecting by
-realized error. Bind the actual figures used and the adopted prior forecast in
-the review. Compare on the same metric definition, units, currency and fiscal
-period, with a reconciliation for scope or accounting changes when supported. Score comparable point estimates
-as actual minus forecast in matching units. For saved ranges, record whether
-the actual falls inside or outside and by how much if outside. Explain known
-drivers of the difference, changed assumptions and any unexplained residual.
-If the prior version, actual or comparable basis is missing, identify the gap
-and do not invent a score. Keep later actuals in the scoring review and never
-feed them back into the saved earlier forecast.
-
-Pass the adopted forecast to valuation and the material results, revisions,
-scoring and gaps to synthesis. Each consumer checks and binds the exact
-version or selected projection it adopts through the existing local
-`analysis_inputs` contract. Use a version-specific local input record for the
-adopted forecast, retaining
-prior records and exact output references or snapshots so an earlier adoption
-can still be reproduced. For the current review, explicitly select the revised
-record where the new forecast is adopted and recheck affected consumers. Keep
-underlying economic evidence separately dated and bind material economic
-sources actually used by each consumer.
+Pass the forecast to valuation, and the material results, revisions, comparisons
+and gaps to synthesis. When the forecast is revised, recheck the conclusions
+that used it.

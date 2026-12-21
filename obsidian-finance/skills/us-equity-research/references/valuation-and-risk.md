@@ -15,12 +15,10 @@ result, its timing or the security holder's ability to realize the outcome?
 
 Use eligible, verified financial, operating and industry results wherever they
 support material assumptions. Retain dated market price, shares, currency,
-rates, benchmarks and other valuation inputs when consumed. Trace any adopted
-model to its actual applied input identity and check its current content. For
-forward assumptions, use the [forward forecast](forward-forecast.md). Record
-and bind the exact forecast version, cutoff, target periods, scenarios and
-selected outputs actually adopted. Check the bound content before reuse and
-carry material limits and gaps into valuation.
+rates, benchmarks and other valuation inputs when used. For forward assumptions,
+use the [forward forecast](forward-forecast.md) and name the dated forecast row,
+cutoff, target periods, scenarios and outputs actually used. Carry its material
+limits and gaps into valuation.
 
 ## Analysis
 
