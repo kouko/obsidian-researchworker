@@ -42,7 +42,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install test dependencies
-        run: python3 -m pip install --quiet 'pytest>=7' 'PyYAML>=6.0.2'
+        # uv: the moved investing-toolkit analysis tests invoke scripts via
+        # `uv run --script` (PEP 723 inline metadata), same as the source repo's CI.
+        run: python3 -m pip install --quiet 'pytest>=7' 'PyYAML>=6.0.2' uv
 
       - name: Run obsidian and finance pytest suites
         env:
