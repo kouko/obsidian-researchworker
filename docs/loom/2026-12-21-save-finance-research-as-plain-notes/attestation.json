@@ -1,0 +1,83 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-21-save-finance-research-as-plain-notes",
+  "content_digest": "3c60150a05e832c558bd69ef200d69db5054f180",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "355956fb79a7f66733ce659cfb7288afea6b80a7",
+        "ran_at": "2026-12-21T16:16:06.003976+00:00",
+        "content_digest": "3c60150a05e832c558bd69ef200d69db5054f180"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_technical_report.py",
+      "artifact": "obsidian-finance/tests/test_technical_report.py",
+      "result": "pass",
+      "command_digest": "2cb2eb97f5e848054c8cb59c50bf8686bf14aaf0f199669c753eeb57d3fb4abf"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-skill-docs",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-5",
+      "lens": "skill",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-5",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "958ed3060c1e78d94a722a80007ff09053131b07",
+  "tested_commit": "355956f",
+  "reviewed_commit": "b3532985e62da26d4afdc97eb9988c920c4b9aa0",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    }
+  ]
+}
