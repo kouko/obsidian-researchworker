@@ -310,3 +310,50 @@ Earlier sections above are kept as recorded at `a66830ca6505a32a1d1c4979e042e65a
 - U11: carried over — fix touched only the six test fixture modules; version/install/update files and G1 evidence do not import those fixtures.
 - 8: re-tested (above).
 - U12: re-tested (above).
+
+## Re-run on 2026-12-21, at fdb09f66e380859015ab42577a7e84fbec6fcf5d
+
+Earlier sections above are kept as recorded at `a66830ca6505a32a1d1c4979e042e65a16fc59a0` and `8d376c5506671b87eb7ba9bde96ce894731ee576`. This section records the re-run after commit `fdb09f66e380859015ab42577a7e84fbec6fcf5d`; the report's "Tried on" line names that commit.
+
+### Fix-commit provenance and what it changed
+
+- Fix range: `git diff --shortstat 235590a..fdb09f6` -> `5 files changed, 5 insertions(+), 5 deletions(-)`; the range is the single commit `fdb09f6` "test(finance): stop labelling ordinary tests as adversarial probes".
+- Changed paths (all under `obsidian-finance/tests/`): `test_cross_skill_references.py`, `test_moved_docs.py`, `test_moved_skills_verbatim.py`, `test_router.py`, `test_us_equity_memo_merge.py`.
+- Diff content: one comment line per file, `# concern: ...` -> `# Guards against: ...`. Changed lines that are not comments (`git diff 235590a..HEAD | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)|^[+-]#' | wc -l`) -> `0`.
+- Since the previously tested commit, `git diff --name-only 8d376c5..HEAD` lists only those five test files plus the acceptance report and this evidence file. No shipped content changed.
+
+### Clean copy and setup check (step 2, re-run)
+
+- Clean copy: `git worktree add --detach /private/tmp/claude-501/s/115009177689/scratchpad/acc-wt-fdb09f6 fdb09f66e380859015ab42577a7e84fbec6fcf5d`. `git rev-parse HEAD` in that worktree = `fdb09f66e380859015ab42577a7e84fbec6fcf5d`; `git status --porcelain` empty at start. Commands below ran from that worktree unless another directory is named.
+- Tool versions: `Python 3.15.3`; `pytest 9.1.1`; node `v22.23.1`.
+- Fresh isolated Claude config (`CLAUDE_CONFIG_DIR=/private/tmp/claude-501/s/115009177689/scratchpad/claude-config-fdb09f6`): `claude plugin marketplace add <clean copy>` and `claude plugin install obsidian-finance@obsidian-researchworker --scope user` succeeded; `claude plugin list` -> `Version: 1.4.0`, `Status: ✔ enabled`; `claude plugin details` -> `obsidian-finance 1.4.0`, `Skills (18)` (same 18 names as the earlier sections), `Agents (1) data-fetcher`; `claude plugin update ... --scope user` -> "already at the latest version (1.4.0)".
+- Fresh isolated Codex home (`CODEX_HOME=/private/tmp/claude-501/s/115009177689/scratchpad/codex-home-fdb09f6`): `codex plugin marketplace add <clean copy>`, `codex plugin add obsidian-finance@obsidian-researchworker`, `codex plugin list --marketplace obsidian-researchworker` -> `obsidian-finance@obsidian-researchworker  installed, enabled  1.4.0`.
+- No new conversation session was opened in this re-run; the fresh-session evidence is carried over.
+
+### Which rows the fix could affect
+
+- The change is to test files only, so the affected surface is the test command: Acceptance #8 and UI flow U12. Both were re-tested in full; every other row is carried over.
+
+### Re-test of row 8 and U12 (in full)
+
+- Focused test groups G1-G6, same commands as the top table (the five edited files are in G1, G3 and G4):
+  - G1: `155 passed, 1 skipped in 4.49s`
+  - G2: `57 passed in 1.06s`
+  - G3: `6 passed in 0.08s`
+  - G4: `17 passed in 0.10s`
+  - G5: `135 passed in 10.85s`
+  - G6: `77 passed in 5.47s`
+- Moved data tests: `python3 -m pytest obsidian-finance/tests/data -q -p no:cacheprovider` -> `512 passed, 70 skipped in 2.21s`.
+- Standalone selector test: `python3 -m pytest obsidian-finance/tests/data/test_capture_us_statement_shapes_legacy_selector.py -q -p no:cacheprovider` -> `4 passed in 0.02s`.
+- Network-skip spot check: `python3 -m pytest obsidian-finance/tests/analysis/test_etf_aggregator_live.py -q -p no:cacheprovider` -> `2 skipped in 0.01s`.
+- Version `1.4.0`: `obsidian-finance/package.json:3`, `obsidian-finance/.claude-plugin/plugin.json:3`, `obsidian-finance/.codex-plugin/plugin.json:3`, `.claude-plugin/marketplace.json:12`, `README.md:4,56`, `obsidian-finance/README.md:3`, `docs/migration.md:4,195`. Older `1.3.x` strings appear only as release history at `docs/migration.md:189,191,193`. No `obsidian-finance/CHANGELOG.md` is tracked.
+- 18-skill wording: both plugin manifests (`:4`), `.claude-plugin/marketplace.json:13`, `README.md:4,70`, `obsidian-finance/README.md:12,16`, `docs/migration.md:4`. `git ls-tree -d --name-only HEAD obsidian-finance/skills/ | wc -l` -> `18`.
+- `git diff --name-only 314e571..HEAD | grep -cE "monkey-skills|domain-teams"` -> `0`.
+- Full package suite, NOT run by this tester: `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`. The station's `package-tests` record `.git/loom/suite-runs/bf7cedf1307091fb6fcac50761e571af54abf8c2.json` names that command, `head_sha` `fdb09f66e380859015ab42577a7e84fbec6fcf5d` and `result: pass`. The report rows cite the `finalize-review` check, which blocks acceptance on failure.
+
+### Carried-over rows (reasons checked against `git diff 235590a..fdb09f6`)
+
+- 1, 3, 4, 5, U1, U5, U6, U8, U10, U11: carried over — some of their evidence tests are in the edited files, but only a comment line changed in each, so what they check is unchanged; G1, G3 and G4 still pass with the same counts. The shipped skills, documents, manifests and install/session surfaces are not in the range.
+- 2, 6, 7, U2, U3, U4, U7, U9: carried over — only test comment lines changed; the shipped skills, saved-note and vault checks, routing evidence and the source repository are not in the range.
+- 8: re-tested (above).
+- U12: re-tested (above).
