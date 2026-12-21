@@ -47,6 +47,12 @@ charter: 1.1
 - Test: A1 positive: identity-tests-pin-18-inventory; boundary: retired-skill-dirs-absent. A8 positive: package-tests-pass-offline; boundary: network-marked-tests-skipped.
 - Risk: agent-decided — REQ-8: same relative layout keeps ROOT parents[1]/parents[2] resolution; adaptation limited to identity, path, provenance and footer pins; network marker keeps live-API tests offline by default.
 
+### Wave 4 — Graduate adversarial probes
+**W4-01 Graduate the five adversarial probes into the package suite** after: W3-01 acceptance: 2, 3, 5, 8
+- Files: `obsidian-finance/tests/test_ta_compute_short_history_unavailable.py`, `obsidian-finance/tests/test_conftest_network_optin_selected.py`, `obsidian-finance/tests/test_pack_inventory_invalid_utf8_exits_usage.py`, `obsidian-finance/tests/test_pack_cn_methodology_path_resolves.py`, `obsidian-finance/tests/test_investing_team_without_domain_teams_ships_gate_agents.py`, `docs/loom/2026-12-20-move-investing-toolkit-into-obsidian-finance/evidence/probes/`
+- Test: A2 positive: test_ta_compute_short_history_names_macd_atr_unavailable; boundary: short-history-named-unavailable. A3 positive: test_pack_inventory_invalid_utf8_exits_usage; boundary: test_investing_team_without_domain_teams_ships_gate_agents. A5 positive: test_pack_cn_regime_pack_methodology_path_resolves; boundary: methodology-path-resolves-inside-finance. A8 positive: test_conftest_network_optin_selected_runs; boundary: network-optin-default-skips.
+- Risk: probes caught defects (fixed 7da484f); move unchanged into package suite per review.probe-graduation, changing only the repo-root path depth. agent-decided.
+
 ## Simplicity check
 - Merge the two verbatim-move tasks into one — taken
 - Flatten the router task's dependency on the move tasks and drop its duplicate A1 pair — taken
