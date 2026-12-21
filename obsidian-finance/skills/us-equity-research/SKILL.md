@@ -144,7 +144,9 @@ When one input changes, redo only what depends on it:
 
 Apply the same dependency check to other changes. When the user asks before the
 next earnings release, update the forecast in the same quarter with the latest
-eligible data, as a new dated row.
+eligible data. A changed forecast gets a new dated row; an unchanged one gets a
+dated sentence saying it was rechecked. A narrow update need not refresh prices;
+say they were not refreshed.
 
 Meet each reference's minimum output. Use a Mermaid diagram only when a causal or
 dependency relationship is clearer as a diagram, mark hypotheses as such in text

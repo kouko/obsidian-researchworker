@@ -171,7 +171,9 @@ answer in the conversation.
    passages, set `updated`, and keep the text the user edited or added. If a user
    edit conflicts with evidence, leave it, place the dated finding beside it and
    report the difference. When a conclusion changes, say in the note what changed,
-   when and why. Update the overview after the other notes.
+   when and why. When an update rechecks only part of a note to a later cutoff, set
+   `as_of` to the later date and say in the text which parts were rechecked and which
+   keep the earlier cutoff. Update the overview after the other notes.
 3. A quarter is unfinished when it has notes but no overview, or a note whose
    `updated` date is later than the overview's. Read those notes and continue with
    the rest. `- Update` notes never make a quarter unfinished.
