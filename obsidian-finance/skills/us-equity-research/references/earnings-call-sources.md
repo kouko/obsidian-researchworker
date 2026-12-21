@@ -1,10 +1,10 @@
 # Finding U.S. earnings-call evidence
 
-Look up the call when management remarks, guidance, or analyst Q&A could
-materially affect operating, forecast, or risk analysis. Use the issuer's fiscal
+Look up the call for every company quarter; it is part of the required
+[search scope](../../../references/search-scope.md). Use the issuer's fiscal
 quarter and the call date from the earnings release. Recent and historical calls
-have different coverage. Search manually for the needed quarter and keep any
-unavailable call evidence as a gap.
+have different coverage. Search manually for the needed quarter; record
+unavailable call evidence only under the search scope's gap rule.
 
 For a recent quarter, check the issuer's event page and SEC attachments while
 the replay is still likely to be available. For older quarters, use the issuer

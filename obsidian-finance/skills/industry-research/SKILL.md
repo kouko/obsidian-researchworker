@@ -3,7 +3,16 @@ name: industry-research
 description: Analyze an industry or market quarter and continue its saved Obsidian research. 產業分析、市場研究、季度追蹤。業界分析・市場調査・四半期レビュー。
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Quarterly industry and market research
+
+Before authoring or assessing reports, read the shared
+[report reading standard](../../references/report-writing.md) and apply its standalone-industry row alongside the methods below.
+Before stating conclusions, complete the required search and the gap-row re-read in the shared
+[search scope](../../references/search-scope.md).
 
 Use for starting, updating, resuming or citing a quarterly market study.
 For single-issuer financial analysis use sibling `us-equity-research`. For
@@ -47,7 +56,8 @@ left unstated, set the cutoff to the last day of the second month after the
 quarter ends; a user-given cutoff takes precedence. Information published
 after the cutoff stays out of that quarter's analysis and forecast. A quarter
 saved as partial research counts as saved: continue to the next quarter and
-leave dependent comparisons pending. A single-quarter request that has
+leave dependent comparisons pending; items reachable by web search follow the
+search scope's gap rule instead. A single-quarter request that has
 nothing to fill follows the existing steps; this default cutoff also applies
 there when the requested quarter is historical and the user gives no cutoff.
 
@@ -69,7 +79,8 @@ tracking.
    quarter. Pick metrics appropriate to the market. Record units, denominator
    and how each series is collected. Distinguish shipments from end-customer
    sales, registrations from sales, and revenue from volumes.
-2. Acquire and read eligible originals. For each material claim save all
+2. Search the source types the search scope requires, then acquire and read
+   eligible originals. For each material claim save all
    source-version identifiers, original URLs and locators, observation period,
    publication date or timestamp, and status such as preliminary or revised.
    Keep unknown or late releases out of historical claims. Label a modern
@@ -156,8 +167,9 @@ companies' industry and competition notes, re-applying the limit recorded in
 for resume and for the recap's all-done test. Resume does not ask the user
 for the limit or the progress; the limit comes from `pending` and progress
 from the published company quarters.
-A company is done only when
-`investing/assets/equities/<asset-id>/cycles/<YYYYQq>/` holds a published
+Use `research_store.resolve_asset_path(root, asset)` to locate the company.
+A company is done only when that location
+contains `cycles/<YYYYQq>/` with a published
 review, where `<YYYYQq>` is the issuer fiscal quarter matching this
 study's results, not the calendar quarter. A partial published review counts
 as done; the recap names its pending questions. Continue with the first

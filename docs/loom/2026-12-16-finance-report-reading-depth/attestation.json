@@ -1,0 +1,104 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-16-finance-report-reading-depth",
+  "content_digest": "3fa40d76331d45cd13ae65456410fe0bd1561f73",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "13a928d46f7b61a68bde0e8d04fa67ca9c4a6432",
+        "ran_at": "2026-12-16T13:23:09.165710+00:00",
+        "content_digest": "3fa40d76331d45cd13ae65456410fe0bd1561f73"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_research_markdown_templates.py",
+      "artifact": "obsidian-finance/tests/test_research_markdown_templates.py",
+      "result": "pass",
+      "command_digest": "b1274d9a7ca3eb9f73a58233950cb1c1d35a53bae753eed1615a71cd63251cf3"
+    }
+  ],
+  "verdicts": [
+    {
+      "verdict": "PASS_WITH_NOTES",
+      "lens": "skill",
+      "reviewed_sha": "4127dd2e3cbd3c829c45e98533492c2d28a7fada",
+      "review_target_sha": "feacf1722efd727aa991000127e5115539c0301a",
+      "dimension_scores": {
+        "omission": "PASS_WITH_NOTES — Integrated instructions remain complete; current fresh-session adoption and actual example consumption remain unconfirmed, explicitly retained as partly in Acceptance 4.",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "notes": [
+        "Reviewed authorized fourth-round integration and integrated entry interactions; oldest-first/default-cutoff instructions coexist with common reading standards, source eligibility and technical data-first boundaries.",
+        "Current isolated 1.2.1 installation evidence is distinguished from historical 1.1.1 research outputs; carried numerical and diagram evidence retains its original scope.",
+        "Previously independently consulted reviewer/lenses and engineering-quality standards remain applicable; no full suite or new probes run. No new product defect substantiated."
+      ],
+      "reviewer": "finance_skill_review",
+      "vendor": "codex",
+      "model": "inherited"
+    },
+    {
+      "verdict": "PASS_WITH_NOTES",
+      "lens": "code",
+      "reviewed_sha": "4127dd2e3cbd3c829c45e98533492c2d28a7fada",
+      "review_target_sha": "feacf1722efd727aa991000127e5115539c0301a",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS_WITH_NOTES — Integrated source and version parity checked; current fresh-session adoption remains unconfirmed, matching Acceptance 4 partly",
+        "naming": "PASS",
+        "tests": "PASS",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS",
+        "principles-conformance": "PASS",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS",
+        "architecture-conformance": "N/A — No ratified ARCHITECTURE.md exists"
+      },
+      "findings": [],
+      "notes": [
+        "Merge preserves main oldest-first/default-cutoff rules and shared writing guidance; all four release records and inventory expectation agree on 1.2.1.",
+        "Independently ran changed inventory and retained Markdown test files: 82 passed; multi-quarter ordinary file: 27 passed. No full suite or stored probes rerun.",
+        "Current isolated installation evidence is distinct from prior 1.1.1 native reports. Acceptance 4 remains partly; actual current fresh-session and example adoption are unconfirmed."
+      ],
+      "reviewer": "finance_code_review",
+      "vendor": "codex",
+      "model": "inherited"
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "5b26b5398f65c17928271946cf407e956939fbe1",
+  "tested_commit": "13a928d",
+  "reviewed_commit": "feacf1722efd727aa991000127e5115539c0301a",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "partly"
+    }
+  ]
+}

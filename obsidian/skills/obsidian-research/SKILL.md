@@ -3,6 +3,10 @@ name: obsidian-research
 description: Write one Obsidian research note with checked claims, citations, and a TOC. Use for "research X into a note", 「研究一下 X 寫成筆記」, or 「X を調べてノートにまとめて」, including a detailed report based on supplied local sources. Inside a vault, use for standalone web research even without the word note. Resolve the requested vault before saving to its research/ folder. Use obsidian-research-project for saved work across rounds, and obsidian-knowledge for requests to look up existing notes. Chat-only answers, quick facts, debugging, and reports not meant for the vault use their usual paths.
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Obsidian Research
 
 Research a topic the user names and save one note a person can read end to end: conclusion first, a table of contents, chapters shaped by the topic, cited and checked claims, and next actions.

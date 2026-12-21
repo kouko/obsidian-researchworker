@@ -28,6 +28,10 @@ _ROLE_FIELDS = {
 
 
 def _validate_role_properties(props, role):
+    if role == "asset-entry":
+        for field in ("listing_market", "exchange", "ticker", "currency", "tradingview_symbol", "yahoo_symbol"):
+            if field in props and (not isinstance(props[field], str) or not props[field].strip()):
+                raise ValueError("invalid Obsidian listing property: " + field)
     for field in _ROLE_FIELDS[role]:
         value = props.get(field)
         if not isinstance(value, str) or not value.strip():

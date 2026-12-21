@@ -1,19 +1,27 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 1.2.0 provides `us-equity-research` for agent-led
+Optional `obsidian-finance` 1.4.0 provides `us-equity-research` for agent-led
 research continuation from a designated folder, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing. The package also provides
 `tw-equity-research` for Taiwan Stock Exchange-listed companies,
-`industry-research` for quarterly industry and market studies and
-`technical-analysis` for standalone U.S. stock price and volume reports.
+`industry-research` for quarterly industry and market studies,
+`technical-analysis` for standalone U.S. stock price and volume reports with
+offline indicator computation, and the investing-toolkit data, analysis and
+report skills (`data-markets`, the seven `analysis-*` skills, the four
+`report-*` skills) together with the `investing-team` framework skill and the
+`using-obsidian-finance` router — 18 skills in total.
 It runs independently of the general-note
 `obsidian` plugin and the original Monkey Skills project.
 
-The package contains four skills and its own distribution metadata. Follow the
+The package contains eighteen skills and its own distribution metadata. Follow the
 [four-host installation and update guide](../docs/migration.md) for Claude Code,
 Codex, Antigravity CLI and OpenCode, including current verification status.
 In OpenCode, select a skill such as `@obsidian-finance:tw-equity-research` or
 describe the task for automatic selection.
+
+All quarterly research skills use the shared [report-writing standard](references/report-writing.md)
+for independently readable analysis, purpose-specific context and numerical
+tables. Existing data, cutoff and save contracts still apply.
 
 Earlier revisions were verified in isolated Codex installations and fresh sessions.
 The evidence below describes those revisions.
@@ -623,7 +631,7 @@ unexpected edit or addition requires inspection, not an automatic refresh.
 `publish(root, asset, review, files, expected, run_id, *, complete=True) -> dict`
 accepts the saved-review contract above. `asset` must be configured; `run_id`
 is a new stable ASCII ID. The review directory is derived as
-`investing/assets/equities/{asset}/cycles/{YYYYQn}/{cutoff-date}-{review-id}`.
+`<resolved-asset-path>/cycles/{YYYYQn}/{cutoff-date}-{review-id}` via `research_store.resolve_asset_path`.
 An existing quarter requires the current eligible leaf as `predecessor`;
 a first review has no predecessor. `files` maps plain filenames ending in
 `.md` or `.json` to UTF-8 text, without subdirectories or reserved marker names.
@@ -781,3 +789,5 @@ previous research notes stay in their original folders. Save a cited prior
 conclusion with `excerpt`, `origin`, and `revision` in
 `research.adopted_conclusions`. The verifier does not judge the financial
 conclusions.
+
+Research storage follows the packaged [research paths](references/research-paths.md) contract: new stocks use `investing/assets/stocks/<listing-market>/<local-symbol>/`; existing legacy studies continue in place. Generic research retains designated destinations. Asset categories are stocks, etfs, funds (excluding ETFs for filing), commodities, fx and bonds. Industry studies remain topic-global.

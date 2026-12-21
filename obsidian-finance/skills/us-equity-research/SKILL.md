@@ -1,9 +1,18 @@
 ---
 name: us-equity-research
-description: Start or continue quarterly equity research for U.S.-listed companies in a managed Obsidian folder, including missing analysis and conditional investment judgments. 美股公司季度研究・跨季接續。
+description: Start or continue quarterly equity research for U.S.-listed companies in a managed Obsidian folder, including missing analysis and conditional investment judgments. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
 ---
 
+Before reading, saving or citing research, load and follow the packaged
+[research-paths](../../references/research-paths.md) contract.
+
+
 # Quarterly equity research
+
+Before authoring or assessing reports, read the shared
+[report reading standard](../../references/report-writing.md) and apply the relevant report-type row alongside the methods below.
+Before stating conclusions, complete the required search and the gap-row re-read in the shared
+[search scope](../../references/search-scope.md).
 
 Continue the research that the selected folder actually needs, preserving prior
 reports and user edits. This skill supplies agent instructions, not a scheduler
@@ -34,8 +43,8 @@ work that does not depend on that choice. Do not infer the user's holding period
 Before starting a company quarter, check whether an
 [industry-research](../industry-research/SKILL.md) quarter exists for the
 issuer's industry under `investing/industries/<market>/` or the study folder
-the user designated, for the calendar quarter containing the issuer's fiscal
-period end. When the company quarter runs from an industry-research cycle,
+the user designated, for the industry quarter selected by the search scope's
+company-triggered rule. When the company quarter runs from an industry-research cycle,
 that originating industry quarter satisfies this check without a question.
 If none exists, ask the user once whether to research the industry first; do
 not start an industry study unasked. If they decline,
@@ -287,7 +296,8 @@ If required SEC evidence is missing, follow
 private contact setup and acquisition status. Run the bundled CLI for the missing
 evidence and continue supported analysis in the same request. If acquisition is
 partial or fails, report the missing evidence, leave affected questions pending
-and continue work supported by eligible evidence.
+and continue work supported by eligible evidence. Items reachable by web search
+follow the search scope's gap rule instead.
 
 Retained HTML is available evidence. Use appropriate original filing passages
 for each claimed dimension; record sections actually read, passage references and
@@ -296,10 +306,9 @@ full investment case. Read notes, risks, MD&A and governance/proxy material when
 claims depend on them; do not claim a mandatory word-for-word full reading was
 performed or user-required when it was not.
 
-When management commentary or analyst Q&A could change the analysis, use
-[earnings-call-sources.md](references/earnings-call-sources.md) to look up
-optional evidence for the issuer and fiscal quarter. Continue independently
-supported work when call material is unavailable.
+Earnings-call material is part of the required search; use
+[earnings-call-sources.md](references/earnings-call-sources.md) to look it up
+for the issuer and fiscal quarter.
 
 Keep economic source identity, publication/observation time, raw hash, relevant
 typed projection, units and fiscal identity separate. Preserve later comparative
@@ -472,3 +481,29 @@ original reading coverage, horizon conclusions, source attempts/freshness and
 the next concrete recovery need. Distinguish factual coverage, analytical
 completion, advisory sufficiency and fresh-host verification. Local fixtures,
 helper tests and fresh reviewer contexts do not establish installed-host behavior.
+
+## 6. One-off equity memo
+
+Use this section for a one-off equity investment memo for a ticker — a
+standalone DCF / macro regime / comps / xval analysis with an investment
+verdict — not for a quarterly continuation, which sections 1–5 own. Load and
+follow the memo pipeline in
+[equity-memo-workflow](references/equity-memo-workflow.md); it owns the full
+phase procedure, artifact gates and seed contract. The memo's default vault
+folder is `investing/memos/` and the note name `YYYY-MM-DD {ticker} Equity Memo.md`
+(ticker as-is, dot suffix included), per
+[vault-frontmatter](references/vault-frontmatter.md); this does
+not change the quarterly note layout of sections 1–5.
+
+Delegation goes to the packaged sibling [investing-team](../investing-team/SKILL.md)
+skill, which ships in this package at `skills/investing-team/` with the
+protocol `protocols/deep-equity-research-memo.md`. Drive that delegation from
+the main conversation and never wrap it inside a single subagent: a subagent
+has no multi-agent dispatch tool, so a skill handed to one subagent loses its
+internal worker/evaluator orchestration silently and its gate verdicts become
+self-certification — the workflow reference carries the full rationale.
+
+When required evidence is missing, report the gap explicitly in the memo's
+Limitations section instead of inventing a value. The optional docs-team
+formatting step is skipped with a note when domain-teams is absent; the
+Phase 4 memo is the deliverable either way.

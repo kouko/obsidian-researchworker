@@ -108,15 +108,17 @@ def _object(root, reference):
 
 def _registered_metadata(root, reference):
     path = Path(reference)
-    if path.suffix == ".json" and (len(path.parts) != 9 or path.parts[4] != "cycles"
-                                  or _report_labels(path.parts[3]) is not _TW_REPORT_LABELS):
+    offset = 1 if path.parts[2:3] == ("stocks",) else 0
+    base = "/".join(path.parts[:4 + offset])
+    if path.suffix == ".json" and (len(path.parts) != 9 + offset or path.parts[4 + offset] != "cycles"
+                                  or _report_labels(_asset_metadata(root, base)["id"]) is not _TW_REPORT_LABELS):
         return _object(root, reference)
     _require(path.suffix in (".md", ".json") and path.parent.name in ("sources", "analysis"),
              "unsupported research registration")
-    asset = path.parts[3]
+    asset = _asset_metadata(root, base)["id"]
     kind = "source" if path.parent.name == "sources" else "method"
     payload = _bytes(root, reference)
-    if len(path.parts) == 9 and path.parts[4] == "cycles" and re.fullmatch(r"[0-9a-f]{64}", path.stem):
+    if len(path.parts) == 9 + offset and path.parts[4 + offset] == "cycles" and re.fullmatch(r"[0-9a-f]{64}", path.stem):
         _require(sha256(payload).hexdigest() == path.stem, "quarter registration digest mismatch")
     if path.suffix == ".json":
         record = _adapter._json(payload.decode("utf-8"))
@@ -130,8 +132,8 @@ def _registered_metadata(root, reference):
                  "Markdown research registration identity mismatch")
         if kind == "source" and "available_at" in props:
             _require(props["available_at"] == record.get("available_at"), "Markdown source availability mismatch")
-    if len(path.parts) == 9 and path.parts[4] == "cycles":
-        cycle = "/".join(path.parts[:6])
+    if len(path.parts) == 9 + offset and path.parts[4 + offset] == "cycles":
+        cycle = "/".join(path.parts[:6 + offset])
         fields = ("raw_ref", "original_ref") if kind == "source" else ("content_ref",)
         for field in fields:
             if field in record:
@@ -181,8 +183,12 @@ def _asset_metadata(root, base):
     _require(len(marked) <= 1, "duplicate Markdown asset entries")
     if not marked:
         return _object(root, base + "/asset.json")
-    asset = base.rsplit("/", 1)[1]
-    _, record = _markdown.record(marked[0], "asset-entry", asset_id=asset)
+    props, record = _markdown.record(marked[0], "asset-entry")
+    asset = props["asset_id"]
+    for field in ("listing_market", "exchange", "ticker", "currency", "tradingview_symbol", "yahoo_symbol"):
+        if field in props:
+            _require(field not in record or record[field] == props[field], "conflicting listing metadata")
+            record[field] = props[field]
     _require(type(record.get("version")) is int and record["version"] == 1
              and record.get("id") == asset and _adapter._text(record.get("issuer")),
              "Markdown asset identity mismatch")
@@ -193,6 +199,48 @@ def _asset_metadata(root, base):
     _require(legacy.get("id") == asset and legacy.get("issuer") == record["issuer"],
              "Markdown and legacy asset identities differ")
     return record
+
+
+def _listing_path(metadata):
+    market, ticker = metadata.get("listing_market"), metadata.get("ticker")
+    _require(isinstance(market, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", market), "verified listing_market required")
+    _require(isinstance(ticker, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", ticker), "verified text ticker required")
+    return "investing/assets/stocks/" + market.lower() + "/" + ticker.lower()
+
+
+def resolve_asset_path(root, asset, *, listing=None):
+    """Read marked identity, or validate a new path using verified listing data."""
+    _id(asset)
+    def children(path):
+        try:
+            return _managed_directories(root, path)
+        except FileNotFoundError:
+            return []
+    bases = ["investing/assets/equities/" + name for name in children("investing/assets/equities")]
+    for market in children("investing/assets/stocks"):
+        bases.extend("investing/assets/stocks/" + market + "/" + name
+                     for name in children("investing/assets/stocks/" + market))
+    destination = _listing_path(listing) if listing is not None else None
+    candidates = []
+    for base in bases:
+        try:
+            metadata = _asset_metadata(root, base)
+        except FileNotFoundError:
+            continue
+        identity = _id(metadata.get("id"))
+        if base.startswith("investing/assets/stocks/"):
+            _require(_listing_path(metadata) == base, "conflicting listing destination: " + base)
+        if destination == base:
+            _require(identity == asset, "conflicting listing identity: " + base)
+        if identity == asset:
+            if listing is not None and "listing_market" in metadata:
+                _require(_listing_path(metadata) == destination, "conflicting listing identity: " + base)
+            candidates.append(base)
+    _require(len(candidates) <= 1, "duplicate asset identity " + asset + ": " + ", ".join(candidates))
+    if candidates:
+        return candidates[0]
+    _require(destination is not None, "missing asset metadata for " + asset + "; verified listing_market and ticker required")
+    return destination
 
 
 def _verification(root, unit):
@@ -356,7 +404,7 @@ def _analysis_valid(root, base, quarter, required, consumed, record, gaps):
 
 
 _LEGACY_REVIEW_MARKERS = frozenset({"review.json", "pending.json", "withdrawn.json", "abandoned.json"})
-_QUARTER_NOTE = re.compile(r"investing/assets/equities/[^/]+/cycles/[0-9]{4}Q[1-4]/(?!index\.md$)[^/]+\.md")
+_QUARTER_NOTE = re.compile(r"investing/assets/(?:equities/[^/]+|stocks/[^/]+/[^/]+)/cycles/[0-9]{4}Q[1-4]/(?!index\.md$)[^/]+\.md")
 _CITATION_FIELDS = ("path", "claim", "source_id", "source_version", "source_available_at")
 _ROLE_MARKER = re.compile(
     r"(?:^|[,{])[ \t]*" + _markdown._SCALAR_STRING_TAG + r"""['"]?finance_role['"]?[ \t]*:[ \t]*"""
@@ -602,7 +650,7 @@ def _reviews(root, base, quarter, cutoff, mode, gaps, proposed=None, *,
                          and props.get("status") == ("complete" if complete else "partial")
                          and props.get("predecessor") == review.get("predecessor")
                          and props.get("review_id") == rid and props.get("as_of") == review["cutoff"]
-                         and _target(asset, review)[1] == path, "Markdown review identity mismatch")
+                         and _target(asset, review, root)[1] == path, "Markdown review identity mismatch")
                 _require(not _LEGACY_REVIEW_MARKERS &
                          set(_names(root, path)), "conflicting Markdown and legacy review")
             except (OSError, ValueError, KeyError, TypeError) as error:
@@ -847,7 +895,7 @@ def _snapshot(root, cutoff, mode, proposed=None, *, candidate_for=None, quarterl
     quarantined = set()
     for asset in assets:
         records_start = len(records)
-        base = "investing/assets/equities/" + asset
+        base = resolve_asset_path(root, asset)
         metadata = _asset_metadata(root, base)
         _require(metadata.get("id") == asset and _adapter._text(metadata.get("issuer")), "asset identity mismatch")
         issuer = metadata["issuer"]
@@ -1083,14 +1131,14 @@ def _preconditions(root, expected, target=None, *, legacy_all_files=False):
     _require(not changes, "Publication conflict; preserve user files/draft and reassess: " + ", ".join(changes))
 
 
-def _target(asset, review):
+def _target(asset, review, root=None):
     _id(asset)
     rid = _id(review["id"])
     fiscal = review["fiscal"]
     _require(_adapter._core._fiscal(fiscal), "source-declared fiscal identity required")
     _adapter._timestamp(review["cutoff"])
     quarter = str(fiscal["year"]) + fiscal["period"]
-    return quarter, "investing/assets/equities/" + asset + "/cycles/" + quarter + "/" + review["cutoff"][:10] + "-" + rid
+    return quarter, (resolve_asset_path(root, asset) if root is not None else "investing/assets/equities/" + asset) + "/cycles/" + quarter + "/" + review["cutoff"][:10] + "-" + rid
 
 
 def _publication_bytes(request, target, run_id):
@@ -1110,7 +1158,7 @@ def _rollback_valid(root, target, marker):
         if sha256(raw).hexdigest() != _object(root, run + "/journal.json")["request_digest"]:
             return False
         request = _object(root, run + "/request.json")
-        if _target(request["asset"], request["review"])[1] != target:
+        if _target(request["asset"], request["review"], root)[1] != target:
             return False
         encoded = _publication_bytes(request, target, run_id)
         names = set(_names(root, target)) - {"withdrawn.json", "abandoned.json"}
@@ -1122,7 +1170,7 @@ def _rollback_valid(root, target, marker):
 
 def _validate_proposal(root, request, staged, *, output_suffix="", quarterly=False):
     asset, review, files = request["asset"], json.loads(json.dumps(request["review"])), request["files"]
-    quarter, target = _target(asset, review)
+    quarter, target = _target(asset, review, root)
     _require(type(review.get("version")) is int and review["version"] == 1, "review version")
     research = review.get("research", {})
     _require(isinstance(research, dict) and _adapter._text(research.get("method"))
@@ -1133,7 +1181,7 @@ def _validate_proposal(root, request, staged, *, output_suffix="", quarterly=Fal
     for judgment in horizons.values():
         _require(isinstance(judgment, dict) and _adapter._text(judgment.get("judgment"))
                  and _adapter._strings(judgment.get("evidence")) and _adapter._strings(judgment.get("invalidation_triggers")), "incomplete horizon judgment")
-    base = "investing/assets/equities/" + asset
+    base = resolve_asset_path(root, asset)
     metadata = _asset_metadata(root, base)
     questions = _unique(metadata["questions"])
     _require(isinstance(review.get("units"), dict) and review["units"].keys() <= questions.keys(), "unknown unit")
@@ -1212,7 +1260,7 @@ def _evidence_path(reference, folder):
 def _capture_quarter(root, asset, issuer, cycle, saved, expected, *, compact=False):
     """Build immutable registrations and raw copies for just the cited versions."""
     saved = _adapter._json(_encoded(saved).decode("utf-8"))
-    base = "investing/assets/equities/" + asset
+    base = resolve_asset_path(root, asset)
     registrations = {"sources": [], "analysis": []}
     provenance = {}
     for reference in expected:
@@ -1236,8 +1284,10 @@ def _capture_quarter(root, asset, issuer, cycle, saved, expected, *, compact=Fal
 
     def copy_payload(reference, checksum, folder):
         path = Path(reference)
-        _require(not (len(path.parts) > 6 and path.parts[:3] == ("investing", "assets", "equities")
-                      and path.parts[4] == "cycles" and path.parts[6] != "data"),
+        offset = 1 if path.parts[2:3] == ("stocks",) else 0
+        _require(not (len(path.parts) > 6 + offset and path.parts[:2] == ("investing", "assets")
+                      and path.parts[2] in ("equities", "stocks")
+                      and path.parts[4 + offset] == "cycles" and path.parts[6 + offset] != "data"),
                  "quarter data cannot copy a previous research note")
         payload = _bytes(root, reference)
         _require(sha256(payload).hexdigest() == checksum, "quarter evidence input changed: " + reference)
@@ -1251,7 +1301,8 @@ def _capture_quarter(root, asset, issuer, cycle, saved, expected, *, compact=Fal
     def read_narrative(role, reference):
         path = Path(reference)
         if path.suffix == ".md":
-            captured = len(path.parts) == 9 and path.parts[4] == "cycles" and re.fullmatch(r"[0-9a-f]{64}", path.stem)
+            offset = 1 if path.parts[2:3] == ("stocks",) else 0
+            captured = len(path.parts) == 9 + offset and path.parts[4 + offset] == "cycles" and re.fullmatch(r"[0-9a-f]{64}", path.stem)
             return _markdown.registration_context(
                 _bytes(root, reference).decode("utf-8"), role + "-registration", captured=bool(captured))
         return ()
@@ -1588,8 +1639,8 @@ def _publish_markdown(root, asset, review, files, expected, run_id, complete):
     _require(all(isinstance(name, str) and re.fullmatch(r"[a-zA-Z0-9_-]+\.md", name)
                  and name != "review.md" and isinstance(content, str)
                  for name, content in files.items()), "Markdown analysis filenames required")
-    quarter, target = _target(asset, review)
-    base = "investing/assets/equities/" + asset
+    quarter, target = _target(asset, review, root)
+    base = resolve_asset_path(root, asset)
     _require(asset in _research_config(root)["assets"], "asset outside configured scope")
     _require(isinstance(expected, dict) and expected, "publication preconditions required")
     draft_files = {}
@@ -1635,8 +1686,8 @@ def _publish_markdown(root, asset, review, files, expected, run_id, complete):
                 request = _object(root, "investing/.research-runs/" + _id(previous_run) + "/request.json")
             except FileNotFoundError:
                 continue
-            if request["asset"] == asset and _target(asset, request["review"])[0] == quarter:
-                legacy_target = _target(asset, request["review"])[1]
+            if request["asset"] == asset and _target(asset, request["review"], root)[0] == quarter:
+                legacy_target = _target(asset, request["review"], root)[1]
                 try:
                     legacy_names = set(_names(root, legacy_target))
                 except FileNotFoundError:
@@ -1761,7 +1812,7 @@ def _publish_quarterly(root, asset, review, files, expected, run_id, complete,
     _require(asset in _research_config(root)["assets"], "asset outside configured scope")
     labels = _report_labels(asset)
     overview_suffix = f" - {labels['quarter-overview']}.md"
-    quarter, target = _target(asset, review)
+    quarter, target = _target(asset, review, root)
     cycle = target.rsplit("/", 1)[0]
     base = cycle.rsplit("/", 2)[0]
     issuer = _asset_metadata(root, base)
@@ -1895,7 +1946,7 @@ def _publish_quarterly(root, asset, review, files, expected, run_id, complete,
 
 def recover_quarterly(root, asset, quarter):
     """Resume an interrupted write only for the requested asset fiscal quarter."""
-    cycle = Path("investing/assets/equities") / _id(asset) / "cycles" / _id(quarter)
+    cycle = Path(resolve_asset_path(root, asset)) / "cycles" / _id(quarter)
     labels = _report_labels(asset)
     _require(re.fullmatch(r"[0-9]{4}Q[1-4]", quarter), "invalid fiscal directory")
     root = Path(root).absolute()
@@ -1940,8 +1991,8 @@ def publish(root, asset, review, files, expected, run_id, *, complete=True, stor
                  and name not in ("review.json", "pending.json", "withdrawn.json", "abandoned.json")
                  and isinstance(content, str) for name, content in files.items()), "plain output filenames and UTF-8 text required")
     _preconditions(root, expected)
-    quarter, target = _target(asset, review)
-    base = "investing/assets/equities/" + asset
+    quarter, target = _target(asset, review, root)
+    base = resolve_asset_path(root, asset)
     _require(asset in _research_config(root)["assets"], "asset outside configured scope")
     cycle = base + "/cycles/" + quarter
     _mkdir(root, cycle)
@@ -1951,7 +2002,7 @@ def publish(root, asset, review, files, expected, run_id, *, complete=True, stor
 
 
 def _publish_legacy(root, asset, review, files, expected, run_id, complete, quarter, target):
-    base = "investing/assets/equities/" + asset
+    base = resolve_asset_path(root, asset)
     try:
         entries = _managed_directories(root, base + "/cycles/" + quarter)
     except FileNotFoundError:
@@ -2002,7 +2053,7 @@ def _recover(root, run_id, *, action, new_target):
     run = "investing/.research-runs/" + run_id
     try:
         request = _recovery_request(root, run)
-        quarter, target = _target(request["asset"], request["review"])
+        quarter, target = _target(request["asset"], request["review"], root)
         if new_target:
             # publish already holds the quarter lock.
             return _apply_recovery(root, run_id, request, quarter, target, action, new_target)
@@ -2042,7 +2093,7 @@ def _recovery_preconditions(root, request, target):
 
 def _guard_descendants(root, asset, quarter, parent):
     """Refuse withdrawal if either record format relies on this predecessor."""
-    cycle = f"investing/assets/equities/{asset}/cycles/{quarter}"
+    cycle = resolve_asset_path(root, asset) + f"/cycles/{quarter}"
     for name in _managed_directories(root, cycle):
         directory = cycle + "/" + _id(name)
         try:
@@ -2057,7 +2108,7 @@ def _guard_descendants(root, asset, quarter, parent):
             continue
         props, record = _markdown.record(markdown, "review", asset_id=asset, fiscal_quarter=quarter)
         _require(props.get("predecessor") == record.get("predecessor")
-                 and _target(asset, record)[1] == directory,
+                 and _target(asset, record, root)[1] == directory,
                  "Publication conflict: Markdown descendant identity is not verifiable")
         _require(record.get("predecessor") != parent, "Publication conflict: descendant review exists")
 
@@ -2140,7 +2191,7 @@ def _markdown_drafts(root):
         try:
             raw = _bytes(root, stage + "/review.md")
             props, record = _markdown.record(raw.decode("utf-8"), "review")
-            _, target = _target(props["asset_id"], record)
+            _, target = _target(props["asset_id"], record, root)
             if record["publication"]["run"] == run_id:
                 try:
                     published = _bytes(root, target + "/review.md")
@@ -2191,7 +2242,7 @@ def _discover(root, mode, cutoff, candidate_for, *, quarterly):
                                                    candidate_for=candidate_for, quarterly=quarterly)
         result = _adapter.assess(snapshot, mode, cutoff)
         if candidate_for is not None:
-            base = "investing/assets/equities/" + asset
+            base = resolve_asset_path(root, asset)
             note_paths = _note_references(boundary, base, quarter)
             result["candidate_notes"] = [dict(path=path) for path in note_paths]
             result["adopted_claims"] = [dict(claim, note_present=claim["path"] in note_paths)
@@ -2210,7 +2261,7 @@ def _discover(root, mode, cutoff, candidate_for, *, quarterly):
             run = "investing/.research-runs/" + run_id
             try:
                 request = _object(boundary, run + "/request.json")
-                _, target = _target(request["asset"], request["review"])
+                _, target = _target(request["asset"], request["review"], root)
                 raw = _bytes(boundary, run + "/request.json")
                 journal = _object(boundary, run + "/journal.json")
                 _require(sha256(raw).hexdigest() == journal["request_digest"], "publication request edited")

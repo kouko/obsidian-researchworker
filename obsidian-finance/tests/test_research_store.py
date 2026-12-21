@@ -1,3 +1,4 @@
+# concern: Listing collisions, duplicate identities, and legacy continuation must preserve saved studies.
 import hashlib
 import importlib.util
 import json
@@ -342,3 +343,116 @@ def test_future_saved_identity_and_completion_evidence(tmp_path, state):
     else:
         assert result["status"] == "partial"
         assert any("/cycles/2024Q2" in str(g["record"]) for g in result["gaps"])
+
+
+def test_market_location_discovery_and_conflicts(tmp_path):
+    base, _, _ = sample(tmp_path)
+    destination = 'investing/assets/stocks/us/aapl'
+    metadata = json.loads((tmp_path / base / 'asset.json').read_text())
+    metadata.update(listing_market='us', ticker='AAPL')
+    put(tmp_path, base + '/asset.json', metadata)
+    target = tmp_path / destination
+    target.parent.mkdir(parents=True)
+    (tmp_path / base).rename(target)
+    # Existing source references remain literal; retain their original evidence.
+    (tmp_path / base / 'data').mkdir(parents=True)
+    shutil.copy(target / 'data/price.txt', tmp_path / base / 'data/price.txt')
+    shutil.copytree(target / 'cycles', tmp_path / base / 'cycles')
+    store = load()
+    assert store.discover(tmp_path, 'latest', CUTOFF)['reusable'] == [dict(record='aapl/2024Q2/r1', work='valuation')]
+    assert store.resolve_asset_path(tmp_path, 'aapl') == destination
+    put(tmp_path, base + '/asset.json', metadata)
+    before = store.publication_snapshot(tmp_path)
+    with pytest.raises(ValueError, match='duplicate.*identity'):
+        store.discover(tmp_path, 'latest', CUTOFF)
+    assert store.publication_snapshot(tmp_path) == before
+
+
+def test_new_listing_path_requires_identity(tmp_path):
+    store = load()
+    with pytest.raises(ValueError, match='listing_market'):
+        store.resolve_asset_path(tmp_path, 'twse-2330', listing=dict(ticker='2330'))
+    assert store.resolve_asset_path(tmp_path, 'twse-2330', listing=dict(listing_market='TW', ticker='2330')) == 'investing/assets/stocks/tw/2330'
+
+
+def test_market_markdown_registration_preserves_logical_identity(tmp_path):
+    base = 'investing/assets/stocks/tw/2330'
+    put(tmp_path, 'investing/research.json', dict(version=1, assets=['twse-2330']))
+    put(tmp_path, base + '/asset.json', dict(version=1, id='twse-2330', issuer='TSMC', listing_market='tw', ticker='2330', questions=[dict(id='valuation', required_sources=['price'], depends_on=[])]))
+    payload = b'raw'
+    path = base + '/cycles/2024Q2/data/sources/' + hashlib.sha256(b'registration').hexdigest() + '.md'
+    store = load()
+    source = dict(version=1, id='price', identity='v1', issuer='TSMC', kind='price', available_at='2024-05-03', projection=dict(value=10, unit='TWD', raw_text='raw'), raw_ref='data/raw/price.txt', raw_format='text', raw_digest=hashlib.sha256(payload).hexdigest())
+    note = store._markdown.render_registration('twse-2330', 'source', source)
+    path = base + '/cycles/2024Q2/data/sources/' + hashlib.sha256(note.encode()).hexdigest() + '.md'
+    target = tmp_path / path
+    target.parent.mkdir(parents=True)
+    target.write_text(note)
+    raw = tmp_path / base / 'cycles/2024Q2/data/raw/price.txt'
+    raw.parent.mkdir(parents=True)
+    raw.write_bytes(payload)
+    result = store.discover(tmp_path, 'latest', CUTOFF, storage='quarterly')
+    assert not any(gap.get('evidence') == 'quarter-source' for gap in result['gaps'])
+
+
+def test_asset_entry_rejects_numeric_provider_symbol(tmp_path):
+    base = 'investing/assets/stocks/tw/2330'
+    note = '''---
+finance_schema: 1
+finance_role: asset-entry
+title: TSMC
+asset_id: twse-2330
+listing_market: tw
+ticker: "2330"
+yahoo_symbol: 2330
+---
+# TSMC
+
+## Research record
+
+```finance-asset-entry
+version: 1
+id: twse-2330
+issuer: TSMC
+questions: []
+```
+'''
+    target = tmp_path / base / 'index.md'
+    target.parent.mkdir(parents=True)
+    target.write_text(note)
+    with pytest.raises(ValueError, match='yahoo_symbol'):
+        load().resolve_asset_path(tmp_path, 'twse-2330')
+
+
+def test_market_publication_and_recovery_use_resolved_location(tmp_path):
+    base, _, review = sample(tmp_path)
+    destination = 'investing/assets/stocks/us/aapl'
+    metadata = json.loads((tmp_path / base / 'asset.json').read_text())
+    metadata.update(listing_market='us', ticker='AAPL')
+    put(tmp_path, base + '/asset.json', metadata)
+    target = tmp_path / destination
+    target.parent.mkdir(parents=True)
+    (tmp_path / base).rename(target)
+    # Retained references are immutable historical input locations.
+    shutil.copytree(target / 'data', tmp_path / base / 'data')
+    shutil.copytree(target / 'cycles', tmp_path / base / 'cycles')
+    saved = json.loads((tmp_path / review / 'review.json').read_text())
+    saved.update(id='r2', predecessor='r1', cutoff=CUTOFF, research=dict(method='Read evidence', assumptions=[], changes='Continuation', gaps=['Pending'], horizons={h: dict(judgment='insufficient_evidence', evidence=[], invalidation_triggers=[]) for h in ('short', 'medium', 'long')}))
+    store = load()
+    result = store.publish(tmp_path, 'aapl', saved, {}, store.publication_snapshot(tmp_path), 'market-run', complete=False)
+    assert result['review'] == destination + '/cycles/2024Q2/2024-08-31-r2/review.json'
+    assert store.recover(tmp_path, 'market-run')['review'] == result['review']
+    assert not (tmp_path / base / 'cycles/2024Q2/2024-08-31-r2').exists()
+
+
+def test_separate_listing_identities_and_destination_collision(tmp_path):
+    store = load()
+    for asset, market, ticker in [('tsm', 'us', 'TSM'), ('twse-2330', 'tw', '2330')]:
+        base = store.resolve_asset_path(tmp_path, asset, listing=dict(listing_market=market, ticker=ticker))
+        put(tmp_path, base + '/asset.json', dict(version=1, id=asset, issuer='TSMC', listing_market=market, ticker=ticker, questions=[]))
+    assert store.resolve_asset_path(tmp_path, 'tsm') == 'investing/assets/stocks/us/tsm'
+    assert store.resolve_asset_path(tmp_path, 'twse-2330') == 'investing/assets/stocks/tw/2330'
+    before = store.publication_snapshot(tmp_path)
+    with pytest.raises(ValueError, match='conflicting listing identity'):
+        store.resolve_asset_path(tmp_path, 'other', listing=dict(listing_market='tw', ticker='2330'))
+    assert store.publication_snapshot(tmp_path) == before

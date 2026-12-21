@@ -562,7 +562,7 @@ SHIPPED = [p for d in (SKILL.parent, HOOKS_DIR) for p in d.rglob("*") if p.is_fi
 def test_inventory_includes_obsidian_knowledge():
     marketplace = json.loads((REPO_ROOT / ".claude-plugin/marketplace.json").read_text())
     entries = {entry["name"]: entry for entry in marketplace["plugins"]}
-    for name, version, count in (("obsidian", "5.1.0", 17), ("obsidian-finance", "1.2.0", 4)):
+    for name, version, count in (("obsidian", "5.2.1", 17), ("obsidian-finance", "1.4.0", 18)):
         package_dir = REPO_ROOT / name
         skills = {path.parent.name for path in (package_dir / "skills").glob("*/SKILL.md")}
         assert len(skills) == count
@@ -591,6 +591,7 @@ def test_shipped_files_have_no_personal_vault_path():
 
 def test_shipped_files_have_no_user_folder_names():
     for p in SHIPPED:
-        text = p.read_text()
+        # The packaged contract is a plugin resource, not a user vault folder.
+        text = p.read_text().replace("../../references/research-paths.md", "")
         for name in ("research/", "references/", "reading_list"):
             assert name not in text, (p, name)

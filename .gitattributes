@@ -1,0 +1,4 @@
+# Taiwan iXBRL test fixtures (moved from investing-toolkit) are Big5-encoded
+# (non-UTF-8) with CRLF line endings. Mark them binary so git stores them
+# byte-for-byte without EOL normalization, matching the source repository.
+obsidian-finance/tests/data/fixtures/twse_ixbrl_*.html binary

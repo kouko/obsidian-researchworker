@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.2.1
+
+- Package the finance topic-research axis (flat notes under `investing/research/`, event-date naming, three-note folder growth) in the shared research path rules.
+
+## 5.2.0
+
+- Share packaged research path rules and market-qualified stock storage guidance.
+
 All notable changes to the `obsidian` plugin are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this plugin adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).

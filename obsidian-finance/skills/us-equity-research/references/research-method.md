@@ -50,8 +50,8 @@ drivers and reconciliations; financial statement notes for accounting, segments,
 commitments and contingencies; risk factors; capital allocation and the relevant
 governance/proxy disclosures. Select coverage according to the claim, not an
 invented mandatory word-for-word reading rule. If necessary passages are absent,
-acquire them when authorized or narrow the conclusion and leave required work
-pending. Issuer press releases and companyfacts are useful entry evidence, not
+search for them and record a gap only as the
+[search scope](../../../references/search-scope.md) allows. Issuer press releases and companyfacts are useful entry evidence, not
 substitutes for original passages supporting the claimed dimensions.
 
 ## Execute substantive questions
@@ -96,6 +96,9 @@ They do not establish accepted company research, calibrated models or expected
 excess returns.
 
 ## Output acceptance
+
+Also apply the [shared reading standard](../../../references/report-writing.md)
+and the appropriate report-type row to the actual output.
 
 Apply these checks to each of the seven reports, including a standalone or
 partial report. Use the role's own minimum output alongside these checks.

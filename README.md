@@ -1,8 +1,8 @@
 # Obsidian ResearchWorker
 
-Seventeen agent skills in `obsidian` 5.1.0 for notes, research, diagrams, Canvas
-and daily work, plus four optional finance skills in `obsidian-finance` 1.2.0.
-Version 5.1.0 adds `obsidian-headless` and `knap` and syncs the official Obsidian skills with upstream v1.2.3.
+Seventeen agent skills in `obsidian` 5.2.1 for notes, research, diagrams, Canvas
+and daily work, plus the optional 18-skill finance package `obsidian-finance` 1.4.0.
+Version 5.1.0 added `obsidian-headless` and `knap` and syncs the official Obsidian skills with upstream v1.2.3.
 Version 5.0.0 retires File Intel and uses native OpenCode skill selection.
 Version 4.2.0 introduced local vault search from any project through
 `obsidian-knowledge` and its bundled read-only shell script.
@@ -53,7 +53,7 @@ former resume skill without migrating them. For a single research note, use
 
 ## Optional finance package
 
-The separate [obsidian-finance plugin](obsidian-finance/README.md) 1.2.0 provides
+The separate [obsidian-finance plugin](obsidian-finance/README.md) 1.4.0 provides
 [`us-equity-research`](obsidian-finance/skills/us-equity-research/README.md)
 for agent-led continuation from a designated managed version-1 equities folder,
 with source-linked SEC acquisition when required evidence is missing.
@@ -63,6 +63,11 @@ investor conference evidence, [`industry-research`](obsidian-finance/skills/indu
 for quarterly market and industry research, and
 [`technical-analysis`](obsidian-finance/skills/technical-analysis/SKILL.md)
 for standalone U.S. stock price analysis.
+The package also carries the investing-toolkit data, analysis and report skills
+moved from the Monkey Skills investing-toolkit plugin (`data-markets`, the
+seven analysis skills, the four report skills), the `investing-team`
+framework skill moved from domain-teams, and the `using-obsidian-finance`
+router covering all 18 skills.
 Research discovers required work, reuses valid analysis and saves protected
 checkpoints; horizon judgments remain conditional or insufficient when evidence
 is missing. Select its marketplace entry independently of `obsidian`.
@@ -85,3 +90,5 @@ python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider
 ```
 
 Passing existing tests does not prove host installation or live vault usage.
+
+Research storage follows the packaged [research paths](obsidian-finance/references/research-paths.md) contract: new stocks use `investing/assets/stocks/<listing-market>/<local-symbol>/`; existing legacy studies continue in place. Generic research retains designated destinations. Asset categories are stocks, etfs, funds (excluding ETFs for filing), commodities, fx and bonds. Industry studies remain topic-global.
