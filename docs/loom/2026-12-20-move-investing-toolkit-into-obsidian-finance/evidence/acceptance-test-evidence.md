@@ -246,3 +246,67 @@ Isolated environments used for install / fresh-session checks (none touched the 
 - How I tried it: recorded the package suite command from README (`python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`, `README.md:89`) but did NOT run it here (left to `finalize-review`). Ran focused test groups G1-G6 covering each criterion and the moved investing-skill tests, plus a network-skip spot check: `python3 -m pytest obsidian-finance/tests/analysis/test_etf_aggregator_live.py -q -p no:cacheprovider`; read `obsidian-finance/tests/conftest.py:27-41` and counted `pytest.mark.network` occurrences.
 - What came back: G1 `155 passed, 1 skipped`; G2 `57 passed`; G3 `6 passed`; G4 `17 passed`; G5 `135 passed`; G6 `77 passed`. Network-skip spot check: `2 skipped in 0.01s` (the live-API test file's two tests are skipped by default). `obsidian-finance/tests/conftest.py:27-41` adds a skip marker to every `@pytest.mark.network` test unless the marker expression names `network` (e.g. `-m network`); 68 `pytest.mark.network` occurrences in `obsidian-finance/tests`. `test_conftest_network_optin_selected.py::test_conftest_network_optin_selected_runs` passed in G6. The full package suite run remains for `finalize-review`, which runs before the change is accepted and blocks it on failure.
 - Evidence: focused test outputs in the top table; `obsidian-finance/tests/conftest.py:27-41`; `obsidian-finance/tests/test_conftest_network_optin_selected.py:35`; `obsidian-finance/tests/analysis/test_etf_aggregator_live.py`; `README.md:89`.
+
+## Re-run on 2026-12-21, at 8d376c5506671b87eb7ba9bde96ce894731ee576
+
+Earlier sections above are kept as recorded at `a66830ca6505a32a1d1c4979e042e65a16fc59a0`. This section records the re-run after fix commit `8d376c5506671b87eb7ba9bde96ce894731ee576`; the report's "Tried on" line names `8d376c5506671b87eb7ba9bde96ce894731ee576`.
+
+### Fix-commit provenance and what it changed
+
+- Fix range: `git diff --stat 9a42384f64ce553c9a6515c8de3580102193b598..8d376c5506671b87eb7ba9bde96ce894731ee576` -> `6 files changed, 15 insertions(+), 17 deletions(-)`; the range is the single commit `8d376c5` "fix(finance): resolve capture fixtures through the obsidian-finance package layout".
+- Changed paths (all six under `obsidian-finance/tests/data/fixtures/`): `capture_ko_fy2017_income_as_filed.py`, `capture_kpi_id_identity_probe.py`, `capture_us_oldest_filing.py`, `capture_us_quarterly_stitched.py`, `capture_us_statement_reconstruction.py`, `capture_us_statement_shapes_probe.py`.
+- Diff content (`git show 8d376c5`): each module replaced `_REPO_ROOT = _HERE.parents[4]` + `_REPO_ROOT / "investing-toolkit" / "skills" / ...` with `_SKILLS = _HERE.parents[3] / "skills"` and `_SKILLS / <skill> / "scripts"`. No skill, documentation, manifest, router, or behaviour file changed; no other path in the range.
+
+### Clean copy and setup check (step 2, re-run)
+
+- Clean copy: `git worktree add --detach /private/tmp/claude-501/s/115009177689/scratchpad/acc-wt-rerun 8d376c5506671b87eb7ba9bde96ce894731ee576`. `git rev-parse HEAD` in that worktree = `8d376c5506671b87eb7ba9bde96ce894731ee576`; `git status --porcelain` empty at start. All commands below ran from `/private/tmp/claude-501/s/115009177689/scratchpad/acc-wt-rerun` unless another directory is named.
+- README setup (`README.md:84-89`): "With Python, pytest and Node.js already available, run from the repository root: `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`". No package installation or build step is needed.
+- Tool versions in the clean copy: `python3 --version` -> `Python 3.15.3`; `python3 -m pytest --version` -> `pytest 9.1.1`; `node --version` -> `v22.23.1`.
+- Install/load check in a fresh isolated Claude config (none touched the user's real `~/.claude` or `~/.codex`): `CLAUDE_CONFIG_DIR=/private/tmp/claude-501/s/115009177689/scratchpad/claude-config-rerun claude plugin marketplace add /private/tmp/claude-501/s/115009177689/scratchpad/acc-wt-rerun` -> "Successfully added marketplace: obsidian-researchworker"; `claude plugin install obsidian-finance@obsidian-researchworker --scope user` -> "Successfully installed plugin: obsidian-finance@obsidian-researchworker (scope: user)"; `claude plugin list` -> `obsidian-finance@obsidian-researchworker`, `Version: 1.4.0`, `Read from: .../acc-wt-rerun/obsidian-finance`, `Scope: user`, `Status: ✔ enabled`; `claude plugin details obsidian-finance@obsidian-researchworker` -> `obsidian-finance 1.4.0`, `Description: 18 finance skills ...`, `Skills (18) analysis-comps, analysis-dcf, analysis-kpi, analysis-macro-regime, analysis-portfolio, analysis-screener, analysis-xval, data-markets, industry-research, investing-team, report-kpi-tearsheet, report-portfolio-review, report-screener-list, report-stock-snapshot, technical-analysis, tw-equity-research, us-equity-research, using-obsidian-finance`, `Agents (1) data-fetcher`.
+- Package suite command recorded, NOT run here (left to `finalize-review`): `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`.
+
+### Which rows the fix could affect
+
+- Importers of the six fixed fixtures: `grep -rn -E "(import|importlib\.import_module\(|from)\s*['\"]?capture_" --include='*.py' obsidian-finance/tests` matched only `obsidian-finance/tests/data/test_capture_us_statement_shapes_legacy_selector.py:63` (`importlib.import_module("capture_us_statement_shapes_probe")`), which imports `capture_kpi_id_identity_probe`. Other mentions of the fixture names in tests are docstrings/comments (`obsidian-finance/tests/data/test_us_oldest_filing_parse.py`, `test_sec_edgar_statements.py`, `test_us_statement_probe_fixture.py`, `obsidian-finance/tests/analysis/test_kpi_us_*.py`).
+- The fix touched only test fixture modules; the surfaces of rows 1-7 and U1-U11 (skill files, docs, manifests, router, install sessions, vault save, routing probes) are unchanged, and none of their earlier evidence tests imports these fixtures.
+- Affected rows: Acceptance #8 and UI flow U12 (the moved investing-skill tests / package test command surface). Both were re-tested in full; every other row is carried over with its reason below, checked against `git show 8d376c5`.
+
+### Re-test of row 8 and U12 (in full)
+
+- Standalone fixture test (the fix's trigger case): `python3 -m pytest obsidian-finance/tests/data/test_capture_us_statement_shapes_legacy_selector.py -q -p no:cacheprovider` -> `4 passed in 0.04s` (exit 0).
+- Moved data tests: `python3 -m pytest obsidian-finance/tests/data -q -p no:cacheprovider` -> `512 passed, 70 skipped in 2.19s` (exit 0).
+- Six fixed fixtures imported standalone with `edgar`, `requests`, `edgartools` stubbed (fresh `python3 -B` process, fixture dir on `sys.path`): all six imported OK; `_SKILLS` = `/private/tmp/claude-501/s/115009177689/scratchpad/acc-wt-rerun/obsidian-finance/skills`; target scripts exist: `obsidian-finance/skills/data-markets/scripts/sec_edgar_client.py`, `obsidian-finance/skills/analysis-kpi/scripts/kpi_xbrl_ingest.py`.
+- Focused test groups G1-G6 re-run with the same commands as the top table:
+  - G1: `155 passed, 1 skipped in 5.26s`
+  - G2: `57 passed in 0.97s`
+  - G3: `6 passed in 0.11s`
+  - G4: `17 passed in 0.12s`
+  - G5: `135 passed in 11.04s`
+  - G6: `77 passed in 5.60s`
+- Network-skip spot check: `python3 -m pytest obsidian-finance/tests/analysis/test_etf_aggregator_live.py -q -p no:cacheprovider` -> `2 skipped in 0.01s`.
+- Version and skill-list surfaces re-checked at HEAD (`8d376c5`): JSON manifests parse to `version=1.4.0` in `obsidian-finance/package.json`, `obsidian-finance/.claude-plugin/plugin.json`, `obsidian-finance/.codex-plugin/plugin.json`, `.claude-plugin/marketplace.json` (entry `obsidian-finance`); descriptions say "18 finance skills" / "Use eighteen finance skills"; `README.md` and `obsidian-finance/README.md` contain `1.4.0` and 18-skill wording; `docs/migration.md` records `1.4.0` (older `1.3.x` strings only as historical release notes at `:189,191,193`); no `obsidian-finance/CHANGELOG.md` exists. `git ls-tree -d --name-only HEAD obsidian-finance/skills/ | wc -l` -> `18`. Isolated Claude install (above) reports `obsidian-finance 1.4.0` and `Skills (18)`.
+- `git diff --shortstat 314e571..HEAD` -> `505 files changed, 268067 insertions(+), 26 deletions(-)`; `git diff --name-only 314e571..HEAD | grep -c -E "monkey-skills|domain-teams"` -> `0`.
+- Full package suite command recorded but not run here: `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider` (left to `finalize-review`, which runs before the change is accepted and blocks it on failure).
+
+### Carried-over rows (reasons checked against `git show 8d376c5`)
+
+- 1: carried over — fix touched only six test fixture modules under `obsidian-finance/tests/data/fixtures/`; this row's surfaces (plugin skill inventory, install sessions) are unchanged and its evidence tests (G1, install lists) do not import those fixtures.
+- 2: carried over — fix touched only the six test fixture modules; technical-analysis skill files and the indicator/outlook/save checks are unchanged and their tests (G2, manual runs) do not import those fixtures.
+- 3: carried over — fix touched only the six test fixture modules; us-equity-research skill files, memo workflow and investing-team files are unchanged and their evidence tests (G3, G5, G6, `pack_inventory.py` run) do not import those fixtures.
+- 4: carried over — fix touched only the six test fixture modules; using-obsidian-finance router files are unchanged and its evidence (G1, fresh Codex session, routing probe) does not import those fixtures.
+- 5: carried over — fix touched only the six test fixture modules; moved skill/document reference paths are unchanged and its evidence tests (G4, offline TA run, fresh session) do not import those fixtures.
+- 6: carried over — fix touched only the six test fixture modules; the four existing skills, vault save check and shared files are unchanged and their evidence tests (G1, G5, manual save hashes) do not import those fixtures.
+- 7: carried over — fix touched only files inside `obsidian-finance/tests/data/fixtures/`; no monkey-skills or domain-teams path is in the fix range.
+- U1: carried over — fix touched only the six test fixture modules; install/routing evidence (fresh Codex session, routing probe, G1) is unchanged and does not import those fixtures.
+- U2: carried over — fix touched only the six test fixture modules; the outlook/save runs and G2 do not import those fixtures.
+- U3: carried over — fix touched only the six test fixture modules; the offline indicator runs and G2 do not import those fixtures.
+- U4: carried over — fix touched only the six test fixture modules; quarterly research files and its evidence tests (G5, G3) do not import those fixtures.
+- U5: carried over — fix touched only the six test fixture modules; memo workflow files and its evidence (G3, G6, `pack_inventory.py`) do not import those fixtures.
+- U6: carried over — fix touched only the six test fixture modules; workflow text and its evidence (G3, G6, cold-read probe) do not import those fixtures.
+- U7: carried over — fix touched only the six test fixture modules; tw-equity-research and industry-research files are unchanged and their evidence tests (G5, G1) do not import those fixtures.
+- U8: carried over — fix touched only the six test fixture modules; router files and routing evidence (G1, fresh session, routing probe) do not import those fixtures.
+- U9: carried over — fix touched only the six test fixture modules; non-finance routing evidence (fresh session, routing probe, `obsidian/` diff) does not import those fixtures.
+- U10: carried over — fix touched only the six test fixture modules; coexistence install/session evidence does not import those fixtures.
+- U11: carried over — fix touched only the six test fixture modules; version/install/update files and G1 evidence do not import those fixtures.
+- 8: re-tested (above).
+- U12: re-tested (above).
