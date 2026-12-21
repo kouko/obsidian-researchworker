@@ -1,8 +1,10 @@
 # Save finance research as plain notes — acceptance test evidence
 
-Tried on 2026-12-22, in a clean copy of the project at a96fa9b.
+Tried on 2026-12-22, in a clean copy of the project at 355956f.
 
-Full commit: `a96fa9b0ff3a90348a87a6cdd7243733b01760be`, a detached git worktree.
+Full commit: `355956fb79a7f66733ce659cfb7288afea6b80a7`, a detached git worktree. The first run was
+at `a96fa9b0ff3a90348a87a6cdd7243733b01760be`: sections 1 to 8 and "UI flows" record that
+run, and "this commit" there means a96fa9b. What was tried again is in the last section.
 Vaults, scripts and downloads were in a temporary folder and are not committed.
 
 Two kinds of evidence are used:
@@ -146,3 +148,56 @@ package suite was not run here; no verdict below rests on it.
   was added, `- [ ] Company quarter: Skyworks (us/swks)`; the other 40 files were
   unchanged and no company folder was created. A new industry quarter was not run.
 - **Technical analysis:** see 2.
+
+## Re-run on 2026-12-22, at 355956f
+
+Fix range checked: `fdd2155..355956f`. It changes the forecast, unfinished-quarter and
+old-format wording, the industry skill's done test, the technical save error, and
+documentation. Acquisition, file rules, source rules and cutoff rules are unchanged.
+
+- 1: carried over: the diff does not touch the Files rules or acquisition.
+- 2: re-tested. The file checks were repeated over the Taiwan, industry and technical
+  outputs: no duplicates, no machine data. The save command left one note and one SVG.
+  No new Taiwan or industry research was run.
+- 3: re-tested on a copy of the 2026Q2 vault under the new `superseded` rule. Of 15 rows
+  in the overview, 4 stay compared as `reconstructed`, 10 FY2026 rows from 2025Q4 and
+  2026Q1 close as `superseded`, and 1 unclear row stays open. The open FY2026 rows are the
+  six in the 2026Q2 forecast note: revenue 2,087 and 1,940 to 2,126 (100 million USD),
+  margin 71.1% and 69.8 to 71.5%, EPS 4.58 and 4.14 to 4.70. The next quarter would copy
+  10 rows (9 plus the unclear one). The forecast note stayed byte-identical.
+- 3, order of writing: a scratch example with a fictional company and an actual published
+  2026-02-25. Row A (written 2025-06-11) closes as superseded by B. Row B (2025-09-10) is
+  compared. Row C (written 2026-03-10) does not displace B. A pair whose later writing
+  date is missing stays open on both rows. The tester applied the written rule by hand;
+  no program decides this.
+- 4: re-tested through the interrupted update below. Three user-written lines, one in each
+  note, were kept. The unclear row was carried and still not compared.
+- 5: carried over: the diff does not change source, date or cutoff rules.
+- 6: re-tested. The rule now reads "Leave every old file unedited, in place and
+  undeleted" (`research-notes.md:168-169`), which still forbids editing, moving and
+  deleting. In the copy with the added `- Update` note, all 82 old files match.
+- 7: re-tested by repeating the file, hash and source checks over 2025Q4 and 2026Q1;
+  results are unchanged. The two quarters were not researched again.
+- 8: re-tested. None of the eight scripts exists. Outside tests, the searched names appear
+  only in `docs/migration.md` and the old-format recognition rule.
+
+UI flows re-tested:
+
+- **Interrupted run:** a copy was stopped mid-update: overview with `Update in progress`,
+  forecast note already updated for NVIDIA's 2025-09-18 Intel investment, financial note
+  not. Following the skill from the saved notes, the tester read the marker and the
+  updated note, finished the financial note, then the overview, and removed the marker.
+  The other 53 files match their earlier hashes. The state was staged by the same tester,
+  not a separate conversation. The marker does not list what remains; that came from the
+  text of the updated note.
+- **Earlier cutoff for a saved quarter:** asked for 2026Q1 as of 2025-06-11. The answer
+  was worked out from the notes and is recorded here, not in the vault: the Q2 revenue forecast of 45.0 to 46.1 billion USD and the
+  other rows dated 2025-06-11 stand; the H20 passages sourced 2025-07-14 to 2025-07-16 are
+  left out. All 55 files match before and after, and none was added.
+- **Cannot write to the folder:** exit 1, `Permission denied: '<vault>/locked/AAPL.md'`,
+  the requested note; the folder stayed empty. The quarterly flow was still not tried.
+- **Next quarter, update after a manual edit, both old-format flows and technical
+  analysis:** see 2, 3, 4 and 6.
+- **Carried over:** first quarter, in progress, unclear forecast, missing evidence and
+  historical cutoff, whose rules the diff leaves unchanged; and industry quarter, where
+  only the test for a finished company changed. That changed test was not tried.
