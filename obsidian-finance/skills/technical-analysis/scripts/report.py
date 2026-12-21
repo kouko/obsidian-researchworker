@@ -59,8 +59,8 @@ def _render_patterns(patterns):
     return lines
 
 
-def render_report(report, *, chart=None, source=None):
-    """Render the same horizon conclusions in conversation and in a note."""
+def render_report(report):
+    """Render the computed horizon conclusions for the terminal."""
     lines = [
         f"# {_cell(report['ticker'])} technical outlook",
         "",
@@ -77,8 +77,6 @@ def render_report(report, *, chart=None, source=None):
             horizon["trend"].replace("_", " ").capitalize(),
         )
         lines.append("| " + " | ".join(map(_cell, values)) + " |")
-    if chart:
-        lines.extend(["", f"![Price and volume]({quote(chart)})"])
     for horizon in report["horizons"]:
         lines.extend(["", f"## {HORIZON_NAMES[horizon['name']]}", ""])
         if horizon.get("conclusion"):
@@ -105,8 +103,6 @@ def render_report(report, *, chart=None, source=None):
         f"- Snapshot identity: `{_cell(report['snapshot_id'])}`",
         f"- Analysis method: `{_cell(report['method'])}`",
     ])
-    if source:
-        lines.append(f"- [Retained input snapshot]({quote(source)})")
     if report.get("settings"):
         settings = json.dumps(report["settings"], sort_keys=True)
         lines.append(f"- Analysis settings: `{_cell(settings)}`")
@@ -262,7 +258,7 @@ def _attachment_links(markdown, chart, source):
     return markdown
 
 
-def save_report(report, snapshot, vault, note, *, note_markdown=None, retain_snapshot=True):
+def save_report(report, snapshot, vault, note, *, note_markdown, retain_snapshot=False):
     """Publish attachments first and expose a complete, new note last."""
     with _open_destination(vault, note) as (parent, name):
         stem = Path(name).stem
@@ -274,11 +270,7 @@ def save_report(report, snapshot, vault, note, *, note_markdown=None, retain_sna
             payloads[source] = (serialized + "\n").encode("utf-8")
         if chart:
             payloads[chart] = _render_chart(report)
-        markdown = (
-            render_report(report, chart=chart, source=source) if note_markdown is None
-            else _attachment_links(note_markdown, chart, source)
-        )
-        payloads[name] = markdown.encode("utf-8")
+        payloads[name] = _attachment_links(note_markdown, chart, source).encode("utf-8")
         _publish(parent, payloads)
     return Path(vault) / note
 
@@ -289,15 +281,17 @@ def main():
     parser.add_argument("--cutoff", help="Offset-aware ISO analysis cutoff (defaults to snapshot availability)")
     parser.add_argument("--vault", type=Path, help="Absolute vault path")
     parser.add_argument("--note", help="New Markdown path relative to the vault")
-    parser.add_argument("--note-markdown", type=Path, help="Prepared UTF-8 Markdown for the saved note")
-    parser.add_argument("--omit-snapshot", action="store_true", help="Save without a snapshot attachment")
+    parser.add_argument("--note-markdown", type=Path, help="Prepared UTF-8 Markdown note, required to save")
+    parser.add_argument("--keep-snapshot", action="store_true", help="Also save the raw price snapshot")
     args = parser.parse_args()
     if bool(args.vault) != bool(args.note):
         parser.error("--vault and --note must be used together")
     if args.note_markdown and not args.note:
         parser.error("--note-markdown requires --vault and --note")
-    if args.omit_snapshot and not args.note:
-        parser.error("--omit-snapshot requires --vault and --note")
+    if args.note and not args.note_markdown:
+        parser.error("saving with --vault and --note requires --note-markdown")
+    if args.keep_snapshot and not args.note:
+        parser.error("--keep-snapshot requires --vault and --note")
     from analyze import analyze
     from snapshot import validate_snapshot
 
@@ -307,10 +301,10 @@ def main():
         snapshot = validate_snapshot(payload, cutoff)
         report = analyze(snapshot)
         if args.vault:
-            markdown = args.note_markdown.read_text(encoding="utf-8") if args.note_markdown else None
             note = save_report(
                 report, payload, args.vault, args.note,
-                note_markdown=markdown, retain_snapshot=not args.omit_snapshot,
+                note_markdown=args.note_markdown.read_text(encoding="utf-8"),
+                retain_snapshot=args.keep_snapshot,
             )
             print(f"Saved {note}", file=sys.stderr)
         print(render_report(report), end="")

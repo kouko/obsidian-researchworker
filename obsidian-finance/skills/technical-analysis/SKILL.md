@@ -45,8 +45,9 @@ is unavailable or has no eligible observations, skip all commentary lookup.
   replayed from local data, label the result as a local replay and use the
   snapshot's availability timestamp as its cutoff. For a historical request,
   preserve the user's timestamp and reject a version first available after it.
-  State the source, version (the source version when provided, otherwise the
-  report's snapshot identity), availability timestamp, and analysis cutoff.
+  State the source, version (the source version when provided, otherwise, in
+  the reply only, the report's snapshot identity), availability timestamp, and
+  analysis cutoff.
   Retain the report's provider gaps and stale-session limitations.
 - With no eligible snapshot, state what actually blocked acquisition or
   validation, as shown by the tool error or input evidence. If an operation
@@ -155,10 +156,10 @@ confirm or invalidate the outlook. Preserve the alternative scenario and the
 evidence gaps. Treat the displayed direction as a conditional assessment, not
 a price target or calibrated prediction.
 
-For every computed report, give the source, snapshot identity from the report,
-source version when recorded, snapshot availability time, and exact analysis
-cutoff in both the reply and any saved note. Give the cutoff even when no
-eligible snapshot is available, if the user specified one.
+For every computed report, give the source, source version when recorded,
+snapshot availability time, and exact analysis cutoff in both the reply and any
+saved note. Give the report's snapshot identity in the reply only. Give the
+cutoff even when no eligible snapshot is available, if the user specified one.
 
 Include the report's daily chart patterns under each horizon in the reply and
 in any saved note. For every reported match, show the pattern name and state
@@ -226,24 +227,27 @@ Use this reading order for a saved research note:
    source gives a warning level, attribute it and explain how its period and
    purpose relate to the computed revision condition. Keep missing comparisons
    unset. End with method and sources so the evidence can be checked.
-   Cite the data source, version when recorded, capture time, availability,
-   snapshot identity, cutoff, price adjustment basis, and the report's
-   method and settings. Link the original snapshot only when the user
-   explicitly asks to retain it or to be able to replay the calculation.
+   State in readable words the data source, version when recorded, capture
+   time, availability, cutoff, price adjustment basis, and the report's method
+   and settings, such as the volume baseline and the pattern thresholds.
+   Leave out the snapshot identity (a hash) and the settings JSON. Link the
+   original snapshot only when the user explicitly asks to retain it or to be
+   able to replay the calculation.
    Link external claims to their eligible sources where used.
 
-Preserve the report's dates, numeric values, source references, and method
-identifiers exactly. Check those details against the rendered report before
-publishing. Include one Markdown link with the literal target `{{source}}`
+Preserve the report's dates, numeric values, and source references exactly.
+Check those details against the rendered report before publishing. Include one Markdown link with the literal target `{{source}}`
 only when retaining the snapshot. If the report has any observed trading dates, include one image
 with the literal target `{{chart}}`. Use Markdown link and image syntax with
 labels in the note's language. The publisher resolves the targets to the
-actual snapshot and chart filenames.
+actual snapshot and chart filenames. The publisher draws the chart as an SVG
+file. Never add a PNG, JPEG or other bitmap chart.
 
-Set `TA_NOTE_MARKDOWN` to the prepared file and always pass
-`--note-markdown` when saving as part of this skill. For routine saves,
-omit the source attachment link and pass `--omit-snapshot` as shown below.
-When retaining the snapshot, include its link and leave off that flag.
+Set `TA_NOTE_MARKDOWN` to the prepared file. Saving requires
+`--note-markdown`. By default a save adds the note and, when the report has
+bars, one SVG chart. Omit the source attachment link in that case. When the
+user asks to retain the raw price data, include its link and add
+`--keep-snapshot`, which also saves the snapshot JSON.
 On collision or write
 failure, report the actual error and use an available new filename if
 appropriate.
@@ -251,7 +255,7 @@ appropriate.
 ```sh
 python3 "$SKILL_DIR/scripts/report.py" "$TA_SNAPSHOT" \
   --vault "$TA_VAULT" --note 'investing/AAPL technical analysis.md' \
-  --note-markdown "$TA_NOTE_MARKDOWN" --omit-snapshot
+  --note-markdown "$TA_NOTE_MARKDOWN"
 ```
 
 Set `TA_VAULT` to the actual absolute vault path. For a conversation-only
@@ -262,7 +266,7 @@ use the same local snapshot and cutoff as the report:
 python3 "$SKILL_DIR/scripts/report.py" "$TA_HISTORICAL_SNAPSHOT" \
   --cutoff "$TA_HISTORICAL_CUTOFF" \
   --vault "$TA_VAULT" --note 'investing/AAPL historical technical analysis.md' \
-  --note-markdown "$TA_NOTE_MARKDOWN" --omit-snapshot
+  --note-markdown "$TA_NOTE_MARKDOWN"
 ```
 
 ---
