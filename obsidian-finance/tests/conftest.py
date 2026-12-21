@@ -24,9 +24,16 @@ def pytest_configure(config):
 
 
 def pytest_collection_modifyitems(config, items):
-    """Default‑off: skip every @pytest.mark.network test unless the user
-    explicitly asks for them with -m network. This keeps the offline CI suite
-    running without API calls or rate‑limit errors."""
+    """Default-off: skip every @pytest.mark.network test unless the run
+    explicitly opts in with `-m network`. This keeps the offline CI suite
+    running without API calls or rate-limit errors.
+
+    An explicit marker expression that names `network` (e.g. `-m network`,
+    `-m "network and slow"`) is an opt-in, so no skip marker is added. Any
+    other run — including no `-m` at all — keeps the skip guard."""
+    expr = (config.option.markexpr or "").strip()
+    if "network" in expr and "not network" not in expr:
+        return
     import pytest
     skip_network = pytest.mark.skip(reason="network test skipped in offline run (use -m network to opt in)")
     for item in items:

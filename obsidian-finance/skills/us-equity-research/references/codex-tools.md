@@ -1,4 +1,4 @@
-# Codex CLI — tool name mapping for `report-equity-memo`
+# Codex CLI — tool name mapping for the equity memo workflow (`us-equity-research`)
 
 > Phase 2.5's peer-discovery step names Claude Code's `general-purpose`
 > subagent type directly. This file maps that onto Codex and is

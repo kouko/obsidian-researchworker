@@ -437,7 +437,7 @@
     },
     "obsidian-finance/skills/data-markets/schemas/cn-output-schema-overview.md": {
       "sha256": "e3bbebf1ecd5815cbb62a3d94da110a6900b0b9471441c46fc6b741b0d89beca",
-      "shipped_sha256": "c30a25734928688c0303a881008fafb7e5b678f5a0eaedcc02b8e125087ad60d",
+      "shipped_sha256": "05f4577fffbc9552f3fcb5bf70f5f75c00396e13b0e118f2e87929790d80dd18",
       "source": "investing-toolkit/skills/data-markets/schemas/cn-output-schema-overview.md"
     },
     "obsidian-finance/skills/data-markets/schemas/cn-schema-comps-multiples.json": {
@@ -467,7 +467,8 @@
     },
     "obsidian-finance/skills/data-markets/schemas/jp-output-schema-overview.md": {
       "sha256": "08e281c66d97e778140a5ce80ad8cba4f57ca42e26875102e6af8bb2e9ba396a",
-      "source": "investing-toolkit/skills/data-markets/schemas/jp-output-schema-overview.md"
+      "source": "investing-toolkit/skills/data-markets/schemas/jp-output-schema-overview.md",
+      "shipped_sha256": "b19968e60c3f68a88ddb3b451f1ca1774a94177af4b8608feb25f71136a303e1"
     },
     "obsidian-finance/skills/data-markets/schemas/jp-schema-comps-multiples.json": {
       "sha256": "5ba2683c0a14a065e4df34654eea8145b9d864d10bf27156d60e3e78031d4175",
@@ -496,7 +497,8 @@
     },
     "obsidian-finance/skills/data-markets/schemas/kr-output-schema-overview.md": {
       "sha256": "6b20e033b9f89b17bd4e7e6863b37191e77e69eb571beb3944485d507f6e50c3",
-      "source": "investing-toolkit/skills/data-markets/schemas/kr-output-schema-overview.md"
+      "source": "investing-toolkit/skills/data-markets/schemas/kr-output-schema-overview.md",
+      "shipped_sha256": "85d2bf2cc9278a197279c320159bb6cc841df60cb39eef24c899017c4341219b"
     },
     "obsidian-finance/skills/data-markets/schemas/kr-schema-comps-multiples.json": {
       "sha256": "73771fefadd1e40b5e4e945421c1aacc2fa976e0ae52738fe4a6952cf6d6e351",
@@ -526,7 +528,8 @@
     },
     "obsidian-finance/skills/data-markets/schemas/tw-output-schema-overview.md": {
       "sha256": "159d3c9ed3809281aefeeb2964d691ad645be9e62c029518a1702876502a2d89",
-      "source": "investing-toolkit/skills/data-markets/schemas/tw-output-schema-overview.md"
+      "source": "investing-toolkit/skills/data-markets/schemas/tw-output-schema-overview.md",
+      "shipped_sha256": "3ee8d3c84960e46603d459dadee9acca99f3c75b665a5eed99ec3c792ca86fa0"
     },
     "obsidian-finance/skills/data-markets/schemas/tw-schema-comps-multiples.json": {
       "sha256": "26875252dfe422cc76bdf8e8c8b4920509a50cd34d68205868ab79ca9cada71d",
@@ -554,7 +557,7 @@
     },
     "obsidian-finance/skills/data-markets/schemas/us-output-schema-overview.md": {
       "sha256": "c3e79404d4d9f7271b55807795f216d6983f6865d22238d7da06b15cd91556b0",
-      "shipped_sha256": "6e78a9cf9f5fca89efebfff9ae490292cecae92e13022d5dedf6eb16891bf7f1",
+      "shipped_sha256": "c018be3b80697a3ce0350c91f498718a0c550816aa44ddb010f80b9d5bae22b5",
       "source": "investing-toolkit/skills/data-markets/schemas/us-output-schema-overview.md"
     },
     "obsidian-finance/skills/data-markets/schemas/us-schema-comps-multiples.json": {
@@ -597,7 +600,8 @@
     },
     "obsidian-finance/skills/data-markets/scripts/cache_util.py": {
       "sha256": "b6eeaa98c46a0a901e908486689e124d44d8338d5df79bd4d5fd42d4286470fc",
-      "source": "investing-toolkit/skills/data-markets/scripts/cache_util.py"
+      "source": "investing-toolkit/skills/data-markets/scripts/cache_util.py",
+      "shipped_sha256": "41b6850f4250a859789dbc3464542e0056775c08d2c3a7994ad2e7492233c37f"
     },
     "obsidian-finance/skills/data-markets/scripts/cbc_client.py": {
       "sha256": "6cf23e230fce8f0dfc2fd677cf4bd7f186b88c821235e518d4f1dba6b06dfab9",
@@ -605,7 +609,8 @@
     },
     "obsidian-finance/skills/data-markets/scripts/dgbas_client.py": {
       "sha256": "14cb2a42117f156499f85379b2dc585d870ad6ce88704d54d19b76da2bf0b7f3",
-      "source": "investing-toolkit/skills/data-markets/scripts/dgbas_client.py"
+      "source": "investing-toolkit/skills/data-markets/scripts/dgbas_client.py",
+      "shipped_sha256": "6712804c7f5d1707c84fd7b845d69b97524e66c97de4a71442d1c059b18d1e12"
     },
     "obsidian-finance/skills/data-markets/scripts/ecb_client.py": {
       "sha256": "9805e210de969cd722a61bdc6bd4fe201bca6ae67aa0d616dbe9a6001da90243",
@@ -657,7 +662,8 @@
     },
     "obsidian-finance/skills/data-markets/scripts/pack_cn.py": {
       "sha256": "917b41642e7d4b90cc2b9677917eb1f6cf32ba08234dcf9c84672cddbe118d9f",
-      "source": "investing-toolkit/skills/data-markets/scripts/pack_cn.py"
+      "source": "investing-toolkit/skills/data-markets/scripts/pack_cn.py",
+      "shipped_sha256": "7ae82b7b51fdabea2bfa22935cc85ec7fba6ddce1184df32221db89dda3ec3d9"
     },
     "obsidian-finance/skills/data-markets/scripts/pack_jp.py": {
       "sha256": "bfc615aab21904a17e344c6370ac1b6f673e18a7c31c461199bc9a61bb37c257",
@@ -719,7 +725,7 @@
     },
     "obsidian-finance/skills/investing-team/SKILL.md": {
       "sha256": "cecaeb2bea09427de0379f0f0fc48d7020135f113ef6d7b509ba1807e173a3d0",
-      "shipped_sha256": "949a6899c3b02dbd0cd3d1ce4801971221dade7c571f1f05595944d6b16cae34",
+      "shipped_sha256": "265ec6c59ffe28eb03612dc6f7724fa292253bb648b7f7360ffb406a6ef949a7",
       "source": "domain-teams/skills/investing-team/SKILL.md"
     },
     "obsidian-finance/skills/investing-team/checklists/investment-thesis-soundness-checklist.md": {

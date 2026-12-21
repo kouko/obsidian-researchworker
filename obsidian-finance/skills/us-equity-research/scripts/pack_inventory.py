@@ -10,8 +10,8 @@ data-markets/scripts/pack.py) and emits a JSON inventory of its top-level
 sections to stdout: which sections are present, their shape (dict/list/
 scalar), and their size (keys for dicts, rows for lists).
 
-Ground truth for the memo-writing LLM: report-equity-memo passes this
-inventory alongside the raw pack so a claim like "T86/margin data was
+Ground truth for the memo-writing LLM: the us-equity-research memo
+workflow passes this inventory alongside the raw pack so a claim like "T86/margin data was
 unavailable" can be checked against what Layer 1 actually fetched, instead
 of trusting the LLM's own read of a large JSON blob.
 
@@ -169,6 +169,12 @@ def main(argv: list[str] | None = None) -> int:
         text = input_path.read_text(encoding="utf-8")
     except OSError as exc:
         print(f"pack_inventory: cannot read input file: {exc}", file=sys.stderr)
+        return EX_USAGE
+    except UnicodeDecodeError as exc:
+        # UnicodeDecodeError is a ValueError, not an OSError — a non-UTF-8
+        # input (e.g. a binary or GBK file) must exit EX_USAGE cleanly,
+        # never with a traceback.
+        print(f"pack_inventory: input file is not valid UTF-8: {exc}", file=sys.stderr)
         return EX_USAGE
 
     try:

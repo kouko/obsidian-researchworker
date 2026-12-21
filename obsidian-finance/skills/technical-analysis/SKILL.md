@@ -351,7 +351,7 @@ the input lives beside files that must stay untouched.
   },
   "_provenance": {
     "skill": "technical-analysis",
-    "ta_client_version": "v1.16.3",
+    "ta_client_version": "v1.16.4",
     "ta_client_role": "canonical-master",
     "rows_consumed": 252,
     "indicators_requested": ["rsi", "macd", "bb", "atr", "sma"],

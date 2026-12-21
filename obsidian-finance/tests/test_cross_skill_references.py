@@ -36,8 +36,11 @@ EXPECTED_SUPERPOWERS_SPECS_COUNT = 11
 # Verbatim cache/store directory strings (spec Design decision: renaming would
 # orphan existing user caches and KPI stores). data-fetcher.md keeps its two
 # cache-path strings; its three plugin-identity mentions are rewritten.
+# cache_util.py was 12 pre-edit; the finding-6 rewrite retargeted its two
+# cache-policy.md doc citations (lines 101/129) to the packaged docs/, leaving
+# the 10 cache-dir/provenance strings intact.
 EXPECTED_CACHE_STORE_COUNTS = {
-    "skills/data-markets/scripts/cache_util.py": 12,
+    "skills/data-markets/scripts/cache_util.py": 10,
     "skills/analysis-kpi/scripts/_store_fs.py": 4,
     "agents/data-fetcher.md": 2,
 }

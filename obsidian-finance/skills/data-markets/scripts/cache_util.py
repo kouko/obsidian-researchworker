@@ -98,7 +98,7 @@ def resolve_cache_dir(explicit: str | None = None) -> Path:
 # Generalizes the per-client `_compute_ttl` / `load_cache` / `save_cache`
 # block previously duplicated across 14 data clients (see e.g.
 # data-tw/scripts/dgbas_client.py's "cache helpers (synced)" block). Band
-# contract: investing-toolkit/docs/cache-policy.md §"TTL bands" — that
+# contract: docs/cache-policy.md §"TTL bands" — that
 # doc is the SSOT; this helper matches it band-for-band except where noted.
 # ---------------------------------------------------------------------------
 
@@ -126,7 +126,7 @@ def compute_ttl(cadence: str, staleness_days: int | None) -> int:
     `market: str | None` param, port the `_is_market_open` table from
     cache-policy.md §"Trading-hours awareness" | ref: docs/loom/plans/
     2026-07-11-investing-toolkit-data-consolidation.md / Task 2 (see also
-    investing-toolkit/docs/cache-policy.md §"Trading-hours awareness")
+    docs/cache-policy.md §"Trading-hours awareness")
     """
     if cadence == "immutable":
         return 100 * 365 * 24 * 3600

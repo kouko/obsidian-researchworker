@@ -234,7 +234,7 @@ The schemas mark both as optional rather than encoding the conditional with
 
 ```bash
 INVESTING_TOOLKIT_CACHE=/tmp/tw-cache uv run \
-  investing-toolkit/skills/data-markets/scripts/pack.py \
+  skills/data-markets/scripts/pack.py \
   --ticker 2330.TW --pack snapshot > /tmp/tw-snap.json
 
 uv run --with jsonschema --with referencing python3 - <<'PY'
@@ -243,7 +243,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-ref_dir = Path("investing-toolkit/skills/data-markets/schemas")
+ref_dir = Path("skills/data-markets/schemas")
 BASE = "file:///schemas/"
 def load(name):
     return BASE + name, Resource.from_contents(json.loads((ref_dir / name).read_text()))

@@ -4,7 +4,7 @@
 # dependencies = ["pandas==3.0.2", "numpy>=1.26"]
 # ///
 """
-ta_client.py — Technical indicator calculator for investing-toolkit
+ta_client.py — Technical indicator calculator (obsidian-finance)
 
 Computes RSI, MACD, Bollinger Bands, ATR, and SMA from yfinance OHLCV JSON.
 Formulas follow TraderMonty conventions (EMA-based RSI, standard MACD/BB/ATR).

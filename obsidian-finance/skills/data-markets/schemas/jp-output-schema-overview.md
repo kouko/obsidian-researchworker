@@ -11,7 +11,7 @@ embedded client-error envelope. Layer 2 (`analysis-*`) and Layer 3
 (`report-*`) consumers should validate against these schemas before
 treating a payload as well-formed.
 
-All schema files live in `investing-toolkit/skills/data-markets/schemas/`
+All schema files live in `skills/data-markets/schemas/`
 (flat layout — one level deep, no sub-folders, market-prefix naming
 convention).
 
@@ -132,7 +132,7 @@ from jsonschema import Draft7Validator
 from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT7
 
-base = Path("investing-toolkit/skills/data-markets/schemas")
+base = Path("skills/data-markets/schemas")
 resources = []
 for p in base.glob("jp-schema-*.json"):
     s = json.load(open(p))
@@ -153,7 +153,7 @@ when the `Registry` is pre-populated as shown above.
 
 ## Sample fixtures
 
-`investing-toolkit/tests/data/fixtures/data-jp-*.json` — five fixtures,
+`tests/data/fixtures/data-jp-*.json` — five fixtures,
 one per pack, captured live against ticker `7203` (Toyota) on
 2026-05-01 with no `EDINET_API_KEY` (so `memo-fetch` exercises the Tier 2
 fallback shape).
@@ -195,7 +195,7 @@ from pathlib import Path
 from jsonschema import Draft7Validator
 from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT7
-base = Path('investing-toolkit/skills/data-markets/schemas')
+base = Path('skills/data-markets/schemas')
 resources = []
 for p in base.glob('jp-schema-*.json'):
     s = json.load(open(p))
@@ -211,8 +211,8 @@ print('Tier A memo-fetch validates')
 
 ## See also
 
-- `investing-toolkit/skills/data-markets/SKILL.md` — pack contracts + tier-routing rationale
-- `investing-toolkit/skills/data-markets/scripts/pack.py` — implementation
-- `investing-toolkit/skills/analysis-macro-regime/references/japan-real-rate-roadmap.md`
+- `skills/data-markets/SKILL.md` — pack contracts + tier-routing rationale
+- `skills/data-markets/scripts/pack.py` — implementation
+- `skills/analysis-macro-regime/references/japan-real-rate-roadmap.md`
   — context for the JP real-rate null-allowed contract
-- `investing-toolkit/docs/adr/0001-data-analysis-report-layers.md` — three-layer ADR
+- `docs/adr/0001-data-analysis-report-layers.md` — three-layer ADR

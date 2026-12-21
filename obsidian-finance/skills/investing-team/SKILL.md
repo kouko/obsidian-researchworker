@@ -250,6 +250,13 @@ Knowledge access is open. Role boundaries are enforced by behavior:
 | `worker` | Execute investment analysis with protocol guidance | sonnet |
 | `evaluator` | Run quality gates | opus |
 
+**When the `worker` / `evaluator` agents are unavailable** (the separate
+`domain-teams` plugin is not installed): launch the built-in
+`general-purpose` agent with the same launch templates below — the templates
+are self-contained (paths + task) and the role boundaries above still hold.
+Keep the writer≠evaluator split: use two separate `general-purpose`
+dispatches, a fresh one for each gate / retry.
+
 ## Agent Launch Protocol
 
 Pass **file paths** (not file content). Resolve relative paths against this

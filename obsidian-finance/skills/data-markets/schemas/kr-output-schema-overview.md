@@ -21,7 +21,7 @@ these contracts; this document is the human-readable index.
 | `--pack regime-pack` | [`kr-schema-regime-pack.json`](./kr-schema-regime-pack.json) | Tier A primary — BOK ECOS-KEYSTAT (54 indicators / 13 groups) + FRED DEXKOUS fallback |
 | (any pack) error path | [`kr-schema-error-envelope.json`](./kr-schema-error-envelope.json) | Top-level `error / _partial: true` envelope; contributes to exit 1 (all sections failed) or 2 (partial) per pack.py's exit contract — a single failed section alone does not change the exit code |
 
-## Sample fixtures (in `investing-toolkit/tests/data/fixtures/`)
+## Sample fixtures (in `tests/data/fixtures/`)
 
 | Fixture | Source | Anchor ticker |
 |---------|--------|---------------|
@@ -214,7 +214,7 @@ INVESTING_TOOLKIT_CACHE=/tmp/kr-cache \
 uv run --with jsonschema python3 - <<'PY'
 import json, jsonschema
 schema = json.load(open(
-    'investing-toolkit/skills/data-markets/schemas/kr-schema-snapshot.json'))
+    'skills/data-markets/schemas/kr-schema-snapshot.json'))
 sample = json.load(open('/tmp/kr-snap.json'))
 jsonschema.validate(sample, schema)
 print('KR snapshot live output validates')

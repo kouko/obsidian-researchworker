@@ -76,16 +76,49 @@ def _run_layer2(script: Path, args: list[str]) -> tuple[int, dict, str]:
     return proc.returncode, payload, proc.stderr
 
 
+def _assert_short_history_ta_wired(out: dict, expected_rows: int) -> None:
+    """Assert the snapshot→ta_compute chain was wired with a short history.
+
+    The snapshot fixtures carry 5 rows — fewer than every indicator's
+    lookback — so ta_compute legitimately reports all indicators as None
+    and names each one in `_provenance.warnings`. Receiving the rows is
+    proven by `rows_consumed` matching the fixture and by the per-indicator
+    `rows_consumed=N < lookback` warnings (no rows → "No OHLCV rows" error).
+    """
+    provenance = out.get("_provenance") or {}
+    assert provenance.get("rows_consumed") == expected_rows, (
+        f"ta_compute consumed {provenance.get('rows_consumed')!r} rows, "
+        f"expected {expected_rows} from the snapshot fixture — chain wiring "
+        f"failed (the OHLCV rows did not reach ta_compute)"
+    )
+    warnings = provenance.get("warnings") or []
+    assert warnings, (
+        "expected lookback warnings for a 5-row history; got none — "
+        "short histories must be named unavailable, not computed"
+    )
+    assert all(f"rows_consumed={expected_rows}" in w for w in warnings), warnings
+    indicators = out.get("indicators") or {}
+
+    def _leaves(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from _leaves(item)
+        else:
+            yield value
+
+    # A 5-row history is shorter than every indicator's lookback, so no
+    # numeric value may be reported (the canary is warnings, not values).
+    assert all(
+        leaf is None for v in indicators.values() for leaf in _leaves(v)
+    ), f"short history produced numeric indicator values: {indicators}"
+
+
 # ---------------------------------------------------------------------------
 # Chain 1: data-us snapshot → analysis-technical
 # ---------------------------------------------------------------------------
 
 def test_chain_snapshot_to_technical():
-    """data-us snapshot pack feeds analysis-technical without adapter.
-
-    Expected current state: BROKEN — ta_compute reads top-level `history`
-    or `data`, but data-us snapshot emits `price_history.data` (nested).
-    """
+    """data-us snapshot pack feeds analysis-technical without adapter."""
     fixture = FIXTURES / "data-us-snapshot-sample.json"
     script = SKILLS / "technical-analysis" / "scripts" / "ta_compute.py"
     if not fixture.exists() or not script.exists():
@@ -99,17 +132,7 @@ def test_chain_snapshot_to_technical():
         f"shape mismatch likely (snapshot emits price_history.data nested, "
         f"ta_compute expects top-level history/data)"
     )
-    indicators = out.get("indicators") or {}
-    # RSI is the chain-wiring canary — needs only 14 rows, computable from
-    # the head-truncated 5-row fixture? No — RSI also needs 14. But ta_compute
-    # accepts shorter input and returns partial indicators. The key signal:
-    # at least ONE indicator is non-None means ta_compute received OHLCV rows
-    # (i.e. the unwrap from price_history.data succeeded).
-    non_none_indicators = [k for k, v in indicators.items() if v is not None]
-    assert non_none_indicators, (
-        f"ALL indicators are None — chain wiring failed (ta_compute did not "
-        f"receive OHLCV rows). indicators: {indicators}"
-    )
+    _assert_short_history_ta_wired(out, expected_rows=5)
 
 
 # ---------------------------------------------------------------------------
@@ -277,9 +300,7 @@ def test_chain_kr_snapshot_to_technical():
     rc, out, stderr = _run_layer2(script, ["--input", str(fixture)])
     assert rc == 0, f"exit {rc}\nstderr: {stderr}"
     assert "error" not in out, f"ta_compute error: {out.get('error')!r}"
-    indicators = out.get("indicators") or {}
-    non_none = [k for k, v in indicators.items() if v is not None]
-    assert non_none, f"all indicators None — chain wiring failed: {indicators}"
+    _assert_short_history_ta_wired(out, expected_rows=5)
 
 
 def test_chain_kr_memofetch_to_dcf():
@@ -359,10 +380,7 @@ def test_chain_cn_snapshot_to_technical():
     rc, out, stderr = _run_layer2(script, ["--input", str(fixture)])
     assert rc == 0, f"exit {rc}\nstderr: {stderr}"
     assert "error" not in out, f"ta_compute error: {out.get('error')!r}"
-    indicators = out.get("indicators") or {}
-    assert any(v is not None for v in indicators.values()), (
-        f"all indicators None — chain wiring failed: {indicators}"
-    )
+    _assert_short_history_ta_wired(out, expected_rows=5)
 
 
 def test_chain_cn_memofetch_to_dcf():
@@ -431,10 +449,7 @@ def test_chain_jp_snapshot_to_technical():
     rc, out, stderr = _run_layer2(script, ["--input", str(fixture)])
     assert rc == 0, f"exit {rc}\nstderr: {stderr}"
     assert "error" not in out, f"ta_compute error: {out.get('error')!r}"
-    indicators = out.get("indicators") or {}
-    assert any(v is not None for v in indicators.values()), (
-        f"all indicators None — chain wiring failed: {indicators}"
-    )
+    _assert_short_history_ta_wired(out, expected_rows=5)
 
 
 def test_chain_jp_memofetch_to_dcf():
@@ -508,10 +523,7 @@ def test_chain_tw_snapshot_to_technical():
     rc, out, stderr = _run_layer2(script, ["--input", str(fixture)])
     assert rc == 0, f"exit {rc}\nstderr: {stderr}"
     assert "error" not in out, f"ta_compute error: {out.get('error')!r}"
-    indicators = out.get("indicators") or {}
-    assert any(v is not None for v in indicators.values()), (
-        f"all indicators None — chain wiring failed: {indicators}"
-    )
+    _assert_short_history_ta_wired(out, expected_rows=5)
 
 
 def test_chain_tw_memofetch_to_dcf():

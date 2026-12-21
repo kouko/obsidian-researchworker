@@ -678,8 +678,10 @@ def pack_regime_pack() -> dict:
         "series": series_flat,  # T2 canonical flat alias per ADR-0002
         "cn_specific": {
             "credit_impulse": credit_impulse,
+            # Path inside the obsidian-finance plugin (resolvable against
+            # the plugin root or the skills/ dir by any consumer).
             "credit_impulse_methodology_doc": (
-                "investing-toolkit/skills/analysis-macro-regime/references/"
+                "skills/analysis-macro-regime/references/"
                 "credit-impulse-methodology.md"
             ),
         },

@@ -42,6 +42,14 @@ from ta_client import (  # noqa: E402
 
 SUPPORTED_INDICATORS = {"rsi", "macd", "bb", "atr", "sma"}
 
+# Minimum OHLCV rows each indicator needs before its value is meaningful.
+# ta_client's ema() seeds from the first observation (Wilder smoothing, no
+# warm-up window), so without these gates MACD and ATR report numbers even
+# from a handful of rows. The warnings below name the same thresholds.
+_RSI_MIN_ROWS = 15   # period 14 + 1 close for the first delta
+_MACD_MIN_ROWS = 35  # slow EMA 26 + signal EMA 9
+_ATR_MIN_ROWS = 15   # 14 true ranges; TR starts at the second row
+
 # ---------------------------------------------------------------------------
 # Signal normalization
 #
@@ -98,6 +106,18 @@ def _row_field(row: dict, *keys: str):
     return None
 
 
+def _rows_available(rows: list, *series: list) -> int:
+    """Count of bars the indicator series actually received.
+
+    Reports the number of non-None closes when series are given (an
+    indicator cannot use a row whose close is missing); falls back to the
+    raw row count when no series is supplied.
+    """
+    if series:
+        return sum(1 for v in series[0] if v is not None)
+    return len(rows)
+
+
 def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
     ticker = ohlcv_json.get("ticker", "UNKNOWN")
     rows = (
@@ -145,18 +165,28 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
     warnings: list[str] = []
 
     if "rsi" in indicators:
-        rsi_vals = compute_rsi([v for v in closes if v is not None], 14)
+        rsi_inputs = [v for v in closes if v is not None]
+        rsi_vals = compute_rsi(rsi_inputs, 14)
         rsi_val = last(rsi_vals)
         out_indicators["rsi_14"] = rsi_val
         out_signals["rsi_signal"] = _normalize(rsi_signal(rsi_val), _RSI_SIGNAL_MAP)
         if rsi_val is None:
-            warnings.append(f"rsi_14 unavailable: rows_consumed={len(rows)} < 14")
+            warnings.append(
+                f"rsi_14 unavailable: rows_consumed={_rows_available(rows, rsi_inputs)} < {_RSI_MIN_ROWS}"
+            )
 
     if "macd" in indicators:
-        macd_line, signal_line, histogram = compute_macd(closes)
-        macd_val = last(macd_line)
-        sig_val = last(signal_line)
-        hist_val = last(histogram)
+        macd_n = _rows_available(rows, closes)
+        if macd_n >= _MACD_MIN_ROWS:
+            macd_line, signal_line, histogram = compute_macd(closes)
+            macd_val = last(macd_line)
+            sig_val = last(signal_line)
+            hist_val = last(histogram)
+        else:
+            # Fewer rows than the MACD lookback (slow EMA 26 + signal EMA 9):
+            # ema() seeds from the first bar, so the raw computation would
+            # emit a "MACD" built from warm-up noise. Report unavailable.
+            macd_val = sig_val = hist_val = None
         out_indicators["macd"] = {
             "line": macd_val,
             "signal": sig_val,
@@ -166,7 +196,9 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             macd_crossover(macd_val, sig_val), _MACD_CROSSOVER_MAP
         )
         if macd_val is None:
-            warnings.append(f"macd unavailable: rows_consumed={len(rows)} < 26")
+            warnings.append(
+                f"macd unavailable: rows_consumed={macd_n} < {_MACD_MIN_ROWS}"
+            )
 
     if "bb" in indicators:
         bb_upper, bb_mid, bb_lower = compute_bollinger(closes)
@@ -189,15 +221,23 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             warnings.append(f"bollinger unavailable: rows_consumed={len(rows)} < 20")
 
     if "atr" in indicators:
-        atr_vals = compute_atr(highs, lows, closes)
-        atr_val = last(atr_vals)
+        atr_n = _rows_available(rows, closes)
+        if atr_n >= _ATR_MIN_ROWS:
+            atr_vals = compute_atr(highs, lows, closes)
+            atr_val = last(atr_vals)
+        else:
+            # Fewer rows than the ATR lookback (14 true ranges need 15
+            # closes): the EMA would report a number from warm-up noise.
+            atr_val = None
         atr_pct = None
         if atr_val is not None and close and close > 0:
             atr_pct = round(atr_val / close * 100, 2)
         out_indicators["atr_14"] = atr_val
         out_indicators["atr_pct"] = atr_pct
         if atr_val is None:
-            warnings.append(f"atr_14 unavailable: rows_consumed={len(rows)} < 14")
+            warnings.append(
+                f"atr_14 unavailable: rows_consumed={atr_n} < {_ATR_MIN_ROWS}"
+            )
 
     if "sma" in indicators:
         sma20_val = last(sma(closes, 20))
@@ -235,7 +275,10 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             "skill": "technical-analysis",
             # Version tag for the ta_client.py logic this skill ships — bump
             # when the file is edited so consumers can detect TA-logic changes.
-            "ta_client_version": "v1.16.3",
+            # v1.16.4: ta_compute gates MACD/ATR/RSI on their full lookbacks
+            # so short histories are named unavailable instead of reporting
+            # warm-up-noise values.
+            "ta_client_version": "v1.16.4",
             # Role of this skill's local ta_client.py copy. This is the single
             # packaged copy in obsidian-finance; no other skill in the package
             # embeds or imports ta_client.

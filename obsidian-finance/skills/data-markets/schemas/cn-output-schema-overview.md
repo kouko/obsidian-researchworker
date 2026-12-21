@@ -7,7 +7,7 @@
 > has no ticker dimension).
 
 Schemas in this directory document the JSON output produced by
-`investing-toolkit/skills/data-markets/scripts/pack.py` for each of the
+`skills/data-markets/scripts/pack.py` for each of the
 five CN pack types. Each schema is JSON Schema **draft-2020-12**, validated by the
 `jsonschema` Python library (used in `tests/data/test_pack_schemas.py`).
 Schemas are descriptive, not strictly closed — `additionalProperties: true`
@@ -169,7 +169,7 @@ Tier semantics across the toolkit:
 Cache is opt-in via `INVESTING_TOOLKIT_CACHE` env var. When set, all
 four underlying clients (yfinance / NBS / akshare / FRED) participate.
 TTL defaults (per client; refer to canonical scripts in
-`investing-toolkit/scripts/` for authoritative values):
+`skills/data-markets/scripts/` for authoritative values):
 
 - yfinance info: 1 hour
 - yfinance OHLCV history: 1 hour

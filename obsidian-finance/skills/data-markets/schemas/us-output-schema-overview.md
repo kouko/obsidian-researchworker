@@ -7,7 +7,7 @@
 > has no ticker dimension).
 
 Schemas in this directory document the JSON output produced by
-`investing-toolkit/skills/data-markets/scripts/pack.py` for each of the
+`skills/data-markets/scripts/pack.py` for each of the
 five US pack types. Each schema is JSON-Schema draft-07, validated by the
 `jsonschema` Python library (used in `tests/data/test_pack_schemas.py`).
 Schemas are descriptive, not strictly closed — `additionalProperties: true`
@@ -138,7 +138,7 @@ FRED) participate. Cache TTL defaults (per client):
 - FRED CSV: 6 hours
 
 Each fetched payload reports `_cache: "hit"` or `_cache: "miss"`. Refer
-to the canonical client scripts in `investing-toolkit/scripts/` for
+to the canonical client scripts in `skills/data-markets/scripts/` for
 authoritative TTL values; the schemas accept any string for `_cache`.
 
 ## Error envelope

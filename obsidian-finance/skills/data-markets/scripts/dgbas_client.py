@@ -16,7 +16,7 @@ Usage:
 
 Auth: None required.
 Cache: $INVESTING_TOOLKIT_CACHE/dgbas/{filename}.json  (envelope schema v2.0)
-       TTL is cadence-aware adaptive — see investing-toolkit/docs/cache-policy.md
+       TTL is cadence-aware adaptive — see docs/cache-policy.md
        Falls back to ~/.cache/investing-toolkit/ if env var not set.
 Source: https://ws.dgbas.gov.tw/001/Upload/463/relfile/10315/2649/
 """

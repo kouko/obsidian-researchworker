@@ -1,4 +1,4 @@
-# Claude Code — tool name reference for `report-equity-memo`
+# Claude Code — tool name reference for the equity memo workflow (`us-equity-research`)
 
 > Phase 2.5's peer-discovery step names the `general-purpose` subagent
 > type directly in `SKILL.md` — a real Claude-Code built-in agent-type
