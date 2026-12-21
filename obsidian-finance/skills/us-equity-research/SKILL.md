@@ -1,6 +1,6 @@
 ---
 name: us-equity-research
-description: Start or continue quarterly equity research for U.S.-listed companies in a managed Obsidian folder, including missing analysis and conditional investment judgments. 美股公司季度研究・跨季接續。
+description: Start or continue quarterly equity research for U.S.-listed companies in a managed Obsidian folder, including missing analysis and conditional investment judgments. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
 ---
 
 Before reading, saving or citing research, load and follow the packaged
@@ -481,3 +481,29 @@ original reading coverage, horizon conclusions, source attempts/freshness and
 the next concrete recovery need. Distinguish factual coverage, analytical
 completion, advisory sufficiency and fresh-host verification. Local fixtures,
 helper tests and fresh reviewer contexts do not establish installed-host behavior.
+
+## 6. One-off equity memo
+
+Use this section for a one-off equity investment memo for a ticker — a
+standalone DCF / macro regime / comps / xval analysis with an investment
+verdict — not for a quarterly continuation, which sections 1–5 own. Load and
+follow the memo pipeline in
+[equity-memo-workflow](references/equity-memo-workflow.md); it owns the full
+phase procedure, artifact gates and seed contract. The memo's default vault
+folder is `investing/memos/` and the note name `YYYY-MM-DD {ticker} Equity Memo.md`
+(ticker as-is, dot suffix included), per
+[vault-frontmatter](references/vault-frontmatter.md); this does
+not change the quarterly note layout of sections 1–5.
+
+Delegation goes to the packaged sibling [investing-team](../investing-team/SKILL.md)
+skill, which ships in this package at `skills/investing-team/` with the
+protocol `protocols/deep-equity-research-memo.md`. Drive that delegation from
+the main conversation and never wrap it inside a single subagent: a subagent
+has no multi-agent dispatch tool, so a skill handed to one subagent loses its
+internal worker/evaluator orchestration silently and its gate verdicts become
+self-certification — the workflow reference carries the full rationale.
+
+When required evidence is missing, report the gap explicitly in the memo's
+Limitations section instead of inventing a value. The optional docs-team
+formatting step is skipped with a note when domain-teams is absent; the
+Phase 4 memo is the deliverable either way.

@@ -26,3 +26,19 @@ downstream cutoff filtering must not treat them as historical snapshots.
 The focused tests exercise enduring issuer, archive, alignment, error and
 independent-import behavior using synthetic public-response shapes. They do
 not execute the original source or claim live SEC or host installation checks.
+
+## Moved investing-toolkit content
+
+`obsidian-finance/docs/`, the skills landed in commit `c0cf727` and
+`obsidian-finance/agents/data-fetcher.md` were copied verbatim from
+[kouko/monkey-skills](https://github.com/kouko/monkey-skills) at commit
+`02b7581440f89d0ea91d0b6d83ec45d5811918a2`: investing-toolkit v2.41.0 (skills
+and docs) and domain-teams v5.11.2 (skills/investing-team). The source is
+copyright (c) 2026 kouko, distributed under the MIT License; the required
+notice is retained in this package's `LICENSE`.
+
+That commit is the origin of the moved content, not a byte-identity guarantee
+for the final package: later tasks in the same change merge overlapping skills
+and rewrite cross-skill references in some of these files. Historical citations
+to monkey-skills repository records stay verbatim, and already-dead links are
+not repaired.

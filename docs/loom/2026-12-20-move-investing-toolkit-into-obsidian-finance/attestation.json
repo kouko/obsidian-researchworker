@@ -1,0 +1,322 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-20-move-investing-toolkit-into-obsidian-finance",
+  "content_digest": "bf7cedf1307091fb6fcac50761e571af54abf8c2",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "fdb09f66e380859015ab42577a7e84fbec6fcf5d",
+        "ran_at": "2026-12-21T04:07:48.216157+00:00",
+        "content_digest": "bf7cedf1307091fb6fcac50761e571af54abf8c2"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -q obsidian-finance/tests/test_ta_compute_short_history_unavailable.py -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_ta_compute_short_history_unavailable.py",
+      "result": "pass",
+      "command_digest": "865127829a1d45f1fb61056231579581eeca8a25a02fdf328e0bc7d35078c336"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -q obsidian-finance/tests/test_conftest_network_optin_selected.py -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_conftest_network_optin_selected.py",
+      "result": "pass",
+      "command_digest": "85da2e981f3fdc6f28250087729c947855f5843bf4cf04d4fd315befa48e8394"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -q obsidian-finance/tests/test_pack_inventory_invalid_utf8_exits_usage.py -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_pack_inventory_invalid_utf8_exits_usage.py",
+      "result": "pass",
+      "command_digest": "f557ca7b8e810ed2bf39aec2e5bce3c66487eb7fe90bb634d9fec5d7d35e1b4c"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -q obsidian-finance/tests/test_pack_cn_methodology_path_resolves.py -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_pack_cn_methodology_path_resolves.py",
+      "result": "pass",
+      "command_digest": "b477ad13024642600a5dac0b066952e62273d4ec0656e34c55340d0e1b7fbba3"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest -q obsidian-finance/tests/test_investing_team_without_domain_teams_ships_gate_agents.py -p no:cacheprovider",
+      "artifact": "obsidian-finance/tests/test_investing_team_without_domain_teams_ships_gate_agents.py",
+      "result": "pass",
+      "command_digest": "1fbd7e5cbf7dbcc02f8913b40481eb45f855f5a96e39e2e888c65eae38fc603c"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code-r3",
+      "vendor": "claude",
+      "model": "claude-opus-5-5",
+      "verdict": "PASS",
+      "lens": "code",
+      "reviewed_sha": "992f8570d1fd0a9e49e0036585b7bbaecafa04d5",
+      "review_target_sha": "7cf6202920187bce25cb71e7faa13096798b38aa",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS_WITH_NOTES — the Bollinger and SMA short-history warning is misleading when closes are null; the returned values are correctly null",
+        "naming": "PASS",
+        "tests": "PASS_WITH_NOTES — the five changed test files pass (17 passed), but four weak or incomplete structural checks, one private-attribute coupling and one conftest import collision remain; I did not run the other added test files, and rely on the reported package-tests pass at fdb09f6 for them",
+        "refactoring": "PASS_WITH_NOTES — ta_client.py keeps an undocumented fetch branch whose default path cannot resolve",
+        "cross-task-coherence": "PASS_WITH_NOTES — the memo workflow still names the unshipped skill-team",
+        "external-surface-grounding": "PASS_WITH_NOTES — the post-landing script diffs I read show reference and path rewrites and no new external call; I did not re-check citations in the verbatim-moved clients, and carry forward the Round 2 PASS for those",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md to conform to; PRINCIPLES.md is scored under principles-conformance",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "important",
+          "dimension": "tests",
+          "status": "fixed",
+          "anchor": "obsidian-finance/tests/data/fixtures/capture_kpi_id_identity_probe.py:88",
+          "text": "issue (blocking): six moved capture fixtures resolved scripts through the monkey-skills `investing-toolkit/skills/...` layout, so the legacy-selector capture test failed standalone and passed only through collection-order sys.path warming.",
+          "fix": "Fixed in 8d376c5. At HEAD the anchored fixture uses `_SKILLS = _HERE.parents[3] / \"skills\"`, and no later commit touches any of the six fixtures. I did not re-run the standalone capture test; Round 2 recorded it as 4 passed."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/tests/test_plugin_metadata.py:63",
+          "text": "suggestion (non-blocking): the assertion accepts any description containing `18`, `finance` or `skill`, so it cannot detect a wrong or missing skill count. `obsidian/tests/test_vault_search.py` separately pins the count.",
+          "fix": "Assert `\"18 finance skills\" in desc_lc`."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/tests/test_path_conventions.py:49",
+          "text": "suggestion (non-blocking): `ALL_SKILLS` covers 12 of the 18 shipped skills, so the parametrized path checks skip analysis-comps, investing-team, us-equity-research, tw-equity-research, industry-research and using-obsidian-finance.",
+          "fix": "Derive the list with `sorted(p.parent.name for p in SKILLS_DIR.glob('*/SKILL.md'))`."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/tests/test_skill_structure.py:11",
+          "text": "suggestion (non-blocking): the docstring lists analysis-screener twice and omits technical-analysis and analysis-comps, `OPTIONAL_SKILLS` repeats three base skills, and `SKILLS_WITHOUT_SCRIPTS` omits investing-team. Per the Round 2 finding, the per-skill checks also run on only the 13 base skills.",
+          "fix": "Correct the docstring, remove the three duplicates, add investing-team to `SKILLS_WITHOUT_SCRIPTS`, and parametrize the per-skill checks over all 18 names."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/tests/test_pack_cn_methodology_path_resolves.py:33",
+          "text": "suggestion (non-blocking): the test replaces the private attributes `_log`, `_nbs`, `_akshare`, `_fred` and `_yf`, which couples it to pack_cn.py internals.",
+          "fix": "Document the coupling in the test, or replace the five attributes through one module-level fetchers mapping in pack_cn.py."
+        },
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/skills/technical-analysis/scripts/ta_compute.py:221",
+          "text": "issue (non-blocking): Bollinger and SMA warnings use raw `len(rows)`. With 60 rows and every fifth close null, the script printed `sma_20 unavailable: rows_consumed=60 < 20`, which is false. The values themselves are correctly null.",
+          "fix": "The Round 1-2 fix is insufficient, because `_rows_available` would print `48 < 20` for that input. For Bollinger and each SMA, emit the row-count message only when available closes are below the period; otherwise emit `<indicator> unavailable: null close in the last <period> rows`."
+        },
+        {
+          "severity": "nit",
+          "dimension": "cross-task-coherence",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/skills/us-equity-research/references/equity-memo-workflow.md:468",
+          "text": "issue (non-blocking): the delegation contract asks for the skill-team TaskUpdate cadence clause, but obsidian-finance does not ship skill-team. The cadence is stated inline, so an executor can still comply.",
+          "fix": "State the cadence directly (phase transitions, milestones, heartbeat within 60s) and drop the skill-team name."
+        },
+        {
+          "severity": "nit",
+          "dimension": "refactoring",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/skills/technical-analysis/scripts/ta_client.py:325",
+          "text": "suggestion (non-blocking): the `--ticker` branch defaults to a yfinance_client.py in its own directory, but that file is not there; it ships under data-markets/scripts. SKILL.md does not document this mode.",
+          "fix": "Remove `--ticker`, `--period`, `--base-path` and the fetch branch, or default `--base-path` to the sibling data-markets/scripts directory and document it."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "status": "unfixed",
+          "anchor": "obsidian-finance/tests/analysis/test_kpi_us_statement_shape.py:43",
+          "text": "suggestion (non-blocking): moved tests use bare `from conftest import ...` while several subtrees define their own conftest.py. Round 2 recorded collection errors when two subtrees run in one pytest invocation; the import is unchanged and I did not re-run that case.",
+          "fix": "Move the shared constants to a uniquely named helper such as `obsidian-finance/tests/_paths.py`, or expose them as root fixtures."
+        }
+      ],
+      "notes": [
+        "The relabel is a correction, not evasion of the cap. All five labels predate e6ebd3d, which added only its own five probe files and touched none of these. The checker documents `concern:` as the mark separating adversary output from ordinary new tests. The five graduated probes keep the label, which leaves five counted by label against a cap of 5. I had no adversary report to check whether it named any of these tests in prose.",
+        "The functional delta changes one comment line in each of five files, with no assertion or code change. `python3 -m pytest -q <five files> -p no:cacheprovider` gave 17 passed in 0.39s. 7cf6202 changes only the acceptance report and its evidence.",
+        "No important or fatal defect is open; eight earlier nits remain. The monkey-skills source is not on this machine, so I did not compare moved files with upstream; the manifest hash test passed. Some moved docs link to files that were not moved, such as CHANGELOG.md and ROADMAP.md; the acceptance report discloses the dead links in the migration guide."
+      ]
+    },
+    {
+      "reviewer": "reviewer-skill-r3",
+      "vendor": "claude",
+      "model": "claude-opus-5-5",
+      "verdict": "PASS",
+      "lens": "skill",
+      "reviewed_sha": "992f8570d1fd0a9e49e0036585b7bbaecafa04d5",
+      "review_target_sha": "7cf6202920187bce25cb71e7faa13096798b38aa",
+      "dimension_scores": {
+        "omission": "PASS_WITH_NOTES — three nits remain unfixed (unshipped standards file cited by a fallback step, cadence clause attributed to an unshipped team, team routes without an absence note); nothing an executor needs is missing from the memo workflow, indicator procedure or gate fallback",
+        "ambiguity": "PASS — read in full: using-obsidian-finance, investing-team SKILL.md, data-fetcher.md, the memo workflow and the merged-section diffs of technical-analysis and us-equity-research; the memo and quarterly flows, and the outlook and indicator flows, are explicitly separated",
+        "inconsistency": "PASS — the merged diffs drop or reverse no polarity clause; both merged skills add sections and leave the existing procedures in place",
+        "incorrect-fact": "PASS_WITH_NOTES — five nit citations or paths remain unfixed; the indicator output schema, keys and signal enums matched a real ta_compute.py run on a 252-row 'bars' input, and no other packaged skill imports ta_client",
+        "missing-population": "PASS — the 18-skill count matches the skills directory, and 18 / 1.4.0 agree across the manifests, READMEs and migration.md that I read",
+        "user-judgment-leak": "PASS — no changed skill text asks the user a technical question the agent could settle; peer confirmation is opt-in through --interactive",
+        "deletion-first": "PASS — the added text carries the requested merges, or the fallback for domain-teams being absent; the final delta adds no mechanism"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "omission",
+          "anchor": "obsidian-finance/skills/investing-team/SKILL.md:99",
+          "text": "nitpick (non-blocking): Empty Invocation Fallback step 1 cites `standards/skill-md-structure.md` §Surface Orientation Format, which this plugin does not ship. The same step lists the sections to draw from and what to cover, so it remains executable.",
+          "fix": "Drop the citation and derive the orientation from this SKILL.md's frontmatter, When to Use and Workflows sections."
+        },
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/skills/analysis-comps/SKILL.md:191",
+          "text": "nitpick (non-blocking): 'Aggregates refreshed weekly by GitHub Actions' names `.github/workflows/sector-etf-aggregates.yml`, which is absent from this repository; only loom-pr-floor.yml and test-obsidian.yml exist.",
+          "fix": "Describe the aggregates as committed snapshots covered by the runtime staleness warning, or attribute the scheduled refresh to the source monkey-skills repository."
+        },
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/agents/data-fetcher.md:8",
+          "text": "nitpick (non-blocking): 'Per repo `CLAUDE.md` §Cross-Plugin Delegation Contract' dangles because this repository has no CLAUDE.md. The same citation is at analysis-portfolio/SKILL.md:155 and report-portfolio-review/SKILL.md:147 and 177. The I/O-only rule is stated inline in data-fetcher.md.",
+          "fix": "Drop the citation in those places and rely on the inline rules, or move the contract into a packaged doc and cite that."
+        },
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/skills/report-kpi-tearsheet/SKILL.md:133",
+          "text": "nitpick (non-blocking): `references/cli-reference.md` does not resolve under this skill, which has no references directory; the file ships under analysis-kpi.",
+          "fix": "Change the pointer to ../analysis-kpi/references/cli-reference.md."
+        },
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/skills/analysis-kpi/SKILL.md:197",
+          "text": "nitpick (non-blocking): the evidence path still starts with `investing-toolkit/tests/`, while the fixture is present under obsidian-finance/tests/data/fixtures/.",
+          "fix": "Change the path to obsidian-finance/tests/data/fixtures/us_statement_shapes_probe_2026-07-26.json."
+        },
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "incorrect-fact",
+          "anchor": "obsidian-finance/skills/analysis-kpi/references/cli-reference.md:59",
+          "text": "nitpick (non-blocking): the pointer to the tearsheet documentation still uses the source-plugin path `investing-toolkit/skills/report-kpi-tearsheet/SKILL.md`.",
+          "fix": "Point to obsidian-finance/skills/report-kpi-tearsheet/SKILL.md."
+        },
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "omission",
+          "anchor": "obsidian-finance/skills/us-equity-research/references/equity-memo-workflow.md:468",
+          "text": "nitpick (non-blocking): 'include the skill-team TaskUpdate cadence clause' names a team this plugin does not ship; the cadence itself is stated in the same line.",
+          "fix": "State the cadence directly: report phase transitions, milestones and a heartbeat at least every 60 seconds."
+        },
+        {
+          "severity": "nit",
+          "status": "unfixed",
+          "dimension": "omission",
+          "anchor": "obsidian-finance/skills/investing-team/SKILL.md:66",
+          "text": "nitpick (non-blocking): When NOT to Use and Cross-Domain Awareness (from line 429) route to teams that ship only in domain-teams, with no absence note; the fallback at line 253 covers only the worker and evaluator agents. These routes concern work outside investing, so the packaged workflows still complete.",
+          "fix": "Add one clause to the line 253 fallback: these teams live in the separate domain-teams plugin; when it is absent, tell the user and handle the request without that route."
+        }
+      ],
+      "notes": [
+        "The relabel is a correction, not evasion of the cap. The five tests were added with their own task commits (c0cf727, 71f9d11, f58c02f, 75783ec, aa22c43), all ancestors of e6ebd3d and already labelled there. e6ebd3d added only five other probe files, which a66830c graduated and which keep their `concern:` labels. The relabel changes one comment line per file, removes no assertion and hides no adversary program.",
+        "I ran 14 test files covering the relabelled tests, the graduated probes, and the structure, metadata and indicator checks: 136 passed, 1 skipped (the router has no scripts/ by design). The complete suite was not run. obsidian-finance is identical at fdb09f6 and HEAD. All eight earlier findings were rechecked at their anchors; there are no new ones and none is fatal or important.",
+        "Not independently checked: the upstream schedule pause mentioned in the Round 2 analysis-comps finding, live data fetches, and a full end-to-end memo run. Moved text pinned by the manifest was checked through the verbatim test and link/path scans, not read line by line."
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "severity": "nit",
+      "anchor": "obsidian-finance/skills/technical-analysis/scripts/ta_compute.py:121-141",
+      "text": "NaN passthrough (nit): a 'NaN' close emits a bare NaN literal (invalid JSON) instead of null or an error",
+      "fix": "treat non-finite floats as missing values",
+      "status": "unfixed"
+    },
+    {
+      "severity": "nit",
+      "anchor": "obsidian-finance/skills/technical-analysis/SKILL.md indicator section",
+      "text": "writes-nothing claim (nit): importing ta_client can write __pycache__ beside the scripts; the repo test masks it with PYTHONDONTWRITEBYTECODE, so the claim holds only under that flag",
+      "fix": "soften the claim or launch the script with -B",
+      "status": "unfixed"
+    },
+    {
+      "severity": "nit",
+      "anchor": "obsidian-finance/skills/us-equity-research/references/equity-memo-workflow.md Phase 2/4 gate table",
+      "text": "stale /tmp artifacts pass gates (nit): gates are existence-only and /tmp/regime-card.json is not ticker-scoped, so an interrupted prior run's files satisfy them; spec design decision keeps tmp conventions unchanged",
+      "fix": "later change: ticker-scoped regime card or content/age check",
+      "status": "unfixed"
+    },
+    {
+      "severity": "nit",
+      "anchor": "obsidian-finance/skills/using-obsidian-finance/SKILL.md When NOT to Use",
+      "text": "no outside-finance refusal line (nit): spec UI flow says a non-finance ask dispatches no finance skill, the router text never states it (host routing governs)",
+      "fix": "one sentence in the When NOT to Use section",
+      "status": "unfixed"
+    },
+    {
+      "severity": "nit",
+      "anchor": "obsidian-finance/skills/investing-team/SKILL.md:66-76",
+      "text": "redirects to unshipped sibling teams (nit): When NOT to Use routes to six domain-teams skills obsidian-finance does not ship; spec scopes non-docs-team domain-teams references out",
+      "fix": "later change: redirect to the packaged router or general guidance",
+      "status": "unfixed"
+    }
+  ],
+  "selection": null,
+  "intent_confirmed_sha": "cb864dbc3221b72a058c408333c28734e13d3631",
+  "tested_commit": "fdb09f66e380859015ab42577a7e84fbec6fcf5d",
+  "reviewed_commit": "7cf6202920187bce25cb71e7faa13096798b38aa",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    }
+  ]
+}
