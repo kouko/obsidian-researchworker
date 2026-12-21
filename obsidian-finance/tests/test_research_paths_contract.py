@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import re
 
@@ -35,10 +36,44 @@ def test_packaged_contract_parity_and_runtime_links():
             assert (entry.parent / '../../references/research-paths.md').resolve().is_file()
 
 
-def test_industry_company_continuation_uses_resolver():
-    text = (ROOT / 'obsidian-finance/skills/industry-research/SKILL.md').read_text()
-    assert affirmative_instruction(text, 'research_store.resolve_asset_path', ('use',))
+# Guards against: the industry skill hiding pending companies in machine data,
+# finding companies through storage code, or losing its package entry points.
+INDUSTRY = ROOT / 'obsidian-finance/skills/industry-research/SKILL.md'
+FOLLOW_UP = '`Company quarter: <name> (<market>/<ticker>)`'
+
+
+def test_industry_visible_checklist():
+    text = ' '.join(INDUSTRY.read_text().split())
+    assert affirmative_instruction(
+        text, '[research-notes](../../references/research-notes.md)', ('load', 'follow'))
+    assert affirmative_instruction(text, FOLLOW_UP, ('record', 'open items'))
+    assert affirmative_instruction(
+        text, '`Not expanded: <name> (<market>/<ticker>)`', ('add', 'open items'))
+    assert affirmative_instruction(text, '`Company quarter:` items', ('continue', 'read', 'open items'))
+
+
+def test_industry_json_record():
+    shipped = ' '.join(path.read_text() for path in INDUSTRY.parent.rglob('*.md')).lower()
+    for retired in ('market_research', 'research_store', 'json', 'record.md', 'claim id',
+                    '`pending`', '`record`', 'next revision', 'recover vault'):
+        assert retired not in shipped, retired
+
+
+def test_industry_company_lookup_is_written():
+    text = ' '.join(INDUSTRY.read_text().split())
+    assert affirmative_instruction(text, 'company lookup in research-paths', ('locate',))
+    assert affirmative_instruction(text, 'contains an overview note', ('done',))
     assert 'investing/assets/equities/<asset-id>/cycles/' not in text
+
+
+def test_industry_entry_points():
+    assert '\nname: industry-research\n' in INDUSTRY.read_text()
+    package = ROOT / 'obsidian-finance'
+    for host in ('codex', 'claude'):
+        metadata = json.loads((package / f'.{host}-plugin/plugin.json').read_text())
+        assert 'quarterly market research' in metadata['description'].lower()
+    issuer = package / 'skills/us-equity-research/references/industry-and-competition.md'
+    assert 'industry-research' in issuer.read_text()
 
 
 def test_company_lookup_is_written_and_ordered():
@@ -60,10 +95,9 @@ def test_affirmative_instruction_examples():
     assert affirmative_instruction(f'Load and follow {link}.', link, ('load', 'follow'))
     assert not affirmative_instruction(f'Do not load and follow {link}.', link, ('load', 'follow'))
     assert not affirmative_instruction(f'{link} exists.', link, ('load', 'follow'))
-    resolver = 'research_store.resolve_asset_path'
-    assert affirmative_instruction(f'Use `{resolver}(root, asset)` for company locations.', resolver, ('use',))
-    assert not affirmative_instruction(f'Never use `{resolver}(root, asset)`.', resolver, ('use',))
-    assert not affirmative_instruction(f'Use `{resolver}(root, asset)` only if not forbidden.', resolver, ('use',))
+    assert affirmative_instruction(f'Record each company as {FOLLOW_UP}.', FOLLOW_UP, ('record',))
+    assert not affirmative_instruction(f'Never record {FOLLOW_UP}.', FOLLOW_UP, ('record',))
+    assert not affirmative_instruction(f'Record {FOLLOW_UP} only if not forbidden.', FOLLOW_UP, ('record',))
 
 
 def test_topic_axis_taxonomy_in_packaged_copies():
