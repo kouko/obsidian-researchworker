@@ -20,7 +20,7 @@ charter: 1.1
 - Risk: REQ-1/3/6. Quarter-order and memo cases preserved; peer-issuer test and 13-template pin removed with what they check. Synthesis table columns move into its reference. Dated forecast rows replace hash scoring (agent-decided).
 
 **W1-02 Taiwan quarterly skill**  after: W0-01  acceptance: 2
-- Files: obsidian-finance/skills/tw-equity-research/SKILL.md (entry), obsidian-finance/skills/tw-equity-research/references/analysis-framework.md, obsidian-finance/tests/test_tw_equity_workflow.py, obsidian-finance/tests/test_tw_skill_revision_adversarial.py, obsidian-finance/tests/test_research_notes_contract.py
+- Files: obsidian-finance/skills/tw-equity-research/SKILL.md (entry), obsidian-finance/skills/tw-equity-research/references/{analysis-framework,synthesis}.md, obsidian-finance/tests/test_tw_equity_workflow.py, obsidian-finance/tests/test_tw_skill_revision_adversarial.py, obsidian-finance/tests/test_research_notes_contract.py
 - Test: A2 positive: tw_links_convention; negative: tw_storage_call.
 - Risk: REQ-2. Preserves correction-in-body, quarter-order and acquisition cases; claims that saving keeps an older copy are removed because that guarantee was given up.
 
@@ -37,7 +37,7 @@ charter: 1.1
 ### Wave 2 — removal release
 
 **W2-01 Delete storage code, templates and claims, then version**  after: W1-01, W1-02, W1-03, W1-04  acceptance: 8
-- Files: obsidian-finance/scripts/*.py, obsidian-finance/skills/us-equity-research/templates/*.md, obsidian-finance/README.md and references/report-writing.md, replaced-code tests named in Risks 4, obsidian-finance/tests/test_plugin_metadata.py, obsidian/tests/test_vault_search.py, version records in both plugins and root marketplace.json, README.md and docs/migration.md and ROADMAP.md
+- Files: obsidian-finance/scripts/*.py, obsidian-finance/skills/us-equity-research/templates/*.md, obsidian-finance/README.md and references/report-writing.md, replaced-code tests named in Risks 4, obsidian-finance/tests/test_plugin_metadata.py, obsidian/tests/test_vault_search.py, version records and stale descriptions in both plugins and root marketplace.json, README.md and docs/migration.md and ROADMAP.md
 - Test: A8 positive: storage_scripts_absent, versions_agree; negative: shipped_storage_reference, stale_version_mention.
 - Risk: REQ-8. Narrows coverage only for deleted code. Finance 2.0.0 and obsidian patch bump per AGENTS.md rule 6; reuse both existing version tests.
 
@@ -67,3 +67,4 @@ charter: 1.1
 2. Live SEC or web access may fail during W3-01; retry automatically, then report the missing source instead of substituting invented data.
 3. Parallel Wave 1 tasks share one test file; each appends its own cases, and commits are serialized to avoid lost edits.
 4. W2-01 deletes only these tests: `test_research_{store,continuation,publication,markdown_templates}.py`, `test_market_{research,evidence,research_workflow}.py`, `test_industry_{notes,update}.py`, `test_{assess_work,work_assessment,projection_type,fiscal_provenance,future_history_validation,tw_overview_gaps_shape}.py`, `fixtures/make_skill_fixture.py`.
+5. Forecast selection: prefer the last row written before the actual was published; use a reconstructed row only when none exists. `- Update` notes never make a quarter unfinished (agent-decided, closes spec review notes).
