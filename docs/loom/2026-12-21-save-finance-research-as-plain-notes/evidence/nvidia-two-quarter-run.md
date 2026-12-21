@@ -1,8 +1,8 @@
 # NVIDIA two-quarter run and related skill runs
 
 Run on 2026-12-21 for plan task W3-01. Each skill run used a fresh agent that saw
-only an exported copy of the plugin and wrote to a scratch vault. The two exports
-match commits `f169fad` and `1fbd00a` file for file (555 files each). The scratch
+only an exported copy of the plugin and wrote to a scratch vault. The three exports
+match commits `f169fad`, `1fbd00a` and `3003e2d` file for file (555 files each). The scratch
 vaults are temporary and are not stored in this repository.
 
 Counts, hashes and note contents below were re-derived from the saved files. How the
@@ -22,7 +22,14 @@ orchestrator and cannot be proved from those files.
 | 5 | NVIDIA 2026Q1, continued from a copy of the user's old-format study | `f169fad` | 2025-06-11 | 3 notes, 4 data files added; all 82 existing files match their hashes from before the run |
 | 6a | Taiwan 1611, 2025Q3 | `f169fad` | 2025-11-30 | 3 notes, 12 data files |
 | 6b | Global smartphones, 2024Q3 | `f169fad` | 2024-11-30 | 4 notes, 30 data files |
+| 6c | Taiwan 1611, 2025Q4, continued from 6a | `3003e2d` | 2026-03-31 | 3 notes, 4 data files; all 12 prior forecast rows compared, all `reconstructed` |
+| 6d | Global smartphones, 2024Q4, continued from 6b | `3003e2d` | 2025-02-28 | 4 notes, 3 data files; of 12 prior forecast rows, 6 compared (4 `reconstructed`), 5 left open, 1 replaced by its publisher |
 | 7 | Technical analysis, `test_default_note_and_svg` in `test_technical_report.py` | working tree | synthetic prices | The real command saved one note and one SVG, nothing else |
+
+No hash list was taken before runs 6c and 6d. The agents reported the earlier quarters
+unchanged. File times agree: the last change to any of the 15 files of 2025Q3 is 17:25
+and to any of the 34 files of 2024Q3 is 17:13 on 2026-12-21, before the plugin copy for
+these runs was made at 17:54.
 
 After all runs, the 82 files listed from the user's real vault still matched the
 hashes taken before the first run.
@@ -48,8 +55,8 @@ miss into a hit.
 | Line | Observed | Limits |
 |---|---|---|
 | 1. A U.S. quarter leaves only readable files | Runs 1 and 3 left only `.md`, `.html`, `.csv` and `.svg` files with readable names. A scan of the notes found no JSON or YAML blocks and no hashes; the only fenced blocks are Mermaid. | Run 1 predates the narrower `data/` rule: 8 of its 24 data files are other companies' filings. Run 3 followed the new rule and saved only NVIDIA documents and data. |
-| 2. The same for Taiwan, industry and technical analysis | Runs 6a, 6b and 7 left no JSON files, registration files or machine-data blocks. | 6a and 6b were not rerun after the rule was narrowed. They hold files it now excludes: a text copy of two other companies' announcements in 6a; news pages and company results in 6b. Run 7 is a test with synthetic prices, not an agent run. |
-| 3. The next quarter continues from the notes | Run 3 read the 2025Q4 notes, copied the forecast rows and compared the published ones. Run 5 did the same from old-format notes. | Every comparison is `reconstructed`, because the forecasts were written after the actuals came out. |
+| 2. The same for Taiwan, industry and technical analysis | Runs 6a to 6d and 7 left no JSON files, registration files or machine-data blocks. 6c and 6d followed the narrowed `data/` rule: only the company's own documents, official statistics and CSV files. | 6a and 6b predate that rule and hold files it now excludes: a text copy of two other companies' announcements in 6a; news pages and company results in 6b. Run 7 is a test with synthetic prices, not an agent run. |
+| 3. The next quarter continues from the notes | Run 3 read the 2025Q4 notes, copied the forecast rows and compared the published ones. Run 5 did the same from old-format notes. | Every comparison in runs 3 and 5 is `reconstructed`, because the forecasts were written after the actuals came out. |
 | 4. Edits survive; unclear forecasts are reported | The 2025Q4 edits are unchanged after runs 3 and 4, and both 2026Q1 edits are still there after run 4. The unclear row was reported, not guessed. | The edits were scripted, not made by the user in Obsidian. |
 | 5. Numbers are traceable and respect the cutoff | Every note has a Sources table with links and dates, and an `as_of` cutoff. No listed source was published after its note's cutoff. | Daily prices were downloaded on 2026-12-21 and are labelled so. The source-date scan covers the Sources tables, not every sentence. |
 | 6. Old-format research still works and is untouched | Run 5 used the old quarter as the previous quarter; all 82 files are unchanged. | One old study, on the plugin before the wording fixes. It covered only financial analysis, forecast and overview. |
@@ -78,6 +85,20 @@ unchanged forecasts` (`5046ed4`), after run 4 and not rerun:
   convention adds one only when a forecast changes.
 - Nothing said how to set `as_of` after a partial recheck, or whether a narrow update
   must refresh prices.
+
+Fixed in `fix(obsidian-finance): carry open forecasts forward and mark interrupted
+updates`, the commit before the one that added runs 6c and 6d. No agent run has
+exercised this wording:
+
+- An open forecast could drop out after one quarter, and an update interrupted on the
+  same day left no trace.
+- Restated actuals, approximate measures and reuse of an earlier quarter's original had
+  no rule. Run 6d compared an iOS forecast with Apple shipments; the new rule leaves
+  that row open.
+- Company lookup expected the listing market in the notes' text.
+- A record-only industry request did not say which companies to save.
+- The Taiwan skill did not separate a full-year request from a fourth-quarter one, or
+  require the same classification when subtracting nine months from the full year.
 
 ## Limits
 
