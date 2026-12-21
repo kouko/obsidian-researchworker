@@ -1,6 +1,6 @@
 # Obsidian ResearchWorker
 
-Seventeen agent skills in `obsidian` 5.2.2 for notes, research, diagrams, Canvas
+Seventeen agent skills in `obsidian` 5.2.3 for notes, research, diagrams, Canvas
 and daily work, plus the optional 18-skill finance package `obsidian-finance` 2.0.0.
 Version 5.1.0 added `obsidian-headless` and `knap` and syncs the official Obsidian skills with upstream v1.2.3.
 Version 5.0.0 retires File Intel and uses native OpenCode skill selection.

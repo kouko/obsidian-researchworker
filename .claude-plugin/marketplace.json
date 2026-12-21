@@ -4,7 +4,7 @@
   "plugins": [{
     "name": "obsidian",
     "source": "./obsidian",
-    "version": "5.2.2",
+    "version": "5.2.3",
     "description": "17 Obsidian skills for notes, research, diagrams and local vault search from any project, extracted from Monkey Skills."
   }, {
     "name": "obsidian-finance",

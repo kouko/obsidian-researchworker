@@ -1,6 +1,6 @@
 # Installation, updates and transition
 
-The `obsidian` 5.2.2 package provides 17 skills. The independently installable
+The `obsidian` 5.2.3 package provides 17 skills. The independently installable
 `obsidian-finance` 2.0.0 package provides eighteen skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
@@ -194,6 +194,8 @@ The `obsidian-finance` 1.3.2 release adds a data-source table and gap-row gramma
 
 The `obsidian-finance` 1.4.0 release moves the investing-toolkit skills, docs and data-fetcher agent into the package, merges the indicator computation into `technical-analysis` and the equity memo workflow into `us-equity-research`, and renames the router to `using-obsidian-finance` covering all 18 skills. It is verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
 
+The 5.2.2 callout-guidance patch changes source instructions and examples only. Installed plugin copies and fresh-session loading of 5.2.2 have not been verified.
+
 The `obsidian-finance` 2.0.0 release saves quarterly company and industry research as ordinary [research notes](../obsidian-finance/references/research-notes.md), the originals they cite and reader-usable data files. Technical analysis saves one note and one SVG chart. Before updating, note that:
 
 - Studies saved by earlier versions stay readable and untouched, and the next quarter can continue from them. No migration is needed.
@@ -201,4 +203,4 @@ The `obsidian-finance` 2.0.0 release saves quarterly company and industry resear
 - Protection against two runs on the same study, detection of altered originals and automatic older copies are gone.
 - The documented Python interfaces and commands in `obsidian-finance/scripts/` (`research_store`, `market_research`, `research_markdown`, `industry_notes`, `industry_update`, `work_assessment`, `assess_work` and `market_evidence`) are removed without a replacement, together with the U.S. note templates. The SEC acquisition command is unchanged.
 
-The accompanying `obsidian` 5.2.2 patch updates its copy of the research path rules. Both are verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
+The accompanying `obsidian` 5.2.3 patch updates its copy of the research path rules. Both are verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.

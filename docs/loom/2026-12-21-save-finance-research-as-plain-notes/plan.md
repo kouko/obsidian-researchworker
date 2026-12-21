@@ -68,3 +68,4 @@ charter: 1.1
 3. Parallel Wave 1 tasks share one test file; each appends its own cases, and commits are serialized to avoid lost edits.
 4. W2-01 deletes only these tests: `test_research_{store,continuation,publication,markdown_templates}.py`, `test_market_{research,evidence,research_workflow}.py`, `test_industry_{notes,update}.py`, `test_{assess_work,work_assessment,projection_type,fiscal_provenance,future_history_validation,tw_overview_gaps_shape}.py`, `fixtures/make_skill_fixture.py`.
 5. Forecast selection: prefer the last row written before the actual was published; use a reconstructed row only when none exists. `- Update` notes never make a quarter unfinished (agent-decided, closes spec review notes).
+6. 2026-12-21: the obsidian patch bump became 5.2.3 instead of 5.2.2, because main released 5.2.2 first (PR #53).

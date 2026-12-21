@@ -21,7 +21,8 @@ source_languages: [zh-TW, en, ja]
 **Conclusion, summary, TOC** (TOC targets copy the headings exactly):
 
 ```markdown
-> 📌 換電網路在都會區已足以支撐日常通勤，但補助退場後的新車銷量是未來兩年的主要變數。
+> [!summary] 結論
+> 換電網路在都會區已足以支撐日常通勤，但補助退場後的新車銷量是未來兩年的主要變數。
 
 換電站密度在六都已高於一般通勤距離所需 [1][3]。成長放緩的主因是購車補助縮減，而不是站點不足 [2][5]。
 

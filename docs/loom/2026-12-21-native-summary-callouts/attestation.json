@@ -1,0 +1,96 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-21-native-summary-callouts",
+  "content_digest": "993af8851a314cfb20b008b9f99b5f6a389d642a",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "78c9fb76a38d00fafaef53b1503bba5e9bc0e703",
+        "ran_at": "2026-12-21T09:39:08.606073+00:00",
+        "content_digest": "993af8851a314cfb20b008b9f99b5f6a389d642a"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Eight source-level attacks found no defect; existing tests do not cover the changed summary/alias contract, so no program earned commitment."
+    }
+  ],
+  "verdicts": [
+    {
+      "verdict": "PASS",
+      "lens": "skill",
+      "reviewed_sha": "6a6a2be52a134a56d19e355899342de8d1502a6e",
+      "review_target_sha": "1edf0dc4629120a58a9ade972cc71a458379fa13",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "notes": [
+        "Read intent, spec, plan, acceptance report/evidence and cumulative diff; independently confirmed 27 names and alias families against https://help.obsidian.md/callouts. Native summary and optional ordinary quotations meet the requested scope.",
+        "Changed test file independently executed: obsidian/tests/test_vault_search.py, 43 passed in 3.89s. Full suite and adversarial programs were not rerun, as required by reviewer protocol.",
+        "Acceptance evidence is a synthetic source-guided exercise; installed loading, fresh sessions and desktop rendering remain unverified. Follow-up diff changes only report labels 5/6/7 to UI-1/UI-2/UI-3; no extra acceptance claims or functional changes."
+      ],
+      "reviewer": "native-callouts-reviewer-one",
+      "vendor": "codex",
+      "model": "inherited"
+    },
+    {
+      "verdict": "PASS",
+      "lens": "skill",
+      "reviewed_sha": "6a6a2be52a134a56d19e355899342de8d1502a6e",
+      "review_target_sha": "1edf0dc4629120a58a9ade972cc71a458379fa13",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "notes": [
+        "Independently ran changed test file obsidian/tests/test_vault_search.py: 43 passed. Version-only expectation change preserves inventory, both-host manifest, package and finance assertions. No full suite or probes run.",
+        "Verified the 27 names and 13 alias families against https://obsidian.md/help/callouts. Project suggestions are explicitly optional; ordinary quotations and existing optional CSS capability remain compatible with the built-in default.",
+        "Acceptance evidence expressly limits itself to source-guided synthetic authoring and focused tests, with installed-plugin, fresh-session and desktop-rendering verification excluded. Agent-decided format and test limitations are disclosed rather than presented as user choices."
+      ],
+      "reviewer": "native-callouts-reviewer-two",
+      "vendor": "codex",
+      "model": "inherited"
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "1d80e427394e85344b8603961b12f5c98e945d1b",
+  "tested_commit": "78c9fb7",
+  "reviewed_commit": "1edf0dc4629120a58a9ade972cc71a458379fa13",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    }
+  ]
+}
