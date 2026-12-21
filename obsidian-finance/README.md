@@ -63,8 +63,9 @@ skill describes an isolated setup for live stock-price acquisition.
 
 ## Saved research
 
-The quarterly skills save ordinary Obsidian notes, the original documents they
-cite and data files a reader can use, and continue the next quarter from them.
+The quarterly skills save ordinary Obsidian notes, the cited official documents of
+the company or market studied and data files a reader can use, and continue the
+next quarter from them.
 [Research notes](references/research-notes.md) defines the files, note form,
 forecast comparison and update rules; [research paths](references/research-paths.md)
 defines the folders. Research saved by earlier versions stays readable and is

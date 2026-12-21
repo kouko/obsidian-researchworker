@@ -11,7 +11,7 @@ Before reading, saving or citing research, load and follow the packaged
 
 Save and continue the research as described in
 [research notes](../../references/research-notes.md): readable notes, the
-originals they cite and useful data files. Before writing or assessing a report,
+issuer's official documents they cite and useful data files. Before writing or assessing a report,
 read the shared [report reading standard](../../references/report-writing.md)
 and the [research method](references/research-method.md).
 Before stating conclusions, complete the required search and the gap-row re-read in the shared
@@ -33,6 +33,8 @@ issuer's industry under `investing/industries/<market>/` or the study folder
 the user designated, for the industry quarter selected by the search scope's
 company-triggered rule. When the company quarter runs from an industry-research cycle,
 that originating industry quarter satisfies this check without a question.
+If one exists but its cutoff predates needed evidence, link it, state its cutoff
+and continue without asking.
 If none exists, ask the user once whether to research the industry first; do
 not start an industry study unasked. If they decline,
 continue and make the peer and demand-indicator comparison in the industry and
@@ -158,8 +160,8 @@ check](references/synthesis.md#investment-recommendation-check).
 Follow the convention's [saving and updating](../../references/research-notes.md#saving-and-updating)
 order. To update a quarter saved in the old format, add the convention's
 `- Update` note and leave its files as they are. Mark the quarter `complete` only
-when every required question is answered and no required gap remains; answering
-part of a question does not complete it.
+when every required question is answered; answering part of a question does not
+complete it.
 
 ## 5. Recover and report honestly
 

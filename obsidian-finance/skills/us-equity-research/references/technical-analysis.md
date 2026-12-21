@@ -19,7 +19,9 @@ Record the instrument, listing, currency, trading session and timezone, data
 frequency, observation and availability times, adjustment basis, and coverage.
 Retain benchmark data if used. Keep all consumed observations within the
 assessment cutoff, including any information used for corporate-action
-adjustments. Do not treat a partial bar as a completed session.
+adjustments. Historical prices downloaded after the cutoff may be used when
+labelled with their source and download date. Do not treat a partial bar as a
+completed session.
 
 For the price-versus-value comparison use an eligible range from
 [valuation and risk](valuation-and-risk.md). Record the quote and valuation

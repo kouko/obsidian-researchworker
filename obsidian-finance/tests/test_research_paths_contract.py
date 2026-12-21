@@ -50,6 +50,11 @@ def test_industry_visible_checklist():
     assert affirmative_instruction(
         text, '`Not expanded: <name> (<market>/<ticker>)`', ('add', 'open items'))
     assert affirmative_instruction(text, '`Company quarter:` items', ('continue', 'read', 'open items'))
+    # Guards against: a record-only request starting research, a Taiwan company
+    # going to the U.S. skill, or an unsupported market blocking the recap.
+    assert affirmative_instruction(text, 'and start nothing', ('only to record companies', 'save'))
+    assert affirmative_instruction(text, '[tw-equity-research](../tw-equity-research/SKILL.md) for `tw`', ('run',))
+    assert affirmative_instruction(text, 'write the recap without waiting for it', ('another market', 'keep'))
 
 
 def test_industry_json_record():

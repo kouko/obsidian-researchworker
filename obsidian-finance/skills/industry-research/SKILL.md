@@ -16,7 +16,8 @@ Before stating conclusions, complete the required search and the gap-row re-read
 [search scope](../../references/search-scope.md).
 
 Use for starting, updating, resuming or citing a quarterly market study.
-For single-issuer financial analysis use sibling `us-equity-research`. For
+For single-issuer financial analysis use sibling `us-equity-research` or
+`tw-equity-research`. For
 one-off questions without a quarterly research record, answer directly.
 
 ## Establish the study
@@ -66,7 +67,8 @@ tracking.
    eligible originals. For each material claim give every source it rests on,
    naming the release version, the original URL and where in it the figure
    appears, the observation period, the publication date or timestamp, and
-   status such as preliminary or revised.
+   status such as preliminary or revised. Link company results announcements,
+   news and web pages; the convention says which originals to save.
    Keep unknown or late releases out of historical claims; for an intraday
    cutoff, that includes a same-day release dated without a time. Label a modern
    historical reconstruction. Separate publication time, collection period and
@@ -101,14 +103,20 @@ Before first saving the quarter's overview, propose in-industry companies and
 direct suppliers or customers from the supply-chain evidence, each with the
 industry findings it will cite, and ask the user once which to research. Record
 each selected company in the overview's Open items as
-`Company quarter: <name> (<market>/<ticker>)`, where `<market>` is its listing
-market, then save.
+`Company quarter: <name> (<market>/<ticker>)`, where `<market>/<ticker>` is its
+listing market and symbol in lowercase folder form, such as `us/nvda`, then save.
+If the user asks only to record companies for later, save the `Company quarter:`
+items and start nothing.
 If the user selects none, save without company items and start nothing.
 If the evidence identifies no company, ask nothing, save without company
 items, and say in the report why none was proposed.
-After saving, run [us-equity-research](../us-equity-research/SKILL.md) for
-each selected company in order, each at its own issuer cutoff, without asking
-per company. Only when the user asks at the start for automatic expansion
+Otherwise, after saving, run each selected company in order in
+[us-equity-research](../us-equity-research/SKILL.md) for `us` or
+[tw-equity-research](../tw-equity-research/SKILL.md) for `tw`. Give each its own
+issuer cutoff and do not ask per company. For another market,
+or a company outside those skills' coverage, keep the item unchecked, tell the
+user it is unsupported for now, and write the recap without waiting for it,
+naming it there. Only when the user asks at the start for automatic expansion
 ("自動展開") with a company limit, skip the question; ask for the limit if it
 is missing. At the first save under automatic expansion, record in the
 overview's Open items `Expansion limit: <n>` and each industry-study company
@@ -123,7 +131,7 @@ deeper or over-limit companies in the report and, at the recap, add them to
 Open items as `Not expanded: <name> (<market>/<ticker>)`. Never research
 `Not expanded:` items in this cycle.
 
-After the selected company quarters are saved, write the recap by updating the
+After the supported company quarters are saved, write the recap by updating the
 same quarter's notes, with a later cutoff. If the user asks for
 the recap before every selected company is done, save it with the finished
 companies and name the unfinished ones. When the remaining companies finish,
@@ -154,7 +162,8 @@ A company is done only when `cycles/<YYYYQq>/` in its folder contains an overvie
 in the new or old format. `<YYYYQq>` is the issuer fiscal quarter matching this
 study's results, not the calendar quarter. A `partial` overview counts
 as done; the recap names its open questions. Continue with the first
-unfinished company; when all are done, save the recap without being asked.
+unfinished supported company; when all supported ones are done, save the recap
+without being asked.
 Keep no separate progress file.
 
 When a company study cites an industry finding, follow the shared convention's

@@ -52,12 +52,22 @@ def test_edits_preserved():
 def test_unclear_forecast_open():
     assert instructs(CONVENTION, 'leave that comparison open', 'name')
     assert instructs(CONVENTION, 'label it `reconstructed`', 'compare')
+    # Guards against: a missing eligible row being compared, or a later row
+    # winning over one written before the actual came out.
+    text = ' '.join(CONVENTION.read_text().split())
+    steps = ['information cutoff precedes', 'there are none, leave the comparison open',
+             'use the last one written before', 'all were written afterwards']
+    positions = [text.find(step) for step in steps]
+    assert -1 not in positions and positions == sorted(positions)
 
 
 def test_source_columns_present():
     note, overview = skeletons()
     assert '| Source | Published | Period | Local original |' in note
     assert '| Actual | Difference | Actual source and publication date | Result |' in overview
+    # Guards against: news, web pages and other companies' releases filling data/.
+    assert instructs(CONVENTION, 'official documents of the company or market being studied', 'originals')
+    assert instructs(CONVENTION, 'only a link with the publication date', 'news', "other companies' documents")
 
 
 def test_post_cutoff_excluded():

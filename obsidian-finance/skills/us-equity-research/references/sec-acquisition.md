@@ -69,8 +69,12 @@ On `SEC_CONTACT_INPUT_UNAVAILABLE`, report the input channel problem without
 claiming the profile was saved. The dedicated
 profile directory must be a real directory at its configured location.
 
+The command covers only 10-K and 10-Q filings and companyfacts. Read 8-K exhibits,
+such as the press release or CFO commentary, on the SEC filing page or the
+issuer's site.
+
 For quarterly research, use a temporary folder outside the vault. Then copy only
-the originals the notes cite into the quarter's `data/`, under readable names as
+the cited filings and exhibits into the quarter's `data/`, under readable names as
 in the [research notes](../../../references/research-notes.md#files) convention.
 For a standalone download, use the user's requested destination. The destination's
 direct parent must already exist;

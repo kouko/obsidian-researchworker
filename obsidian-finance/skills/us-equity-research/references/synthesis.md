@@ -80,24 +80,18 @@ the changed observation or a result that depends on it.
 
 ## Conditional horizons
 
-Separate analysis windows from the user's unknown holding preference. Preserve
-an established method's durations and state their anchor date and boundaries.
-The initial pilot's short 0–3, medium 3–12 and long 12–60 months differs from
-the later exploratory one-quarter / 1–3-year / 5+-year convention. Name the
-selected convention and this difference explicitly; never silently merge the
-two, use one quarter to support a five-year forecast or present either as a
-user-confirmed holding period. A changed convention is an authored method
-change with affected comparisons, not a cosmetic label edit. Where no window
-is established, identify the proposed analysis windows and any decision-relevant
-ambiguity rather than inventing the user's preference.
+Use short 0–3, medium 3–12 and long 12–60 months from the data cutoff, unless the
+user sets other windows. These are analysis windows; never present them as the
+user's holding period or use one quarter to support a five-year forecast. If
+earlier research used other windows, say so where the judgments are compared.
 
 Fill one subsection per horizon. Put the outlook
 and recommendation in the compact table before the supporting detail. Keep
 long reasoning below the outlook table and enter triggers in the reassessment
 table. Every subsection must state:
 
-- **Dates.** Give the date range, tied to the data cutoff or the documented
-  convention. Identify any historical price by its observation date.
+- **Dates.** Give the date range, tied to the data cutoff. Identify any historical
+  price by its observation date.
 - **Outlook.** State the supported price or return direction in plain language,
   such as upward, downward, range-bound, or undetermined. Name the subject
   explicitly. Where only the operating direction is supported, state it

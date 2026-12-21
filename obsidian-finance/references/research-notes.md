@@ -29,14 +29,21 @@ Each skill adds its own analysis content to the forms below.
   folder is the index: create no home, index or registration note, and leave
   existing ones unedited.
 
-**In the vault:** research notes; original documents the notes cite; data files
-useful to a reader, in any number or format. Name each so a reader knows what it
-is, such as `NVDA 10-K FY2025.html` or `NVDA revenue by segment.csv`.
+**In the vault:** research notes; cited originals that are official documents of the
+company or market being studied (filings, results announcements, presentations,
+official statistics published as a document); and data files useful to a reader, in
+any number or format. Name each so a reader knows what it is, such as
+`NVDA 10-K FY2025.html` or `NVDA revenue by segment.csv`.
+
+News articles, ordinary web pages and other companies' documents get only a link
+with the publication date in the note. In an industry study that includes every
+company's results announcement.
 
 **In a temporary folder outside the vault:** downloads, API responses, manifests,
-receipts, extracted text, drafts and calculation inputs. Copy in only the originals
-actually cited, once each. When a cited series exists only as machine data, save
-the rows used as a CSV. Keep JSON and other machine data out of every note.
+receipts, extracted text, drafts and calculation inputs. Copy each allowed original
+in once. When a series worth keeping exists only on web pages or as machine data,
+save the rows used as one CSV with their source links. Keep JSON and other machine
+data out of every note.
 
 A standalone technical analysis follows its own skill for names, location and
 properties; the vault contents and chart rules here still apply.
@@ -47,7 +54,9 @@ Replace every `<...>` and example value. `title` is the filename without `.md`;
 `as_of` is the data cutoff, with time and timezone when they matter. Translate
 headings and table labels to the note's language, keeping the property names. An industry note uses `market` instead of `ticker`.
 Quote numeric tickers (`"2330"`), and quote a title containing a colon.
-`status` is `partial` or `complete`.
+`status` is set per note: `partial` when a conclusion the note is meant to give
+still waits for evidence, otherwise `complete`, with undisclosed details listed
+under Open questions. Roles the user did not request do not make a note `partial`.
 
 ````markdown
 ---
@@ -76,7 +85,7 @@ updated: 2025-06-12
 | [<document name>](<URL>) | <YYYY-MM-DD> | <period covered> | [[<file in data/, with extension>]] |
 ````
 
-Leave Local original empty when no file was saved. Give a key number's source
+Leave Local original empty for a source that is only linked. Give a key number's source
 link, publication date and period even when it came from an earlier note.
 
 The overview uses the same properties and Sources table. Its sections are:
@@ -110,15 +119,24 @@ The forecast note (industry: outlook note) holds one row per forecast, a value o
 range, using the first seven columns of the overview's forecast table. When a
 forecast changes, add a dated row and keep the earlier one.
 
+A scenario forecast takes two rows: the base value, and the low-to-high range. Read
+an older table with low, central and high columns the same way. `Written on` is
+today's date for the researcher's own forecast and the release date for one
+published by someone else. When saving a forecast for an already-reported period,
+say beside it that it is a replay; the next quarter will label it `reconstructed`.
+
+If a search or source revealed a value published after the cutoff that bears on a
+forecast, say so beside that forecast without stating or using the value.
+
 The next quarter copies the prior rows into its overview and fills in the rest:
 
 1. Match metric, measurement basis, target period and unit with an actual published
    by the new cutoff. Until one exists, mark the row `open: not yet published`.
 2. Consider only rows whose information cutoff precedes the actual's publication.
-   Among them use the last one written before that publication. If none qualifies,
-   leave the comparison open and say so.
-3. If all of them were written afterwards, take the last one, compare it and
-   label it `reconstructed`.
+   If there are none, leave the comparison open and say so.
+3. Among them use the last one written before that publication. If all were written
+   afterwards, compare the last one and label it `reconstructed`. Choose separately
+   for base values, ranges and each forecaster.
 4. Difference is actual minus forecast; for a range, say inside or give the distance
    from the nearer end. Use percentage points for percentages.
 
@@ -147,8 +165,8 @@ answer in the conversation.
 
 ## Saving and updating
 
-1. Save cited originals and data files, then the analysis notes, then the synthesis,
-   and the overview last. Read back what was written and check its links.
+1. Save the originals and data files that [Files](#files) allows, then the analysis
+   notes, then the synthesis, and the overview last. Read back what was written and check its links.
 2. To update a note, read it immediately before writing, edit only the affected
    passages, set `updated`, and keep the text the user edited or added. If a user
    edit conflicts with evidence, leave it, place the dated finding beside it and
@@ -157,8 +175,9 @@ answer in the conversation.
 3. A quarter is unfinished when it has notes but no overview, or a note whose
    `updated` date is later than the overview's. Read those notes and continue with
    the rest. `- Update` notes never make a quarter unfinished.
-4. Save supported work as `partial` when evidence is missing; the overview names
-   what is missing, where it was searched and which conclusion waits for it.
+4. Save supported work as `partial` when a conclusion waits for evidence; the
+   overview names what is missing, where it was searched and which conclusion waits
+   for it.
 5. If a write fails, name the file that failed and the files already saved. Let the
    user fix access or choose another folder.
 
