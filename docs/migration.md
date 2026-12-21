@@ -1,6 +1,6 @@
 # Installation, updates and transition
 
-The `obsidian` 5.2.1 package provides 17 skills. The independently installable
+The `obsidian` 5.2.2 package provides 17 skills. The independently installable
 `obsidian-finance` 1.4.0 package provides eighteen skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
@@ -193,3 +193,5 @@ The `obsidian-finance` 1.3.1 patch requires the research search scope to be cove
 The `obsidian-finance` 1.3.2 release adds a data-source table and gap-row grammar to the finance search scope, and binds the skill entries to a gap-row re-read. It is verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
 
 The `obsidian-finance` 1.4.0 release moves the investing-toolkit skills, docs and data-fetcher agent into the package, merges the indicator computation into `technical-analysis` and the equity memo workflow into `us-equity-research`, and renames the router to `using-obsidian-finance` covering all 18 skills. It is verified from repository source tests only; installed plugin copies and fresh-session loading remain unverified.
+
+The 5.2.2 callout-guidance patch changes source instructions and examples only. Installed plugin copies and fresh-session loading of 5.2.2 have not been verified.
