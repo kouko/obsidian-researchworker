@@ -59,6 +59,10 @@ def test_unclear_forecast_open():
              'use the last one written before', 'all were written afterwards']
     positions = [text.find(step) for step in steps]
     assert -1 not in positions and positions == sorted(positions)
+    # Guards against: an open forecast disappearing after one quarter, or a
+    # replaced one staying open forever.
+    assert instructs(CONVENTION, 'every row still open in the previous overview', 'next quarter', 'copies')
+    assert instructs(CONVENTION, 'as `superseded`', 'close')
 
 
 def test_source_columns_present():

@@ -105,8 +105,9 @@ industry findings it will cite, and ask the user once which to research. Record
 each selected company in the overview's Open items as
 `Company quarter: <name> (<market>/<ticker>)`, where `<market>/<ticker>` is its
 listing market and symbol in lowercase folder form, such as `us/nvda`, then save.
-If the user asks only to record companies for later, save the `Company quarter:`
-items and start nothing.
+If the user asks only to record companies for later, save `Company quarter:`
+items for those the user named or the previous quarter already recorded, mention
+other candidates only in the reply, and start nothing.
 If the user selects none, save without company items and start nothing.
 If the evidence identifies no company, ask nothing, save without company
 items, and say in the report why none was proposed.

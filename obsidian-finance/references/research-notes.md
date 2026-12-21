@@ -41,7 +41,8 @@ company's results announcement.
 
 **In a temporary folder outside the vault:** downloads, API responses, manifests,
 receipts, extracted text, drafts and calculation inputs. Copy each allowed original
-in once. When a series worth keeping exists only on web pages or as machine data,
+in once; a later quarter may link one already in an earlier quarter's `data/`
+instead. When a series worth keeping exists only on web pages or as machine data,
 save the rows used as one CSV with their source links. Keep JSON and other machine
 data out of every note.
 
@@ -128,10 +129,17 @@ say beside it that it is a replay; the next quarter will label it `reconstructed
 If a search or source revealed a value published after the cutoff that bears on a
 forecast, say so beside that forecast without stating or using the value.
 
-The next quarter copies the prior rows into its overview and fills in the rest:
+The next quarter copies into its overview, once each, the prior quarter's forecast
+rows and every row still open in the previous overview, then fills in the rest. A row
+stays open until it is compared or closed with a stated reason. Close a row as
+`superseded` when its publisher replaced it before the actual came out and the
+replacement has its own row.
 
 1. Match metric, measurement basis, target period and unit with an actual published
-   by the new cutoff. Until one exists, mark the row `open: not yet published`.
+   by the new cutoff. Until one exists, mark the row `open: not yet published`. A
+   measure that only approximates the forecast's basis leaves the row open. If the
+   actual was restated by the cutoff, compare with the latest version and name both;
+   steps 2 and 3 use the first version's publication date.
 2. Consider only rows whose information cutoff precedes the actual's publication.
    If there are none, leave the comparison open and say so.
 3. Among them use the last one written before that publication. If all were written
@@ -173,10 +181,16 @@ answer in the conversation.
    report the difference. When a conclusion changes, say in the note what changed,
    when and why. When an update rechecks only part of a note to a later cutoff, set
    `as_of` to the later date and say in the text which parts were rechecked and which
-   keep the earlier cutoff. Update the overview after the other notes.
-3. A quarter is unfinished when it has notes but no overview, or a note whose
-   `updated` date is later than the overview's. Read those notes and continue with
-   the rest. `- Update` notes never make a quarter unfinished.
+   keep the earlier cutoff.
+
+   Before an update that touches other notes besides the overview, set the overview's
+   `status` to `partial` and add `- [ ] Update in progress` to its Open items, in
+   English in every note language. Update the overview last: remove that item and
+   restore `status`, or set the one the new findings call for.
+3. A quarter is unfinished when it has notes but no overview, an overview with
+   `Update in progress`, or a note whose `updated` date is later than the overview's.
+   Read those notes and continue with the rest. Neither `partial` alone nor an
+   `- Update` note makes a quarter unfinished.
 4. Save supported work as `partial` when a conclusion waits for evidence; the
    overview names what is missing, where it was searched and which conclusion waits
    for it.

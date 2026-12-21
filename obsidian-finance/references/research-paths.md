@@ -28,8 +28,9 @@ provider symbols by replacing suffixes or assuming shared namespaces.
 
 To locate a company, check the listing-market path first and
 then the legacy `investing/assets/equities/<asset-id>/` folders, both before
-creating a folder. Folder basename is not identity: confirm the company name,
-listing market and ticker written in the folder's notes. Use the folder found
+creating a folder. Folder basename is not identity: confirm the company name
+and ticker written in the folder's notes. Take the listing market from the folder
+path or, when the path does not show it, from the notes' text. Use the folder found
 for saving, reading and quarter links, including `cycles/<YYYYQq>/`.
 Continue a legacy study in place, keeping its folder name and existing files.
 If two folders claim the same company, or a folder's notes name a different

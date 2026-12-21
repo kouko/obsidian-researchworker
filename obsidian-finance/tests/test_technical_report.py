@@ -228,6 +228,11 @@ def test_default_note_and_svg(report, tmp_path):
     stale = subprocess.run([*command, "stale.md"], capture_output=True, text=True)
     assert stale.returncode == 1
     assert "{{source}}" in stale.stderr
+    for draft in ("# 技術分析\n", text + "![價量圖]({{chart}})\n"):
+        markdown.write_text(draft, encoding="utf-8")
+        miscounted = subprocess.run([*command, "stale.md"], capture_output=True, text=True)
+        assert miscounted.returncode == 1
+        assert "{{chart}} exactly once" in miscounted.stderr
     assert sorted(path.name for path in vault.iterdir()) == ["routine.chart.svg", "routine.md"]
 
 
@@ -247,3 +252,8 @@ def test_save_without_prepared_note_rejected(report, tmp_path):
     assert result.returncode == 2
     assert "--note-markdown" in result.stderr
     assert list(vault.iterdir()) == []
+    unsaved = subprocess.run(
+        [sys.executable, str(cli), str(original), "--keep-snapshot"], capture_output=True, text=True,
+    )
+    assert unsaved.returncode == 2
+    assert "--keep-snapshot requires" in unsaved.stderr
