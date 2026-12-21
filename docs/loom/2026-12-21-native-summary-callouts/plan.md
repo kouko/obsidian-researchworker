@@ -12,9 +12,9 @@ charter: 1.1
 
 ### Wave 2
 **W2-01 Patch release metadata and documentation** after: W1-01 acceptance: 4
-- Files: obsidian/.claude-plugin/plugin.json, obsidian/.codex-plugin/plugin.json, obsidian/package.json, .claude-plugin/marketplace.json, obsidian/CHANGELOG.md, README.md, obsidian/README.md, docs/migration.md
+- Files: obsidian/.*-plugin/plugin.json, obsidian/package.json, .claude-plugin/marketplace.json, obsidian/CHANGELOG.md, README.md, obsidian/README*.md, docs/migration.md, obsidian/tests/test_vault_search.py
 - Test: A4 positive: consistent-patch-version; boundary: finance-version-unchanged. Run python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider.
-- Risk: REQ-4; agent-decided: bump only the Obsidian plugin patch version after trunk sync; update any additional existing README version mentions if present.
+- Risk: REQ-4; agent-decided: update the stale version literal in obsidian/tests/test_vault_search.py while preserving every inventory, account-independent metadata and finance assertion; only Obsidian receives a patch bump.
 
 ## Simplicity check
 - none found
