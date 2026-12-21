@@ -40,3 +40,47 @@ stop conditions and budget limits. Unattended scheduling is a separate decision.
 Exit: interrupted/resumed investigation, conclusion-to-source traceability,
 changed/contradictory evidence handling and an honest incomplete result.
 Open: persistence format, review boundaries, budgets and scheduling support.
+
+## 4. Simpler finance research
+
+Proposed 2026-12-21. kouko confirmed 4a that day; each later stage still needs its
+own confirmed intent and merge decision.
+
+Goal: one company-research flow that writes readable Obsidian notes and
+continues from them the next quarter. The vault holds notes, original documents
+and data files a reader can use, with no machine-only files or blocks.
+
+Decisions by kouko on 2026-12-21:
+
+- Quarterly company research and the investment memo become one flow.
+- Simplify by removing code from the existing research skills. Do not start
+  another small rebuild: the
+  [2026-11-15 scope study](docs/loom/research/2026-11-15-finance-first-slice-scope.md)
+  and the
+  [2026-11-21 text-only pilot](docs/loom/2026-11-21-finance-recovery-and-text-pilot/evidence/pilot-results.md)
+  already covered that ground.
+- Japan is the first new market.
+- No limit on the number or format of reader-usable data files.
+
+Given up explicitly, and not to be reintroduced without a new request:
+
+- Protection against two runs updating the same company at once.
+- Automatic checks that saved originals were not altered.
+- Automatic saving of old versions before each edit.
+
+Still required: the user's manual edits, source links and data cutoff dates.
+
+| Stage | Result | Status |
+|---|---|---|
+| 4a. Plain notes | U.S., Taiwan, industry and technical research save only notes, originals and reader-usable data files; the next quarter continues from them | [Intent](docs/loom/intent/2026-12-21-save-finance-research-as-plain-notes.md) confirmed; spec next |
+| 4b. One company flow | Valuation and peer comparison are part of U.S. and Taiwan company research, with a short version for a quick look; technical indicator errors fixed | Not started |
+| 4c. Remove the rest | Proposed: screener, portfolio review, KPI store, Korea and China code, shared cache | Not started; list needs confirmation |
+| 4d. Japan | Japanese companies in the same flow; the EDINET key leak is fixed before the key is used | Not started |
+
+4a comes first because every run adds clutter, and because later stages would
+otherwise have to integrate with the saving code it removes.
+
+Paused: `fix/2026-12-21-fix-finance-key-leak-indicators-and-memo` holds an intent
+and a draft spec only. Its indicator and key-leak parts move to 4b and 4d; 4b
+supersedes its memo part. Until then, do not set an EDINET key for the current
+version or rely on its MACD values.
