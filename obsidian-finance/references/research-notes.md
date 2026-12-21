@@ -20,8 +20,11 @@ Each skill adds its own analysis content to the forms below.
 - Industry roles: Overview, Size and Market Share, Supply Chain, Guidance and
   Outlook; `總覽`, `規模與市佔率`, `供應鏈`, `指引與展望`; or `概要`,
   `規模と市場シェア`, `サプライチェーン`, `ガイダンスと見通し`.
-- Write only the roles researched, plus the overview. Reuse the name and language
-  in the previous quarter's filenames; for a first quarter use the user's.
+- Write only the roles researched, plus the overview. Reuse the company or market
+  name in the previous quarter's filenames.
+- U.S. companies always use the English role filenames and Taiwan companies the
+  Chinese ones, whatever the note's language. An industry study keeps the language
+  of its previous quarter's filenames; its first quarter uses the user's.
 - Put originals and data files directly in the quarter's `data/`. The quarter
   folder is the index: create no home, index or registration note, and leave
   existing ones unedited.

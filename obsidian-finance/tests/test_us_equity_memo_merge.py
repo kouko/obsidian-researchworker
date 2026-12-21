@@ -63,23 +63,6 @@ EXISTING_REFERENCES = (
     "valuation-and-risk.md",
 )
 
-EXISTING_TEMPLATES = (
-    "asset-entry.md",
-    "financial-analysis.md",
-    "forward-forecast.md",
-    "industry-and-competition.md",
-    "method-registration.md",
-    "operating-analysis.md",
-    "quarter-navigation.md",
-    "research-overview.md",
-    "review.md",
-    "source-registration.md",
-    "synthesis.md",
-    "technical-analysis.md",
-    "valuation-and-risk.md",
-)
-
-
 def _text(path):
     return path.read_text(encoding="utf-8")
 
@@ -172,8 +155,7 @@ def test_missing_evidence_gap_reported():
 
 
 def test_quarterly_research_flow_intact():
-    """The existing quarterly sections, helper anchors, 10 references and 13
-    templates remain present."""
+    """The existing quarterly sections and 10 references remain present."""
     text = _text(SKILL_MD)
     for anchor in (
         "## 1. Establish the boundary",
@@ -181,15 +163,11 @@ def test_quarterly_research_flow_intact():
         "## 3. Acquire and execute only the required work",
         "## 4. Save resumable work safely",
         "## 5. Recover and report honestly",
-        "research_store.discover",
         "cycles/",
     ):
         assert anchor in text, f"quarterly anchor missing from SKILL.md: {anchor}"
     for name in EXISTING_REFERENCES:
         assert (SKILL / "references" / name).is_file(), f"existing reference missing: {name}"
-    templates = sorted(p.name for p in (SKILL / "templates").glob("*.md"))
-    assert templates == sorted(EXISTING_TEMPLATES)
-    assert len(templates) == 13
 
 
 def test_existing_note_layout_unchanged():

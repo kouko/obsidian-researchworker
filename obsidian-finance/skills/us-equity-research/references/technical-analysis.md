@@ -44,7 +44,7 @@ supported market observations.
 
 ## Completion
 
-Bind material observations and calculations to their sources. State the
+Cite the source of material observations and calculations. State the
 supported observation, counterevidence and the next observable change that
 would invalidate the interpretation. Recalculate affected metrics when price
 or volume changes. When the quote changes, refresh the price-versus-value

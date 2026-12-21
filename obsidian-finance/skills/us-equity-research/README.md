@@ -2,28 +2,22 @@
 
 ## Quick start
 
-Start or continue quarterly research on a U.S.-listed company in a managed version-1 equities folder.
+Start or continue quarterly research on a U.S.-listed company in your Obsidian vault.
 
-Example request: “Continue the quarterly research in this folder using the saved assessment scope.”
+Example request: "Research NVDA 2026Q1 in this vault, with a cutoff of 2025-06-11."
 
-The skill checks what work is missing, reuses valid analysis, and saves research checkpoints. Results can remain partial when evidence is insufficient. Specify an assessment cutoff and mode if the saved project and request do not resolve them.
+The skill reads the previous quarter's notes, finds what is missing, and saves
+one readable note per topic plus an overview. The overview compares earlier
+forecasts with published results. Work stays partial when evidence is missing,
+and the overview says what is needed.
 
-Each fiscal quarter keeps one overview and one note per saved report role.
-The notes have stable English filenames, such as
-`2024Q3 AAPL Apple - 01 Financial Analysis.md`, and can use localized headings
-and prose. A material change keeps the previous conclusion and its dated
-sources in the same note.
+The quarter's folder holds only research notes, the original documents they cite
+and useful data files. [Research notes](../../references/research-notes.md)
+describes the filenames, note form and update rules.
 
-The overview puts changes, report links and evidence gaps before the saved
-research record. Analysis notes start with a question and conclusion, then show
-comparisons, reasoning, counterevidence and limits. Each analysis reference
-defines the checks and outputs for that role.
+SEC downloads need Python 3.11 or later and, on first use, a contact name and
+email; see the [acquisition guide](references/sec-acquisition.md).
 
-The local helpers require Python 3.11 or later and PyYAML for Markdown metadata.
-When required SEC evidence is missing, use the bundled
-[acquisition guide](references/sec-acquisition.md). Existing eligible local
-evidence can be reused without SEC contact setup. The
-[plugin guide](../../README.md#fixed-quarterly-notes) describes the managed
-folder and publication requirements.
+The skill also writes a one-off investment memo on request.
 
 [Skill instructions](SKILL.md)

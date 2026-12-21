@@ -2,7 +2,7 @@
 
 Acquire a dated, source-linked data package of public U.S. issuer filing
 metadata and reported financial observations. For quarterly research, load this
-reference only when eligible local evidence is insufficient for the requested
+reference only when eligible saved evidence is insufficient for the requested
 work. Use Python 3.11 or later. The [plugin guide](../../../README.md) also
 documents the direct CLI, selectors, outputs and status codes.
 
@@ -69,9 +69,13 @@ On `SEC_CONTACT_INPUT_UNAVAILABLE`, report the input channel problem without
 claiming the profile was saved. The dedicated
 profile directory must be a real directory at its configured location.
 
-Use the user's requested destination. Its direct parent must already exist;
+For quarterly research, use a temporary folder outside the vault. Then copy only
+the originals the notes cite into the quarter's `data/`, under readable names as
+in the [research notes](../../../references/research-notes.md#files) convention.
+For a standalone download, use the user's requested destination. The destination's
+direct parent must already exist;
 each invocation creates a distinct run directory and preserves previous output.
-Do not discover or write the user's vault or install packages into conda base.
+Never point the script at the user's vault or install packages into conda base.
 
 ## Interpret the result
 

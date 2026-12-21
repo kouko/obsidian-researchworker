@@ -62,3 +62,52 @@ def test_source_columns_present():
 
 def test_post_cutoff_excluded():
     assert instructs(CONVENTION, 'information published after the cutoff', 'exclude')
+
+
+# --- W1-01: U.S. quarterly skill
+
+US = FINANCE / 'skills/us-equity-research'
+US_MEMO_FILES = {'equity-memo-workflow.md', 'phase4-seed-contract.md', 'vault-frontmatter.md',
+                 'claude-code-tools.md', 'codex-tools.md'}
+
+
+def us_quarterly_text():
+    """Everything the quarterly flow loads, without the separate memo workflow."""
+    paths = [US / 'SKILL.md', US / 'README.md',
+             *(p for p in (US / 'references').glob('*.md') if p.name not in US_MEMO_FILES)]
+    return '\n'.join(p.read_text() for p in paths)
+
+
+def test_us_links_convention():
+    assert instructs(US / 'SKILL.md', '[research notes](../../references/research-notes.md)', 'save')
+    assert instructs(US / 'SKILL.md', 'English role filenames', 'use')
+    assert instructs(CONVENTION, 'English role filenames', 'companies', 'use')
+
+
+def test_us_storage_call():
+    # Guards against: any quarterly instruction still requiring the removed storage method.
+    found = re.findall(r'research_store|discover\(|publish\(|analysis_inputs|candidate_notes|'
+                       r'registration|manifest identity|digest|SHA-256|version-1|'
+                       r'market-claims|PyYAML|templates/', us_quarterly_text())
+    assert not found
+
+
+def test_us_forecast_vs_actual():
+    assert instructs(US / 'references/forward-forecast.md',
+                     'against the published actual', 'compare', 'prior')
+
+
+def test_us_post_release_forecast():
+    assert instructs(US / 'references/forward-forecast.md', 'as `reconstructed`', 'label')
+    assert 'ineligible for realized' not in ' '.join(us_quarterly_text().split())
+
+
+def test_us_old_format_prior():
+    link = '[earlier research](../../references/research-notes.md#reading-earlier-research)'
+    assert instructs(US / 'SKILL.md', link, 'read')
+    assert instructs(CONVENTION, 'readable text, including dated subfolders', 'use')
+
+
+def test_us_old_file_edit():
+    assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'old format', 'add')
+    assert 'Never edit, move or delete the old files' in ' '.join(CONVENTION.read_text().split())
