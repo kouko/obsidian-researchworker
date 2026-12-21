@@ -1,0 +1,179 @@
+# Research notes
+
+How finance research is saved and continued: ordinary Markdown notes, written
+with the host's file tools. Read [research-paths](research-paths.md) first to
+locate the study, and [report-writing](report-writing.md) for analysis depth.
+Each skill adds its own analysis content to the forms below.
+
+## Files
+
+| Study | Quarter folder | Notes |
+|---|---|---|
+| Company | `<company folder>/cycles/<YYYYQq>/`, issuer fiscal quarter | `<YYYYQq> <ticker> <company> - <NN role>.md` |
+| Industry | `<study folder>/<YYYYQq>/`, calendar quarter | `<YYYYQq> <market name>-<role>.md`; one company's observations go in `companies/<YYYYQq> <market name>-<supply chain role>-<company>.md` |
+
+- Company roles: `00 Research Overview`, `01 Financial Analysis`,
+  `02 Operating Analysis`, `03 Industry and Competition`, `04 Forward Forecast`,
+  `05 Valuation and Risk`, `06 Technical Analysis`, `99 Investment Synthesis`.
+  In Chinese: `00 季度研究總覽`, `01 財務分析`, `02 營運分析`, `03 產業與競爭`,
+  `04 預測`, `05 估值與風險`, `06 技術分析`, `99 投資綜合結論`.
+- Industry roles: Overview, Size and Market Share, Supply Chain, Guidance and
+  Outlook; `總覽`, `規模與市佔率`, `供應鏈`, `指引與展望`; or `概要`,
+  `規模と市場シェア`, `サプライチェーン`, `ガイダンスと見通し`.
+- Write only the roles researched, plus the overview. Reuse the name and language
+  in the previous quarter's filenames; for a first quarter use the user's.
+- Put originals and data files directly in the quarter's `data/`. The quarter
+  folder is the index: create no home, index or registration note, and leave
+  existing ones unedited.
+
+**In the vault:** research notes; original documents the notes cite; data files
+useful to a reader, in any number or format. Name each so a reader knows what it
+is, such as `NVDA 10-K FY2025.html` or `NVDA revenue by segment.csv`.
+
+**In a temporary folder outside the vault:** downloads, API responses, manifests,
+receipts, extracted text, drafts and calculation inputs. Copy in only the originals
+actually cited, once each. When a cited series exists only as machine data, save
+the rows used as a CSV. Keep JSON and other machine data out of every note.
+
+A standalone technical analysis follows its own skill for names, location and
+properties; the vault contents and chart rules here still apply.
+
+## Note form
+
+Replace every `<...>` and example value. `title` is the filename without `.md`;
+`as_of` is the data cutoff, with time and timezone when they matter. Translate
+headings and table labels to the note's language, keeping the property names. An industry note uses `market` instead of `ticker`.
+Quote numeric tickers (`"2330"`), and quote a title containing a colon.
+`status` is `partial` or `complete`.
+
+````markdown
+---
+title: 2026Q1 NVDA NVIDIA - 04 Forward Forecast
+type: research
+ticker: NVDA
+quarter: 2026Q1
+as_of: 2025-06-11
+status: partial
+updated: 2025-06-12
+---
+
+# <title>
+
+## Research question
+## Conclusion
+## Analysis
+<evidence, comparisons and reasoning, with a source link beside each key number>
+
+## Open questions
+<what is missing, where it was searched, which conclusion waits for it>
+
+## Sources
+| Source | Published | Period | Local original |
+|---|---|---|---|
+| [<document name>](<URL>) | <YYYY-MM-DD> | <period covered> | [[<file in data/, with extension>]] |
+````
+
+Leave Local original empty when no file was saved. Give a key number's source
+link, publication date and period even when it came from an earlier note.
+
+The overview uses the same properties and Sources table. Its sections are:
+
+````markdown
+# <title>
+
+## Conclusion
+## Notes in this quarter
+- [[<note>]]: <what it answers>
+
+## Prior forecasts against actuals
+| Metric and measurement basis | Target period | Unit | Forecast | Written on | Information cutoff | Forecast basis | Actual | Difference | Actual source and publication date | Result |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+## Open items
+- [ ] <missing evidence, where it was searched, which conclusion waits for it>
+
+## Previous quarter
+[[<previous overview>]]
+
+## Sources
+````
+
+For a first quarter, say that no earlier forecast exists to compare. An industry
+overview also lists company follow-ups and any expansion limit under Open items.
+
+## Forecasts
+
+The forecast note (industry: outlook note) holds one row per forecast, a value or
+range, using the first seven columns of the overview's forecast table. When a
+forecast changes, add a dated row and keep the earlier one.
+
+The next quarter copies the prior rows into its overview and fills in the rest:
+
+1. Match metric, measurement basis, target period and unit with an actual published
+   by the new cutoff. Until one exists, mark the row `open: not yet published`.
+2. Consider only rows whose information cutoff precedes the actual's publication.
+   Among them use the last one written before that publication. If none qualifies,
+   leave the comparison open and say so.
+3. If all of them were written afterwards, take the last one, compare it and
+   label it `reconstructed`.
+4. Difference is actual minus forecast; for a range, say inside or give the distance
+   from the nearer end. Use percentage points for percentages.
+
+When the metric, period, unit or value is unclear, name the unclear part in Result
+and leave that comparison open. Do the same when dates cannot settle which came
+first. Take dates from the note as written; they do not prove when it was written.
+
+## Reading earlier research
+
+List the previous quarter's folder and read every note in it, including
+`- Update <date>` notes, plus the originals needed. Notes and originals are enough
+to continue; earlier conversations are not needed.
+
+An old-format quarter has notes with a `finance_schema` property or machine-data
+blocks. Use its readable text, including dated subfolders and the readable part of
+its source notes, which hold links and dates. Never edit, move or delete the
+old files. To update such a quarter, add one note,
+`<existing prefix> - Update <YYYY-MM-DD>.md`, in the note form above; if today's
+already exists, update that one.
+
+**Cutoffs.** Exclude information published after the cutoff. Notes are updated in
+place, so an earlier note may contain later text: carry forward only statements
+whose own source, or forecasts whose own row, is dated by the cutoff, and leave the
+rest open. A request to view a saved quarter at an earlier cutoff is read-only;
+answer in the conversation.
+
+## Saving and updating
+
+1. Save cited originals and data files, then the analysis notes, then the synthesis,
+   and the overview last. Read back what was written and check its links.
+2. To update a note, read it immediately before writing, edit only the affected
+   passages, set `updated`, and keep the text the user edited or added. If a user
+   edit conflicts with evidence, leave it, place the dated finding beside it and
+   report the difference. When a conclusion changes, say in the note what changed,
+   when and why. Update the overview after the other notes.
+3. A quarter is unfinished when it has notes but no overview, or a note whose
+   `updated` date is later than the overview's. Read those notes and continue with
+   the rest. `- Update` notes never make a quarter unfinished.
+4. Save supported work as `partial` when evidence is missing; the overview names
+   what is missing, where it was searched and which conclusion waits for it.
+5. If a write fails, name the file that failed and the files already saved. Let the
+   user fix access or choose another folder.
+
+Saving does not keep earlier versions, detect altered originals or coordinate two
+runs on the same study, so do not claim that it does.
+
+## Evidence details
+
+- **Industry finding in a company note:** read the industry note, open its original
+  source, and cite that source with its own publication date, which must be on or
+  before the company cutoff. Link the industry note for navigation only.
+- **Quarter from monthly figures:** show the months in a table. Use all three
+  months once each, with one definition, scope and unit; rolling averages cannot be
+  summed. A share is the summed numerators divided by the summed denominators. If a
+  month is missing, label the result incomplete and leave the quarter's total open.
+- **Charts:** use an SVG file in `data/` embedded in the note, or Mermaid in the
+  note. Do not generate PNG, JPEG or other bitmaps; images inside a cited original
+  stay as published.
+- **Recording without a published transcript:** a readable transcript made locally
+  may be saved in `data/`. Label it locally transcribed, with the date, and link
+  the recording.

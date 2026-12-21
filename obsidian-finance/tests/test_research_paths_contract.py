@@ -41,6 +41,20 @@ def test_industry_company_continuation_uses_resolver():
     assert 'investing/assets/equities/<asset-id>/cycles/' not in text
 
 
+def test_company_lookup_is_written_and_ordered():
+    # Guards against: the lookup depending on storage code, skipping legacy
+    # studies, or writing when two folders claim one company.
+    text = ' '.join((ROOT / 'obsidian-finance/references/research-paths.md').read_text().split())
+    assert 'research_store' not in text and 'resolver' not in text
+    listing = 'the listing-market path first'
+    legacy = 'then the legacy `investing/assets/equities/<asset-id>/` folders'
+    assert affirmative_instruction(text, listing, ('check',))
+    assert affirmative_instruction(text, legacy, ('check',))
+    assert text.index(listing) < text.index(legacy)
+    assert affirmative_instruction(text, 'legacy study in place', ('continue',))
+    assert affirmative_instruction(text, 'report the conflicting paths', ('stop',))
+
+
 def test_affirmative_instruction_examples():
     link = '[research-paths](../../references/research-paths.md)'
     assert affirmative_instruction(f'Load and follow {link}.', link, ('load', 'follow'))
