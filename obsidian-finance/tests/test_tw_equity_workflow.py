@@ -85,6 +85,9 @@ def test_tw_storage_call():
     for path in [SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")]:
         found = [m.group() for m in REMOVED_STORAGE.finditer(path.read_text())]
         assert found == [], path.name
+    # The references once required extra coded note properties beyond the convention's list.
+    for path in (SKILL / "references").glob("*.md"):
+        assert re.findall(r"新增屬性|unresolved|\b[a-z]+(?:_[a-z]+)+\b", path.read_text()) == [], path.name
 
 
 def test_tw_reconstructed_forecast_is_compared():
