@@ -194,7 +194,9 @@ answer in the conversation.
    restore `status`, or set the one the new findings call for.
 3. A quarter is unfinished when it has notes but no overview, an overview with
    `Update in progress`, or a note whose `updated` date is later than the overview's.
-   Read those notes and continue with the rest. Neither `partial` alone nor an
+   Read those notes and continue with the rest. Wherever a skill skips or counts
+   saved quarters, an unfinished quarter does not count as saved; finish it first.
+   Neither `partial` alone nor an
    `- Update` note makes a quarter unfinished.
 4. Save supported work as `partial` when a conclusion waits for evidence; the
    overview names what is missing, where it was searched and which conclusion waits
