@@ -7,7 +7,7 @@ REQ-3 / UI flow: the memo completes without domain-teams installed.
 from pathlib import Path
 import re
 
-REPO = Path(__file__).resolve().parents[5]
+REPO = Path(__file__).resolve().parents[2]
 FINANCE = REPO / "obsidian-finance"
 SKILL = FINANCE / "skills/investing-team/SKILL.md"
 AGENTS_DIR = FINANCE / "agents"

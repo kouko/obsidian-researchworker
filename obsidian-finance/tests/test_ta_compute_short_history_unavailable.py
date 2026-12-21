@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-REPO = Path(__file__).resolve().parents[5]
+REPO = Path(__file__).resolve().parents[2]
 SCRIPT = REPO / "obsidian-finance/skills/technical-analysis/scripts/ta_compute.py"
 
 

@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-REPO = Path(__file__).resolve().parents[5]
+REPO = Path(__file__).resolve().parents[2]
 CONFTEST = REPO / "obsidian-finance/tests/conftest.py"
 
 NETWORK_TEST = """\

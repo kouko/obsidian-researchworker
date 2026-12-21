@@ -9,7 +9,7 @@ import importlib.util
 from pathlib import Path
 import sys
 
-REPO = Path(__file__).resolve().parents[5]
+REPO = Path(__file__).resolve().parents[2]
 FINANCE = REPO / "obsidian-finance"
 SCRIPT = FINANCE / "skills/data-markets/scripts/pack_cn.py"
 EXPECTED = (
