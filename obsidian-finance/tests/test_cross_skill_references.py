@@ -10,7 +10,7 @@ historical monkey-skills citations and cache/store directory strings stay
 verbatim.
 """
 
-# concern: a moved file still routes to the retired source-plugin names
+# Guards against: a moved file still routes to the retired source-plugin names
 # (domain-teams:investing-team, using-investing-toolkit, report-equity-memo,
 # analysis-technical), so the packaged content dangles when only
 # obsidian-finance is installed; or a rewrite erased a pinned verbatim

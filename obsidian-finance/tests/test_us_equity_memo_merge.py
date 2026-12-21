@@ -6,7 +6,7 @@ equity memo workflow as a bundled reference delegating to the packaged
 sibling investing-team skill.
 """
 
-# concern: the memo workflow or its references/script is missing from
+# Guards against: the memo workflow or its references/script is missing from
 # us-equity-research, still delegates to domain-teams:investing-team, drops
 # the missing-evidence rule or the docs-team skip note, or the existing
 # quarterly flow and note layout are altered.

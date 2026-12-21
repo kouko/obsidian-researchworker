@@ -5,7 +5,7 @@ pinned monkey-skills source commit and the sha256 of every moved file at that co
 these tests compare the shipped tree against that record.
 """
 
-# concern: a moved skill directory, SKILL.md or manifest-recorded file is missing
+# Guards against: a moved skill directory, SKILL.md or manifest-recorded file is missing
 # or altered after the copy, so obsidian-finance no longer ships the pinned
 # monkey-skills content (REQ-5) or no longer matches the pinned source commit (REQ-7).
 

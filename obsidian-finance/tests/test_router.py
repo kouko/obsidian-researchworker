@@ -5,7 +5,7 @@ must route to all 18 obsidian-finance skills, and the package must ship no
 using-investing-toolkit skill.
 """
 
-# concern: the router is missing a skill from the package inventory, routes
+# Guards against: the router is missing a skill from the package inventory, routes
 # to a retired skill name or to domain-teams:investing-team, or the retired
 # using-investing-toolkit skill is shipped again.
 

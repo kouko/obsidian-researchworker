@@ -5,7 +5,7 @@ skills' ../../docs/ links resolve inside the package, and PROVENANCE.md records
 where the moved content came from.
 """
 
-# concern: a moved docs file is missing or altered, a relative link inside the
+# Guards against: a moved docs file is missing or altered, a relative link inside the
 # moved docs or a ../../docs/ link in the moved skills dangles, historical prose
 # citations were rewritten instead of kept verbatim, or PROVENANCE.md lost the
 # moved-content origin record.
