@@ -104,7 +104,7 @@ Write in the **user's conversation language**, whatever the source languages wer
 The note must pass these checkpoints (layer 3 — they play the role a reporting checklist plays in science writing):
 
 1. **Frontmatter**: follow the vault's frontmatter convention when its CLAUDE.md defines one; otherwise use `title`, `type: research`, `date`, `tags`, `status: completed`. Always add `source_count: <n>` and `source_languages: [en, ja, …]`. `related_notes` only for notes confirmed to exist in the vault.
-2. **Conclusion first**: a one-line `> 📌` bottom line, then one paragraph of 2–3 sentences. Anything longer belongs in a chapter.
+2. **Conclusion first**: a native `> [!summary]` callout with a conclusion title in the note's language and a one-line bottom-line body. After a blank line, write one paragraph of 2–3 sentences outside the callout. Anything longer belongs in a chapter.
 3. **Table of contents** right after the summary: one line per `##` section except the TOC itself, written as `[[#<exact heading text>|<label>]]`. After writing, check that every link target matches a heading character for character.
 4. **Chapters follow the skeleton or the topic's dimensions**. A comparison gets a comparison table; when rows were produced under different conditions (hardware, version, configuration, measurement method), state them in the column headers or the line directly above the table.
 5. **Citations**: every non-obvious claim cites a numbered source `[n]`; key claims show their confidence.

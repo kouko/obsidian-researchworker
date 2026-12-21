@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.2.2
+
+- Use native summary callouts for research conclusions, keeping the short explanatory paragraph outside the callout.
+- List all 27 built-in callout names and aliases with suggested uses and shared-style relationships; near-synonym distinctions remain optional and ordinary quotations remain supported.
+
 ## 5.2.1
 
 - Package the finance topic-research axis (flat notes under `investing/research/`, event-date naming, three-note folder growth) in the shared research path rules.
