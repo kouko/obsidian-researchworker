@@ -64,9 +64,9 @@ from sector_classifier import KNOWN_SCHEMA_IDS, classify  # noqa: E402
 
 _REFERENCES_DIR = _SCRIPT_DIR.parent / "references"
 _ETF_SCHEMA_MAP_PATH = _REFERENCES_DIR / "etf-schema-map.json"
-_ROOT = _SCRIPT_DIR.parents[3]   # repo root
-_DATA_MARKETS_PACK = _ROOT / "investing-toolkit" / "skills" / "data-markets" / "scripts" / "pack.py"
-_YFINANCE_CLIENT = _ROOT / "investing-toolkit" / "skills" / "data-markets" / "scripts" / "yfinance_client.py"
+_SKILLS_DIR = _SCRIPT_DIR.parents[1]   # <plugin>/skills (packaged, layout-independent)
+_DATA_MARKETS_PACK = _SKILLS_DIR / "data-markets" / "scripts" / "pack.py"
+_YFINANCE_CLIENT = _SKILLS_DIR / "data-markets" / "scripts" / "yfinance_client.py"
 
 # Outlier bounds (per spec §6.2):
 #   multiples can be negative (P/E on a loss-making issuer); bound [0, 200]

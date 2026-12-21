@@ -120,6 +120,7 @@
     },
     "obsidian-finance/skills/analysis-comps/scripts/etf_aggregator.py": {
       "sha256": "3dfe5b5700121e2279cb15c6c99c9edcac5002e805d2e4e65e579b4a01b504bf",
+      "shipped_sha256": "d5355467f513ac43b8defebf6439ec06516df524af5755fb28f3c4a7bb47d25b",
       "source": "investing-toolkit/skills/analysis-comps/scripts/etf_aggregator.py"
     },
     "obsidian-finance/skills/analysis-comps/scripts/sector_classifier.py": {
