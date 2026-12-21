@@ -1,3 +1,4 @@
+# concern: a default technical-analysis save must not leave a raw price snapshot or any other machine file in the vault
 """Publication and date evidence for standalone technical analysis."""
 
 import json
