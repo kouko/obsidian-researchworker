@@ -132,11 +132,9 @@ See [EMBEDS.md](references/EMBEDS.md) for audio, video, search embeds, and exter
 > Foldable callout (- collapsed, + expanded).
 ```
 
-Common types: `note`, `tip`, `warning`, `info`, `example`, `quote`, `bug`, `danger`, `success`, `failure`, `question`, `abstract`, `todo`.
+Use built-in callout names by default; choose one by the content's job. Callouts are optional unless a domain skill requires one, and ordinary quotations may remain plain `>` blockquotes. Do not add a callout to every note or section just to use a type.
 
-Pick the type by the sentence's job and keep one role per type within a note — e.g. `abstract` = TL;DR, `warning` = caveat, `tip` = how-to, `success` = delivery summary, `question` = open items — rather than defaulting everything to `note`/`info`.
-
-See [CALLOUTS.md](references/CALLOUTS.md) for the full list with aliases, nesting, and custom CSS callouts.
+See [CALLOUTS.md](references/CALLOUTS.md) for all supported names, their shared-style aliases and suggested uses, nesting, and optional custom CSS callouts.
 
 ## Comments
 
