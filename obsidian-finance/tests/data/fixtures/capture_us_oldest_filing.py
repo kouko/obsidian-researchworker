@@ -111,9 +111,9 @@ import sys
 from pathlib import Path
 
 _HERE = Path(__file__).resolve()
-_REPO_ROOT = _HERE.parents[4]
-_DATA_MARKETS_SCRIPTS = _REPO_ROOT / "investing-toolkit" / "skills" / "data-markets" / "scripts"
-_ANALYSIS_KPI_SCRIPTS = _REPO_ROOT / "investing-toolkit" / "skills" / "analysis-kpi" / "scripts"
+_SKILLS = _HERE.parents[3] / "skills"
+_DATA_MARKETS_SCRIPTS = _SKILLS / "data-markets" / "scripts"
+_ANALYSIS_KPI_SCRIPTS = _SKILLS / "analysis-kpi" / "scripts"
 sys.path.insert(0, str(_DATA_MARKETS_SCRIPTS))
 sys.path.insert(0, str(_ANALYSIS_KPI_SCRIPTS))
 import sec_edgar_client as sec  # noqa: E402

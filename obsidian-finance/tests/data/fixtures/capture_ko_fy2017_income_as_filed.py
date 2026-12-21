@@ -61,10 +61,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 _HERE = Path(__file__).resolve()
-_REPO_ROOT = _HERE.parents[4]
-sys.path.insert(
-    0, str(_REPO_ROOT / "investing-toolkit" / "skills" / "data-markets" / "scripts")
-)
+_SKILLS = _HERE.parents[3] / "skills"
+sys.path.insert(0, str(_SKILLS / "data-markets" / "scripts"))
 import sec_edgar_client as sec  # noqa: E402
 
 ACCESSION = "0000021344-18-000008"
