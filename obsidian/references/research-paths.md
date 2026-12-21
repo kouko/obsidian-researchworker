@@ -4,7 +4,7 @@ Load this contract before reading, saving or citing saved research.
 
 ## Destination and permissions
 Generic research uses the user's designated destination and the skill's existing
-permission rules. These finance storage rules apply only to the managed subtree
+permission rules. These finance storage rules apply only to finance research
 under `investing/`; they do not relocate generic projects or authorize vault access.
 Preserve existing notes and edits. No migration, deletion or replacement is implied.
 

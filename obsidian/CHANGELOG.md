@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.2.2
+
+- Research path rules describe finding a company's folder from its notes instead of a removed finance helper.
+
 ## 5.2.1
 
 - Package the finance topic-research axis (flat notes under `investing/research/`, event-date naming, three-note folder growth) in the shared research path rules.

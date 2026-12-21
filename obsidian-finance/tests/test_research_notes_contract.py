@@ -111,3 +111,30 @@ def test_us_old_format_prior():
 def test_us_old_file_edit():
     assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'old format', 'add')
     assert 'Never edit, move or delete the old files' in ' '.join(CONVENTION.read_text().split())
+
+
+# --- W2-01: the replaced saving method is gone
+
+REPO = FINANCE.parent
+REMOVED_MODULES = ('research_store', 'market_research', 'research_markdown', 'industry_notes',
+                   'industry_update', 'work_assessment', 'assess_work', 'market_evidence')
+
+
+def test_storage_scripts_absent():
+    # Guards against: the replaced saving code or its note templates shipping again.
+    assert not [name for name in REMOVED_MODULES if list(FINANCE.rglob(f'{name}.py'))]
+    assert not list((US / 'templates').glob('*'))
+
+
+def test_shipped_storage_reference():
+    # Guards against: a shipped file still requiring or advertising the replaced saving method.
+    removed = re.compile('|'.join(REMOVED_MODULES) + r'|finance_schema|finance_role|version-1|'
+                         r'industry-research-data|candidate_notes|protected checkpoint|'
+                         r'managed (?:equities|research) folder|[(/]templates/')
+    shipped = [p for plugin in (FINANCE, REPO / 'obsidian') for p in plugin.rglob('*')
+               if p.is_file() and not {'tests', '__pycache__', '.pytest_cache'} & set(p.relative_to(plugin).parts)]
+    found = {(p.relative_to(REPO).as_posix(), term)
+             for p in [*shipped, REPO / 'README.md', REPO / '.claude-plugin/marketplace.json']
+             for term in removed.findall(' '.join(p.read_text(errors='ignore').split()))}
+    # Reading old notes needs their marker; nothing else may mention it.
+    assert found == {('obsidian-finance/references/research-notes.md', 'finance_schema')}
