@@ -1,7 +1,7 @@
 # Obsidian ResearchWorker
 
-Seventeen agent skills in `obsidian` 5.2.3 for notes, research, diagrams, Canvas
-and daily work, plus the optional 18-skill finance package `obsidian-finance` 2.0.0.
+Seventeen agent skills in `obsidian` 5.2.4 for notes, research, diagrams, Canvas
+and daily work, plus the optional 18-skill finance package `obsidian-finance` 3.0.0.
 Version 5.1.0 added `obsidian-headless` and `knap` and syncs the official Obsidian skills with upstream v1.2.3.
 Version 5.0.0 retires File Intel and uses native OpenCode skill selection.
 Version 4.2.0 introduced local vault search from any project through
@@ -53,7 +53,7 @@ former resume skill without migrating them. For a single research note, use
 
 ## Optional finance package
 
-The separate [obsidian-finance plugin](obsidian-finance/README.md) 2.0.0 provides
+The separate [obsidian-finance plugin](obsidian-finance/README.md) 3.0.0 provides
 [`us-equity-research`](obsidian-finance/skills/us-equity-research/README.md)
 for quarterly research on U.S.-listed companies, with source-linked SEC
 acquisition when required evidence is missing.

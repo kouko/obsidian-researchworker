@@ -1,6 +1,6 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 2.0.0 provides `us-equity-research` for quarterly
+Optional `obsidian-finance` 3.0.0 provides `us-equity-research` for quarterly
 research saved as plain Obsidian notes, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing.
 The package also provides
@@ -25,7 +25,7 @@ for independently readable analysis, purpose-specific context and numerical
 tables, together with the [saving rules](#saved-research).
 
 Earlier revisions were verified in isolated Codex installations and fresh sessions.
-The evidence below describes those revisions, not 2.0.0.
+The evidence below describes those revisions, not 3.0.0.
 
 The [actual host-session evidence](../docs/loom/2026-11-16-finance-research-continuation/evidence/host-sessions.md)
 records source-invoked Codex CLI tests using public isolated fixtures. The
@@ -37,20 +37,20 @@ from live SEC access.
 
 Use [us-equity-research](skills/us-equity-research/README.md) to start or continue
 quarterly research on a U.S.-listed company. It reads the previous quarter's
-notes and opens the bundled acquisition guide when required SEC evidence is missing.
+research and opens the bundled acquisition guide when required SEC evidence is missing.
 Use [tw-equity-research](skills/tw-equity-research/SKILL.md) to start or continue
 Taiwan-listed company research, link published monthly revenue to the prior
 forecast, and track financial statements, disclosures, and conference evidence.
-Taiwan reports use numbered Traditional Chinese filenames, such as
-`2025Q3 1611 中電 - 01 財務分析.md`. The skill includes public acquisition
+Each quarter is one Traditional Chinese note, such as
+`2025Q3 1611 中電.md`. The skill includes public acquisition
 scripts and can use a user's existing local transcription tools.
 Use
 [industry-research](skills/industry-research/SKILL.md) to start or continue a
 quarterly market study, review an earlier outlook against released data,
 or cite eligible market findings in issuer research. Given an Obsidian vault,
 the default study path is `investing/industries/<market>/`. Each calendar
-quarter has an overview and localized topic notes, with material
-changes recorded inside the affected notes.
+quarter is one note that also holds the findings on individual companies, with
+material changes recorded in the affected sections.
 
 Use [technical-analysis](skills/technical-analysis/SKILL.md) to analyze one U.S.
 stock from completed daily bars. It can fetch the latest data or replay a local
@@ -63,9 +63,10 @@ skill describes an isolated setup for live stock-price acquisition.
 
 ## Saved research
 
-The quarterly skills save ordinary Obsidian notes, the cited official documents of
-the company or market studied and data files a reader can use, and continue the
-next quarter from them.
+The quarterly skills save one ordinary Obsidian note per quarter directly in the
+company or industry folder. The cited official documents of the company or market
+studied and data files a reader can use go in `data/<YYYYQq>/` beside it. The next
+quarter continues from them, including quarters saved earlier as several notes.
 [Research notes](references/research-notes.md) defines the files, note form,
 forecast comparison and update rules; [research paths](references/research-paths.md)
 defines the folders. Research saved by earlier versions stays readable and is
