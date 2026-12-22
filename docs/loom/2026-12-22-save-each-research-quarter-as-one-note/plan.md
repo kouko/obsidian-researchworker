@@ -43,6 +43,13 @@ charter: 1.1
 - Test: A2 positive: tw_and_industry_runs; negative: extra_note_found. A4 positive: converted_amounts; negative: banned_unit_found. A5 positive: q3_from_q2_note; boundary: missing_actual_open. A9 positive: nvidia_two_quarters; negative: repeated_profile_found. A6 positive: manual_edit_kept; boundary: interrupted_resume. A8 positive: multi_note_prior; negative: old_hash_changed.
 - Risk: One NVIDIA chain in a trial-vault copy: 2026Q2 from multi-note 2026Q1, interrupted, resumed and edited; then 2026Q3 in a new conversation. Taiwan and industry use narrow questions. Real vault never written.
 
+### Wave 4 — keep the regression
+
+**W4-01 Move the Taiwan unfinished-quarter probe into the package suite**  after: W3-01  acceptance: 5, 7
+- Files: docs/loom/2026-12-22-save-each-research-quarter-as-one-note/evidence/probes/test_tw_unfinished_rule.py, obsidian-finance/tests/test_tw_unfinished_rule.py
+- Test: A5 positive: test_tw_skill_interrupted_earlier_layout_is_unfinished; negative: test_defers_synthetic_sentences_classified. A7 positive: test_tw_skill_interrupted_earlier_layout_is_unfinished; negative: marker_only_exception_fails.
+- Risk: The adversary's probe failed on the shipped text and passes since 3a52e91. Only its repository-root path changes with the move.
+
 ## Simplicity check
 - Merge the two convention tasks — taken
 - One NVIDIA chain instead of a separate multi-note run — taken
