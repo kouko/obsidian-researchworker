@@ -81,6 +81,21 @@ def test_tw_links_convention():
     assert (SKILL / "../../references/research-notes.md").resolve().is_file()
 
 
+def test_tw_single_note():
+    # Guards against: a Taiwan quarter split over numbered notes again, or template
+    # headings that break the note's fixed `##` sections.
+    skill = (SKILL / "SKILL.md").read_text()
+    assert affirms(skill, "`2025Q3 1611 中電.md`", ("存成一份",))
+    assert affirms(skill, "`data/2025Q3/`", ("放入",))
+    assert affirms(skill, "億元或兆元", ("換算",))
+    for path in [SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")]:
+        text = path.read_text()
+        assert re.findall(r"(?<![\d:.+-])(?:0[0-6]|99)(?![\d:])|總覽|本篇|逐篇", text) == [], path.name
+    template = (SKILL / "references/valuation-and-risk-template.md").read_text()
+    for heading in ("開頭判斷", "股價隱含的條件", "證據支持到哪裡", "情境與敏感度", "反證與更新條件"):
+        assert re.findall(rf"^(#+) {heading}$", template, re.M) == ["###"], heading
+
+
 def test_tw_storage_call():
     for path in [SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")]:
         found = [m.group() for m in REMOVED_STORAGE.finditer(path.read_text())]

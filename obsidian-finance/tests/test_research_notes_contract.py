@@ -83,6 +83,11 @@ RETIRED_WORDING = (
     'obsidian-finance/references/research-paths.md',
     'obsidian/references/research-paths.md',
     *(p.relative_to(FINANCE.parent).as_posix() for p in US_QUARTERLY_FILES),
+    'obsidian-finance/skills/tw-equity-research/SKILL.md',
+    'obsidian-finance/skills/tw-equity-research/references/analysis-framework.md',
+    'obsidian-finance/skills/tw-equity-research/references/financial-analysis.md',
+    'obsidian-finance/skills/tw-equity-research/references/synthesis.md',
+    'obsidian-finance/skills/tw-equity-research/references/valuation-and-risk-template.md',
 ])
 def test_retired_note_wording_absent(path):
     # Guards against: a current instruction still asking for one note per role.
