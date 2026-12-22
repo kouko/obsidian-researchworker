@@ -210,4 +210,4 @@ The `obsidian-finance` 3.0.0 release saves each quarter of company or industry r
 - Quarters saved earlier as several notes stay in place and unedited, and the next quarter can continue from them. Updating one, or finishing its missing work, adds a dated update note in its folder. No migration is needed.
 - Plugin 2.0.0 cannot find quarters saved by 3.0.0, so returning to it leaves those quarters out of later research.
 
-The accompanying `obsidian` 5.2.4 patch updates its copy of the research path rules. Both releases are verified from repository source tests only; skill runs in isolated vaults, installed plugin copies and fresh-session loading remain unverified.
+The accompanying `obsidian` 5.2.4 patch updates its copy of the research path rules. Verification covers repository source tests and [skill runs on source copies in isolated vaults](loom/2026-12-22-save-each-research-quarter-as-one-note/evidence/quarter-runs.md); installed plugin copies and fresh-session loading remain unverified.
