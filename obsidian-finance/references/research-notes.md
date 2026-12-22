@@ -194,8 +194,8 @@ first. Take dates from the note as written; they do not prove when it was writte
 in an earlier-layout quarter's folder including `- Update <date>` notes, plus the
 originals needed. Notes and originals are enough to continue; earlier conversations
 are not needed. For an earlier-layout quarter, take forecasts from its forecast or
-outlook note and still-open rows from its overview, and link that overview and any
-update note under Previous quarter.
+outlook note and any update note, take still-open rows from its overview and any
+update note, and link that overview and any update note under Previous quarter.
 
 An old-format quarter has notes with a `finance_schema` property or machine-data
 blocks. Use its readable text, including dated subfolders and the readable part of

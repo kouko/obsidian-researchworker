@@ -106,6 +106,7 @@ def test_chinese_units():
     assert instructs(CONVENTION, 'in 億 or 兆 with the currency', 'chinese', 'state', 'aggregate')
     assert instructs(CONVENTION, 'figures given in 十億 or 百萬', 'convert')
     assert instructs(CONVENTION, 'differences from the unrounded values', 'compute')
+    assert instructs(CONVENTION, 'its forecast to the 億 or 兆 unit of the actual', 'copying a prior forecast row', 'convert')
 
 
 def test_per_share_unit():
@@ -121,6 +122,7 @@ def test_both_locations():
 def test_unrelated_note():
     # Guards against: a user's own note with a quarter in its name counting as research.
     assert instructs(CONVENTION, 'matching `quarter` and `ticker` or `market`', 'only when', 'type: research')
+    assert instructs(CONVENTION, 'the user before writing', 'already has the filename you need', 'ask')
 
 
 def test_edits_preserved():
@@ -278,6 +280,7 @@ def test_company_question_before_marker_removed():
     assert instructs(INDUSTRY, 'then take `company question` out of the marker', 'record the answer')
     assert instructs(INDUSTRY, 'after the marker is removed', 'start', 'company studies', 'only')
     assert instructs(INDUSTRY, 'still lists `company question`', 'ask', 'when')
+    assert instructs(INDUSTRY, 'before starting or continuing company studies', 'holds the marker', 'finish it')
 
 
 # --- W2-01: the replaced saving method is gone
