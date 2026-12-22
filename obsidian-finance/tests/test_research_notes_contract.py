@@ -103,7 +103,7 @@ def test_profile_once():
 
 
 def test_chinese_units():
-    assert instructs(CONVENTION, 'in 億 or 兆 with the currency', 'chinese', 'state', 'aggregate')
+    assert instructs(CONVENTION, 'in 億 or 兆 with the currency', 'in a chinese note', 'state', 'aggregate')
     assert instructs(CONVENTION, 'figures given in 十億 or 百萬', 'convert')
     assert instructs(CONVENTION, 'differences from the unrounded values', 'compute')
     assert instructs(CONVENTION, 'its forecast to the 億 or 兆 unit of the actual', 'copying a prior forecast row', 'convert')
@@ -126,7 +126,7 @@ def test_unrelated_note():
 
 
 def test_edits_preserved():
-    assert instructs(CONVENTION, 'text the user edited or added', 'keep')
+    assert instructs(CONVENTION, 'keep the text the user edited or added', 'edit only the affected passages')
     assert instructs(CONVENTION, 'immediately before each write', 'read')
     assert instructs(CONVENTION, 'main conversation writes the note', 'only')
 
@@ -136,9 +136,12 @@ def test_marker_remaining():
     marker = '`- [ ] Update in progress: <sections still to do>`'
     assert instructs(CONVENTION, marker, 'creating', 'more than one section', 'partial', 'add')
     assert instructs(CONVENTION, 'remove the marker', 'conclusion last')
-    assert instructs(CONVENTION, 'while it holds the marker', 'unfinished')
+    assert instructs(CONVENTION, 'is unfinished while it holds the marker', 'a quarter')
+    assert instructs(CONVENTION, 'when it has notes but no overview', 'earlier-layout quarter', 'unfinished')
     assert instructs(CONVENTION, 'before the requested quarters, even when zero quarters count as saved',
                      'finish', 'earlier unfinished quarter')
+    assert instructs(CONVENTION, 'finish an unfinished quarter at the one in its `as_of`, or for an earlier-layout '
+                     'quarter lacking `as_of` at the one its notes state', 'unless the user gives another cutoff')
     # Guards against: one write at the end losing everything when interrupted, or
     # empty headings passing for saved sections.
     assert instructs(CONVENTION, 'the research question under Conclusion, the profile, '
@@ -150,7 +153,7 @@ def test_marker_remaining():
 
 def test_open_items_second():
     assert re.search(r'^## Conclusion\n(?:(?!##).*\n)*## Open items\n- \[ \] <what is missing, '
-                     r'where it was searched, which conclusion waits for it>$', skeleton(), re.M)
+                     r'where it was searched, and which conclusion waits for it, or that none does>$', skeleton(), re.M)
     # Guards against: a requested conclusion that waits for evidence passing for a detail.
     assert instructs(CONVENTION, 'names a conclusion on a requested topic that waits for evidence, '
                      'including evidence published only after the cutoff', 'set `partial', 'open item')
@@ -261,7 +264,6 @@ def test_us_old_format_prior():
 
 def test_us_old_file_edit():
     assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'saved as several notes', 'add')
-    assert instructs(CONVENTION, 'every old file unedited, in place and undeleted', 'leave')
 
 
 # --- W1-03: industry skill

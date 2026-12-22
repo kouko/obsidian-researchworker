@@ -77,7 +77,7 @@ updated: 2025-06-12
 <the research question, then a short judgment for each horizon or market question>
 
 ## Open items
-- [ ] <what is missing, where it was searched, which conclusion waits for it>
+- [ ] <what is missing, where it was searched, and which conclusion waits for it, or that none does>
 
 ## Company profile
 ## Prior forecasts against actuals
@@ -250,7 +250,10 @@ answer in the conversation.
    Wherever a skill skips or counts saved quarters, an unfinished quarter does not
    count as saved; finish it first. Finish an earlier unfinished quarter before the
    requested quarters, even when zero quarters count as saved and a skill says to
-   write only the requested ones. `partial` alone does not make a quarter unfinished.
+   write only the requested ones. Unless the user gives another cutoff, finish an
+   unfinished quarter at the one in its `as_of`, or for an earlier-layout quarter
+   lacking `as_of` at the one its notes state, in place of a skill's default cutoff.
+   `partial` alone does not make a quarter unfinished.
 5. **Industry quarters with company studies.** The industry skill says what to record
    for them under Open items and in the marker, and when to start those studies.
 6. **Failed writes.** Name the file that failed and the files already saved. Let the
