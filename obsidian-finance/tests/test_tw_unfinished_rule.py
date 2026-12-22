@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-SKILL = Path(__file__).resolve().parents[5] / 'obsidian-finance/skills/tw-equity-research/SKILL.md'
+SKILL = Path(__file__).resolve().parents[2] / 'obsidian-finance/skills/tw-equity-research/SKILL.md'
 RULE = '(../../references/research-notes.md#saving-and-updating)'
 
 
