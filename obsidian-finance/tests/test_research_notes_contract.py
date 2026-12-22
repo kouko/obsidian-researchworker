@@ -135,6 +135,13 @@ def test_marker_remaining():
     assert instructs(CONVENTION, marker, 'creating', 'more than one section', 'partial', 'add')
     assert instructs(CONVENTION, 'remove the marker', 'conclusion last')
     assert instructs(CONVENTION, 'while it holds the marker', 'unfinished')
+    # Guards against: one write at the end losing everything when interrupted, or
+    # empty headings passing for saved sections.
+    assert instructs(CONVENTION, 'the research question under Conclusion, the profile, '
+                     'the previous-quarter link and the marker', 'create the note early')
+    assert instructs(CONVENTION, 'heading only when its content is ready', 'add', 'other section')
+    assert instructs(CONVENTION, 'as soon as it is finished', 'save each section')
+    assert instructs(CONVENTION, 'then the section with its Sources rows', 'originals and data files first')
 
 
 def test_open_items_second():
@@ -160,6 +167,9 @@ def test_multi_note_edit():
 def test_unclear_forecast_open():
     assert instructs(CONVENTION, 'leave that comparison open', 'name')
     assert instructs(CONVENTION, 'label it `reconstructed`', 'compare')
+    # Guards against: an empty table when the previous quarter forecast nothing.
+    assert instructs(CONVENTION, 'that no earlier forecast exists to compare, in place of the table, in a first '
+                     'quarter or when the previous quarter has no forecast or still-open row', 'say')
     # Guards against: a missing eligible row being compared, or a later row
     # winning over one written before the actual came out.
     text = ' '.join(CONVENTION.read_text().split())
@@ -264,6 +274,7 @@ def test_company_question_before_marker_removed():
     # Guards against: a run stopped before the question passing for "none selected",
     # or company studies starting while the industry quarter is still unfinished.
     assert instructs(INDUSTRY, '`company question` in its `Update in progress` marker', 'creating', 'list')
+    assert instructs(INDUSTRY, 'propose in-industry companies', 'once every section', 'conclusion included', 'saved')
     assert instructs(INDUSTRY, 'then take `company question` out of the marker', 'record the answer')
     assert instructs(INDUSTRY, 'after the marker is removed', 'start', 'company studies', 'only')
     assert instructs(INDUSTRY, 'still lists `company question`', 'ask', 'when')

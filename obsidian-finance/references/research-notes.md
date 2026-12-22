@@ -117,8 +117,9 @@ updated: 2025-06-12
 - **Shared content.** Keep one profile, one sources table and one list of open items
   per note; other sections refer to them.
 - **Local files.** Link a file as `[[data/<YYYYQq>/<file>]]` and embed it with `!` in
-  front; a bare filename can open another quarter's copy. Link a file belonging to an
-  earlier-layout quarter by its full vault path. Leave Local original empty for a
+  front; a bare filename can open another quarter's copy. Link a data or
+  original file belonging to an earlier-layout quarter by its full vault path; for any
+  note, the filename is enough. Leave Local original empty for a
   source that is only linked.
 - **Key numbers.** Give the source link, publication date and period even when the
   number came from an earlier note.
@@ -126,7 +127,9 @@ updated: 2025-06-12
   otherwise `complete`. Save supported work and list undisclosed details under Open
   items either way. Unresearched sections outside the user's request, and forecasts
   whose actual is still unpublished, leave the status unaffected.
-- **First quarter.** Say that no earlier forecast exists to compare.
+- **Forecast comparison.** Say that no earlier forecast exists to compare, in place of
+  the table, in a first quarter or when the previous quarter has no forecast or
+  still-open row.
 
 ### Money amounts in Chinese notes
 
@@ -222,9 +225,12 @@ answer in the conversation.
    first set `status` to `partial` and add
    `- [ ] Update in progress: <sections still to do>` under Open items, keeping the
    words `Update in progress` in English in every note language. Create the note
-   early. Save a section's originals and data files, then the section, and shorten
-   the marker as you go. Write the conclusion last, then remove the marker and set the
-   `status` the findings call for. Read back what was written and check its links.
+   early with the research question under Conclusion, the profile, the previous-quarter
+   link and the marker. Add any other section's heading only when its content is ready.
+   Save each section as soon as it is finished: its originals and data files first,
+   then the section with its Sources rows, then the shortened marker. Write the
+   conclusion last, then remove the marker and set the `status` the findings call for.
+   Read back what was written and check its links.
 2. **One writer.** Parallel helpers return drafts in the temporary folder; only the
    main conversation writes the note.
 3. **Keep the user's edits.** Read the note immediately before each write, edit only

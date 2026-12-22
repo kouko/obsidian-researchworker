@@ -102,8 +102,8 @@ a later session finds them.
 
 When creating the quarter's note, list `company question` in its `Update in progress` marker
 beside the sections still to do. Leave it out when the user has already asked for
-automatic expansion or only to record companies for later. Once the other sections
-are saved, propose in-industry companies and
+automatic expansion or only to record companies for later. Once every section,
+the conclusion included, is saved, propose in-industry companies and
 direct suppliers or customers from the supply-chain evidence, each with the
 industry findings it will cite, and ask the user once which to research. In one
 edit, record the answer and then take `company question` out of the marker. For the
