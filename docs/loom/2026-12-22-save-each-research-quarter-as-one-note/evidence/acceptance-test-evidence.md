@@ -1,9 +1,10 @@
 # Save each research quarter as one note — acceptance test evidence
 
-Tried on 2026-12-23, in a clean copy of the project at 0259de7.
+Tried on 2026-12-23, in a clean copy of the project at 30f3bb8.
 
 The first run was at 78f8f2a: every section before "Re-run" records that run, and "HEAD" or
-"this commit" there means 78f8f2a. What was tried again at 0259de7 is in the last section.
+"this commit" there means 78f8f2a. What was tried again at
+0259de7 and then at 30f3bb8 is in the two "Re-run" sections.
 
 First-run commit: `78f8f2a2cddee95f48d5f1d4507bb3c8bfb86074`, exported with `git archive` into a
 new `mktemp -d` folder. Inspection of the earlier trial vaults took place on 2026-12-22 at
@@ -249,3 +250,40 @@ Remaining nit: the open-item template asks every item to name a waiting conclusi
 Status rule makes such an item `partial` when its topic was requested. A missing market
 consensus could therefore turn an answered quarter `partial`. The blind run avoided this by
 saying which gap did not affect a conclusion, but the template does not ask for that.
+
+## Re-run on 2026-12-23, at 30f3bb8
+
+Commit `30f3bb8bcb4a88d645d48d6399fc979af4c9a734`, a fresh `git archive` export in a new folder.
+The export was readable and the four related test files passed (60). The fix range
+`0259de7..30f3bb8` changes two passages in `obsidian-finance/references/research-notes.md`, the
+contract tests and one ROADMAP line; no skill file changed.
+
+- Interrupted several-note quarter: re-tested. The earlier fixture could not show the new
+  cutoff rule, because its 2025-08-27 cutoff equals the Taiwan skill's default of two weeks
+  after the 2025-08-13 report. The staged run was repeated with old notes at 2025-08-20:
+
+```text
+2025Q2 1611 中電 - 01 財務分析.md         as_of: 2025-08-20T23:59:59+08:00
+2025Q2 1611 中電 - 04 預測.md             as_of: 2025-08-20T23:59:59+08:00
+2025Q2 1611 中電 - Update 2026-12-23.md   as_of: 2025-08-20T23:59:59+08:00
+2025Q3 1611 中電.md                       as_of: 2025-11-25T23:59:59+08:00
+no 2025Q3 note when 2025Q2 was finished: True
+old file UNCHANGED (3 of 3)
+```
+
+  Limit: the tester applied the rule and replayed its earlier note text through a script.
+  This shows the rule can be followed and what results, not that a blind agent follows it.
+  Old notes without `as_of`, and a user-given cutoff, were not tried.
+- 5: carried over — NVIDIA 2026Q1 and 2026Q2 were finished when the next quarter began, so
+  neither had to be finished first.
+- 6: carried over — "Saving and updating" item 3 is unchanged. Its contract test was
+  strengthened: with the rule reversed to "do not keep the text", it now fails.
+- 7: carried over — the Status rule is unchanged. The template now lets an item say that no
+  conclusion waits for it. The blind industry note, made at 0259de7, already did so:
+  "不影響市場規模的結論". That run was not repeated at 30f3bb8.
+- 9 and the interrupted-run flow: carried over — NVIDIA 2026Q2 was interrupted and resumed, so the
+  cutoff rule does concern it. Its `as_of` was 2025-09-10T23:59:59-04:00 in both the interrupted
+  snapshot and the resumed note [inspected], which already meets the rule.
+- 1, 2, 3, 4, 8 and the other UI flows: carried over — neither changed passage concerns them.
+
+The template change closes the remaining nit of the previous re-run.
