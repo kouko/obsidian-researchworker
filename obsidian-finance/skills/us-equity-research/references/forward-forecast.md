@@ -65,8 +65,8 @@ Record each forecast as a row in the convention's
 assumptions, evidence, calculations and observable triggers in the analysis. When
 a material revision adds a dated row, say what changed and why.
 
-Each quarter, compare the prior quarter's forecast rows against the published actual,
-using the convention's selection rule. Label a row written after the actual was
+Each quarter, in the note's Prior forecasts against actuals section, compare the
+prior quarter's forecast rows against the published actual, using the convention's selection rule. Label a row written after the actual was
 published as `reconstructed`. Such a comparison does not show forecasting skill.
 When also showing other rows, do not choose among them by how close they came.
 

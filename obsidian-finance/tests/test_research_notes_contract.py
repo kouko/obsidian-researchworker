@@ -11,6 +11,12 @@ from test_research_paths_contract import affirmative_instruction
 
 FINANCE = Path(__file__).resolve().parents[1]
 CONVENTION = FINANCE / 'references/research-notes.md'
+US = FINANCE / 'skills/us-equity-research'
+US_MEMO_FILES = {'equity-memo-workflow.md', 'phase4-seed-contract.md', 'vault-frontmatter.md',
+                 'claude-code-tools.md', 'codex-tools.md'}
+# Everything the quarterly flow loads, without the separate memo workflow.
+US_QUARTERLY_FILES = [US / 'SKILL.md', US / 'README.md',
+                      *sorted(p for p in (US / 'references').glob('*.md') if p.name not in US_MEMO_FILES)]
 
 
 def instructs(path, literal, *verbs):
@@ -67,7 +73,8 @@ RETIRED_WORDING = (
     r'|Forward Forecast|Valuation and Risk|Technical Analysis|Investment Synthesis'
     r'|季度研究總覽|財務分析|營運分析|產業與競爭|預測|估值與風險|技術分析|投資綜合結論)'
     r'|[Rr]ole filename|角色檔名|(?:each|every) analysis role|Notes in this quarter'
-    r'|fiscal-quarter overview|the overview last|companies/<YYYYQq>')
+    r'|fiscal-quarter overview|the overview last|companies/<YYYYQq>'
+    r'|seven reports|quarterly overview|note per topic')
 
 
 @pytest.mark.parametrize('path', [
@@ -75,6 +82,7 @@ RETIRED_WORDING = (
     'obsidian-finance/references/report-writing.md',
     'obsidian-finance/references/research-paths.md',
     'obsidian/references/research-paths.md',
+    *(p.relative_to(FINANCE.parent).as_posix() for p in US_QUARTERLY_FILES),
 ])
 def test_retired_note_wording_absent(path):
     # Guards against: a current instruction still asking for one note per role.
@@ -174,21 +182,32 @@ def test_post_cutoff_excluded():
 
 # --- W1-01: U.S. quarterly skill
 
-US = FINANCE / 'skills/us-equity-research'
-US_MEMO_FILES = {'equity-memo-workflow.md', 'phase4-seed-contract.md', 'vault-frontmatter.md',
-                 'claude-code-tools.md', 'codex-tools.md'}
-
-
 def us_quarterly_text():
-    """Everything the quarterly flow loads, without the separate memo workflow."""
-    paths = [US / 'SKILL.md', US / 'README.md',
-             *(p for p in (US / 'references').glob('*.md') if p.name not in US_MEMO_FILES)]
-    return '\n'.join(p.read_text() for p in paths)
+    return '\n'.join(p.read_text() for p in US_QUARTERLY_FILES)
 
 
 def test_us_links_convention():
     assert instructs(US / 'SKILL.md', '[research notes](../../references/research-notes.md)', 'save')
-    assert instructs(US / 'SKILL.md', 'English role filenames', 'use')
+
+
+def test_us_single_note():
+    # Guards against: a U.S. quarter split over several notes, written by several
+    # helpers at once, skipped while unfinished, or using headings that break the
+    # fixed sections.
+    skill = US / 'SKILL.md'
+    assert instructs(skill, '`<YYYYQq> <ticker> <company>.md` directly in the company folder', 'save', 'one note')
+    assert instructs(skill, 'main conversation writes the note', 'only')
+    assert instructs(skill, 'before starting the next one', 'finish', 'unfinished')
+    assert instructs(US / 'references/sec-acquisition.md', '`data/<YYYYQq>/` in the company folder', 'copy')
+    assert 'cycles/' not in us_quarterly_text()
+    template = re.search(r'^```markdown\n(.*?)^```$', (US / 'references/synthesis.md').read_text(), re.M | re.S)[1]
+    assert re.findall(r'^#+', template, re.M) == ['###', '###', '###', '####']
+
+
+def test_us_shared_sources():
+    # Guards against: every section repeating the company profile or its own source list.
+    assert instructs(US / 'references/research-method.md', "once in the note's sources table", 'list', 'each source')
+    assert instructs(US / 'SKILL.md', "the note's single company profile, sources table and open items", 'refer')
 
 
 def test_us_storage_call():
@@ -217,7 +236,7 @@ def test_us_old_format_prior():
 
 
 def test_us_old_file_edit():
-    assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'old format', 'add')
+    assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'saved as several notes', 'add')
     assert instructs(CONVENTION, 'every old file unedited, in place and undeleted', 'leave')
 
 

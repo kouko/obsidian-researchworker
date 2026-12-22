@@ -10,8 +10,8 @@ Before reading, saving or citing research, load and follow the packaged
 # Quarterly equity research
 
 Save and continue the research as described in
-[research notes](../../references/research-notes.md): readable notes, the
-issuer's official documents they cite and useful data files. Before writing or assessing a report,
+[research notes](../../references/research-notes.md): one readable note per quarter,
+the issuer's official documents it cites and useful data files. Before writing or assessing a note,
 read the shared [report reading standard](../../references/report-writing.md)
 and the [research method](references/research-method.md).
 Before stating conclusions, complete the required search and the gap-row re-read in the shared
@@ -38,7 +38,7 @@ and continue without asking.
 If none exists, ask the user once whether to research the industry first; do
 not start an industry study unasked. If they decline,
 continue and make the peer and demand-indicator comparison in the industry and
-competition note, stating that no industry study was available.
+competition section, stating that no industry study was available.
 
 A historical request keeps its exact cutoff. For a request about the latest
 quarter, use the current time unless the user gives a cutoff. Market, macro and
@@ -55,8 +55,10 @@ or start a paid service to finish research.
 ## 2. Discover before deciding
 
 Read [earlier research](../../references/research-notes.md#reading-earlier-research)
-for the previous quarter and any notes already saved for the requested one, then
-list what is missing, unfinished or affected by new evidence.
+for the previous quarter and anything already saved for the requested one, then
+list what is missing, unfinished or affected by new evidence. Check both places in
+[finding saved quarters](../../references/research-notes.md#finding-saved-quarters)
+before treating a quarter as unsaved.
 
 When one request names multiple quarters of the same issuer, in any order,
 research and save them from oldest to newest, starting each quarter only after
@@ -78,7 +80,9 @@ that release date is unverifiable, ask the user for that quarter's cutoff
 rather than inferring it. Information published after the cutoff stays out of
 that quarter's analysis and forecast. A quarter saved as partial research
 counts as saved: continue to the next quarter and leave dependent comparisons
-pending. A single-quarter request that has nothing to fill follows the
+pending. Finish a quarter the convention calls
+[unfinished](../../references/research-notes.md#saving-and-updating) before starting
+the next one. A single-quarter request that has nothing to fill follows the
 existing steps; this default cutoff also applies there when the requested
 quarter is historical and the user gives no cutoff.
 
@@ -91,8 +95,8 @@ If nothing affecting the questions has changed, leave the notes as they are.
 Report what was checked, and say that newer outside information was not checked
 unless it was. A failed source check is not a no-change result.
 
-Save in `cycles/<YYYYQq>/` and use the English role filenames, from
-`00 Research Overview` to `99 Investment Synthesis`, whatever the note's language.
+Save a new quarter as one note, `<YYYYQq> <ticker> <company>.md` directly in the
+company folder, with its originals and data files in `data/<YYYYQq>/` there.
 
 ## 3. Acquire and execute only the required work
 
@@ -125,9 +129,16 @@ Open only the references needed for the affected questions.
 | What do the observed trading data show? | [Technical analysis](references/technical-analysis.md) | Eligible prices and any volume data needed for market signals, and an eligible valuation range for comparing price with estimated value. |
 | What conclusions are supported for each horizon? | [Synthesis](references/synthesis.md) | Applicable verified analyses and a record of gaps or conflicting results. |
 
+Write each framework's findings in its section of the
+[note form](../../references/research-notes.md#note-form): forward forecast in
+Forecast, synthesis in Investment synthesis, the others under their own names.
+Sections refer to the note's single company profile, sources table and open items
+for shared content.
+
 For a full quarterly review, start with financial, operating and industry
 work in parallel where possible, cross-check the findings, then prepare the
 forward forecast before valuation and risk, technical analysis and synthesis.
+Parallel helpers return drafts; only the main conversation writes the note.
 Track risk evidence as it emerges. Price and volume signals can be computed
 independently of the valuation range. If required data, forecast evidence or a
 comparable valuation range is missing, finish the supported parts and leave the
@@ -156,19 +167,19 @@ Say that evidence is insufficient when it cannot support a judgment.
 ## 4. Save resumable work safely
 
 Before saving, apply the [output acceptance checks](references/research-method.md#output-acceptance)
-to each affected report. For synthesis, also apply its [investment recommendation
+to each affected section. For synthesis, also apply its [investment recommendation
 check](references/synthesis.md#investment-recommendation-check).
 
 Follow the convention's [saving and updating](../../references/research-notes.md#saving-and-updating)
-order. To update a quarter saved in the old format, add the convention's
+order. To update or finish a quarter saved as several notes, add the convention's
 `- Update` note and leave its files as they are. Mark the quarter `complete` only
-when every required question is answered; answering part of a question does not
+when every requested question is answered; answering part of a question does not
 complete it.
 
 ## 5. Recover and report honestly
 
-When an earlier run was interrupted, list the notes already saved and continue
-with the rest.
+When an earlier run was interrupted, list the sections already saved, keep them and
+continue with the rest.
 
 Report the scope and cutoff, what was done, reused and left pending, the saved
 paths, which original sections were read, the conclusion for each horizon, which

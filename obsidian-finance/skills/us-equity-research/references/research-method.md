@@ -1,7 +1,7 @@
 # Evidence-bound research method
 
 Read before substantive analysis or completion decisions. No fixed number of
-notes or formulas substitutes for a researched answer.
+sections or formulas substitutes for a researched answer.
 
 ## Evidence and time
 
@@ -50,15 +50,15 @@ answer. Keep valid independent answers. Redo dependent synthesis when evidence,
 assumptions or methods change. Do not drop required questions to create apparent
 completion.
 
-Give each answer its own sources, including earlier-period values used in a
-difference and evidence used only as counterevidence, even when another note
-already cites them. When using another study's model, interpretation or judgment,
+Give each answer its own source links, including earlier-period values used in a
+difference and evidence used only as counterevidence, even when another section
+already cites them. List each source once in the note's sources table. When using another study's model, interpretation or judgment,
 name the study and its date, check what it currently says, and keep it distinct
 from the economic facts beneath it.
 
-Apply the framework that fits each question. One note may cover several questions,
-and a question may draw on several frameworks; avoid duplicating evidence across
-notes.
+Apply the framework that fits each question. One section may cover several
+questions, and a question may draw on several frameworks; avoid duplicating evidence
+across sections.
 
 The bundled frameworks cover individual companies. ETF, commodity and FX
 judgments need their own applicable methods and evidence. For an industry
@@ -70,10 +70,10 @@ excess returns.
 ## Output acceptance
 
 Also apply the [shared reading standard](../../../references/report-writing.md)
-and the appropriate report-type row to the actual output.
+and its depth row for each section to the actual output.
 
-Apply these checks to each of the seven reports, including a standalone or
-partial report. Use the role's own minimum output alongside these checks.
+Apply these checks to each analysis section researched, including in a partial
+note. Use the minimum output of the section's framework alongside these checks.
 The shared checks draw on [CFA Institute V(A)](https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-a),
 [V(B)](https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-b)
 and [V(C)](https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-c).
@@ -82,7 +82,7 @@ and [V(C)](https://www.cfainstitute.org/standards/professionals/code-ethics-stan
   change the conclusion, naming the table, section, page or dated observation in
   the original. Verify the observed period, measurement basis, and
   version available by the cutoff. Reported financial figures use the original
-  financial filing when available. Every role can cite eligible public data or
+  financial filing when available. Every section can cite eligible public data or
   viewpoints, including synthesis. When only
   an excerpt or a retrospectively retrieved series is available, state what
   was kept and which parts of its historical version can be verified.
@@ -94,22 +94,22 @@ and [V(C)](https://www.cfainstitute.org/standards/professionals/code-ethics-stan
   conclusion remains pending and what evidence would resolve it.
 - **Reproducibility.** Recompute material ratios, changes and scenario outputs
   from the displayed inputs before saving. Compare the recomputed results
-  with the numbers in the final report body. When a reported figure and a
+  with the numbers in the final note body. When a reported figure and a
   recalculation differ at the displayed precision for a ratio used in the
-  conclusion, label both in the report with the inputs, even when the
+  conclusion, label both in the note with the inputs, even when the
   difference leaves the conclusion unchanged. Align
   periods and definitions before ranking peers or benchmarks. Put the period,
   unit, comparison basis and any decisive qualification in the table header,
   row or adjacent caption so a reader can interpret the table on its own. Distinguish
   observed facts, management statements, external opinions and analyst
   assumptions. State material limitations and what would change the finding.
-- **Readback.** After saving, read the report and its cited evidence back from
-  the quarterly overview. Verify earlier findings against their original cutoff
+- **Readback.** After saving, read the note back and open its cited evidence
+  through the note's own links. Verify earlier findings against their original cutoff
   and source before relying on them.
 
 Correct failed checks before marking the affected work complete. Save supported
 independent findings as partial where appropriate. Record the unresolved check
-and its effect on the conclusion under Open questions.
+and its effect on the conclusion under Open items.
 
 ## Completion
 
