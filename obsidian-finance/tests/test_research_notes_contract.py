@@ -2,6 +2,8 @@
 from pathlib import Path
 import re
 
+import pytest
+
 from test_research_paths_contract import affirmative_instruction
 
 # Guards against: the shared convention letting machine data into notes, losing
@@ -16,10 +18,10 @@ def instructs(path, literal, *verbs):
     return affirmative_instruction(' '.join(path.read_text().split()), literal, verbs)
 
 
-def skeletons():
+def skeleton():
     notes = re.findall(r'^````markdown\n(.*?)^````$', CONVENTION.read_text(), re.M | re.S)
-    assert len(notes) == 2, 'expected one note skeleton and one overview skeleton'
-    return notes
+    assert len(notes) == 1, 'expected one quarter note skeleton'
+    return notes[0]
 
 
 def machine_blocks(note):
@@ -31,22 +33,113 @@ def machine_blocks(note):
 # --- W0-01: shared convention
 
 def test_skeleton_plain():
-    note, _ = skeletons()
-    properties = note.split('---\n')[1].splitlines()
+    properties = skeleton().split('---\n')[1].splitlines()
     assert all(re.fullmatch(r'[a-z_]+: [^\[{|>]+', line) for line in properties)
     assert [line.split(':')[0] for line in properties] == [
         'title', 'type', 'ticker', 'quarter', 'as_of', 'status', 'updated']
-    assert instructs(CONVENTION, 'the same properties and Sources table', 'overview', 'uses')
 
 
 def test_skeleton_machine_block():
     assert machine_blocks('text\n```json\n{}\n```\n```mermaid\nA-->B\n```\n') == ['json']
-    assert not any(machine_blocks(note) for note in skeletons())
+    assert not machine_blocks(skeleton())
     assert instructs(CONVENTION, 'JSON and other machine data out of every note', 'keep')
+
+
+def test_quarter_note_skeleton():
+    # Guards against: a quarter split over several notes, or sections a later
+    # session cannot find because their order or headings vary.
+    assert re.findall(r'^## (.*)$', skeleton(), re.M) == [
+        'Conclusion', 'Open items', 'Company profile', 'Prior forecasts against actuals',
+        'Financial analysis', 'Operating analysis', 'Industry and competition', 'Forecast',
+        'Valuation and risk', 'Technical analysis', 'Investment synthesis',
+        'Previous quarter', 'Sources']
+    assert instructs(CONVENTION, '`Size and market share`, `Supply chain`, `Companies`, `Outlook`',
+                     'industry note', 'uses')
+    text = CONVENTION.read_text()
+    assert '`<YYYYQq> <ticker> <company>.md`' in text and '`<YYYYQq> <market name>.md`' in text
+    assert instructs(CONVENTION, '`[[data/<YYYYQq>/<file>]]`', 'link')
+
+
+# Phrases only the one-note-per-role layout used. `overview` and `cycles/` stay
+# allowed: reading quarters saved in that layout still needs them.
+RETIRED_WORDING = (
+    r'(?:0[0-6]|99) (?:Research Overview|Financial Analysis|Operating Analysis|Industry and Competition'
+    r'|Forward Forecast|Valuation and Risk|Technical Analysis|Investment Synthesis'
+    r'|季度研究總覽|財務分析|營運分析|產業與競爭|預測|估值與風險|技術分析|投資綜合結論)'
+    r'|[Rr]ole filename|角色檔名|(?:each|every) analysis role|Notes in this quarter'
+    r'|fiscal-quarter overview|the overview last|companies/<YYYYQq>')
+
+
+@pytest.mark.parametrize('path', [
+    'obsidian-finance/references/research-notes.md',
+    'obsidian-finance/references/report-writing.md',
+    'obsidian-finance/references/research-paths.md',
+    'obsidian/references/research-paths.md',
+])
+def test_retired_note_wording_absent(path):
+    # Guards against: a current instruction still asking for one note per role.
+    text = ' '.join((FINANCE.parent / path).read_text().split())
+    assert not re.findall(RETIRED_WORDING, text)
+
+
+def test_profile_once():
+    assert instructs(CONVENTION, 'one profile, one sources table and one list of open items', 'keep')
+    assert instructs(FINANCE / 'references/report-writing.md', 'once per note', 'introduce', 'background')
+
+
+def test_chinese_units():
+    assert instructs(CONVENTION, 'in 億 or 兆 with the currency', 'chinese', 'state', 'aggregate')
+    assert instructs(CONVENTION, 'figures given in 十億 or 百萬', 'convert')
+    assert instructs(CONVENTION, 'differences from the unrounded values', 'compute')
+
+
+def test_per_share_unit():
+    assert instructs(CONVENTION, "in the currency's basic unit", 'per-share', 'keep')
+
+
+def test_both_locations():
+    # Guards against: a saved quarter in either layout being researched again.
+    assert instructs(CONVENTION, '`<YYYYQq> *.md` directly in the company or study folder', 'look')
+    assert instructs(CONVENTION, '`cycles/<YYYYQq>/` for a company or `<YYYYQq>/` for an industry', 'look')
+
+
+def test_unrelated_note():
+    # Guards against: a user's own note with a quarter in its name counting as research.
+    assert instructs(CONVENTION, 'matching `quarter` and `ticker` or `market`', 'only when', 'type: research')
 
 
 def test_edits_preserved():
     assert instructs(CONVENTION, 'text the user edited or added', 'keep')
+    assert instructs(CONVENTION, 'immediately before each write', 'read')
+    assert instructs(CONVENTION, 'main conversation writes the note', 'only')
+
+
+def test_marker_remaining():
+    # Guards against: an interrupted run passing for a finished quarter.
+    marker = '`- [ ] Update in progress: <sections still to do>`'
+    assert instructs(CONVENTION, marker, 'creating', 'more than one section', 'partial', 'add')
+    assert instructs(CONVENTION, 'remove the marker', 'conclusion last')
+    assert instructs(CONVENTION, 'while it holds the marker', 'unfinished')
+
+
+def test_open_items_second():
+    assert re.search(r'^## Conclusion\n(?:(?!##).*\n)*## Open items\n- \[ \] <what is missing, '
+                     r'where it was searched, which conclusion waits for it>$', skeleton(), re.M)
+    assert instructs(CONVENTION, 'while a requested question still waits for evidence', 'partial')
+
+
+def test_unrequested_not_partial():
+    assert instructs(CONVENTION, 'leave the status unaffected', 'sections', "outside the user's request")
+
+
+def test_update_settles():
+    update = '`<prefix> - Update <YYYY-MM-DD>.md`'
+    assert instructs(CONVENTION, update, 'earlier-layout quarter', 'add', 'one note')
+    assert instructs(CONVENTION, 'settles its quarter for every check', 'once', 'marker is removed')
+
+
+def test_multi_note_edit():
+    assert instructs(CONVENTION, 'every old file unedited, in place and undeleted', 'leave')
 
 
 def test_unclear_forecast_open():
@@ -62,14 +155,14 @@ def test_unclear_forecast_open():
     assert instructs(CONVENTION, 'the last one written before', 'use')
     # Guards against: an open forecast disappearing after one quarter, or a
     # replaced one staying open forever or displacing the row to compare.
-    assert instructs(CONVENTION, 'every row still open in the previous overview', 'next quarter', 'copies')
+    assert instructs(CONVENTION, 'every row still open in the previous quarter', 'next quarter', 'copies')
     assert instructs(CONVENTION, 'step 3 would choose that later row', 'close', 'superseded', 'same author')
 
 
 def test_source_columns_present():
-    note, overview = skeletons()
+    note = skeleton()
     assert '| Source | Published | Period | Local original |' in note
-    assert '| Actual | Difference | Actual source and publication date | Result |' in overview
+    assert '| Actual | Difference | Actual source and publication date | Result |' in note
     # Guards against: news, web pages and other companies' releases filling data/.
     assert instructs(CONVENTION, 'official documents of the company or market being studied', 'originals')
     assert instructs(CONVENTION, 'only a link with the publication date', 'news', "other companies' documents")
@@ -96,7 +189,6 @@ def us_quarterly_text():
 def test_us_links_convention():
     assert instructs(US / 'SKILL.md', '[research notes](../../references/research-notes.md)', 'save')
     assert instructs(US / 'SKILL.md', 'English role filenames', 'use')
-    assert instructs(CONVENTION, 'English role filenames', 'companies', 'use')
 
 
 def test_us_storage_call():
