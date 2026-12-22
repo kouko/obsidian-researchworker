@@ -137,6 +137,8 @@ def test_marker_remaining():
     assert instructs(CONVENTION, marker, 'creating', 'more than one section', 'partial', 'add')
     assert instructs(CONVENTION, 'remove the marker', 'conclusion last')
     assert instructs(CONVENTION, 'while it holds the marker', 'unfinished')
+    assert instructs(CONVENTION, 'before the requested quarters, even when zero quarters count as saved',
+                     'finish', 'earlier unfinished quarter')
     # Guards against: one write at the end losing everything when interrupted, or
     # empty headings passing for saved sections.
     assert instructs(CONVENTION, 'the research question under Conclusion, the profile, '
@@ -149,7 +151,10 @@ def test_marker_remaining():
 def test_open_items_second():
     assert re.search(r'^## Conclusion\n(?:(?!##).*\n)*## Open items\n- \[ \] <what is missing, '
                      r'where it was searched, which conclusion waits for it>$', skeleton(), re.M)
-    assert instructs(CONVENTION, 'while a requested question still waits for evidence', 'partial')
+    # Guards against: a requested conclusion that waits for evidence passing for a detail.
+    assert instructs(CONVENTION, 'names a conclusion on a requested topic that waits for evidence, '
+                     'including evidence published only after the cutoff', 'set `partial', 'open item')
+    assert instructs(CONVENTION, 'leave every requested conclusion answered', 'set `complete', 'only when')
 
 
 def test_unrequested_not_partial():

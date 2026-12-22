@@ -123,10 +123,12 @@ updated: 2025-06-12
   source that is only linked.
 - **Key numbers.** Give the source link, publication date and period even when the
   number came from an earlier note.
-- **Status.** Set `partial` while a requested question still waits for evidence,
-  otherwise `complete`. Save supported work and list undisclosed details under Open
-  items either way. Unresearched sections outside the user's request, and forecasts
-  whose actual is still unpublished, leave the status unaffected.
+- **Status.** Set `partial` whenever an open item names a conclusion on a requested
+  topic that waits for evidence, including evidence published only after the cutoff.
+  Set `complete` only when the remaining open items, such as undisclosed details,
+  leave every requested conclusion answered. Save supported work and list what is
+  missing under Open items either way. Unresearched sections outside the user's
+  request, and forecasts whose actual is still unpublished, leave the status unaffected.
 - **Forecast comparison.** Say that no earlier forecast exists to compare, in place of
   the table, in a first quarter or when the previous quarter has no forecast or
   still-open row.
@@ -246,7 +248,9 @@ answer in the conversation.
    later than the overview's. Once its marker is removed, an update note settles its
    quarter for every check; while it has the marker, the quarter is unfinished.
    Wherever a skill skips or counts saved quarters, an unfinished quarter does not
-   count as saved; finish it first. `partial` alone does not make a quarter unfinished.
+   count as saved; finish it first. Finish an earlier unfinished quarter before the
+   requested quarters, even when zero quarters count as saved and a skill says to
+   write only the requested ones. `partial` alone does not make a quarter unfinished.
 5. **Industry quarters with company studies.** The industry skill says what to record
    for them under Open items and in the marker, and when to start those studies.
 6. **Failed writes.** Name the file that failed and the files already saved. Let the
