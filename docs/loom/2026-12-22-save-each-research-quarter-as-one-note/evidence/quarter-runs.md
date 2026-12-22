@@ -1,6 +1,6 @@
 # Quarter runs with one note per quarter
 
-Run on 2026-12-22 in isolated vaults under the session scratch folder. Each run
+Run on 2026-12-22 and 2026-12-23 in isolated temporary vaults. Each run
 used a new agent that was given the user's request, the vault path and a source
 copy of the plugin. These are source-copy runs: an installed plugin copy and a
 fresh host session were not tested. The user's own vault was not written.
@@ -18,9 +18,15 @@ file hashes, headings, links, units and sampled figures.
 | NVIDIA 2026Q3 | `c66366c` | New agent: continue to 2026Q3 | One note from the single 2026Q2 note, `partial` |
 | Taiwan 1611 2025Q3 | `3777fa6` | Financials, next-quarter revenue forecast and conclusion only | One note, `complete` |
 | Semiconductors 2025Q2 | `3777fa6` | Continue from five-note 2025Q1 | One note, `complete` |
+| Semiconductors 2025Q2, rerun on 2026-12-23 | `0259de7` | New vault: market size, foundry share and DRAM share only | One note, `partial` |
 
 `c66366c` clarifies four saving instructions that the earlier runs showed to be
-unclear. The Taiwan and industry runs were not repeated after it.
+unclear. The first Taiwan and industry runs were not repeated after it.
+
+Acceptance testing found the first semiconductor note wrongly `complete`: a
+requested market-share conclusion was waiting for figures published after the
+cutoff. `0259de7` clarified the status rule. The narrow rerun met the same gap
+and ended `partial`, naming both waiting conclusions under 未完成事項.
 
 ## Checks
 
