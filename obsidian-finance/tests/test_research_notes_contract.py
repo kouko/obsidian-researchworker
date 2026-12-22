@@ -73,6 +73,7 @@ RETIRED_WORDING = (
     r'|Forward Forecast|Valuation and Risk|Technical Analysis|Investment Synthesis'
     r'|季度研究總覽|財務分析|營運分析|產業與競爭|預測|估值與風險|技術分析|投資綜合結論)'
     r'|[Rr]ole filename|角色檔名|(?:each|every) analysis role|Notes in this quarter'
+    r"|`companies/`|(?:the|quarter's) overview's Open items"
     r'|fiscal-quarter overview|the overview last|companies/<YYYYQq>'
     r'|seven reports|quarterly overview|note per topic')
 
@@ -88,6 +89,7 @@ RETIRED_WORDING = (
     'obsidian-finance/skills/tw-equity-research/references/financial-analysis.md',
     'obsidian-finance/skills/tw-equity-research/references/synthesis.md',
     'obsidian-finance/skills/tw-equity-research/references/valuation-and-risk-template.md',
+    'obsidian-finance/skills/industry-research/SKILL.md',
 ])
 def test_retired_note_wording_absent(path):
     # Guards against: a current instruction still asking for one note per role.
@@ -243,6 +245,28 @@ def test_us_old_format_prior():
 def test_us_old_file_edit():
     assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'saved as several notes', 'add')
     assert instructs(CONVENTION, 'every old file unedited, in place and undeleted', 'leave')
+
+
+# --- W1-03: industry skill
+
+INDUSTRY = FINANCE / 'skills/industry-research/SKILL.md'
+
+
+def test_industry_company_sections():
+    # Guards against: company observations or the recap going to separate notes, or
+    # found companies being looked up in a note new company quarters do not have.
+    assert instructs(INDUSTRY, "company's section under `Companies`", 'researched', 'summarize', 'link')
+    assert instructs(INDUSTRY, "same quarter's note", 'recap', 'updating')
+    assert instructs(INDUSTRY, '`Industry and competition` section', 'include', 'companies named')
+
+
+def test_company_question_before_marker_removed():
+    # Guards against: a run stopped before the question passing for "none selected",
+    # or company studies starting while the industry quarter is still unfinished.
+    assert instructs(INDUSTRY, '`company question` in its `Update in progress` marker', 'creating', 'list')
+    assert instructs(INDUSTRY, 'then take `company question` out of the marker', 'record the answer')
+    assert instructs(INDUSTRY, 'after the marker is removed', 'start', 'company studies', 'only')
+    assert instructs(INDUSTRY, 'still lists `company question`', 'ask', 'when')
 
 
 # --- W2-01: the replaced saving method is gone

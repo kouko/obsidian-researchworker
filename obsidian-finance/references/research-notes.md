@@ -241,11 +241,8 @@ answer in the conversation.
    quarter for every check; while it has the marker, the quarter is unfinished.
    Wherever a skill skips or counts saved quarters, an unfinished quarter does not
    count as saved; finish it first. `partial` alone does not make a quarter unfinished.
-5. **Industry quarters with company studies.** When creating the note under automatic
-   expansion, record `Expansion limit:` under Open items. Keep the question of which
-   companies to research in the marker until the user answers, record the chosen
-   `Company quarter:` items before removing the marker, and start company studies
-   afterwards.
+5. **Industry quarters with company studies.** The industry skill says what to record
+   for them under Open items and in the marker, and when to start those studies.
 6. **Failed writes.** Name the file that failed and the files already saved. Let the
    user fix access or choose another folder.
 
