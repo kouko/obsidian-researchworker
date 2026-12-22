@@ -4,7 +4,7 @@ Apply the shared evidence and time rules in [research-method.md](research-method
 
 ## Minimum output
 
-Summarize the decision-relevant changes from the prior quarter, with the strongest support and counterevidence linked to the source analyses. For each horizon state the outlook and investment recommendation explicitly, alongside the evidence and reassessment conditions. Rank outstanding gaps by their effect on the judgment and specify which evidence would resolve them.
+Summarize the decision-relevant changes from the prior quarter, with the strongest support and counterevidence linked to the sections that analyze them. For each horizon state the outlook and investment recommendation explicitly, alongside the evidence and reassessment conditions. Rank outstanding gaps by their effect on the judgment and specify which evidence would resolve them.
 
 ## Present quantitative evidence in tables
 
@@ -15,25 +15,27 @@ reported values, recalculations, and model assumptions in the cells. Place
 counterevidence on the same row as the thesis it challenges. Put material
 scenario results in compact supporting tables and numeric triggers in each
 horizon's reassessment table.
-Use the conclusion and surrounding prose for interpretation.
+Use the surrounding prose for interpretation.
 
-Put these sections in place of the note form's Analysis section, translated to
-the note's language. Repeat the short-term form for medium term and long term.
+Put these subsections inside the note's Investment synthesis section, translated to
+the note's language. Repeat the short-term form for medium term and long term. The
+note's opening Conclusion states each horizon's judgment briefly; the reasoning
+stays here.
 
 ```markdown
-## Material changes
+### Material changes
 
 | Indicator | Prior period or baseline | Current period or change | Implication and source |
 | --- | --- | --- | --- |
 
-## Thesis and counterevidence
+### Thesis and counterevidence
 
 | Thesis | Supporting evidence | Counterevidence or limits | Current judgment |
 | --- | --- | --- | --- |
 
-## Short-, medium- and long-term outlook and recommendations
+### Short-, medium- and long-term outlook and recommendations
 
-### Short term
+#### Short term
 
 | Item | Assessment |
 | --- | --- |
@@ -101,7 +103,7 @@ table. Every subsection must state:
   Give a conditional recommendation when the evidence supports it. Otherwise,
   say to defer the investment decision, name the missing evidence, and say
   when to reassess. A deferred decision is distinct from a hold rating.
-- **Basis and counterevidence.** Cite the relevant report or evidence next to
+- **Basis and counterevidence.** Cite the relevant section or evidence next to
   the claim. Preserve the date, units and scope of any material number.
 - **Reassessment triggers.** Add a table row per observable trigger, with the
   full condition, the change to the outlook or action, and a link to the
@@ -111,7 +113,7 @@ table. Every subsection must state:
   and the action it prevents in its own row. Keep quantitative trigger levels
   in the table when writing the surrounding explanation.
 
-Use research language in the report. Do not invent scenario probabilities, benchmark
+Use research language in the note. Do not invent scenario probabilities, benchmark
 returns, price targets or precision. Evidence supporting an operating outlook
 alone cannot support an investment rating.
 

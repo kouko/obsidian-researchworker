@@ -31,7 +31,8 @@ then the legacy `investing/assets/equities/<asset-id>/` folders, both before
 creating a folder. Folder basename is not identity: confirm the company name
 and ticker written in the folder's notes. Take the listing market from the folder
 path or, when the path does not show it, from the notes' text. Use the folder found
-for saving, reading and quarter links, including `cycles/<YYYYQq>/`.
+for saving, reading and quarter links, including quarters saved earlier in its
+`cycles/<YYYYQq>/`.
 Continue a legacy study in place, keeping its folder name and existing files.
 If two folders claim the same company, or a folder's notes name a different
 company or listing, stop writing and report the conflicting paths for explicit
@@ -42,7 +43,7 @@ Industry studies remain topic-global at their existing or designated destination
 Select them by business and geographic coverage and eligible evidence/cutoff,
 independently of the company's listing market. Locate company results with
 the company lookup above rather than constructing a fixed company path. Read the
-issuer's saved fiscal-quarter overview to assess completion; preserve original
+issuer's saved fiscal-quarter research to assess completion; preserve original
 source versions, publication times and cutoff rules.
 
 ## Topic research notes

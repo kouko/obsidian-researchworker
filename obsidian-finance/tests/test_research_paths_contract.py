@@ -67,8 +67,17 @@ def test_industry_json_record():
 def test_industry_company_lookup_is_written():
     text = ' '.join(INDUSTRY.read_text().split())
     assert affirmative_instruction(text, 'company lookup in research-paths', ('locate',))
-    assert affirmative_instruction(text, 'contains an overview note', ('done',))
     assert 'investing/assets/equities/<asset-id>/cycles/' not in text
+
+
+def test_company_done_either_location():
+    # Guards against: a company saved in either layout, or settled by an update
+    # note, being researched again.
+    text = ' '.join(INDUSTRY.read_text().split())
+    rule = "counts as saved under the convention's [finding rules](../../references/research-notes.md#finding-saved-quarters)"
+    assert affirmative_instruction(text, rule, ('company is done only when', 'quarter'))
+    assert affirmative_instruction(text, "earlier-layout quarter in the company's `cycles/<YYYYQq>/`", ('includes',))
+    assert affirmative_instruction(text, 'settled by an `- Update` note', ('includes',))
 
 
 def test_industry_entry_points():

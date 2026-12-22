@@ -74,8 +74,10 @@ such as the press release or CFO commentary, on the SEC filing page or the
 issuer's site.
 
 For quarterly research, use a temporary folder outside the vault. Then copy only
-the cited filings and exhibits into the quarter's `data/`, under readable names as
-in the [research notes](../../../references/research-notes.md#files) convention.
+the cited filings and exhibits into `data/<YYYYQq>/` in the company folder, under
+readable names as in the [research notes](../../../references/research-notes.md#files)
+convention. An update to a quarter saved as several notes uses that quarter's own
+`data/` instead.
 For a standalone download, use the user's requested destination. The destination's
 direct parent must already exist;
 each invocation creates a distinct run directory and preserves previous output.

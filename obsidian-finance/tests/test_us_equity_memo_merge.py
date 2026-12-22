@@ -163,25 +163,23 @@ def test_quarterly_research_flow_intact():
         "## 3. Acquire and execute only the required work",
         "## 4. Save resumable work safely",
         "## 5. Recover and report honestly",
-        "cycles/",
     ):
         assert anchor in text, f"quarterly anchor missing from SKILL.md: {anchor}"
     for name in EXISTING_REFERENCES:
         assert (SKILL / "references" / name).is_file(), f"existing reference missing: {name}"
 
 
-def test_existing_note_layout_unchanged():
-    """The fixed quarterly note layout stays as written, and the memo folder
-    convention appears only in the new memo section, not in sections 1-5."""
+def test_memo_and_quarter_layouts_separate():
+    """The quarterly note layout is stated in sections 1-5 only, and the memo
+    folder convention appears only in the memo section."""
     text = _text(SKILL_MD)
-    assert "cycles/<YYYYQq>/" in text
-    assert "00 Research Overview" in text
-    assert "99 Investment Synthesis" in text
-
     before_memo = text.split(MEMO_SECTION, 1)[0]
+    assert "`<YYYYQq> <ticker> <company>.md`" in before_memo
+    assert "`data/<YYYYQq>/`" in before_memo
     assert "investing/memos/" not in before_memo
     assert "Equity Memo.md" not in before_memo
 
     memo_section = text.split(MEMO_SECTION, 1)[1]
+    assert "<YYYYQq>" not in memo_section
     assert "investing/memos/" in memo_section
     assert "YYYY-MM-DD {ticker} Equity Memo.md" in memo_section

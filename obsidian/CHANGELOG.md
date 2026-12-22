@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.2.4
+
+- Research path rules say that company quarters saved earlier are in `cycles/<YYYYQq>/`, and no longer require a quarter overview note to judge whether a company's quarter is complete.
+
 ## 5.2.3
 
 - Research path rules describe finding a company's folder from its notes instead of a removed finance helper.

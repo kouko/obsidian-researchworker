@@ -21,21 +21,23 @@ A name and ticker alone do not explain a business. Industry reports introduce
 the market boundary and participants instead of inventing a company profile.
 
 Explain the business mechanisms, terminology and comparison basis needed to
-follow this report. Reintroduce necessary background each quarter and in each
-analysis role; links offer deeper reading rather than prerequisites. Do not
-copy a complete company history into every report. Preserve existing role
-headings and metadata, using the opening or suitable subsections for context.
+follow this report. Introduce the subject and shared background once per note, in
+a quarter note's profile section or a standalone report's opening. Later sections
+refer to it and add only what their own argument needs. Reintroduce the background
+each quarter; links offer deeper reading rather than prerequisites. Do not
+copy a complete company history into every report. Preserve existing fixed
+headings and metadata, using suitable subsections for context.
 
 State the research question and supported conclusion. Develop each material
 argument through evidence, comparison, interpretation and consequence. Explain
 why the evidence favors the conclusion, its strongest competing explanation,
 and what would change the answer. Source links alone do not explain reasoning.
 Synthesis must carry enough key evidence to explain its own combined judgment,
-even when detailed calculations remain in linked reports.
+even when detailed calculations remain in other sections or linked reports.
 
-## Depth by report purpose
+## Depth by section
 
-| Report | Subject introduction | Necessary background | Analysis to develop |
+| Section or report | Subject introduction | Necessary background | Analysis to develop |
 |---|---|---|---|
 | Financial | Business and major revenue sources | Business-to-accounting relationship, definitions, seasonality | Earnings quality, cash reconciliation, balance-sheet changes and alternative explanations |
 | Operating | Products, customers, delivery and revenue model in more depth | Product transitions, supply chain, customer adoption and cost mechanisms | How operating changes affect results and whether they can persist |
@@ -46,8 +48,11 @@ even when detailed calculations remain in linked reports.
 | Synthesis | Company context sufficient for the overall investment question | Material opportunities, constraints and current changes | Integration of findings, conflicts, trade-offs and conditional judgments |
 | Standalone industry | Market definition, participants and economics | Value chain, supply, demand and cycle in more depth | Causes of industry changes, evidence disagreements and alternative paths |
 
-These rows set scope, not identical chapter sequences. Overviews and data files
-retain their navigation or evidence purpose; they need a useful description, not
+In a company quarter note each row covers one section; the industry row covers a
+whole industry note. The profile section supplies the subject introductions, in
+the depth the researched rows ask for together. A standalone technical analysis
+meets its whole row itself. These rows set scope, not identical chapter sequences.
+Data files retain their evidence purpose; they need a useful description, not
 another full study.
 
 ## Numbers, tables and diagrams

@@ -1,7 +1,7 @@
 # Installation, updates and transition
 
-The `obsidian` 5.2.3 package provides 17 skills. The independently installable
-`obsidian-finance` 2.0.0 package provides eighteen skills, including
+The `obsidian` 5.2.4 package provides 17 skills. The independently installable
+`obsidian-finance` 3.0.0 package provides eighteen skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
 are available in their respective packages.
@@ -204,3 +204,10 @@ The `obsidian-finance` 2.0.0 release saves quarterly company and industry resear
 - The documented Python interfaces and commands in `obsidian-finance/scripts/` (`research_store`, `market_research`, `research_markdown`, `industry_notes`, `industry_update`, `work_assessment`, `assess_work` and `market_evidence`) are removed without a replacement, together with the U.S. note templates. The SEC acquisition command is unchanged.
 
 The accompanying `obsidian` 5.2.3 patch updates its copy of the research path rules. Verification covers repository source tests and skill runs on source copies in isolated vaults; installed plugin copies and fresh-session loading remain unverified.
+
+The `obsidian-finance` 3.0.0 release saves each quarter of company or industry research as one [research note](../obsidian-finance/references/research-notes.md) directly in the company or industry folder, such as `2026Q1 NVDA NVIDIA.md`. Originals and data files go in `data/<YYYYQq>/` in the same folder. Aggregate money amounts in Chinese notes are stated in 億 or 兆. Before updating, note that:
+
+- Quarters saved earlier as several notes stay in place and unedited, and the next quarter can continue from them. Updating one, or finishing its missing work, adds a dated update note in its folder. No migration is needed.
+- Plugin 2.0.0 cannot find quarters saved by 3.0.0, so returning to it leaves those quarters out of later research.
+
+The accompanying `obsidian` 5.2.4 patch updates its copy of the research path rules. Verification covers repository source tests and [skill runs on source copies in isolated vaults](loom/2026-12-22-save-each-research-quarter-as-one-note/evidence/quarter-runs.md); installed plugin copies and fresh-session loading remain unverified.
