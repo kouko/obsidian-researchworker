@@ -1,7 +1,7 @@
 ---
 name: investing-team
 description: |
-  Give a single Buy/Hold/Sell rating (單一買賣評等／評級) on any stock, U.S. and Taiwan included, when the user explicitly requests a rating. Also judge whether a stock neither company research skill covers is worth buying, such as Japan, Korea, Hong Kong or Taiwan OTC (.TWO). Without a rating request, whether a U.S. or Taiwan-listed (.TW) stock is worth buying, including "should I buy or sell it?" and 值得買嗎, goes to us-equity-research / tw-equity-research. Use for defensible investment decisions from primary-source frameworks: equity memos, portfolio rebalancing, macro regime calls (Investment Clock), or TW equity analysis (三大法人). Business strategy → research-team.
+  Rates stocks only on explicit request (單一買賣評等／評級), or if listed in Japan, Korea, Hong Kong or Taiwan OTC (.TWO). Give a single Buy/Hold/Sell rating on any stock, U.S. and Taiwan included, when the user explicitly requests a rating. Also judge whether a stock neither company research skill covers is worth buying, such as Japan, Korea, Hong Kong or Taiwan OTC (.TWO). Without a rating request, whether a U.S. or Taiwan-listed (.TW) stock is worth buying, including "should I buy or sell it?" and 值得買嗎, goes to us-equity-research / tw-equity-research. Use for defensible investment decisions from primary-source frameworks: equity memos, portfolio rebalancing, macro regime calls (Investment Clock), or TW equity analysis (三大法人). Business strategy → research-team.
 ---
 
 # Investing Team
