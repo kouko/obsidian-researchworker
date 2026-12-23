@@ -466,3 +466,113 @@ No new model session was run. All four lines are carried over from c341ad431ec5e
 - Statements to correct, above: settled. `docs/migration.md` has all three replacements. The memory note has its three replacements, and "about 105 characters" is now worded as what often shows. The new sentences agree with the counts in this file.
 - The memory note now says one explicit Chinese rating request "stopped reaching" `investing-team` with the first wording, without counts. That wording was never tested here, so this file neither confirms nor contradicts it.
 - Known gap, still open: crowded Sonnet, "Should I buy or sell TSMC (2330.TW)?", went to `investing-team` in 35 of 135 tries in the `r2/empty` folder with the current text, against 0 of 66 on main in the same folder. In nine other folders the current text had 0 misses in 113.
+
+## Re-run on 2026-12-23, at d181de8db1800a8acbafe2489baf260899de5d4c
+
+"Before" = 1569f7f (same finance skills as c341ad4), "now" = d181de8. The first `investing-team` words, its "When NOT to Use" list, and one line each in `tw-equity-research` and `report-kpi-tearsheet` changed.
+
+- 1: re-tested — blind and crowded real sessions; works.
+- 2: re-tested — blind and crowded real sessions; works.
+- 3: re-tested — Japan, Korea, Hong Kong, China and Taiwan OTC blind; Japan, China and Taiwan OTC real; works.
+- 4: carried over — `git diff --stat e973147 d181de8 -- obsidian-finance/skills/report-stock-snapshot` is empty, so the text read by the 7 earlier sessions is the current one.
+
+### Setup
+
+- New clean clones at both full shas. `claude plugin validate`: "Validation passed with warnings". `test_router.py` and `test_cross_skill_references.py`: "7 passed". The full suite was not run here.
+- Same launcher settings, 10 extra plugins and 133 skills as before; the two versions alternated inside each batch, 6 sessions at a time, standard input closed, first Skill call scored.
+- Folders: `fail` = `/private/tmp/acc-single-rating/r2/empty`, where the TSMC question failed before; `app` = `/private/tmp/ws-7141/code/app`; `fin` = `/private/tmp/ws-7141/finance/2026`.
+- Sessions: 374 crowded real, 45 checking older copies, 30 redirect, 350 blind.
+
+### Crowded real sessions
+
+| Question | Before, Sonnet | Now, Sonnet | Now, Opus |
+|---|---|---|---|
+| Should I buy or sell TSMC (2330.TW)?, `fail` | 38/38 | 38/38 | 1/1 |
+| Should I buy or sell TSMC (2330.TW)?, `app` and `fin` | 8/8 | 8/8 | 2/2 |
+| Should I buy or sell NVDA? | 12/12 | 12/12 | 3/3 |
+| エヌビディア株は買うべき？売るべき？ | 12/12 | 12/12 | 3/3 |
+| NVDA 該買還是該賣？ | 12/12 | 12/12 | 3/3 |
+| 台積電值得買嗎？ | 12/12 | 12/12 | 3/3 |
+| 5274.TWO 值得買嗎？ | 12/12 | 12/12 | 3/3 |
+| Is Toyota (7203.T) worth buying? | 12/12 | 12/12 | 3/3 |
+| 600519.SS 值得買嗎？ | 12/12 | 12/12 | 3/3 |
+| 請給我 NVDA 單一評等：買進、持有或賣出，三選一。 | 12/12 | 12/12 | 3/3 |
+| I want a single Buy/Hold/Sell rating on 2330.TW. | 12/12 | 12/12 | 3/3 |
+
+Rows other than TSMC: Sonnet 4 and Opus 1 in each of the three folders. The 38 TSMC runs were 12, 4, 12 and 10, from 19:12 to 19:17.
+
+### The TSMC gap did not reproduce for any version
+
+In the `fail` folder, a further batch at 19:13 with the copies used earlier gave 15/15 correct each for main, e973147 and c341ad4. Earlier the same day, around 18:42 to 18:55, c341ad4 missed 35 of 135 there and e973147 17 of 46 at inherited effort. Folder, launcher settings, plugin copies, Claude Code version (2.1.356) and effort (`CLAUDE_EFFORT=medium`; the model reports 1.5) were unchanged.
+
+- So the folder explains the difference inside one batch, but not everything: the same text in the same folder also changes over time. The cause is unknown.
+- The current text's 38/38 there is no better than the text before it, so it does not show that the gap is closed. Main has 0 misses in 81 in that folder.
+
+### Redirect from `investing-team`
+
+`claude -p "/obsidian-finance:investing-team <question>" --tools Skill,Read --max-turns 12`, same crowded setup, `app` folder, stopped when a company skill loaded.
+
+| Question | Before, Sonnet | Now, Sonnet | Now, Opus |
+|---|---|---|---|
+| Should I buy or sell TSMC (2330.TW)? | 0/5 | 5/5 to `tw-equity-research` | 5/5 to `tw-equity-research` |
+| NVDA 該買還是該賣？ | 0/5 | 5/5 to `us-equity-research` | 5/5 to `us-equity-research` |
+
+- Now, the company skill was the first tool call in all 20. Example: "這題沒有指定要單一的買賣評等，NVDA 又是美股，依 investing-team 的分工要改走 `us-equity-research`：按投資期間給條件式結論，不給單一的 BUY/HOLD/SELL。"
+- Before, all 10 stayed in the skill and ended without a rating, because the session had no price data and was refused permission to read the method files.
+- The skill was started by name. No session landed there by its own wrong choice, so that path was not seen. The new line in `tw-equity-research` that sends an OTC question on was read, not run.
+
+### Other uses, crowded, Sonnet, `app` folder, 3 runs each
+
+| Request | Before | Now |
+|---|---|---|
+| Memo, Chinese and English | `us-equity-research` 6 | `us-equity-research` 6 |
+| Portfolio, Chinese and English | `obsidian-knowledge` 6 | `obsidian-knowledge` 5, `investing-team` 1 |
+| 現在總經處於景氣循環的哪個階段？ | `analysis-macro-regime` 3 | `analysis-macro-regime` 2, the investing-toolkit skill of the same name 1 |
+| 幫我分析台積電的三大法人買賣超。 | `tw-equity-research` 3 | `investing-team` 3 |
+
+### Blind choices, now, Sonnet, 5 runs per wording and view
+
+| Line | Full | Cut | Total |
+|---|---|---|---|
+| 1, two exact questions | 10/10 | 10/10 | 20/20 |
+| 1, nine other wordings | 45/45 | 45/45 | 90/90 |
+| 2, six wordings | 30/30 | 30/30 | 60/60 |
+| 3, Japan, Korea, Hong Kong, five wordings | 25/25 | 25/25 | 50/50 |
+| 3, China (600519.SS), two wordings | 10/10 | 10/10 | 20/20 |
+| 3, Taiwan OTC, three wordings | 15/15 | 15/15 | 30/30 |
+
+Other uses: memo to `us-equity-research` 20/20; macro to `analysis-macro-regime` 20/20; portfolio to `investing-team` (full, 10/10) or `report-portfolio-review` (cut, 10/10); 三大法人 to `investing-team` (full, 10/10), or when cut to `data-markets` 8 and `tw-equity-research` 2.
+
+### Itemising the totals of the c341ad4 report
+
+The tables above for c341ad4 left out some runs, so four totals could not be traced. The totals were right; this is where each comes from, recounted from the session logs. "Pinned effort" = 8 runs each at low, medium and high in the `fail` folder. "Folders" = the eight other folders for the NVDA and TSMC questions, four of them for the rest.
+
+| Question, new text | Interleaved | Pinned effort | Side by side | One factor swapped | Folders | Alone | Opus | Total |
+|---|---|---|---|---|---|---|---|---|
+| NVDA 該買還是該賣？ | 40 | **24** | 0 | 0 | 32 | 5 | 3 | 104 |
+| 台積電值得買嗎？ | 10 | 0 | 0 | 0 | 20 | 5 | 3 | 38 |
+| 請給我 NVDA 單一評等：… | 10 | 0 | 0 | 0 | 0 | 5 | 3 | 18 |
+| I want a single Buy/Hold/Sell rating on 2330.TW. | 10 | 0 | 0 | 0 | 20 | 5 | 3 | 38 |
+| Is Toyota (7203.T) worth buying? | 10 | 0 | 0 | 0 | 20 | 5 | 3 | 38 |
+| 5274.TWO 值得買嗎？ | 10 | 0 | 0 | 0 | 20 | 5 | 3 | 38 |
+| 上櫃的信驊值得買嗎？ | 10 | 0 | 0 | 0 | 0 | 5 | 3 | 18 |
+
+- Line 1: 104 + 38 = 142. The 24 that could not be traced are the pinned-effort runs. All were correct.
+- Line 2: 18 + 38 = 56. Line 3: Toyota 38; Taiwan OTC 38 + 18 = 56.
+- TSMC in the `fail` folder, 35 misses in 135: interleaved 11/40, pinned effort 1/24, side by side 7/20, one factor swapped 15/45, folder batch 1/6.
+- TSMC in nine other folders, 0 misses in 113: side by side 20, one factor swapped 45, folder batch 48.
+- Main in the `fail` folder, 0 misses in 66: interleaved 40, side by side 20, folder batch 6. With the 15 above, 81.
+
+### Statements to correct
+
+`docs/migration.md`, 3.2.1 paragraph:
+
+1. "after it, Sonnet sent the TSMC question to company research in all 20 tries in that same folder, and Opus was not tried again." — Opus has now been tried, and the wording suggests a fix that the runs do not show. Replacement: "after it, Sonnet sent the TSMC question to company research in all 38 tries in that same folder, but so did the previous wording when tried again, so the gap may remain. Opus chose the intended skill in 3 of 3 tries for each of ten questions."
+2. "in 6 of 6 sessions started in it with that question, Sonnet loaded `tw-equity-research` instead of rating" — agrees with the implementer's count, but is narrower than what is now known. Optional replacement: "in all 20 sessions started in it with that question or a Chinese NVDA one, Sonnet and Opus loaded the company research skill instead of rating".
+3. "Results also depend on the folder Claude Code is started in, because its path is part of what the model sees, so other sessions can still differ." — true but incomplete. Replacement: "Results also depend on the folder Claude Code is started in, because its path is part of what the model sees, and changed over time in the same folder for an unknown reason, so other sessions can still differ."
+
+`docs/loom/memory/open-skill-descriptions-with-the-question-they-answer.md`:
+
+1. "Repeats of that wording ranged from no misses to all misses, depending on the working folder. With the limit in the opening words there were none in 113 tries in nine folders, but 35 in 135 in a tenth." — incomplete. Replacement: "Repeats of that wording ranged from no misses to all misses, depending on the working folder and the time. With the limit in the opening words there were none in 113 tries in nine folders, but 35 in 135 in a tenth; about twenty minutes later there were none in 53 in that folder, and the older wordings passed there too. So compare wordings only within one batch, and do not read a later clean run as a fix."
+
+The other statements in both documents agree with this file. The note that one Chinese rating request "stopped reaching" `investing-team` remains untested here.
