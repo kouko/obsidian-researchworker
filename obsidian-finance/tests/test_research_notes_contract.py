@@ -6,6 +6,7 @@ import pytest
 
 from test_research_paths_contract import affirmative_instruction
 
+# concern: a note falsely says "not saved" about an oversized original already in the vault
 # Guards against: the shared convention letting machine data into notes, losing
 # user edits, guessing unclear forecasts, or dropping source dates and cutoffs.
 
@@ -231,7 +232,6 @@ def test_link_without_reason():
     assert instructs(CONVENTION, 'that cell empty for every other source that is only linked', 'leave')
 
 
-# concern: a note falsely says "not saved" about an oversized original already in the vault
 def test_existing_files_kept():
     assert instructs(CONVENTION, 'already in the vault whatever its size', 'link', 'original')
     assert instructs(CONVENTION, 'never a reason to delete, move or change a file already in the vault, '
