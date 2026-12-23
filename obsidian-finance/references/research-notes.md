@@ -90,6 +90,8 @@ updated: 2025-06-12
 | Medium term (to <YYYY-MM-DD>) | <conclusion, with its condition if conditional> | <high, medium or low> | <reason> | <event or evidence> |
 | Long term (to <YYYY-MM-DD>) | <conclusion, with its condition if conditional> | <high, medium or low> | <reason> | <event or evidence> |
 
+<for each horizon, whether the judgment changed since <YYYYQq> and why; or that this is the first judgment>
+
 ## Open items
 - [ ] <what is missing, where it was searched, and which conclusion waits for it or has lower confidence because of it, or that none does>
 
@@ -125,9 +127,9 @@ updated: 2025-06-12
   only analysis sections that were not researched. Use `##` for these sections alone;
   headings inside them, including those from a skill's template, start at `###`.
 - **Conclusion.** The form above is for a full company note, defined under
-  [Company investment judgment](#company-investment-judgment). Any other note gives
-  instead the research question, then a short judgment for each horizon or market
-  question.
+  [Company investment judgment](#company-investment-judgment). A limited company note
+  follows the limited-request rule there. An industry note gives instead the research
+  question, then a short judgment for each horizon or market question.
 - **Effect on the conclusions.** In a full company note, each financial, operating,
   industry, forecast, valuation or technical section says which horizon's conclusion
   it affects and how, or that it affects none.
@@ -176,7 +178,8 @@ verbatim. Data files keep their source units.
 ## Company investment judgment
 
 A **full company note** is one for a company quarter that the user did not limit to
-particular questions or topics. This section applies to full company notes.
+particular questions or topics. This section applies to full company notes, except
+**Limited requests**, which covers the others.
 
 **Main question.** The research question of a full company note is always "At the
 cutoff price and evidence, is this stock worth investing in?" State the closing price
@@ -223,6 +226,32 @@ found at all, or no usable official financial statement exists, by the cutoff. A
 earlier period's statement counts as usable. In place of the summary and table, say
 which is missing and where it was searched. Then complete the other analyses and set
 `partial`.
+
+**Comparison.** Directly under the table, state for each horizon whether the judgment
+changed since the most recent earlier saved quarter that holds an investment
+judgment, and why, naming that quarter. One saved in the earlier layout counts as an
+earlier quarter; skip any quarter that holds no investment judgment, such as one saved
+for a limited request. Quote a judgment in older wording as written instead of mapping
+it to the three conclusions. If the periods differ, say so. If no earlier quarter holds
+an investment judgment, say that this is the first judgment. Omit the comparison when
+conclusions are withheld. Leave every earlier note unedited when making this comparison.
+
+**Limited requests.** A request for one question, or only named topics, gets a limited
+company note. Its Conclusion states and answers that question or those topics, says
+that the note is not a full investment judgment, and has no horizon table. When a later
+full request covers that quarter, update the same note under
+[Saving and updating](#saving-and-updating), and replace the limited conclusion and its
+statement with the full conclusion. When a limited request reaches a quarter whose note
+already holds a full judgment, keep that judgment and its table, and update only what
+the answer affects.
+
+**Personal suitability.** Judge whether the stock suits the user only when the user has
+given all three of holdings, investment period and risk tolerance. If the user asks and
+any of the three is missing, name what is missing and give the stock's conclusions
+only. When all three are given, answer in the conversation, separately, and leave the
+stock's conclusions unchanged. Do not save those details or that answer unless the user
+asks. An investment period given as a personal detail leaves the note's horizons as they
+are; only periods named for the research replace them.
 
 ## Forecasts
 

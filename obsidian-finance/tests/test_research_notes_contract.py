@@ -184,7 +184,7 @@ def test_agent_worded_question():
     # the table being forced on industry notes and limited requests.
     assert conclusion_form()[0] == '<the main question, with the closing price and its date>'
     assert instructs(CONVENTION, 'the research question, then a short judgment for each horizon or market question',
-                     'any other note', 'gives', 'instead')
+                     'industry note', 'gives', 'instead')
 
 
 def test_three_horizons():
@@ -242,7 +242,7 @@ def test_no_price_withholds():
 
 
 def test_conclusion_table():
-    question, summary, header, _, *rows = [line for line in conclusion_form() if line]
+    question, summary, header, _, *rows, _ = [line for line in conclusion_form() if line]
     assert summary == '<one-sentence summary>'
     assert header == '| Horizon | Conclusion | Confidence | Main reason | What would change it |'
     assert [row.split(' (to ')[0] for row in rows] == ['| Short term', '| Medium term', '| Long term']
@@ -257,6 +257,67 @@ def test_section_names_horizon():
     assert instructs(CONVENTION, "which horizon's conclusion it affects and how, or that it affects none",
                      'full company note', 'each financial, operating, industry, forecast, valuation or technical '
                      'section', 'says')
+
+
+def test_compared_by_horizon():
+    # Guards against: a change since the last judgment going unnoticed, or a limited
+    # or earlier-layout quarter in between breaking the comparison.
+    assert conclusion_form()[-2:] == ['', '<for each horizon, whether the judgment changed since <YYYYQq> and why; '
+                                      'or that this is the first judgment>']
+    assert instructs(CONVENTION, 'for each horizon whether the judgment changed since the most recent earlier saved '
+                     'quarter that holds an investment judgment, and why, naming that quarter',
+                     'directly under the table', 'state')
+    assert instructs(CONVENTION, 'counts as an earlier quarter; skip any quarter that holds no investment judgment, '
+                     'such as one saved for a limited request', 'one saved in the earlier layout')
+    assert instructs(CONVENTION, 'If the periods differ, say so')
+
+
+def test_first_judgment():
+    assert instructs(CONVENTION, 'If no earlier quarter holds an investment judgment, say that this is the first '
+                     'judgment')
+    assert instructs(CONVENTION, 'Omit the comparison when conclusions are withheld')
+
+
+def test_older_judgment_as_written():
+    # Guards against: old wording being forced into the three conclusions, or an earlier
+    # note being rewritten to fit. test_multi_note_edit covers earlier-layout files.
+    assert instructs(CONVENTION, 'a judgment in older wording as written instead of mapping it to the three '
+                     'conclusions', 'quote')
+    assert instructs(CONVENTION, 'every earlier note unedited when making this comparison', 'leave')
+
+
+def test_limited_answer():
+    # Guards against: a later full request leaving the limited answer in place or starting
+    # a second note, or a limited request wiping out a full judgment.
+    assert instructs(CONVENTION, 'one question, or only named topics, gets a limited company note', 'request for')
+    assert instructs(CONVENTION, 'update the same note under [Saving and updating](#saving-and-updating), and replace '
+                     'the limited conclusion and its statement with the full conclusion', 'later full request')
+    assert instructs(CONVENTION, 'keep that judgment and its table, and update only what the answer affects',
+                     'limited request', 'already holds a full judgment')
+
+
+def test_unlabelled_partial_view():
+    # Guards against: a partial answer passing for a full judgment.
+    assert instructs(CONVENTION, 'states and answers that question or those topics, says that the note is not a full '
+                     'investment judgment, and has no horizon table', 'its conclusion')
+    assert instructs(CONVENTION, 'follows the limited-request rule there', 'limited company note')
+
+
+def test_suitability_answered_separately():
+    # Guards against: a personal answer changing the stock's conclusions, a guess about
+    # missing details, or a personal period replacing the note's horizons.
+    assert instructs(CONVENTION, 'Judge whether the stock suits the user only when the user has given all three of '
+                     'holdings, investment period and risk tolerance')
+    assert instructs(CONVENTION, "name what is missing and give the stock's conclusions only",
+                     'asks', 'any of the three is missing')
+    assert instructs(CONVENTION, "in the conversation, separately, and leave the stock's conclusions unchanged",
+                     'when all three are given', 'answer')
+    assert instructs(CONVENTION, "leaves the note's horizons as they are; only periods named for the research replace "
+                     'them', 'investment period', 'given as a personal detail')
+
+
+def test_suitability_saved_in_note():
+    assert instructs(CONVENTION, 'Do not save those details or that answer unless the user asks')
 
 
 def test_unrequested_not_partial():
