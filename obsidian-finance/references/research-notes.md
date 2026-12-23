@@ -81,10 +81,17 @@ updated: 2025-06-12
 # <title>
 
 ## Conclusion
-<the research question, then a short judgment for each horizon or market question>
+<the main question, with the closing price and its date>
+<one-sentence summary>
+
+| Horizon | Conclusion | Confidence | Main reason | What would change it |
+|---|---|---|---|---|
+| Short term (to <YYYY-MM-DD>) | <conclusion, with its condition if conditional> | <high, medium or low> | <reason> | <event or evidence> |
+| Medium term (to <YYYY-MM-DD>) | <conclusion, with its condition if conditional> | <high, medium or low> | <reason> | <event or evidence> |
+| Long term (to <YYYY-MM-DD>) | <conclusion, with its condition if conditional> | <high, medium or low> | <reason> | <event or evidence> |
 
 ## Open items
-- [ ] <what is missing, where it was searched, and which conclusion waits for it, or that none does>
+- [ ] <what is missing, where it was searched, and which conclusion waits for it or has lower confidence because of it, or that none does>
 
 ## Company profile
 ## Prior forecasts against actuals
@@ -117,6 +124,13 @@ updated: 2025-06-12
   company sections, with one `###` section per company under `Companies`. Leave out
   only analysis sections that were not researched. Use `##` for these sections alone;
   headings inside them, including those from a skill's template, start at `###`.
+- **Conclusion.** The form above is for a full company note, defined under
+  [Company investment judgment](#company-investment-judgment). Any other note gives
+  instead the research question, then a short judgment for each horizon or market
+  question.
+- **Effect on the conclusions.** In a full company note, each financial, operating,
+  industry, forecast, valuation or technical section says which horizon's conclusion
+  it affects and how, or that it affects none.
 - **Headings.** Translate them and the table labels to the note's language, reusing the
   previous quarter's translation. In Chinese: 結論, 未完成事項, 公司概況 (市場概況),
   前期預測與實績, 財務分析, 營運分析, 產業與競爭, 預測, 估值與風險, 技術分析,
@@ -133,12 +147,15 @@ updated: 2025-06-12
   linked.
 - **Key numbers.** Give the source link, publication date and period even when the
   number came from an earlier note.
-- **Status.** Set `partial` whenever an open item names a conclusion on a requested
-  topic that waits for evidence, including evidence published only after the cutoff.
-  Set `complete` only when the remaining open items, such as undisclosed details,
-  leave every requested conclusion answered. Save supported work and list what is
-  missing under Open items either way. Unresearched sections outside the user's
-  request, and forecasts whose actual is still unpublished, leave the status unaffected.
+- **Status.** A full company note is `complete` once every horizon has a conclusion
+  and nothing else the user asked for is unanswered; other gaps are open items.
+  Otherwise it is `partial`. In any other note, set `partial` whenever an open item
+  names a conclusion on a requested topic that waits for evidence, including evidence
+  published only after the cutoff. There, set `complete` only when the remaining open
+  items, such as undisclosed details, leave every requested conclusion answered. Save
+  supported work and list what is missing under Open items either way. Unresearched
+  sections outside the user's request, and forecasts whose actual is still
+  unpublished, leave the status unaffected.
 - **Forecast comparison.** Say that no earlier forecast exists to compare, in place of
   the table, in a first quarter or when the previous quarter has no forecast or
   still-open row.
@@ -155,6 +172,57 @@ display. When copying a prior forecast row, convert its forecast to the 億 or �
 of the actual, and leave its metric, basis and period as written. Paraphrase and
 convert a Chinese quotation that contains 十億 or 百萬; quote other languages
 verbatim. Data files keep their source units.
+
+## Company investment judgment
+
+A **full company note** is one for a company quarter that the user did not limit to
+particular questions or topics. This section applies to full company notes.
+
+**Main question.** The research question of a full company note is always "At the
+cutoff price and evidence, is this stock worth investing in?" State the closing price
+used and its date, taking the last completed close on or before the cutoff.
+
+**Horizons.** Answer it separately for each horizon, counted from the cutoff, or for
+the periods the user names instead, one table row each. The horizons may differ, but
+never merge them into one buy, hold or sell rating.
+
+| Horizon | Question |
+|---|---|
+| Short term, 0–3 months | Are near-term events and price behaviour favourable for buying now? |
+| Medium term, 3–12 months | Can the next year's earnings support the current price? |
+| Long term, 1–5 years | Do competitiveness and long-term value justify the current price? |
+
+**Conclusions.** Give each horizon exactly one, with high, medium or low confidence,
+the main reason and what would change it:
+
+- **Worth it**: the evidence supports buying at the stated price.
+- **Conditional**: the evidence supports buying only once a named, observable
+  condition is met, such as a price level or an event. Always write the condition in
+  the same cell.
+- **Not worth it**: the evidence does not support buying at the stated price. This is
+  not an instruction to sell.
+
+In Chinese: 值得, 有條件, 不值得; confidence 高, 中, 低.
+
+**Missing evidence.** Give every horizon a conclusion even when evidence is missing.
+Low confidence still needs a judgment and a reason.
+
+- A small detail, such as undisclosed shipment units, is only an open item.
+- For a material unknown, such as long-term demand, state the assumption and range
+  used, set low confidence for each horizon that depends on it, and say what changes
+  if the assumption is wrong.
+- For a missing market estimate or transcript, use another source or the researcher's
+  own forecast, labelled as such.
+
+Never present an estimate as fact or invent a source value. "Pending", "unresolved",
+"undetermined" or 待補 in any framework reference applies only to that figure,
+comparison or section finding, never to a horizon conclusion.
+
+**When to withhold.** Withhold horizon conclusions only when no share price can be
+found at all, or no usable official financial statement exists, by the cutoff. An
+earlier period's statement counts as usable. In place of the summary and table, say
+which is missing and where it was searched. Then complete the other analyses and set
+`partial`.
 
 ## Forecasts
 

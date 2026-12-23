@@ -79,8 +79,9 @@ Customer counts and renewal cohorts, separated from price changes, would
 help distinguish sustained adoption from pricing or timing. Improving
 collections would reduce the cash-conversion concern; rising overdue
 balances would strengthen it. These are future verification conditions,
-not additional facts. Retain a partial conclusion rather than turn missing
-evidence into an investment recommendation.
+not additional facts. Keep the adoption finding partial; missing evidence does
+not support it. In a full company note, still give each horizon conclusion that
+depends on adoption, with low confidence and the assumption and range stated.
 
 ## Mermaid: explain a mechanism without asserting unsupported causation
 
