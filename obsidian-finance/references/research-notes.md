@@ -193,7 +193,8 @@ older close **When to withhold** allows.
 **Horizons.** Answer it separately for each horizon, counted from the cutoff, or for
 the periods the user names instead, one table row each. The horizons may differ, but
 never merge them into one buy, hold or sell rating. When the quarter already holds a
-full judgment, keep every row and add any period it lacks.
+full judgment, keep every row and add any period it lacks. If a full request moves the
+cutoff later, judge every row again at the new price, so one table uses one price date.
 
 | Horizon | Question |
 |---|---|
@@ -236,7 +237,9 @@ is missing and list what was searched. Then complete the other analyses and set
 
 - **Price.** When the last completed close cannot be found, use the most recent older
   close that can be found, however old, state its date in the Conclusion, and set low
-  confidence for every horizon. Never use a price dated after the cutoff.
+  confidence for every horizon. A period-end price, such as a year-end one, counts when
+  its period ended by the cutoff; give the period and say that the exact trading day is
+  not stated. Never use a price dated after the cutoff.
 - **Statement.** An earlier period's statement counts as usable. When the filed report
   cannot be found, figures the company itself officially published count too if they
   are enough to judge earnings, such as a results announcement, an investor
@@ -262,8 +265,13 @@ statement with the full conclusion. Unless the user gives a cutoff, use the late
 the limited note's `as_of` and the skill's default cutoff, which for the latest quarter
 is the current time. When that moves the cutoff later, set `as_of` to it in the first
 save and recheck what the limited answer said against evidence up to the new cutoff.
-When a limited request reaches a quarter whose note already holds a full judgment, keep
-that judgment and its table, and update only what the answer affects.
+A request with a user's cutoff earlier than that `as_of` is
+[read-only](#reading-earlier-research): answer in the conversation and leave the note
+unedited. Any other saved note lacking a horizon table, such as one in an older form,
+gets the full conclusion the same way, but only when a full request is for its quarter.
+An earlier-layout quarter gets it in an `- Update` note. When a limited request reaches
+a quarter whose note already holds a full judgment, keep that judgment and its table,
+and update only what the answer affects.
 
 **Personal suitability.** Judge whether the stock suits the user only when the user has
 given all three of holdings, investment period and risk tolerance. If the user asks and

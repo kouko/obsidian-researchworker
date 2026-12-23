@@ -1,6 +1,6 @@
 ---
 name: us-equity-research
-description: Start or continue quarterly equity research for U.S.-listed companies in Obsidian notes, including missing analysis and conditional investment judgments. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
+description: Start or continue quarterly equity research for U.S.-listed companies in Obsidian notes, including missing analysis and conditional investment judgments. Answers whether a U.S. stock is worth investing in（美股值得買嗎）. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
 ---
 
 Before reading, saving or citing research, load and follow the packaged
@@ -66,7 +66,7 @@ the previous one is saved, so each newer quarter compares against the forecast
 saved by the previous quarter. Also research each quarter between the oldest
 and newest requested quarter that lacks saved research, and skip saved
 quarters that need nothing further. When a full request names a quarter saved only
-as a limited note, update that note as the rule for
+as a limited note or one lacking a horizon table, update that note as the rule for
 [limited requests](../../references/research-notes.md#company-investment-judgment)
 says instead of skipping it. A filled quarter is one with no saved
 research, written as a new quarter; other saved quarters are not rewritten, and
@@ -217,10 +217,10 @@ Saved files do not by themselves mean the evidence or the analysis is sufficient
 
 ## 6. One-off equity memo
 
-Use this section for a one-off equity investment memo for a ticker — a
-standalone DCF / macro regime / comps / xval analysis with an investment
-verdict — not for a quarterly continuation, which sections 1–5 own. Load and
-follow the memo pipeline in
+Use this section only when the user asks for a one-off equity investment memo for a
+ticker, or a standalone DCF, macro-regime, comps or xval analysis. A quarterly
+continuation or a bare question whether the stock is worth buying follows sections 1–5.
+Load and follow the memo pipeline in
 [equity-memo-workflow](references/equity-memo-workflow.md); it owns the full
 phase procedure, artifact gates and seed contract. The memo's default vault
 folder is `investing/memos/` and the note name `YYYY-MM-DD {ticker} Equity Memo.md`
