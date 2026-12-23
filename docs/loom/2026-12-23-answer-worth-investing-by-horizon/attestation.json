@@ -1,0 +1,117 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-23-answer-worth-investing-by-horizon",
+  "content_digest": "bcdd1daa527dcef0a565710fc17be0363ac52a0e",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "fa956214bb9d0f5095371fe1fb38bc8e521e2af8",
+        "ran_at": "2026-12-23T04:57:36.645157+00:00",
+        "content_digest": "bcdd1daa527dcef0a565710fc17be0363ac52a0e"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_research_notes_contract.py",
+      "artifact": "obsidian-finance/tests/test_research_notes_contract.py",
+      "result": "pass",
+      "command_digest": "99c27a84766ed94a66c4f9a5dfd1a3693d366778902ae8c03143ce7df7ffab8e"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "review-skill-horizon",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "skill",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "obsidian-finance/references/research-notes.md:270",
+          "text": "'Any other saved note lacking a horizon table' also matches a new-form note whose conclusions were withheld and an interrupted full note still holding the marker.",
+          "fix": "Limit the sentence to saved notes in an older form, or exempt unfinished notes and withheld conclusions."
+        }
+      ]
+    },
+    {
+      "reviewer": "review-code-docs-horizon",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "obsidian-finance/tests/test_router.py :: assert len(asked) == 1",
+          "text": "Two router edits survive: removing 'should I buy or sell it?' from the new row, and deleting the closing sentence that sends worth-buying questions to quarterly research.",
+          "fix": "Assert the three phrases in the matched row and the closing sentence."
+        },
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "obsidian-finance/references/research-notes.md:270",
+          "text": "The literal rule keeps an outdated 'no conclusion can be given' text below the new conclusion once a price or statement is found.",
+          "fix": "Add: when the saved conclusion only says that conclusions were withheld, replace it instead."
+        },
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "obsidian-finance/skills/investing-team/SKILL.md:4",
+          "text": "The description still offers Buy/Hold/Sell verdicts without the router's explicit-request limit, as does report-stock-snapshot/SKILL.md:143.",
+          "fix": "If the user agrees, limit both to explicitly requested ratings."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "55a6944064a32ff56e5b91d8da5d8786d03e8619",
+  "tested_commit": "fa95621",
+  "reviewed_commit": "2d23d400e2ff1e26c5cd1f5470d902374a5e4dd4",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    }
+  ]
+}
