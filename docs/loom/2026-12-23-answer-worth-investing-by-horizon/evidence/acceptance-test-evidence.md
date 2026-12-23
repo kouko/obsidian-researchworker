@@ -1,9 +1,10 @@
 # Answer "is it worth investing in" by horizon — acceptance test evidence
 
-Tried on 2026-12-23, in a clean copy of the project at 3264713.
+Tried on 2026-12-23, in a clean copy of the project at fa95621.
 
 Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-runs at 28a46f5, 63e58e2, c033b20
-and 3264713 are the last four sections; where they differ, the later run counts.
+and 3264713 follow; where they differ, the later run counts. The last section confirms those results at
+fa95621, where no new research case was run.
 
 ## Setup and sources of evidence
 
@@ -436,5 +437,26 @@ requests about other quarters, whose rule did not change. All other UI flows are
 Observations, none of which changes a result:
 
 1. The unclear "horizon table" wording from the c033b20 run is settled by the new definition.
-2. `docs/migration.md`, 3.2.0 paragraph, says fixes after `63e58e2` are "covered by repository source tests
-   only". Runs at c033b20 and 3264713 now cover them too, so the sentence understates the evidence.
+2. A sentence in `docs/migration.md` understated these runs. It is settled at fa95621; see the next section.
+
+## Re-run on 2026-12-23, at fa95621
+
+**No new research case was run at this commit.** It confirms that the earlier results apply to it.
+
+- **Changed files.** `git diff --name-status 3264713..fa95621` lists `docs/migration.md` and, under
+  `docs/loom/`, only this file and the acceptance report. In `docs/migration.md` only the 3.2.0 statement about
+  the shorter runs differs; the text before and after it is the same.
+- **Plugin identical.** `obsidian-finance` has the same git tree at both commits,
+  `7bc2fcd9f67711722a7dce727bf157427106d7bb`. A new clone at `fa956214bb9d0f5095371fe1fb38bc8e521e2af8` in
+  `/private/tmp/horizon-at7/repo` and an export without `tests/` both show no difference from the 3264713 copies.
+- **Migration statement true.** Checked against the sections above:
+  - "carried through to a saved note for one U.S. wording": case i at c033b20, 「NVDA 值得買嗎？」.
+  - "planning only for a buy-or-sell wording and a Taiwan stock": 「NVDA 該買還是該賣？」 and 「台積電值得買嗎？」 at c033b20.
+  - "The rule for quarters saved in the earlier multi-note layout was not tried": no case here has that layout.
+  - "no from-scratch study was run on the final text": the two full studies are from 806f1cd.
+  - An earlier version of the statement, at 6535c60, was not accurate and was replaced.
+- **Targeted tests.** The contract, metadata and router test files returned `93 passed` in the clean copy, HOME
+  set to an empty folder. The full package suite was not run here.
+
+Per line: 1 to 9, and every UI flow, are carried over with their earlier results, because the plugin is
+identical to 3264713. Two UI flows stay `partly`: no price or no official statement, and research in progress.
