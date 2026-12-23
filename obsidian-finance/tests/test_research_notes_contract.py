@@ -239,6 +239,21 @@ def test_gap_still_concludes():
 
 
 def test_no_price_withholds():
+    # Guards against: an old close or the company's own announcement being declined, leaving no answer.
+    assert instructs(CONVENTION, 'or the older close **When to withhold** allows', 'state the closing price used',
+                     'last completed close on or before the cutoff')
+    assert instructs(CONVENTION, 'When the last completed close cannot be found, use the most recent older close '
+                     'that can be found, however old, state its date, and set low confidence for every horizon')
+    assert instructs(CONVENTION, 'When the filed report cannot be found, figures the company itself officially '
+                     'published count too if they are enough to judge earnings')
+    assert instructs(CONVENTION, 'are used in its place and lower the confidence', 'say that they')
+    text = ' '.join(CONVENTION.read_text().split())
+    assert 'Never use a price dated after the cutoff.' in text
+    assert 'Media or third-party figures alone do not count.' in text
+    assert instructs(US / 'SKILL.md', 'When no filing can be found, official issuer figures still support horizon '
+                     'conclusions with lower confidence')
+    assert instructs(US / 'references/valuation-and-risk.md', 'If no price dated on or before the cutoff can be '
+                     'found, say so')
     assert instructs(CONVENTION, 'only when no share price can be found at all, or no usable official financial '
                      'statement exists, by the cutoff', 'withhold horizon conclusions')
     assert instructs(CONVENTION, 'counts as usable', "an earlier period's statement")

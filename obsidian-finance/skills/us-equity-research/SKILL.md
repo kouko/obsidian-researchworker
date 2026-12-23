@@ -118,7 +118,8 @@ the search scope's gap rule instead.
 
 Read the original filing passages each claim depends on, including notes, risks,
 MD&A and governance or proxy material. Companyfacts and issuer releases alone do
-not establish a full investment case. Look up the call with
+not establish a full investment case. When no filing can be found, official issuer
+figures still support horizon conclusions with lower confidence. Look up the call with
 [earnings-call-sources.md](references/earnings-call-sources.md).
 
 ### SEC contact

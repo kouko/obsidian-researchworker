@@ -187,7 +187,8 @@ holding for the long term?". This section applies to full company notes, except
 
 **Main question.** The research question of a full company note is always "At the
 cutoff price and evidence, is this stock worth investing in?" State the closing price
-used and its date, taking the last completed close on or before the cutoff.
+used and its date, taking the last completed close on or before the cutoff, or the
+older close **When to withhold** allows.
 
 **Horizons.** Answer it separately for each horizon, counted from the cutoff, or for
 the periods the user names instead, one table row each. The horizons may differ, but
@@ -227,10 +228,18 @@ Never present an estimate as fact or invent a source value. "Pending", "unresolv
 comparison or section finding, never to a horizon conclusion.
 
 **When to withhold.** Withhold horizon conclusions only when no share price can be
-found at all, or no usable official financial statement exists, by the cutoff. An
-earlier period's statement counts as usable. In place of the summary and table, say
-which is missing and where it was searched. Then complete the other analyses and set
-`partial`.
+found at all, or no usable official financial statement exists, by the cutoff. In
+place of the summary and table, say which is missing and where it was searched. Then
+complete the other analyses and set `partial`.
+
+- **Price.** When the last completed close cannot be found, use the most recent older
+  close that can be found, however old, state its date, and set low confidence for
+  every horizon. Never use a price dated after the cutoff.
+- **Statement.** An earlier period's statement counts as usable. When the filed report
+  cannot be found, figures the company itself officially published count too if they
+  are enough to judge earnings, such as a results announcement, an investor
+  presentation, or filed monthly or quarterly figures. Say that they are used in its
+  place and lower the confidence. Media or third-party figures alone do not count.
 
 **Comparison.** Directly under the table, state for each horizon whether the judgment
 changed since the most recent earlier saved quarter that holds an investment
