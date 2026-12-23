@@ -4,7 +4,7 @@ Apply the shared evidence and time rules in [research-method.md](research-method
 
 ## Minimum output
 
-Give the selected valuation method, dated inputs and comparability adjustments, with a reproducible range and sensitivity only where supported. Trace each material risk through an operating or financing mechanism and name an observable trigger. If there is no supported range or eligible price, state which input is missing and keep implications for margin of safety and entry price unresolved.
+Give the selected valuation method, dated inputs and comparability adjustments, with a reproducible range and sensitivity. Trace each material risk through an operating or financing mechanism and name an observable trigger. If the evidence is too little to support a range, give one from stated assumptions, labelled as such, and name the missing input. Never present an assumed range as fact or invent a source value. If there is no eligible price, say so and keep implications for margin of safety and entry price unresolved.
 
 ## Research questions
 
@@ -45,6 +45,5 @@ invalidation triggers. When market price changes, refresh every valuation
 result that consumed that price directly or through a model input, such as
 market-value capital weights. Reuse valid intrinsic-value work independent of
 the changed price. Pass revised results to affected consumers, including the
-technical price-versus-value comparison and synthesis. Without the required
-model evidence or eligible quote, leave the affected conclusion pending and
-identify what can still be supported.
+technical price-versus-value comparison and synthesis. Without an eligible quote,
+leave the comparison with price pending and identify what can still be supported.

@@ -91,7 +91,7 @@ and [V(C)](https://www.cfainstitute.org/standards/professionals/code-ethics-stan
   explanations. Check their method, timing, independence and incentives.
   Explain the strongest supporting and contrary evidence and how it bears on
   the conclusion. If the search leaves a gap, state what was checked, which
-  conclusion remains pending and what evidence would resolve it.
+  finding remains pending and what evidence would resolve it.
 - **Reproducibility.** Recompute material ratios, changes and scenario outputs
   from the displayed inputs before saving. Compare the recomputed results
   with the numbers in the final note body. When a reported figure and a
@@ -107,13 +107,14 @@ and [V(C)](https://www.cfainstitute.org/standards/professionals/code-ethics-stan
   through the note's own links. Verify earlier findings against their original cutoff
   and source before relying on them.
 
-Correct failed checks before marking the affected work complete. Save supported
-independent findings as partial where appropriate. Record the unresolved check
-and its effect on the conclusion under Open items.
+Correct failed checks before finishing the affected section. When missing evidence
+keeps a check open, save the supported findings and record the check and its effect
+on the conclusion under Open items.
 
 ## Completion
 
 Correct arithmetic and saved files do not establish source coverage or
 substantive quality. Do not label your own checks an independent review.
-Unresolved required analysis stays pending even when partial work is saved. When
-only part of a question is answered, save that part and say what is still open.
+When only part of a question is answered, save that part and say what is still open.
+Horizon conclusions follow the
+[company investment judgment](../../../references/research-notes.md#company-investment-judgment).

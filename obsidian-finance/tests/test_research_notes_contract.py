@@ -5,6 +5,7 @@ import re
 import pytest
 
 from test_research_paths_contract import affirmative_instruction
+from test_tw_equity_workflow import affirms
 
 # concern: a note falsely says "not saved" about an oversized original already in the vault
 # Guards against: the shared convention letting machine data into notes, losing
@@ -508,6 +509,79 @@ def test_contact_still_acquires():
 def test_fallback_replaces_acquisition():
     # Guards against: opening SEC pages, or using the investor site, before the contact check.
     assert instructs(US / 'SKILL.md', 'before opening any SEC site', 'run acquisition')
+
+
+# --- Company skills leave horizon conclusions to the shared rule
+
+TW = FINANCE / 'skills/tw-equity-research'
+RULE = 'references/research-notes.md#company-investment-judgment)'
+JUDGMENT_FILES = [US / 'SKILL.md', *(US / 'references' / f'{name}.md' for name in (
+    'synthesis', 'research-method', 'valuation-and-risk', 'forward-forecast')),
+    TW / 'SKILL.md', TW / 'references/synthesis.md', TW / 'references/analysis-framework.md']
+
+
+def withholding(text):
+    """Sentences that hold back a conclusion because evidence is missing, not one figure or finding."""
+    allowed = r'(?:figure|comparison) or finding pending|unresolved drivers|reused and left pending'
+    english = [s for s in re.split(r'[.!?](?:\s|$)', re.sub(allowed, '', ' '.join(text.split())))
+               if re.search(r'\b(?:conclusions?|judgments?|decisions?|recommendations?|ratings?|questions?|outlook|analysis'
+                            r'|affected ones)\b', s, re.I)
+               and re.search(r'\b(?:pending|undetermined|defer(?:red)?|unresolved|insufficient)\b', s, re.I)]
+    chinese = [s for s in re.split(r'[。；\n]', re.sub(r'(?:數字或發現|的數字或發現明確列為)待補', '', text))
+               if re.search(r'結論|判斷|立場', s) and re.search(r'待補(?!證據|分析)|待定|暫緩|無法判定|不足以形成', s)]
+    return english + chinese
+
+
+def test_skills_gap_still_concludes():
+    # Guards against: a company skill stopping at a gap the shared rule tells it to bridge.
+    skill, method = US / 'SKILL.md', US / 'references/research-method.md'
+    synthesis, valuation = US / 'references/synthesis.md', US / 'references/valuation-and-risk.md'
+    forecast = US / 'references/forward-forecast.md'
+    assert instructs(skill, f'as the [company investment judgment](../../{RULE} requires',
+                     'horizon conclusion', 'is still given')
+    assert instructs(skill, "by the convention's [note form](../../references/research-notes.md#note-form)",
+                     'set `status')
+    assert instructs(synthesis, f'the conclusion given under the [company investment judgment](../../../{RULE}',
+                     'for each horizon', 'explain')
+    assert instructs(synthesis, 'label the price or return direction as an assumption with its range',
+                     'only the operating direction')
+    assert instructs(synthesis, 'still give the horizon conclusion', 'price target lacks a defensible basis', 'omit')
+    assert instructs(method, f'follow the [company investment judgment](../../../{RULE}', 'horizon conclusions')
+    assert instructs(valuation, 'give one from stated assumptions, labelled as such, and name the missing input',
+                     'too little to support a range')
+    assert instructs(forecast, 'state the assumption and range used in its place, label the result as an assumption '
+                     'and name the gap', 'horizon conclusion depends on a missing input')
+    for path in (valuation, forecast):
+        assert 'Never present an assumed range as fact or invent a source value.' in ' '.join(path.read_text().split())
+
+    skill, synthesis = (TW / 'SKILL.md').read_text(), (TW / 'references/synthesis.md').read_text()
+    assert affirms(skill, '仍要給出', ('各期間的結論', f'依[公司投資判斷](../../{RULE}'))
+    assert affirms(skill, '的假設與區間，並標示為推估', ('缺少依據時寫明',))
+    assert affirms(skill, '列入未完成事項', ('未通過門檻的項目',))
+    assert affirms(skill, '[筆記格式](../../references/research-notes.md#note-form)設定', ('`status` 依',))
+    assert affirms(synthesis, f'依[公司投資判斷](../../../{RULE}給出每個期間的結論', ('證據有缺口時仍',))
+    assert affirms(synthesis, '每個期間的結論及信心', ('寫出',))
+    assert affirms((TW / 'references/analysis-framework.md').read_text().replace('；', '。'),
+                   f'依[公司投資判斷](../../../{RULE}給出', ('各期間的結論仍',))
+
+
+def test_skills_defer_decision():
+    assert withholding('Leave the affected question pending.') and withholding('必要結論缺乏證據時，明確列為待補。')
+    assert not withholding('Leave the affected figure pending. The conclusion is still given.')
+    assert {str(p): found for p in JUDGMENT_FILES if (found := withholding(p.read_text()))} == {}
+    # Guards against: a second definition of horizons or a rating beside the shared conclusions,
+    # and the Taiwan data gate deciding `complete` again.
+    synthesis = (US / 'references/synthesis.md').read_text()
+    assert not re.search(r'12–60|\| Investment recommendation|hold rating', synthesis)
+    assert '`complete`' not in (TW / 'SKILL.md').read_text()
+
+
+def test_full_request_updates_limited_quarter():
+    # Guards against: skipping saved quarters also skipping one that only answered a limited request.
+    assert instructs(US / 'SKILL.md', f'update that note as the rule for [limited requests](../../{RULE} says '
+                     'instead of skipping it', 'when a full request names a quarter saved only as a limited note')
+    assert affirms((TW / 'SKILL.md').read_text(), f'依[有限要求的規則](../../{RULE}更新該筆記',
+                   ('完整研究要求的季度只存有回答部分問題的筆記',))
 
 
 # --- W1-03: industry skill

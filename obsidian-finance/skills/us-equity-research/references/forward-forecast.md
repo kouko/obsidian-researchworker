@@ -4,7 +4,7 @@ Apply the shared evidence and time rules in [research-method.md](research-method
 
 ## Minimum output
 
-Present management guidance separately from your own forecast. For each supported scenario, show the horizon, assumptions, effects on the target metrics, and observable conditions that would change it. When only qualitative scenarios can be supported, state which inputs prevent a numeric range or a forecast comparison.
+Present management guidance separately from your own forecast. For each supported scenario, show the horizon, assumptions, effects on the target metrics, and observable conditions that would change it. When evidence supports only qualitative scenarios, name the inputs missing for a numeric range or a forecast comparison.
 
 ## Research questions
 
@@ -52,8 +52,11 @@ that will use that same price.
 
 Review base, bull and bear paths each quarter. For each, state the coherent
 driver assumptions, supporting and contrary evidence, relevant periods, metrics,
-and signs that would confirm or invalidate the path. Quantify only when the
-inputs support it. Otherwise retain direction and observable conditions where
+and signs that would confirm or invalidate the path. Quantify when the inputs
+support it. When a horizon conclusion depends on a missing input, state the
+assumption and range used in its place, label the result as an assumption and name
+the gap. Never present an assumed range as fact or invent a source value. For other
+gaps, retain direction and observable conditions where
 supported, or name the evidence gap. A one-input sensitivity is a separate check
 from a scenario. Use event branches only where identifiable events change the
 path and assign probabilities only with supporting evidence.
