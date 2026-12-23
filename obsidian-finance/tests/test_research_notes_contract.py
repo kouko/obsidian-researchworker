@@ -5,8 +5,10 @@ import re
 import pytest
 
 from test_research_paths_contract import affirmative_instruction
+from test_tw_equity_workflow import affirms
 
 # concern: a note falsely says "not saved" about an oversized original already in the vault
+# concern: asking only the main question gets a limited note without horizon conclusions
 # Guards against: the shared convention letting machine data into notes, losing
 # user edits, guessing unclear forecasts, or dropping source dates and cutoffs.
 
@@ -154,11 +156,238 @@ def test_marker_remaining():
 
 def test_open_items_second():
     assert re.search(r'^## Conclusion\n(?:(?!##).*\n)*## Open items\n- \[ \] <what is missing, '
-                     r'where it was searched, and which conclusion waits for it, or that none does>$', skeleton(), re.M)
-    # Guards against: a requested conclusion that waits for evidence passing for a detail.
+                     r'where it was searched, and which conclusion waits for it or has lower confidence '
+                     r'because of it, or that none does>$', skeleton(), re.M)
+    # Guards against: a requested conclusion that waits for evidence passing for a detail
+    # in an industry or limited note.
     assert instructs(CONVENTION, 'names a conclusion on a requested topic that waits for evidence, '
-                     'including evidence published only after the cutoff', 'set `partial', 'open item')
+                     'including evidence published only after the cutoff', 'any other note', 'set `partial', 'open item')
     assert instructs(CONVENTION, 'leave every requested conclusion answered', 'set `complete', 'only when')
+
+
+# --- One investment judgment for full company notes
+
+def conclusion_form():
+    return re.search(r'^## Conclusion\n(.*?)\n\n## Open items$', skeleton(), re.M | re.S)[1].splitlines()
+
+
+def test_main_question_fixed():
+    # Guards against: each quarter answering a different question, or an undated price.
+    assert instructs(CONVENTION, 'a company quarter that the user did not limit to particular questions or topics',
+                     'full company note', 'is')
+    assert instructs(CONVENTION, 'always "At the cutoff price and evidence, is this stock worth investing in?"',
+                     'research question', 'full company note', 'is')
+    assert instructs(CONVENTION, 'the closing price used and its date, taking the last completed close '
+                     'on or before the cutoff', 'state')
+
+
+def test_agent_worded_question():
+    # Guards against: the free-form question returning to full company notes, or
+    # the table being forced on industry notes and limited requests.
+    assert conclusion_form()[0] == '<the main question, with the closing price and its date>'
+    assert instructs(CONVENTION, 'the research question, then a short judgment for each horizon or market question',
+                     'industry note', 'gives', 'instead')
+
+
+def test_three_horizons():
+    text = CONVENTION.read_text()
+    for row in ('| Short term, 0–3 months | Are near-term events and price behaviour favourable for buying now? |',
+                "| Medium term, 3–12 months | Can the next year's earnings support the current price? |",
+                '| Long term, 1–5 years | Do competitiveness and long-term value justify the current price? |'):
+        assert row in text
+
+
+def test_user_named_periods():
+    assert instructs(CONVENTION, 'counted from the cutoff, or for the periods the user names instead',
+                     'answer', 'separately', 'each horizon')
+    # Guards against: a question about one period getting a limited note, or dropping the other saved rows.
+    assert instructs(CONVENTION, 'a full company note with one row per period it names',
+                     'asks the main question', 'in any wording', 'for any period', 'is a full request')
+    assert instructs(CONVENTION, 'keep every row and add any period it lacks', 'already holds a full judgment')
+    # Guards against: one table mixing conclusions made at two prices.
+    assert instructs(CONVENTION, 'judge every row again at the new price', 'full request moves the cutoff later')
+
+
+def test_gap_still_concludes():
+    # Guards against: a missing detail leaving finished research without an answer,
+    # "conditional" hiding a non-answer, or a guess passing for a fact.
+    for meaning in ('**Worth it**: the evidence supports buying at the stated price',
+                    '**Conditional**: the evidence supports buying only once a named, observable condition is met',
+                    '**Not worth it**: the evidence does not support buying at the stated price'):
+        assert instructs(CONVENTION, meaning)
+    assert instructs(CONVENTION, 'exactly one, with high, medium or low confidence, the main reason and what would '
+                     'change it', 'give each horizon')
+    assert instructs(CONVENTION, 'the condition in the same cell', 'always write')
+    assert instructs(CONVENTION, 'a conclusion even when evidence is missing', 'give every horizon')
+    assert instructs(CONVENTION, 'is only an open item', 'small detail')
+    assert instructs(CONVENTION, 'the assumption and range used, set low confidence for each horizon that depends '
+                     'on it, and say what changes if the assumption is wrong', 'material unknown', 'state')
+    assert instructs(CONVENTION, "another source or the researcher's own forecast, labelled as such",
+                     'market estimate or transcript', 'use')
+    assert 'Never present an estimate as fact or invent a source value.' in ' '.join(CONVENTION.read_text().split())
+    assert instructs(CONVENTION, 'that figure, comparison or section finding, never to a horizon conclusion',
+                     'pending', 'unresolved', 'undetermined', 'in any framework reference', 'applies only to')
+    assert instructs(CONVENTION, 'once every horizon has a conclusion and nothing else the user asked for is '
+                     'unanswered; other gaps are open items', 'full company note is `complete')
+    # Guards against: the shared writing rules still withholding what the convention requires.
+    writing = FINANCE / 'references/report-writing.md'
+    assert instructs(writing, 'If required context or analysis cannot be supported, state the missing evidence '
+                     'and the finding it prevents')
+    assert instructs(US / 'references/financial-analysis.md', 'the missing line or disclosure and the finding it '
+                     'prevents', 'name')
+    assert instructs(writing, "governs a full company note's horizon conclusions and `status`: evidence gaps lower "
+                     'confidence but do not withhold a conclusion', 'research notes')
+    assert instructs(writing, "except a full company note's horizon conclusions, which are still given",
+                     'retain the affected scope as pending')
+    assert instructs(FINANCE / 'references/report-writing-examples.md', 'with low confidence and the assumption and '
+                     'range stated', 'full company note', 'still give', 'depends on adoption')
+
+
+def test_no_price_withholds():
+    # Guards against: an old close or the company's own announcement being declined, leaving no answer.
+    assert instructs(CONVENTION, 'or the older close **When to withhold** allows', 'state the closing price used',
+                     'last completed close on or before the cutoff')
+    assert instructs(CONVENTION, 'When the last completed close cannot be found, use the most recent older close '
+                     'that can be found, however old, state its date in the Conclusion, and set low confidence for '
+                     'every horizon')
+    assert instructs(CONVENTION, 'counts when its period ended by the cutoff; give the period and say that the exact '
+                     'trading day is not stated', 'period-end price')
+    assert instructs(CONVENTION, 'When the filed report cannot be found, figures the company itself officially '
+                     'published count too if they are enough to judge earnings')
+    assert instructs(CONVENTION, 'the confidence of every horizon that depends on them',
+                     'say in the conclusion that they are used in its place', 'lower')
+    text = ' '.join(CONVENTION.read_text().split())
+    assert 'Never use a price dated after the cutoff.' in text
+    assert 'Media or third-party figures alone do not count.' in text
+    assert instructs(US / 'SKILL.md', 'When no filing can be found, official issuer figures still support horizon '
+                     'conclusions with lower confidence')
+    assert instructs(US / 'references/valuation-and-risk.md', 'If no price dated on or before the cutoff can be '
+                     'found, say so')
+    assert instructs(CONVENTION, 'only when no share price can be found at all, or no usable official financial '
+                     'statement exists, by the cutoff', 'withhold horizon conclusions')
+    assert instructs(CONVENTION, 'counts as usable', "an earlier period's statement")
+    # Guards against: withholding for a price that sits in a table of a saved presentation.
+    assert instructs(CONVENTION, 'every saved original and data file, including the tables inside them, as well as '
+                     'the web sources', 'before withholding', 'search')
+    assert instructs(CONVENTION, 'which is missing and list what was searched', 'in place of the summary and table',
+                     'say')
+    assert instructs(CONVENTION, 'complete the other analyses and set `partial`', 'then')
+
+
+def test_conclusion_table():
+    question, summary, header, _, *rows, _ = [line for line in conclusion_form() if line]
+    assert summary == '<one-sentence summary>'
+    assert header == '| Horizon | Conclusion | Confidence | Main reason | What would change it |'
+    assert [row.split(' (to ')[0] for row in rows] == ['| Short term', '| Medium term', '| Long term']
+    assert all('| <high, medium or low> |' in row for row in rows)
+
+
+def test_merged_rating():
+    assert instructs(CONVENTION, 'but never merge them into one buy, hold or sell rating', 'horizons may differ')
+
+
+def test_section_names_horizon():
+    assert instructs(CONVENTION, "which horizon's conclusion it affects and how, or that it affects none",
+                     'full company note', 'each financial, operating, industry, forecast, valuation or technical '
+                     'section', 'says')
+
+
+def test_compared_by_horizon():
+    # Guards against: a change since the last judgment going unnoticed, or a limited
+    # or earlier-layout quarter in between breaking the comparison.
+    assert conclusion_form()[-2:] == ['', '<for each horizon, whether the judgment changed since <YYYYQq> and why; '
+                                      'or that this is the first judgment>']
+    assert instructs(CONVENTION, 'for each horizon whether the judgment changed since the most recent earlier saved '
+                     'quarter that holds an investment judgment, and why, naming that quarter',
+                     'directly under the table', 'state')
+    assert instructs(CONVENTION, 'counts as an earlier quarter; skip any quarter that holds no investment judgment, '
+                     'such as one saved for a limited request', 'one saved in the earlier layout')
+    assert instructs(CONVENTION, 'If the periods differ, say so')
+
+
+def test_first_judgment():
+    assert instructs(CONVENTION, 'If no earlier quarter holds an investment judgment, say that this is the first '
+                     'judgment')
+    assert instructs(CONVENTION, 'Omit the comparison when conclusions are withheld')
+
+
+def test_older_judgment_as_written():
+    # Guards against: old wording being forced into the three conclusions, or an earlier
+    # note being rewritten to fit. test_multi_note_edit covers earlier-layout files.
+    assert instructs(CONVENTION, 'a judgment in older wording as written instead of mapping it to the three '
+                     'conclusions', 'quote')
+    assert instructs(CONVENTION, 'every earlier note unedited when making this comparison', 'leave')
+    # Guards against: asking about a quarter saved in an older form getting no conclusions, or
+    # any other request rewriting it.
+    assert instructs(CONVENTION, 'the full conclusion the same way, but only when a full request is for its quarter',
+                     'any other saved note lacking a horizon table', 'gets')
+    # Guards against: that new conclusion erasing the old advice, or an old three-period table
+    # passing for a horizon table so the note never gets the new one.
+    assert instructs(CONVENTION, "that conclusion's text unchanged below it, under a `###` heading in the Conclusion "
+                     'section naming its cutoff or date', 'put it above the earlier conclusion', 'keep')
+    assert instructs(CONVENTION, 'one of the three conclusions above with its confidence',
+                     'lacking a horizon table', 'gives each period')
+    assert instructs(CONVENTION, 'an `- Update` note', 'earlier-layout quarter', 'gets it in')
+
+
+def test_limited_answer():
+    # Guards against: a later full request leaving the limited answer in place or starting
+    # a second note, or a limited request wiping out a full judgment.
+    assert instructs(CONVENTION, 'one question, or only named topics, gets a limited company note', 'request for')
+    assert instructs(CONVENTION, 'update the same note under [Saving and updating](#saving-and-updating), and replace '
+                     'the limited conclusion and its statement with the full conclusion', 'later full request')
+    assert instructs(CONVENTION, 'keep that judgment and its table, and update only what the answer affects',
+                     'limited request', 'already holds a full judgment')
+    # Guards against: a question asked today answered at an old note's price, or evidence already used cut off.
+    assert instructs(CONVENTION, "the later of the limited note's `as_of` and the skill's default cutoff",
+                     'unless the user gives a cutoff', 'use')
+    assert instructs(CONVENTION, 'set `as_of` to it in the first save and recheck what the limited answer said',
+                     'when that moves the cutoff later')
+    assert instructs(CONVENTION, 'is [read-only](#reading-earlier-research): answer in the conversation and leave the '
+                     'note unedited', "a user's cutoff earlier than that `as_of")
+    assert instructs(CONVENTION, 'the cutoff that **Limited requests** gives', 'full request', 'limited note', 'use')
+
+
+def full_when_asked(text):
+    """True when a sentence affirms that asking the main question gets a full note."""
+    return any(re.search(r'worth (?:investing in|buying)|main question', s, re.I)
+               and re.search(r'\b(?:asks?|asking|request(?:s|ing)?)\b.*\bfull\b', s, re.I)
+               and not re.search(r"\b(?:not|no|never|cannot|without)\b|n't\b", s, re.I)
+               for s in re.split(r'[.!?]["”]?(?:\s|$)', ' '.join(text.split())))
+
+
+def test_companyrequest_askingmainquestion_getsfullnote():
+    """A request asking only whether the stock is worth investing in gets the full judgment."""
+    assert full_when_asked('A request that asks the main question itself is a full request.')
+    assert not full_when_asked('A request that asks the main question itself is not a full request.')
+    assert full_when_asked(CONVENTION.read_text())
+
+
+def test_unlabelled_partial_view():
+    # Guards against: a partial answer passing for a full judgment.
+    assert instructs(CONVENTION, 'states and answers that question or those topics, says that the note is not a full '
+                     'investment judgment, and has no horizon table', 'its conclusion')
+    assert instructs(CONVENTION, 'follows the limited-request rule there', 'limited company note')
+
+
+def test_suitability_answered_separately():
+    # Guards against: a personal answer changing the stock's conclusions, a guess about
+    # missing details, or a personal period replacing the note's horizons.
+    assert instructs(CONVENTION, 'Judge whether the stock suits the user only when the user has given all three of '
+                     'holdings, investment period and risk tolerance')
+    assert instructs(CONVENTION, "name what is missing and give the stock's conclusions only",
+                     'asks', 'any of the three is missing')
+    assert instructs(CONVENTION, "in the conversation, separately, and leave the stock's conclusions unchanged",
+                     'when all three are given', 'answer')
+    assert instructs(CONVENTION, "leaves the note's horizons as they are; only periods named for the research replace "
+                     'them', 'investment period', 'given as a personal detail')
+    # Guards against: "is it right for me?" getting a limited note when no judgment is saved.
+    assert instructs(CONVENTION, "from the quarter's saved full judgment; when there is none, treat the question as "
+                     'a full request', "take the stock's conclusions")
+
+
+def test_suitability_saved_in_note():
+    assert instructs(CONVENTION, 'Do not save those details or that answer unless the user asks')
 
 
 def test_unrequested_not_partial():
@@ -349,6 +578,95 @@ def test_contact_still_acquires():
 def test_fallback_replaces_acquisition():
     # Guards against: opening SEC pages, or using the investor site, before the contact check.
     assert instructs(US / 'SKILL.md', 'before opening any SEC site', 'run acquisition')
+
+
+# --- Company skills leave horizon conclusions to the shared rule
+
+TW = FINANCE / 'skills/tw-equity-research'
+RULE = 'references/research-notes.md#company-investment-judgment)'
+JUDGMENT_FILES = [US / 'SKILL.md', US / 'README.md', *(US / 'references' / f'{name}.md' for name in (
+    'synthesis', 'research-method', 'valuation-and-risk', 'forward-forecast', 'industry-and-competition',
+    'technical-analysis')),
+    TW / 'SKILL.md', *(TW / 'references' / f'{name}.md' for name in (
+        'synthesis', 'analysis-framework', 'valuation-and-risk-template'))]
+
+
+def withholding(text):
+    """Sentences that hold back a conclusion because evidence is missing, not one figure or finding."""
+    allowed = (r'(?:figure|comparison) or finding pending|unresolved drivers|reused and left pending'
+               r'|withholds these conclusions and stays partial if no share price')
+    english = [s for s in re.split(r'[.!?](?:\s|$)', re.sub(allowed, '', ' '.join(text.split())))
+               if re.search(r'\b(?:conclusions?|judgments?|decisions?|recommendations?|ratings?|questions?|outlook|analysis'
+                            r'|affected ones)\b', s, re.I)
+               and re.search(r'\b(?:pending|undetermined|defer(?:red)?|unresolved|insufficient|waits for'
+                             r'|withh[oe]ld(?:s|ing)?|(?:do|does|must) not (?:give|state|draw))\b', s, re.I)]
+    chinese = [s for s in re.split(r'[。；\n]', re.sub(r'(?:數字或發現|的數字或發現明確列為)待補', '', text))
+               if re.search(r'結論|判斷|立場|合理定價', s) and re.search(r'待補(?!證據|分析)|待定|暫緩|無法判定|不足以形成|不下結論', s)]
+    return english + chinese
+
+
+def test_skills_gap_still_concludes():
+    # Guards against: a company skill stopping at a gap the shared rule tells it to bridge.
+    skill, method = US / 'SKILL.md', US / 'references/research-method.md'
+    synthesis, valuation = US / 'references/synthesis.md', US / 'references/valuation-and-risk.md'
+    forecast = US / 'references/forward-forecast.md'
+    assert instructs(skill, f'as the [company investment judgment](../../{RULE} requires',
+                     'horizon conclusion', 'is still given')
+    assert instructs(skill, "by the convention's [note form](../../references/research-notes.md#note-form)",
+                     'set `status')
+    assert instructs(synthesis, f'the conclusion given under the [company investment judgment](../../../{RULE}',
+                     'for each horizon', 'explain')
+    assert instructs(synthesis, 'label the price or return direction as an assumption with its range',
+                     'only the operating direction')
+    assert instructs(synthesis, 'still give the horizon conclusion', 'price target lacks a defensible basis', 'omit')
+    assert instructs(method, f'follow the [company investment judgment](../../../{RULE}', 'horizon conclusions')
+    assert instructs(valuation, 'give one from stated assumptions, labelled as such, and name the missing input',
+                     'too little to support a range')
+    assert instructs(forecast, 'state the assumption and range used in its place, label the result as an assumption '
+                     'and name the gap', 'horizon conclusion depends on a missing input')
+    for path in (valuation, forecast):
+        assert 'Never present an assumed range as fact or invent a source value.' in ' '.join(path.read_text().split())
+    assert instructs(US / 'README.md', 'lowers that confidence', 'missing data')
+    assert instructs(US / 'references/industry-and-competition.md',
+                     'comparison or finding pending when comparability or corroboration is insufficient', 'leave')
+
+    skill, synthesis = (TW / 'SKILL.md').read_text(), (TW / 'references/synthesis.md').read_text()
+    assert affirms(skill, '仍要給出', ('各期間的結論', f'依[公司投資判斷](../../{RULE}'))
+    assert affirms(skill, '的假設與區間，並標示為推估', ('缺少依據時寫明',))
+    assert affirms(skill, '列入未完成事項', ('未通過門檻的項目',))
+    assert affirms(skill, '[筆記格式](../../references/research-notes.md#note-form)設定', ('`status` 依',))
+    assert affirms(synthesis, f'依[公司投資判斷](../../../{RULE}給出每個期間的結論', ('證據有缺口時仍',))
+    assert affirms(synthesis, '每個期間的結論及信心', ('寫出',))
+    assert affirms(skill, '降低該結論的信心', ('影響某個期間的結論時',))
+    assert affirms(synthesis, '標明假設並降低信心', ('依賴尚未驗證的估值時',))
+    assert '先前各季都沒有投資判斷時，寫明這是首次建立判斷。' in synthesis
+    assert affirms((TW / 'references/analysis-framework.md').read_text().replace('；', '。'),
+                   f'依[公司投資判斷](../../../{RULE}給出', ('各期間的結論仍',))
+    template = (TW / 'references/valuation-and-risk-template.md').read_text()
+    assert affirms(template, '的假設與區間，並標示為推估', ('獨立參照缺失時，寫明合理定價',))
+    assert '推估不寫成事實，也不捏造來源數字。' in template
+
+
+def test_skills_defer_decision():
+    assert withholding('Leave the affected question pending.') and withholding('必要結論缺乏證據時，明確列為待補。')
+    assert withholding('If evidence is missing, withhold the conclusion.') and withholding('資料不足時不下結論。')
+    assert withholding('Do not give a long-term conclusion without demand data.')
+    assert not withholding('Leave the affected figure pending. The conclusion is still given.')
+    assert {str(p): found for p in JUDGMENT_FILES if (found := withholding(p.read_text()))} == {}
+    # Guards against: a second definition of horizons or a rating beside the shared conclusions,
+    # and the Taiwan data gate deciding `complete` again.
+    synthesis = (US / 'references/synthesis.md').read_text()
+    assert not re.search(r'12–60|\| Investment recommendation|hold rating', synthesis)
+    assert '`complete`' not in (TW / 'SKILL.md').read_text()
+
+
+def test_full_request_updates_limited_quarter():
+    # Guards against: skipping saved quarters also skipping one that only answered a limited request.
+    assert instructs(US / 'SKILL.md', f'update that note as the rule for [limited requests](../../{RULE} says '
+                     'instead of skipping it', 'when a full request names a quarter saved only as a limited note or '
+                     'one lacking a horizon table')
+    assert affirms((TW / 'SKILL.md').read_text(), f'依[有限要求的規則](../../{RULE}更新該筆記',
+                   ('完整研究要求的季度只存有回答部分問題或缺少各期間結論表的筆記',))
 
 
 # --- W1-03: industry skill

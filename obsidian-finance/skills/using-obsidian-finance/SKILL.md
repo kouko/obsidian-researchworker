@@ -53,7 +53,7 @@ You are the entry point for **obsidian-finance** (three-layer architecture: Data
 
 | Skill | Capability | Output |
 |---|---|---|
-| `investing-team` | Primary-source investment frameworks — Buy/Hold/Sell verdicts, equity memo protocol + gates, portfolio rebalancing, macro regime calls (Investment Clock), TW equity analysis (三大法人) | Verdict and analysis (Markdown) |
+| `investing-team` | Primary-source investment frameworks — explicitly requested Buy/Hold/Sell ratings, equity memo protocol + gates, portfolio rebalancing, macro regime calls (Investment Clock), TW equity analysis (三大法人) | Verdict and analysis (Markdown) |
 
 ### Router (1)
 
@@ -121,11 +121,12 @@ You are the entry point for **obsidian-finance** (three-layer architecture: Data
 
 | User intent | Route to |
 |---|---|
+| "Is this U.S. or Taiwan-listed (`.TW`) stock worth investing in / worth buying / should I buy or sell it? / 值得買嗎" | `us-equity-research` (U.S.) or `tw-equity-research` (Taiwan), as quarterly research |
 | "Start or continue quarterly U.S. company research" | `us-equity-research` |
 | "Start or continue quarterly Taiwan company research / 台股公司研究" | `tw-equity-research` |
 | "Industry or market quarter study / 產業研究" | `industry-research` |
 | "Technical outlook on a U.S. stock from recent daily bars" | `technical-analysis` |
-| "Direct framework use — Buy/Hold/Sell verdict, quality gates, portfolio rebalancing, TW 三大法人 analysis" | `investing-team` |
+| "Explicit request for a memo, a framework or a single Buy/Hold/Sell rating; a verdict on a stock neither company research skill covers, such as Japan or Taiwan OTC (`.TWO`); quality gates, portfolio rebalancing, TW 三大法人 analysis" | `investing-team` (a memo normally runs through the `us-equity-research` memo workflow) |
 
 ### Country detection by ticker suffix
 
@@ -177,5 +178,5 @@ If the user only needs the analysis framework — not data fetching — invoke t
 
 The data, analysis and report skills of obsidian-finance are a **data + analysis + report layer** for systematic investment workflows. They do NOT make investment verdicts on their own.
 
-For actual investment analysis, verdicts, gates, and research frameworks, go directly to:
+Whether a U.S. or Taiwan-listed stock is worth buying goes to the quarterly research skills. For an explicit request for a memo, a framework or a single Buy/Hold/Sell rating, or a verdict on a stock neither company research skill covers, go directly to:
 - `investing-team` — full analysis with IC/GIP framework, quality gates, memo standards (typically chained via the `us-equity-research` memo workflow)

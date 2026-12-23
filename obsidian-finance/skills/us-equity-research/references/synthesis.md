@@ -4,7 +4,7 @@ Apply the shared evidence and time rules in [research-method.md](research-method
 
 ## Minimum output
 
-Summarize the decision-relevant changes from the prior quarter, with the strongest support and counterevidence linked to the sections that analyze them. For each horizon state the outlook and investment recommendation explicitly, alongside the evidence and reassessment conditions. Rank outstanding gaps by their effect on the judgment and specify which evidence would resolve them.
+Summarize the decision-relevant changes from the prior quarter, with the strongest support and counterevidence linked to the sections that analyze them. For each horizon state the outlook and explain the conclusion given under the [company investment judgment](../../../references/research-notes.md#company-investment-judgment), alongside the evidence and reassessment conditions. Rank outstanding gaps by their effect on the judgment and specify which evidence would resolve them.
 
 ## Present quantitative evidence in tables
 
@@ -33,7 +33,7 @@ stays here.
 | Thesis | Supporting evidence | Counterevidence or limits | Current judgment |
 | --- | --- | --- | --- |
 
-### Short-, medium- and long-term outlook and recommendations
+### Short-, medium- and long-term outlook and reasoning
 
 #### Short term
 
@@ -41,11 +41,10 @@ stays here.
 | --- | --- |
 | Dates | |
 | Outlook | |
-| Investment recommendation | |
 
 **Basis and counterevidence**
 
-| Reassessment condition | Effect on judgment or action | Source |
+| Reassessment condition | Effect on the conclusion | Source |
 | --- | --- | --- |
 ```
 
@@ -59,8 +58,8 @@ reverse the thesis?
 
 Use applicable findings from the other frameworks after checking their cutoff,
 read coverage and sources. Reuse still-valid results for unaffected
-questions. Include conflicting findings and unresolved work, allowing a
-limited conclusion where an independent line of evidence permits it.
+questions. Include conflicting findings and open items, and say how each affects
+confidence.
 Distinguish technical observations about trading from claims about business
 performance and value. Use the adopted [forward forecast](forward-forecast.md)
 where it supports the judgment and distinguish its scenarios from management
@@ -75,64 +74,60 @@ and their reasons, and which horizon judgments depend on changed assumptions
 or remaining gaps. Present forecast differences under the forecast reference's
 rules, and label `reconstructed` comparisons separately.
 For disagreement among findings, show which assumptions, horizon or evidence
-quality explain the difference and which judgment is affected. A missing technical input can constrain a
+quality explain the difference and which judgment is affected. A missing technical input can lower confidence in a
 price-sensitive short-term judgment while independent operating conclusions
 remain supported. Propagate a price revision only to judgments that consume
 the changed observation or a result that depends on it.
 
-## Conditional horizons
+## Horizon reasoning
 
-Use short 0–3, medium 3–12 and long 12–60 months from the data cutoff, unless the
-user sets other windows. These are analysis windows; never present them as the
-user's holding period or use one quarter to support a five-year forecast. If
-earlier research used other windows, say so where the judgments are compared.
+The horizons are analysis windows; never present them as the
+user's holding period or use one quarter to support a five-year forecast.
 
 Fill one subsection per horizon. Put the outlook
-and recommendation in the compact table before the supporting detail. Keep
+in the compact table before the supporting detail. Keep
 long reasoning below the outlook table and enter triggers in the reassessment
 table. Every subsection must state:
 
 - **Dates.** Give the date range, tied to the data cutoff. Identify any historical
   price by its observation date.
 - **Outlook.** State the supported price or return direction in plain language,
-  such as upward, downward, range-bound, or undetermined. Name the subject
+  such as upward, downward or range-bound. Name the subject
   explicitly. Where only the operating direction is supported, state it
-  separately and mark the price or return outlook as undetermined. Label
-  modeled directions with their assumptions.
-- **Investment recommendation.** State an action separately from the outlook.
-  Give a conditional recommendation when the evidence supports it. Otherwise,
-  say to defer the investment decision, name the missing evidence, and say
-  when to reassess. A deferred decision is distinct from a hold rating.
-- **Basis and counterevidence.** Cite the relevant section or evidence next to
+  separately and label the price or return direction as an assumption with its
+  range. Label modeled directions with their assumptions.
+- **Basis and counterevidence.** Explain why the evidence leads to the horizon's
+  conclusion. Cite the relevant section or evidence next to
   the claim. Preserve the date, units and scope of any material number.
 - **Reassessment triggers.** Add a table row per observable trigger, with the
-  full condition, the change to the outlook or action, and a link to the
+  full condition, the change to the outlook or conclusion, and a link to the
   supporting analysis. Keep combined clauses in the same cell and preserve
   conjunctions, thresholds, units, time windows, price type and volume
   requirements. If a trigger remains unverified, record the missing evidence
-  and the action it prevents in its own row. Keep quantitative trigger levels
+  and its effect on confidence in its own row. Keep quantitative trigger levels
   in the table when writing the surrounding explanation.
 
 Use research language in the note. Do not invent scenario probabilities, benchmark
-returns, price targets or precision. Evidence supporting an operating outlook
-alone cannot support an investment rating.
+returns, price targets or precision. An operating outlook alone cannot support a
+horizon conclusion; weigh it against the stated price, using a labelled assumption
+where valuation evidence is missing.
 
-## Investment recommendation check
+## Horizon conclusion check
 
 Adapt the research-content checks in [FINRA Rule 2241(c)](https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241)
-for internal review. Before stating a recommendation, rating or target, show its
-evidence, valuation method and dated inputs, the applicable horizon, any
-benchmark used, and material downside risks and observable invalidation
-conditions. Define any rating used. Present the strongest material downside
+for internal review. Before stating a horizon conclusion or price target, show its
+evidence and labelled assumptions, valuation method and dated inputs, the applicable
+horizon, any benchmark used, and material downside risks and observable invalidation
+conditions. Present the strongest material downside
 evidence alongside the case for the judgment.
 
-When a recommendation, rating or target lacks a defensible basis, leave it
-pending and give the evidence needed to support it. A recalculable sensitivity
+When a price target lacks a defensible basis, omit it, give the evidence needed to
+support it, and still give the horizon conclusion. A recalculable sensitivity
 table establishes how assumptions change the output. A target also requires
 evidence for the selected inputs and method.
 
 ## Completion
 
-Record all three horizon judgments, with evidence and invalidation triggers.
+Record every horizon's judgment, with evidence and invalidation triggers.
 Include changes from the previous quarter and the impact of missing evidence.
-Apply the shared method's completion criteria to required questions and keep unresolved work pending even if partial synthesis is useful.
+Apply the shared method's completion criteria.

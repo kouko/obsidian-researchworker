@@ -1,6 +1,6 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 3.1.0 provides `us-equity-research` for quarterly
+Optional `obsidian-finance` 3.2.0 provides `us-equity-research` for quarterly
 research saved as plain Obsidian notes, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing.
 The package also provides
@@ -25,7 +25,7 @@ for independently readable analysis, purpose-specific context and numerical
 tables, together with the [saving rules](#saved-research).
 
 Earlier revisions were verified in isolated Codex installations and fresh sessions.
-The evidence below describes those revisions, not 3.1.0.
+The evidence below describes those revisions, not 3.2.0.
 
 The [actual host-session evidence](../docs/loom/2026-11-16-finance-research-continuation/evidence/host-sessions.md)
 records source-invoked Codex CLI tests using public isolated fixtures. The
@@ -46,6 +46,17 @@ forecast, and track financial statements, disclosures, and conference evidence.
 Each quarter is one Traditional Chinese note, such as
 `2025Q3 1611 中電.md`. The skill includes public acquisition
 scripts and can use a user's existing local transcription tools.
+
+A full U.S. or Taiwan company note answers one question: at the cutoff price and
+evidence, is this stock worth investing in? It opens with a conclusion and
+confidence level for the short, medium and long term, and says whether each changed
+since the last judgment. Missing data lowers the confidence; conclusions are withheld
+only when no share price or no usable official financial statement can be found.
+Asking whether the stock is worth investing in, in any wording, counts as a full
+request. Any other request limited to particular questions or topics gets a note that
+says it is not a full investment judgment. The [company investment judgment](references/research-notes.md#company-investment-judgment)
+has the rules.
+
 Use
 [industry-research](skills/industry-research/SKILL.md) to start or continue a
 quarterly market study, review an earlier outlook against released data,
@@ -71,8 +82,8 @@ studied and data files a reader can use, up to 5 MB each, go in `data/<YYYYQq>/`
 quarter continues from them, including quarters saved earlier as several notes.
 [Research notes](references/research-notes.md) defines the files, note form,
 forecast comparison and update rules; [research paths](references/research-paths.md)
-defines the folders. Research saved by earlier versions stays readable and is
-never changed. Saving does not keep earlier versions, detect altered originals
+defines the folders. Research saved by earlier versions stays readable, and
+updating the plugin never changes it. Saving does not keep earlier versions, detect altered originals
 or coordinate two runs on the same study.
 
 ## Run directly

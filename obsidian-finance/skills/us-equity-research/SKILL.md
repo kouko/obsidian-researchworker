@@ -1,6 +1,6 @@
 ---
 name: us-equity-research
-description: Start or continue quarterly equity research for U.S.-listed companies in Obsidian notes, including missing analysis and conditional investment judgments. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
+description: Start or continue quarterly equity research for U.S.-listed companies in Obsidian notes, including missing analysis and conditional investment judgments. Answers whether a U.S. stock is worth investing in（美股值得買嗎）. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
 ---
 
 Before reading, saving or citing research, load and follow the packaged
@@ -65,8 +65,11 @@ research and save them from oldest to newest, starting each quarter only after
 the previous one is saved, so each newer quarter compares against the forecast
 saved by the previous quarter. Also research each quarter between the oldest
 and newest requested quarter that lacks saved research, and skip saved
-quarters that need nothing further. A filled quarter is one with no saved
-research, written as a new quarter; saved quarters are not rewritten, and
+quarters that need nothing further. When a full request names a quarter saved only
+as a limited note or one lacking a horizon table, update that note as the rule for
+[limited requests](../../references/research-notes.md#company-investment-judgment)
+says instead of skipping it. A filled quarter is one with no saved
+research, written as a new quarter; other saved quarters are not rewritten, and
 re-viewing a saved quarter at an earlier cutoff stays read-only. If the issuer
 already has a saved quarter
 older than the requested ones, also research every quarter after the latest
@@ -102,7 +105,9 @@ company folder, with its originals and data files in `data/<YYYYQq>/` there.
 
 Do the affected analysis; do not stop at a work list when evidence permits
 progress. If an input fails, continue independent questions and leave the
-affected ones pending.
+affected figure or finding pending. A horizon conclusion is still given as the
+[company investment judgment](../../references/research-notes.md#company-investment-judgment)
+requires.
 
 Reuse saved SEC evidence that covers the requested work. If required SEC
 evidence is missing, follow [sec-acquisition.md](references/sec-acquisition.md)
@@ -113,7 +118,8 @@ the search scope's gap rule instead.
 
 Read the original filing passages each claim depends on, including notes, risks,
 MD&A and governance or proxy material. Companyfacts and issuer releases alone do
-not establish a full investment case. Look up the call with
+not establish a full investment case. When no filing can be found, official issuer
+figures still support horizon conclusions with lower confidence. Look up the call with
 [earnings-call-sources.md](references/earnings-call-sources.md).
 
 ### SEC contact
@@ -166,7 +172,7 @@ Parallel helpers return drafts; only the main conversation writes the note.
 Track risk evidence as it emerges. Price and volume signals can be computed
 independently of the valuation range. If required data, forecast evidence or a
 comparable valuation range is missing, finish the supported parts and leave the
-affected question pending. Synthesize after applicable findings have been
+affected figure, comparison or finding pending. Synthesize after applicable findings have been
 checked or their gaps are known.
 
 When one input changes, redo only what depends on it:
@@ -186,19 +192,18 @@ say they were not refreshed.
 Meet each reference's minimum output. Use a Mermaid diagram only when a causal or
 dependency relationship is clearer as a diagram, mark hypotheses as such in text
 and diagram, and never draw values or links that the evidence does not support.
-Say that evidence is insufficient when it cannot support a judgment.
+Say so when evidence is insufficient to support a finding.
 
 ## 4. Save resumable work safely
 
 Before saving, apply the [output acceptance checks](references/research-method.md#output-acceptance)
-to each affected section. For synthesis, also apply its [investment recommendation
-check](references/synthesis.md#investment-recommendation-check).
+to each affected section. For synthesis, also apply its [horizon conclusion
+check](references/synthesis.md#horizon-conclusion-check).
 
 Follow the convention's [saving and updating](../../references/research-notes.md#saving-and-updating)
 order. To update or finish a quarter saved as several notes, add the convention's
-`- Update` note and leave its files as they are. Mark the quarter `complete` only
-when every requested question is answered; answering part of a question does not
-complete it.
+`- Update` note and leave its files as they are. Set `status` by the convention's
+[note form](../../references/research-notes.md#note-form).
 
 ## 5. Recover and report honestly
 
@@ -212,10 +217,10 @@ Saved files do not by themselves mean the evidence or the analysis is sufficient
 
 ## 6. One-off equity memo
 
-Use this section for a one-off equity investment memo for a ticker — a
-standalone DCF / macro regime / comps / xval analysis with an investment
-verdict — not for a quarterly continuation, which sections 1–5 own. Load and
-follow the memo pipeline in
+Use this section only when the user asks for a one-off equity investment memo for a
+ticker, or a standalone DCF, macro-regime, comps or xval analysis. A quarterly
+continuation or a bare question whether the stock is worth buying follows sections 1–5.
+Load and follow the memo pipeline in
 [equity-memo-workflow](references/equity-memo-workflow.md); it owns the full
 phase procedure, artifact gates and seed contract. The memo's default vault
 folder is `investing/memos/` and the note name `YYYY-MM-DD {ticker} Equity Memo.md`

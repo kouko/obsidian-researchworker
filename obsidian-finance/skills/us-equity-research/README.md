@@ -7,10 +7,13 @@ Start or continue quarterly research on a U.S.-listed company in your Obsidian v
 Example request: "Research NVDA 2026Q1 in this vault, with a cutoff of 2025-06-11."
 
 The skill reads the previous quarter's research, finds what is missing, and saves
-one readable note for the quarter, such as `2026Q1 NVDA NVIDIA.md`. The note opens
-with the conclusion and compares earlier forecasts with published results. Work
-stays partial when a conclusion waits for evidence, and the open items after the
-conclusion say what is needed.
+one readable note for the quarter, such as `2026Q1 NVDA NVIDIA.md`. A full note
+opens by answering whether the stock is worth investing in at the cutoff price, with
+a conclusion and confidence level for the short, medium and long term. It also
+compares earlier forecasts with published results. Missing data lowers that
+confidence and is listed under the open items. The note withholds these conclusions
+and stays partial if no share price, or no usable official financial statement, can
+be found.
 
 The note sits directly in the company folder. The company's official documents it
 cites and useful data files go in `data/<YYYYQq>/` there. Quarters saved earlier as

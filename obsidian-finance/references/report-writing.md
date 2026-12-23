@@ -91,7 +91,10 @@ folders or inventing company facts. Without eligible observations, retain the
 skill's existing insufficient-data response rather than manufacture a report.
 
 If required context or analysis cannot be supported, state the missing evidence
-and the conclusion it prevents. Preserve verified useful findings as partial;
+and the finding it prevents. [Research notes](research-notes.md#company-investment-judgment)
+governs a full company note's horizon conclusions and `status`: evidence gaps
+lower confidence but do not withhold a conclusion, apart from the cases listed
+there. Preserve verified useful findings as partial;
 partial status does not excuse shallow explanation of supported work. Do not
 claim independent completeness while necessary context remains unsupported.
 Keep future observations as proposed tests, not historical facts. Preserve
@@ -120,5 +123,6 @@ report, not just its headings:
   or explicitly identify a missing prior comparison?
 - Are missing inputs and their impact visible without overstating completion?
 
-Correct failures or retain the affected scope as pending. A successful save
-does not establish analytical depth.
+Correct failures or retain the affected scope as pending, except a full company
+note's horizon conclusions, which are still given under the rule above. A
+successful save does not establish analytical depth.

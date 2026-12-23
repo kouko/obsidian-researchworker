@@ -9,6 +9,7 @@ using-investing-toolkit skill.
 # to a retired skill name or to domain-teams:investing-team, or the retired
 # using-investing-toolkit skill is shipped again.
 
+import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +48,30 @@ def test_router_covers_all_18():
         "router SKILL.md still delegates to domain-teams:investing-team")
     retired = [name for name in RETIRED_ROUTE_NAMES if name in text]
     assert not retired, f"router SKILL.md still routes to retired skill names: {retired}"
+
+
+def test_buy_question_routes_to_company_research():
+    # Guards against: "is it worth buying?" getting one Buy/Hold/Sell rating or a memo
+    # instead of the quarterly note's conclusion for each horizon.
+    text = ROUTER.read_text(encoding="utf-8")
+    routes = re.findall(r'^\| (".*") \| (.*) \|$', text, re.M)
+    asked = [target for intent, target in routes
+             if re.search(r"worth investing in|worth buying|buy or sell|值得買嗎", intent)]
+    assert len(asked) == 1
+    assert "`us-equity-research`" in asked[0] and "`tw-equity-research`" in asked[0]
+    assert "investing-team" not in asked[0] and "memo" not in asked[0]
+    framework = [intent for intent, target in routes if "investing-team" in target]
+    assert len(framework) == 1
+    direct = text.split("## When NOT to Use obsidian-finance")[1]
+    for wording in (framework[0].lower(), " ".join(direct.lower().split())):
+        assert "explicit request for a memo, a framework or a single buy/hold/sell rating" in wording
+        assert "neither company research skill covers" in wording
+    memo = (SKILLS / "us-equity-research/SKILL.md").read_text(encoding="utf-8").split("## 6. One-off equity memo")[1]
+    memo = " ".join(memo.split())
+    assert "Use this section only when the user asks for" in memo
+    assert "a bare question whether the stock is worth buying follows sections 1–5" in memo
+    for skill, trigger in (("us-equity-research", "worth investing in"), ("tw-equity-research", "值得買嗎")):
+        assert trigger in _frontmatter((SKILLS / skill / "SKILL.md").read_text(encoding="utf-8"))
 
 
 def test_no_using_investing_toolkit_shipped():
