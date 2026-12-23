@@ -8,6 +8,7 @@ from test_research_paths_contract import affirmative_instruction
 from test_tw_equity_workflow import affirms
 
 # concern: a note falsely says "not saved" about an oversized original already in the vault
+# concern: asking only the main question gets a limited note without horizon conclusions
 # Guards against: the shared convention letting machine data into notes, losing
 # user edits, guessing unclear forecasts, or dropping source dates and cutoffs.
 
@@ -295,6 +296,21 @@ def test_limited_answer():
                      'the limited conclusion and its statement with the full conclusion', 'later full request')
     assert instructs(CONVENTION, 'keep that judgment and its table, and update only what the answer affects',
                      'limited request', 'already holds a full judgment')
+
+
+def full_when_asked(text):
+    """True when a sentence affirms that asking the main question gets a full note."""
+    return any(re.search(r'worth (?:investing in|buying)|main question', s, re.I)
+               and re.search(r'\b(?:asks?|asking|request(?:s|ing)?)\b.*\bfull\b', s, re.I)
+               and not re.search(r"\b(?:not|no|never|cannot|without)\b|n't\b", s, re.I)
+               for s in re.split(r'[.!?]["”]?(?:\s|$)', ' '.join(text.split())))
+
+
+def test_companyrequest_askingmainquestion_getsfullnote():
+    """A request asking only whether the stock is worth investing in gets the full judgment."""
+    assert full_when_asked('A request that asks the main question itself is a full request.')
+    assert not full_when_asked('A request that asks the main question itself is not a full request.')
+    assert full_when_asked(CONVENTION.read_text())
 
 
 def test_unlabelled_partial_view():
