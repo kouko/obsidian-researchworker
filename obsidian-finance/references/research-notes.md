@@ -267,8 +267,11 @@ is the current time. When that moves the cutoff later, set `as_of` to it in the 
 save and recheck what the limited answer said against evidence up to the new cutoff.
 A request with a user's cutoff earlier than that `as_of` is
 [read-only](#reading-earlier-research): answer in the conversation and leave the note
-unedited. Any other saved note lacking a horizon table, such as one in an older form,
+unedited. Any other saved note lacking a horizon table (one that gives each period one
+of the three conclusions above with its confidence), such as one in an older form,
 gets the full conclusion the same way, but only when a full request is for its quarter.
+Put it above the earlier conclusion, and keep that conclusion's text unchanged below it,
+under a `###` heading in the Conclusion section naming its cutoff or date.
 An earlier-layout quarter gets it in an `- Update` note. When a limited request reaches
 a quarter whose note already holds a full judgment, keep that judgment and its table,
 and update only what the answer affects.

@@ -82,8 +82,8 @@ studied and data files a reader can use, up to 5 MB each, go in `data/<YYYYQq>/`
 quarter continues from them, including quarters saved earlier as several notes.
 [Research notes](references/research-notes.md) defines the files, note form,
 forecast comparison and update rules; [research paths](references/research-paths.md)
-defines the folders. Research saved by earlier versions stays readable and is
-never changed. Saving does not keep earlier versions, detect altered originals
+defines the folders. Research saved by earlier versions stays readable, and
+updating the plugin never changes it. Saving does not keep earlier versions, detect altered originals
 or coordinate two runs on the same study.
 
 ## Run directly

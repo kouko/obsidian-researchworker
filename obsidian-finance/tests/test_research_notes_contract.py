@@ -321,6 +321,12 @@ def test_older_judgment_as_written():
     # any other request rewriting it.
     assert instructs(CONVENTION, 'the full conclusion the same way, but only when a full request is for its quarter',
                      'any other saved note lacking a horizon table', 'gets')
+    # Guards against: that new conclusion erasing the old advice, or an old three-period table
+    # passing for a horizon table so the note never gets the new one.
+    assert instructs(CONVENTION, "that conclusion's text unchanged below it, under a `###` heading in the Conclusion "
+                     'section naming its cutoff or date', 'put it above the earlier conclusion', 'keep')
+    assert instructs(CONVENTION, 'one of the three conclusions above with its confidence',
+                     'lacking a horizon table', 'gives each period')
     assert instructs(CONVENTION, 'an `- Update` note', 'earlier-layout quarter', 'gets it in')
 
 
