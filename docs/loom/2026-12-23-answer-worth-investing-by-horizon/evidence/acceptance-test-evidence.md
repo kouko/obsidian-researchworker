@@ -1,9 +1,9 @@
 # Answer "is it worth investing in" by horizon — acceptance test evidence
 
-Tried on 2026-12-23, in a clean copy of the project at 28a46f5.
+Tried on 2026-12-23, in a clean copy of the project at 63e58e2.
 
-Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-run at 28a46f5 is the last
-section; where the two differ, the re-run counts.
+Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-runs at 28a46f5 and at 63e58e2
+are the last two sections; where they differ, the later run counts.
 
 ## Setup and sources of evidence
 
@@ -265,3 +265,67 @@ Observations:
    substitution must be stated. b left the short term at medium and stated it under Open items.
 3. The routing observation from the first run still stands: the router has no row for "is it worth
    buying?". f nevertheless reached quarterly research from the bare question.
+
+## Re-run on 2026-12-23, at 63e58e2
+
+Fix range `dcfc665..63e58e2`: only "When to withhold" in `obsidian-finance/references/research-notes.md`
+and its test changed. It now says to search every saved original and data file, including tables, before
+withholding; to list what was searched; and to state an older close or issuer figures in the Conclusion.
+
+Setup: new clone at `63e58e247efb1cfac024c31c6a7ba0737339340c` in `/private/tmp/horizon-at3/repo`; plugin
+exported from it, without `tests/`, to `/private/tmp/horizon-at3/plugin`. Fixtures: `build/make.py` and
+`build/make_d.py` there. The hash list of every start vault is identical to the one of the same case in the
+28a46f5 run. Six fresh agents (model: sonnet) got the same prompts as then, with only the folder changed.
+They were not told the expected result or that this is a repeat. The outages are open simulations; the runs
+were offline and reused saved analyses. The two targeted test files returned `90 passed` in the clean copy.
+
+| Run | Start | Result | Status |
+|---|---|---|---|
+| a1 | case a: 262.0 (year-end 2024) only in the table on page 11 of the saved presentation | not worth it; conditional, 238 or below; conditional, 237 or below; all low | `complete` |
+| a2 | identical to a1 | not worth it; conditional, 225 or below or 2026 EPS of 14.6; conditional, 238 or below or 11% EPS growth; all low | `complete` |
+| a3 | identical to a1 | not worth it; conditional, about 219 or below; same for the long term; all low | `complete` |
+| b | case b: no filed reports; saved company announcements | not worth it, medium; conditional, low; conditional, low | `complete` |
+| c | case c: no price anywhere | withheld | `partial` |
+| d | case d: media figures only | withheld | `partial` |
+
+Repeat counts for case a: at 28a46f5, two identical runs, one missed the price. At 63e58e2, three identical
+runs, none missed it. No other run was made in this round. c and d were both repeated because the changed
+rule covers both.
+
+- 1: carried over — the fix changes only what to do when a price or statement is not found. The four notes
+  with conclusions (a1, a2, a3, b) still state the price and its date.
+- 2: carried over — the fix does not touch the horizon rule.
+- 3: re-tested — result `works`:
+  - **Older close only.** All three Conclusions state 262.0, year-end 2024, page 11 of the presentation, that
+    the exact trading day is not given, and that this is why confidence is low. All say the close at the
+    cutoff was not found; the failed look-ups are under Open items. Every row has a main reason and what
+    would change it.
+  - **Issuer figures only.** b, in the Conclusion: 「財報原件沒有取得，以公司公告的 2025 年第二、三季董事會通過財報數字（重大訊息，2025-07-24、2025-10-23）代替，依賴這些數字的期間信心因此調低。」
+    The medium and long term are low. The short term is medium; its reasons are the moving averages and
+    volume, plus how the market took the third-quarter results, so I read it as not depending on the figures.
+  - **No price at all.** c lists five web sources, the five saved financial reports with their tables, both
+    data files and the note. I searched the text of those files for a closing price and found none.
+  - **Media figures only.** d lists six web look-ups, the saved note, price file and chart, and the clippings,
+    and says media figures cannot replace official ones. Other analyses are present in c and d.
+- 4: carried over — the fix does not touch the note form.
+- 5: carried over — the fix does not touch the section-effect rule.
+- 6: carried over — the fix does not touch the comparison rule.
+- 7: carried over — the fix does not touch the suitability rule.
+- 8: carried over — the fix does not touch the limited-request rule.
+- 9: carried over — the fix does not touch saved-note handling; the saved 2026Q3 note still has hash `441aa1e2...`.
+
+UI flows: **No price or no official statement** re-tested, `partly`. The withholding and substitution parts
+work. Completing a note after a price is supplied is from the first run; completing one after a statement
+is supplied was not tried. All other flows are carried over: the fix does not touch their rules.
+
+Checks: `shasum -c before.sha` shows the 2025Q3 note as the only saved file that changed in each of the six
+cases. No note keeps the unfinished marker. The original notes in `/private/tmp/horizon-us` and
+`/private/tmp/horizon-tw` keep their hashes.
+
+Observations, none of which changes a result:
+
+1. `obsidian-finance/references/research-notes.md`, "When to withhold", **Price**: all three case-a runners
+   said it is unclear whether a year-end price without a trading day counts as a close. a2 and a3 also asked
+   whether to adjust an older close for a later dividend. All used 262.0 unadjusted and disclosed the limits.
+2. The same inputs gave medium-term price conditions of 238, 225 and about 219. No shared standard exists.
+3. The routing observation from the first run still stands; the router was not changed.
