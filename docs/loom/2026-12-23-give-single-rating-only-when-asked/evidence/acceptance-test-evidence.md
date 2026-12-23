@@ -455,3 +455,14 @@ The Opus sentence matches the implementer's log (one of three memo requests went
 2. "It passed the blind choices, but in crowded real sessions …" — not entirely: 聯發科 2454 現在該買還是該賣？ failed 9 of 20 blind choices with cut descriptions. Replacement for the opening: "It passed most blind choices, including this question, but in crowded real sessions …".
 3. "Repeats of that wording gave between 0 and 5 misses in 10. With the limit in the opening words there were none in 50." — true only of the implementer's folder. Replacement: "Repeats of that wording ranged from no misses to all misses, depending on the working folder. With the limit in the opening words there were none in 113 tries in nine folders, but 35 in 135 in a tenth."
 4. "one explicit Chinese rating request fell from 7 of 8 correct choices to 0 of 8 on Sonnet" — no saved evidence was found for this in the change's documents, so it is neither confirmed nor refuted here.
+
+## Re-run on 2026-12-23, at bf085653a1388aa506816f677dfcd8746b2d3c7a
+
+No new model session was run. All four lines are carried over from c341ad431ec5ea1066558367c0b7a30c812982a0.
+
+- 1, 2, 3, 4: carried over — the `obsidian-finance` tree is identical at both commits (`git rev-parse <sha>:obsidian-finance` gives 78a468ba5638d173cb8b8ad78e6768d2f4ac316a for each), so every skill name, description and body tested there is the one here.
+- `git diff --stat c341ad4 bf08565` lists five files: `docs/migration.md`, the memory note, its index, and this report and evidence file.
+- In a new clean clone at this commit, `test_router.py` and `test_cross_skill_references.py` gave "7 passed", and `claude plugin validate obsidian-finance` gave "Validation passed with warnings". The full suite was not run here.
+- Statements to correct, above: settled. `docs/migration.md` has all three replacements. The memory note has its three replacements, and "about 105 characters" is now worded as what often shows. The new sentences agree with the counts in this file.
+- The memory note now says one explicit Chinese rating request "stopped reaching" `investing-team` with the first wording, without counts. That wording was never tested here, so this file neither confirms nor contradicts it.
+- Known gap, still open: crowded Sonnet, "Should I buy or sell TSMC (2330.TW)?", went to `investing-team` in 35 of 135 tries in the `r2/empty` folder with the current text, against 0 of 66 on main in the same folder. In nine other folders the current text had 0 misses in 113.
