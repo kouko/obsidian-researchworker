@@ -295,6 +295,53 @@ def test_us_old_file_edit():
     assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'saved as several notes', 'add')
 
 
+SEC_GUIDE = US / 'references/sec-acquisition.md'
+
+
+def test_declined_uses_issuer_site():
+    # Guards against: a run stopping, or improvising a route, when the user gives no contact.
+    skill = US / 'SKILL.md'
+    assert instructs(skill, 'once and continue without waiting for the answer', 'ask the user')
+    assert instructs(skill, "from the company's official investor site", 'take filings', 'results releases')
+    assert instructs(SEC_GUIDE, '[SEC contact](../SKILL.md#sec-contact) rule', 'quarterly research',
+                     'declines or leaves the request unanswered', 'follow')
+
+
+def test_sec_requested_anyway():
+    skill = US / 'SKILL.md'
+    assert instructs(skill, 'do not open or request any SEC site, sec.gov pages included, even where the search '
+                     'scope or the earnings-call guide names EDGAR', 'user declines', 'leaves the request unanswered')
+    assert instructs(skill, 'Do not run the acquisition script or any other tool against SEC, '
+                     'and do not invent a contact')
+    assert instructs(SEC_GUIDE, "on the issuer's site, or on the SEC filing page only when that rule allows "
+                     'using SEC', 'read 8-k exhibits')
+
+
+def test_note_names_gaps():
+    assert instructs(US / 'SKILL.md', 'that SEC was not used because no contact was given, and exactly which data '
+                     'is missing as a result', 'list under open items')
+
+
+def test_silent_gap():
+    # Guards against: the exemption reaching gaps nobody declined, or data found elsewhere.
+    skill = US / 'SKILL.md'
+    assert instructs(skill, 'a gap row for data only SEC has is acceptable without consulting SEC',
+                     'when the user declined')
+    assert instructs(skill, 'that the item still waits for the contact', 'unanswered', 'say')
+
+
+def test_contact_still_acquires():
+    assert instructs(US / 'SKILL.md', 'acquire missing SEC evidence as above, unless the user asks to leave SEC out',
+                     'when a contact is saved or the user gives one')
+    assert instructs(US / 'SKILL.md', '[sec-acquisition.md](references/sec-acquisition.md)',
+                     'required sec evidence is missing', 'follow')
+
+
+def test_fallback_replaces_acquisition():
+    # Guards against: opening SEC pages, or using the investor site, before the contact check.
+    assert instructs(US / 'SKILL.md', 'before opening any SEC site', 'run acquisition')
+
+
 # --- W1-03: industry skill
 
 INDUSTRY = FINANCE / 'skills/industry-research/SKILL.md'

@@ -40,7 +40,8 @@ current conversation. Explain that the script saves both locally in
 `~/.config/obsidian-finance/sec-contact.json` for later acquisitions and sends
 both to SEC in the request header. The host may retain the conversation and
 tool input. Requests identify the public issuer and do not include private
-vault data.
+vault data. For quarterly research, if the user declines or leaves the request
+unanswered, follow the [SEC contact](../SKILL.md#sec-contact) rule.
 
 Use the same script in a setup-only invocation. Pass a JSON object with
 `name` and `email` fields as a separate input payload:
@@ -70,13 +71,13 @@ claiming the profile was saved. The dedicated
 profile directory must be a real directory at its configured location.
 
 The command covers only 10-K and 10-Q filings and companyfacts. Read 8-K exhibits,
-such as the press release or CFO commentary, on the SEC filing page or the
-issuer's site.
+such as the press release or CFO commentary, on the issuer's site, or on the SEC
+filing page only when that rule allows using SEC.
 
 For quarterly research, use a temporary folder outside the vault. Then copy only
-the cited filings and exhibits into `data/<YYYYQq>/` in the company folder, under
-readable names as in the [research notes](../../../references/research-notes.md#files)
-convention. An update to a quarter saved as several notes uses that quarter's own
+the cited filings and exhibits that the
+[research notes](../../../references/research-notes.md#files) convention allows into
+`data/<YYYYQq>/` in the company folder, under readable names. An update to a quarter saved as several notes uses that quarter's own
 `data/` instead.
 For a standalone download, use the user's requested destination. The destination's
 direct parent must already exist;
