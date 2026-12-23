@@ -12,9 +12,9 @@ charter: 1.1
 ## Task DAG
 
 **W0-01 Limit where the single rating is offered**  after: none  acceptance: 1, 2, 3, 4
-- Files: `obsidian-finance/skills/investing-team/SKILL.md` (entry), `obsidian-finance/skills/report-stock-snapshot/SKILL.md` (entry), `obsidian-finance/tests/data/moved_content_manifest.json`, `obsidian-finance/tests/test_router.py`, `obsidian-finance/tests/test_cross_skill_references.py`
+- Files: `obsidian-finance/skills/investing-team/SKILL.md` (entry), `obsidian-finance/skills/report-stock-snapshot/SKILL.md` (entry), `obsidian-finance/skills/us-equity-research/SKILL.md`, `obsidian-finance/skills/tw-equity-research/SKILL.md`, `obsidian-finance/tests/data/moved_content_manifest.json`, `obsidian-finance/tests/test_router.py`, `obsidian-finance/tests/test_cross_skill_references.py`
 - Test: A1 positive: buy-question-sent-to-company-research; negative: unlimited-rating-offer. A2 positive: explicit-rating-offered; negative: rating-dropped. A3 positive: uncovered-stock-offered; negative: uncovered-dropped. A4 positive: snapshot-names-both; negative: unlimited-handoff.
-- Risk: agent-decided: state the whole boundary in the `investing-team` description, reusing the router's wording; company descriptions change only if a blind choice fails. Widens `test_router.py`, updates one hand-off assertion in `test_cross_skill_references.py`. Other listed uses stay.
+- Risk: agent-decided: state the whole boundary in the `investing-team` description, reusing the router's wording; a blind choice failed, so company descriptions may change too. Widens `test_router.py`, updates one hand-off assertion in `test_cross_skill_references.py`. Other listed uses stay.
 
 **W1-01 Release obsidian-finance 3.2.1**  after: W0-01  acceptance: 1
 - Files: `obsidian-finance/**/plugin.json`, `obsidian-finance/package.json`, `.claude-plugin/marketplace.json`, `{README,ROADMAP}.md`, `docs/migration.md`, `obsidian-finance/README.md`, `obsidian-finance/tests/test_plugin_metadata.py`, `obsidian/tests/test_vault_search.py`
@@ -22,7 +22,7 @@ charter: 1.1
 - Risk: agent-decided: patch bump, wording fix only. Updates existing version assertions. ROADMAP marks 4a-4 merged in PR #57. The 3.2.0 migration paragraph stays as history.
 
 ## Simplicity check
-- State the boundary once in the `investing-team` description and leave both company descriptions unchanged — taken
+- State the boundary once in the `investing-team` description and leave both company descriptions unchanged — declined: tried first, and explicit Chinese rating requests then went to company research on Sonnet
 - Merge the release into W0-01 — declined: the combined file list exceeds the task's file cap, and one implementer can do both in turn
 - Leave the ROADMAP row for later — declined: it says "in progress" for merged work, and this repo updates that row in the next change
 
