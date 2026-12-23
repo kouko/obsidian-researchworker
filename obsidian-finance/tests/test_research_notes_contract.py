@@ -199,6 +199,10 @@ def test_three_horizons():
 
 def test_user_named_periods():
     assert instructs(CONVENTION, 'or for the periods the user names instead', 'answer', 'separately', 'each horizon')
+    # Guards against: a question about one period getting a limited note, or dropping the other saved rows.
+    assert instructs(CONVENTION, 'a full company note with one row per period it names',
+                     'asks the main question', 'in any wording', 'for any period', 'is a full request')
+    assert instructs(CONVENTION, 'keep every row and add any period it lacks', 'already holds a full judgment')
 
 
 def test_gap_still_concludes():
@@ -296,6 +300,9 @@ def test_limited_answer():
                      'the limited conclusion and its statement with the full conclusion', 'later full request')
     assert instructs(CONVENTION, 'keep that judgment and its table, and update only what the answer affects',
                      'limited request', 'already holds a full judgment')
+    # Guards against: the update silently moving the note to a skill's default cutoff.
+    assert instructs(CONVENTION, "the one in the limited note's `as_of`, in place of a skill's default cutoff",
+                     'unless the user gives another cutoff', 'use')
 
 
 def full_when_asked(text):
@@ -331,6 +338,9 @@ def test_suitability_answered_separately():
                      'when all three are given', 'answer')
     assert instructs(CONVENTION, "leaves the note's horizons as they are; only periods named for the research replace "
                      'them', 'investment period', 'given as a personal detail')
+    # Guards against: "is it right for me?" getting a limited note when no judgment is saved.
+    assert instructs(CONVENTION, "from the quarter's saved full judgment; when there is none, treat the question as "
+                     'a full request', "take the stock's conclusions")
 
 
 def test_suitability_saved_in_note():
@@ -532,20 +542,23 @@ def test_fallback_replaces_acquisition():
 TW = FINANCE / 'skills/tw-equity-research'
 RULE = 'references/research-notes.md#company-investment-judgment)'
 JUDGMENT_FILES = [US / 'SKILL.md', US / 'README.md', *(US / 'references' / f'{name}.md' for name in (
-    'synthesis', 'research-method', 'valuation-and-risk', 'forward-forecast', 'industry-and-competition')),
+    'synthesis', 'research-method', 'valuation-and-risk', 'forward-forecast', 'industry-and-competition',
+    'technical-analysis')),
     TW / 'SKILL.md', *(TW / 'references' / f'{name}.md' for name in (
         'synthesis', 'analysis-framework', 'valuation-and-risk-template'))]
 
 
 def withholding(text):
     """Sentences that hold back a conclusion because evidence is missing, not one figure or finding."""
-    allowed = r'(?:figure|comparison) or finding pending|unresolved drivers|reused and left pending'
+    allowed = (r'(?:figure|comparison) or finding pending|unresolved drivers|reused and left pending'
+               r'|withholds these conclusions and stays partial if no share price')
     english = [s for s in re.split(r'[.!?](?:\s|$)', re.sub(allowed, '', ' '.join(text.split())))
                if re.search(r'\b(?:conclusions?|judgments?|decisions?|recommendations?|ratings?|questions?|outlook|analysis'
                             r'|affected ones)\b', s, re.I)
-               and re.search(r'\b(?:pending|undetermined|defer(?:red)?|unresolved|insufficient|waits for)\b', s, re.I)]
+               and re.search(r'\b(?:pending|undetermined|defer(?:red)?|unresolved|insufficient|waits for'
+                             r'|withh[oe]ld(?:s|ing)?|(?:do|does|must) not (?:give|state|draw))\b', s, re.I)]
     chinese = [s for s in re.split(r'[。；\n]', re.sub(r'(?:數字或發現|的數字或發現明確列為)待補', '', text))
-               if re.search(r'結論|判斷|立場|合理定價', s) and re.search(r'待補(?!證據|分析)|待定|暫緩|無法判定|不足以形成', s)]
+               if re.search(r'結論|判斷|立場|合理定價', s) and re.search(r'待補(?!證據|分析)|待定|暫緩|無法判定|不足以形成|不下結論', s)]
     return english + chinese
 
 
@@ -590,6 +603,8 @@ def test_skills_gap_still_concludes():
 
 def test_skills_defer_decision():
     assert withholding('Leave the affected question pending.') and withholding('必要結論缺乏證據時，明確列為待補。')
+    assert withholding('If evidence is missing, withhold the conclusion.') and withholding('資料不足時不下結論。')
+    assert withholding('Do not give a long-term conclusion without demand data.')
     assert not withholding('Leave the affected figure pending. The conclusion is still given.')
     assert {str(p): found for p in JUDGMENT_FILES if (found := withholding(p.read_text()))} == {}
     # Guards against: a second definition of horizons or a rating beside the shared conclusions,

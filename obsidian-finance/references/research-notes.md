@@ -178,7 +178,11 @@ verbatim. Data files keep their source units.
 ## Company investment judgment
 
 A **full company note** is one for a company quarter that the user did not limit to
-particular questions or topics. This section applies to full company notes, except
+particular questions or topics. A request that asks the main question, in any wording
+or for any period, alone or with named topics, is a full request: it gets a full
+company note with one row per period it names, or the three horizons when it names
+none. Examples are 「NVDA 值得買嗎？」, "should I buy or sell it?" and "is it worth
+holding for the long term?". This section applies to full company notes, except
 **Limited requests**, which covers the others.
 
 **Main question.** The research question of a full company note is always "At the
@@ -187,7 +191,8 @@ used and its date, taking the last completed close on or before the cutoff.
 
 **Horizons.** Answer it separately for each horizon, counted from the cutoff, or for
 the periods the user names instead, one table row each. The horizons may differ, but
-never merge them into one buy, hold or sell rating.
+never merge them into one buy, hold or sell rating. When the quarter already holds a
+full judgment, keep every row and add any period it lacks.
 
 | Horizon | Question |
 |---|---|
@@ -236,22 +241,25 @@ it to the three conclusions. If the periods differ, say so. If no earlier quarte
 an investment judgment, say that this is the first judgment. Omit the comparison when
 conclusions are withheld. Leave every earlier note unedited when making this comparison.
 
-**Limited requests.** A request for one question, or only named topics, gets a limited
-company note. Its Conclusion states and answers that question or those topics, says
-that the note is not a full investment judgment, and has no horizon table. When a later
-full request covers that quarter, update the same note under
+**Limited requests.** Any other request for one question, or only named topics, gets a
+limited company note. Its Conclusion states and answers that question or those topics,
+says that the note is not a full investment judgment, and has no horizon table. When a
+later full request covers that quarter, update the same note under
 [Saving and updating](#saving-and-updating), and replace the limited conclusion and its
-statement with the full conclusion. When a limited request reaches a quarter whose note
-already holds a full judgment, keep that judgment and its table, and update only what
-the answer affects.
+statement with the full conclusion. Unless the user gives another cutoff, use the one
+in the limited note's `as_of`, in place of a skill's default cutoff. When a limited
+request reaches a quarter whose note already holds a full judgment, keep that judgment
+and its table, and update only what the answer affects.
 
 **Personal suitability.** Judge whether the stock suits the user only when the user has
 given all three of holdings, investment period and risk tolerance. If the user asks and
 any of the three is missing, name what is missing and give the stock's conclusions
-only. When all three are given, answer in the conversation, separately, and leave the
-stock's conclusions unchanged. Do not save those details or that answer unless the user
-asks. An investment period given as a personal detail leaves the note's horizons as they
-are; only periods named for the research replace them.
+only. Take the stock's conclusions from the quarter's saved full judgment; when there is
+none, treat the question as a full request. When all three are given, answer in the
+conversation, separately, and leave the stock's conclusions unchanged. Do not save those
+details or that answer unless the user asks. An investment period given as a personal
+detail leaves the note's horizons as they are; only periods named for the research
+replace them.
 
 ## Forecasts
 

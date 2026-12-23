@@ -54,5 +54,5 @@ comparison with the updated eligible quote and applicable valuation range,
 including a reused range that remains valid. When only the adopted valuation
 changes, refresh the comparison using the still-eligible quote and preserve the
 still-valid market signals.
-Leave the affected in-scope work pending if its inputs or sufficient lookback
+Leave the affected comparison or finding pending if its inputs or sufficient lookback
 are unavailable, and tell synthesis which conclusions the gap limits.
