@@ -51,9 +51,10 @@ A full U.S. or Taiwan company note answers one question: at the cutoff price and
 evidence, is this stock worth investing in? It opens with a conclusion and
 confidence level for the short, medium and long term, and says whether each changed
 since the last judgment. Missing data lowers the confidence; conclusions are withheld
-only when no share price or no usable official financial statement can be found. A
-request limited to particular questions or topics gets a note that says it is not a
-full investment judgment. The [company investment judgment](references/research-notes.md#company-investment-judgment)
+only when no share price or no usable official financial statement can be found.
+Asking whether the stock is worth investing in, in any wording, counts as a full
+request. Any other request limited to particular questions or topics gets a note that
+says it is not a full investment judgment. The [company investment judgment](references/research-notes.md#company-investment-judgment)
 has the rules.
 
 Use

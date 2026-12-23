@@ -300,9 +300,12 @@ def test_limited_answer():
                      'the limited conclusion and its statement with the full conclusion', 'later full request')
     assert instructs(CONVENTION, 'keep that judgment and its table, and update only what the answer affects',
                      'limited request', 'already holds a full judgment')
-    # Guards against: the update silently moving the note to a skill's default cutoff.
-    assert instructs(CONVENTION, "the one in the limited note's `as_of`, in place of a skill's default cutoff",
-                     'unless the user gives another cutoff', 'use')
+    # Guards against: a question asked today answered at an old note's price, or evidence already used cut off.
+    assert instructs(CONVENTION, "the later of the limited note's `as_of` and the skill's default cutoff",
+                     'unless the user gives a cutoff', 'use')
+    assert instructs(CONVENTION, 'set `as_of` to it in the first save and recheck what the limited answer said',
+                     'when that moves the cutoff later')
+    assert instructs(CONVENTION, 'the cutoff that **Limited requests** gives', 'full request', 'limited note', 'use')
 
 
 def full_when_asked(text):

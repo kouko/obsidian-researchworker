@@ -246,10 +246,12 @@ limited company note. Its Conclusion states and answers that question or those t
 says that the note is not a full investment judgment, and has no horizon table. When a
 later full request covers that quarter, update the same note under
 [Saving and updating](#saving-and-updating), and replace the limited conclusion and its
-statement with the full conclusion. Unless the user gives another cutoff, use the one
-in the limited note's `as_of`, in place of a skill's default cutoff. When a limited
-request reaches a quarter whose note already holds a full judgment, keep that judgment
-and its table, and update only what the answer affects.
+statement with the full conclusion. Unless the user gives a cutoff, use the later of
+the limited note's `as_of` and the skill's default cutoff, which for the latest quarter
+is the current time. When that moves the cutoff later, set `as_of` to it in the first
+save and recheck what the limited answer said against evidence up to the new cutoff.
+When a limited request reaches a quarter whose note already holds a full judgment, keep
+that judgment and its table, and update only what the answer affects.
 
 **Personal suitability.** Judge whether the stock suits the user only when the user has
 given all three of holdings, investment period and risk tolerance. If the user asks and
@@ -368,6 +370,8 @@ answer in the conversation.
    write only the requested ones. Unless the user gives another cutoff, finish an
    unfinished quarter at the one in its `as_of`, or for an earlier-layout quarter
    lacking `as_of` at the one its notes state, in place of a skill's default cutoff.
+   When a full request covers an unfinished limited note, use instead the cutoff that
+   **Limited requests** gives.
    `partial` alone does not make a quarter unfinished.
 5. **Industry quarters with company studies.** The industry skill says what to record
    for them under Open items and in the marker, and when to start those studies.
