@@ -2,7 +2,7 @@
 
 Asserts:
   1. .claude-plugin/plugin.json parses as JSON, has required keys, version
-     is 3.2.0, description references the finance skills inventory.
+     is 3.2.1, description references the finance skills inventory.
 """
 from __future__ import annotations
 
@@ -42,11 +42,11 @@ def test_plugin_json_required_field(plugin_data, field):
     assert plugin_data[field], f"plugin.json {field} is empty"
 
 
-def test_plugin_json_version_3_2_0(plugin_data):
+def test_plugin_json_version_3_2_1(plugin_data):
     version = plugin_data["version"]
     assert isinstance(version, str), "version must be a string"
-    assert version == "3.2.0", (
-        f"plugin.json version must be 3.2.0; got {version!r}"
+    assert version == "3.2.1", (
+        f"plugin.json version must be 3.2.1; got {version!r}"
     )
 
 
@@ -55,7 +55,7 @@ def test_plugin_json_name(plugin_data):
 
 
 def test_plugin_json_description_mentions_finance_skills(plugin_data):
-    """obsidian-finance v3.2.0 must mention the 18 finance skills or the
+    """obsidian-finance v3.2.1 must mention the 18 finance skills or the
     skill inventory count in its description."""
     desc = plugin_data["description"]
     assert isinstance(desc, str), "description must be a string"
