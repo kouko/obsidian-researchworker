@@ -515,9 +515,10 @@ def test_fallback_replaces_acquisition():
 
 TW = FINANCE / 'skills/tw-equity-research'
 RULE = 'references/research-notes.md#company-investment-judgment)'
-JUDGMENT_FILES = [US / 'SKILL.md', *(US / 'references' / f'{name}.md' for name in (
-    'synthesis', 'research-method', 'valuation-and-risk', 'forward-forecast')),
-    TW / 'SKILL.md', TW / 'references/synthesis.md', TW / 'references/analysis-framework.md']
+JUDGMENT_FILES = [US / 'SKILL.md', US / 'README.md', *(US / 'references' / f'{name}.md' for name in (
+    'synthesis', 'research-method', 'valuation-and-risk', 'forward-forecast', 'industry-and-competition')),
+    TW / 'SKILL.md', *(TW / 'references' / f'{name}.md' for name in (
+        'synthesis', 'analysis-framework', 'valuation-and-risk-template'))]
 
 
 def withholding(text):
@@ -526,9 +527,9 @@ def withholding(text):
     english = [s for s in re.split(r'[.!?](?:\s|$)', re.sub(allowed, '', ' '.join(text.split())))
                if re.search(r'\b(?:conclusions?|judgments?|decisions?|recommendations?|ratings?|questions?|outlook|analysis'
                             r'|affected ones)\b', s, re.I)
-               and re.search(r'\b(?:pending|undetermined|defer(?:red)?|unresolved|insufficient)\b', s, re.I)]
+               and re.search(r'\b(?:pending|undetermined|defer(?:red)?|unresolved|insufficient|waits for)\b', s, re.I)]
     chinese = [s for s in re.split(r'[。；\n]', re.sub(r'(?:數字或發現|的數字或發現明確列為)待補', '', text))
-               if re.search(r'結論|判斷|立場', s) and re.search(r'待補(?!證據|分析)|待定|暫緩|無法判定|不足以形成', s)]
+               if re.search(r'結論|判斷|立場|合理定價', s) and re.search(r'待補(?!證據|分析)|待定|暫緩|無法判定|不足以形成', s)]
     return english + chinese
 
 
@@ -553,6 +554,9 @@ def test_skills_gap_still_concludes():
                      'and name the gap', 'horizon conclusion depends on a missing input')
     for path in (valuation, forecast):
         assert 'Never present an assumed range as fact or invent a source value.' in ' '.join(path.read_text().split())
+    assert instructs(US / 'README.md', 'lowers that confidence', 'missing data')
+    assert instructs(US / 'references/industry-and-competition.md',
+                     'comparison or finding pending when comparability or corroboration is insufficient', 'leave')
 
     skill, synthesis = (TW / 'SKILL.md').read_text(), (TW / 'references/synthesis.md').read_text()
     assert affirms(skill, '仍要給出', ('各期間的結論', f'依[公司投資判斷](../../{RULE}'))
@@ -563,6 +567,9 @@ def test_skills_gap_still_concludes():
     assert affirms(synthesis, '每個期間的結論及信心', ('寫出',))
     assert affirms((TW / 'references/analysis-framework.md').read_text().replace('；', '。'),
                    f'依[公司投資判斷](../../../{RULE}給出', ('各期間的結論仍',))
+    template = (TW / 'references/valuation-and-risk-template.md').read_text()
+    assert affirms(template, '的假設與區間，並標示為推估', ('獨立參照缺失時，寫明合理定價',))
+    assert '推估不寫成事實，也不捏造來源數字。' in template
 
 
 def test_skills_defer_decision():
