@@ -1,7 +1,7 @@
 ---
 name: investing-team
 description: |
-  Make defensible investment decisions from primary-source frameworks. Use for Buy/Hold/Sell verdicts, equity memos, portfolio rebalancing, macro regime calls (Investment Clock), or TW equity analysis (三大法人). Business strategy → research-team.
+  Make defensible investment decisions from primary-source frameworks. Use for equity memos, portfolio rebalancing, macro regime calls (Investment Clock), or TW equity analysis (三大法人). Give a single Buy/Hold/Sell rating only when explicitly requested or for a stock neither company research skill covers, such as Japan or Taiwan OTC (.TWO). Whether a U.S. or Taiwan-listed (.TW) stock is worth buying goes to us-equity-research / tw-equity-research, including "should I buy or sell it?" and 值得買嗎. Business strategy → research-team.
 ---
 
 # Investing Team
@@ -51,7 +51,9 @@ valuation basis for verdicts and the sizing rationale.
 
 ## When to Use
 
-- Buy/Hold/Sell verdict on individual securities
+- Single Buy/Hold/Sell rating on an individual security, only when explicitly
+  requested or for a stock neither company research skill covers, such as Japan
+  or Taiwan OTC (`.TWO`)
 - Full equity research memo (quick screen or deep 4–8k-word memo)
 - Portfolio allocation review + rebalancing
 - Macro regime diagnosis (L1 Investment Clock / GIP call)

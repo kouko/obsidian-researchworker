@@ -74,6 +74,40 @@ def test_buy_question_routes_to_company_research():
         assert trigger in _frontmatter((SKILLS / skill / "SKILL.md").read_text(encoding="utf-8"))
 
 
+def _limits_rating(passage):
+    """True when one affirmative sentence offers the rating under both conditions."""
+    sentences = re.split(r"(?<=\.)\s+", " ".join(passage.split()))
+    return any(
+        re.search(r"\b(?:use|give|hand off)\b.*\bbuy/hold/sell rating\b.*\bonly when explicitly requested"
+                  r" or for a stock neither company research skill covers\b", sentence, re.I)
+        and not re.search(r"\b(?:not|never|cannot)\b", sentence, re.I)
+        for sentence in sentences)
+
+
+def test_rating_limit_check_rejects_negated_wording():
+    limit = "a Buy/Hold/Sell rating only when explicitly requested or for a stock neither company research skill covers."
+    assert _limits_rating(f"Give {limit}")
+    assert not _limits_rating(f"Do not give {limit}")
+
+
+def test_single_rating_is_offered_only_on_request_or_for_uncovered_stocks():
+    # Guards against: a host that reads only descriptions or the snapshot hand-off sending
+    # "should I buy or sell NVDA?" to one rating, or explicit ratings and uncovered stocks losing their skill.
+    team = (SKILLS / "investing-team/SKILL.md").read_text(encoding="utf-8")
+    snapshot = (SKILLS / "report-stock-snapshot/SKILL.md").read_text(encoding="utf-8")
+    description = " ".join(_frontmatter(team).split("description: |")[1].split())
+    when_to_use = team[team.index("## When to Use"):team.index("## When NOT to Use")]
+    handoff = snapshot[snapshot.index("hand off to:"):snapshot.index("This skill does NOT call any of the above")]
+    for passage in (description, when_to_use, handoff):
+        assert _limits_rating(passage), passage
+        assert passage.count("Buy/Hold/Sell") == 1, f"a second, unlimited offer: {passage}"
+    assert len(description) < 1024
+    assert ("Whether a U.S. or Taiwan-listed (.TW) stock is worth buying goes to "
+            "us-equity-research / tw-equity-research") in description
+    assert ("`us-equity-research` (U.S.) or `tw-equity-research` (Taiwan-listed, `.TW`) — quarterly research, "
+            "which answers whether the stock is worth buying") in " ".join(handoff.split())
+
+
 def test_no_using_investing_toolkit_shipped():
     """No using-investing-toolkit skill directory exists and no shipped
     SKILL.md declares name: using-investing-toolkit in its frontmatter."""

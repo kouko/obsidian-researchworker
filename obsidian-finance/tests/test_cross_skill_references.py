@@ -128,7 +128,7 @@ def test_packaged_delegation_names_resolve():
     # packaged sibling skill.
     assert "delegate to `investing-team` Portfolio Review workflow" in _text(
         SKILLS / "report-portfolio-review/SKILL.md")
-    assert "`investing-team` directly — Buy/Hold/Sell verdict" in _text(
+    assert "`investing-team` directly — single Buy/Hold/Sell rating" in _text(
         SKILLS / "report-stock-snapshot/SKILL.md")
     assert "delegation to `investing-team` lives in" in _text(
         SKILLS / "analysis-portfolio/SKILL.md")

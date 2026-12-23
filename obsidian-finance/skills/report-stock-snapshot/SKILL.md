@@ -137,10 +137,11 @@ The exact provenance is read from the pack JSON's `_provenance` block (US/JP/KR/
 
 Snapshot card is a leaf output. For deeper analysis, hand off to:
 
+- `us-equity-research` (U.S.) or `tw-equity-research` (Taiwan-listed, `.TW`) — quarterly research, which answers whether the stock is worth buying
 - `us-equity-research` — full investment memo via `investing-team`
 - `analysis-dcf` — 3-stage DCF valuation
 - `analysis-comps` — relative valuation against peer set
-- `investing-team` directly — Buy/Hold/Sell verdict with primary-source anchoring
+- `investing-team` directly — single Buy/Hold/Sell rating with primary-source anchoring, only when explicitly requested or for a stock neither company research skill covers, such as Japan or Taiwan OTC (`.TWO`)
 
 This skill does NOT call any of the above. Orchestration is the user / parent agent's responsibility.
 
