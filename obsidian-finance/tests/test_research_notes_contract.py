@@ -243,10 +243,12 @@ def test_no_price_withholds():
     assert instructs(CONVENTION, 'or the older close **When to withhold** allows', 'state the closing price used',
                      'last completed close on or before the cutoff')
     assert instructs(CONVENTION, 'When the last completed close cannot be found, use the most recent older close '
-                     'that can be found, however old, state its date, and set low confidence for every horizon')
+                     'that can be found, however old, state its date in the Conclusion, and set low confidence for '
+                     'every horizon')
     assert instructs(CONVENTION, 'When the filed report cannot be found, figures the company itself officially '
                      'published count too if they are enough to judge earnings')
-    assert instructs(CONVENTION, 'are used in its place and lower the confidence', 'say that they')
+    assert instructs(CONVENTION, 'the confidence of every horizon that depends on them',
+                     'say in the conclusion that they are used in its place', 'lower')
     text = ' '.join(CONVENTION.read_text().split())
     assert 'Never use a price dated after the cutoff.' in text
     assert 'Media or third-party figures alone do not count.' in text
@@ -257,7 +259,10 @@ def test_no_price_withholds():
     assert instructs(CONVENTION, 'only when no share price can be found at all, or no usable official financial '
                      'statement exists, by the cutoff', 'withhold horizon conclusions')
     assert instructs(CONVENTION, 'counts as usable', "an earlier period's statement")
-    assert instructs(CONVENTION, 'which is missing and where it was searched', 'in place of the summary and table',
+    # Guards against: withholding for a price that sits in a table of a saved presentation.
+    assert instructs(CONVENTION, 'every saved original and data file, including the tables inside them, as well as '
+                     'the web sources', 'before withholding', 'search')
+    assert instructs(CONVENTION, 'which is missing and list what was searched', 'in place of the summary and table',
                      'say')
     assert instructs(CONVENTION, 'complete the other analyses and set `partial`', 'then')
 

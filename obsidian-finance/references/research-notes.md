@@ -228,18 +228,21 @@ Never present an estimate as fact or invent a source value. "Pending", "unresolv
 comparison or section finding, never to a horizon conclusion.
 
 **When to withhold.** Withhold horizon conclusions only when no share price can be
-found at all, or no usable official financial statement exists, by the cutoff. In
-place of the summary and table, say which is missing and where it was searched. Then
-complete the other analyses and set `partial`.
+found at all, or no usable official financial statement exists, by the cutoff.
+Before withholding, search every saved original and data file, including the tables
+inside them, as well as the web sources. In place of the summary and table, say which
+is missing and list what was searched. Then complete the other analyses and set
+`partial`.
 
 - **Price.** When the last completed close cannot be found, use the most recent older
-  close that can be found, however old, state its date, and set low confidence for
-  every horizon. Never use a price dated after the cutoff.
+  close that can be found, however old, state its date in the Conclusion, and set low
+  confidence for every horizon. Never use a price dated after the cutoff.
 - **Statement.** An earlier period's statement counts as usable. When the filed report
   cannot be found, figures the company itself officially published count too if they
   are enough to judge earnings, such as a results announcement, an investor
-  presentation, or filed monthly or quarterly figures. Say that they are used in its
-  place and lower the confidence. Media or third-party figures alone do not count.
+  presentation, or filed monthly or quarterly figures. Say in the Conclusion that
+  they are used in its place, and lower the confidence of every horizon that depends
+  on them. Media or third-party figures alone do not count.
 
 **Comparison.** Directly under the table, state for each horizon whether the judgment
 changed since the most recent earlier saved quarter that holds an investment
