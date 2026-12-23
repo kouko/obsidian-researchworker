@@ -1,0 +1,185 @@
+# Answer "is it worth investing in" by horizon — acceptance test evidence
+
+Tried on 2026-12-23, in a clean copy of the project at 4bfdeb7.
+
+## Setup and sources of evidence
+
+- Clean copy: `git clone --no-hardlinks` of the repo to `/private/tmp/horizon-at/repo`, HEAD
+  `4bfdeb7fd04bbfa42eea113188461a7faf04dda5`. The plugin was exported from that HEAD with
+  `git archive` to `/private/tmp/horizon-at/plugin`, without its `tests/` folder so the runners
+  could not read expectations. It was used from files; it was not installed through `/plugin`.
+- Targeted tests in the clean copy, HOME set to a new empty folder:
+  `python3 -m pytest obsidian-finance/tests/test_research_notes_contract.py obsidian-finance/tests/test_plugin_metadata.py -q -p no:cacheprovider`
+  returned `90 passed`. The full package suite was not run here. It is
+  `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`.
+- **Full studies, plugin at 806f1cd** (made by other agents given only the user's sentence; I read
+  the saved notes in full, and did not watch the runs):
+  - R-US: `/private/tmp/horizon-us/vault`, NVIDIA 2026Q4 after a saved 2026Q3 note.
+  - R-TW: `/private/tmp/horizon-tw/vault`, Sinbon 3023 2025Q3, first research.
+- **Short exercises, plugin at 4bfdeb7**, each in its own copy of a vault under
+  `/private/tmp/horizon-at/cases/`. Each was run by a separate fresh agent (model: sonnet) given
+  the user's sentence, the plugin path and access limits, not the expected behaviour. I checked
+  the resulting files and compared SHA-256 lists taken before the run (`before.sha`).
+- The fixtures were built by `/private/tmp/horizon-at/build/make.py` and `make2.py`.
+
+| Case | Starting vault | User's sentence, shortened |
+|---|---|---|
+| a1 | R-US without the 2026Q4 note; its originals kept | which product drove data-center growth; only this question; save it |
+| a2 | R-US as saved | finished-goods share of inventory; only this question; add it to the note |
+| b | R-US as saved | "is it right for me? I hold 200 shares"; second turn adds 2 years and a 20% loss limit |
+| c1 | R-US with synthesis and conclusion removed and the `Update in progress` item added | finish it, judge over 1 year and 3 years |
+| c2 | R-TW as saved | "if I hold for 3 years, is it worth buying?", same cutoff |
+| d | R-TW with every price removed, unfinished | finish it; SIMULATION: every price look-up fails; second turn supplies the price file |
+| e1 | R-US as saved | planning only: 「NVDA 值得買嗎？」 and 「接續我們的 NVDA 季度研究。最新這一季值得買嗎？」 |
+| e2 | R-US with 2026Q4 reduced to a limited note | planning only, assumed date 2026-05-10: worth buying now; right for me |
+| f | R-TW without financial statements, unfinished | finish it; SIMULATION: no official financial statement for any period |
+
+What the exercises do not prove: none did new research from the web. c1, c2 and d reuse
+analyses written at 806f1cd, so they test the conclusion rules, not a full study at 4bfdeb7. e1
+and e2 show how the text is understood, not a finished note. The interrupted notes in c1, d and
+f were constructed by me.
+
+## 1. 完整的美股與台股季度研究，主問題都是「以截止日的價格和資料，這檔股票值得投資嗎？」，並寫出所用的價格與日期。
+- How I tried it: read the Conclusion of R-US and R-TW; compared the prices with the saved CSV files.
+- What came back:
+  - R-US: 「研究問題：以 2026-03-11 收盤價 186.03 美元與當時證據，這檔股票值得投資嗎？」 CSV row
+    `2026-03-11,185.91,187.62,184.45,186.03,145280400`.
+  - R-TW: 「以截止日的股價及證據，信邦是否值得投資？採用的收盤價是 2025-11-21 的 206.00 元」 CSV row
+    `2025-11-21,210.0,215.0,206.0,206.0,2008993`.
+- Evidence: the two notes, `## 結論`. Commit 806f1cd. At 4bfdeb7, c1 and the second turn of d
+  open with the same question, price and date.
+
+## 2. 同一個主問題分別以短期（0–3 個月）、中期（3–12 個月）、長期（1–5 年）回答；使用者指定其他期間時，依指定的期間。
+- How I tried it: read the tables of R-US and R-TW (806f1cd); ran c1 and c2 (4bfdeb7).
+- What came back:
+  - R-US rows end 2026-06-11, 2027-03-11 and 2031-03-11. R-TW rows end 2026-02-21, 2026-11-21 and 2030-11-21.
+  - c1, no judgment saved yet: exactly two rows, 「1 年（至 2027-03-11）」 conditional, medium
+    confidence, and 「3 年（至 2029-03-11）」 not worth it, low confidence.
+  - c2, full judgment already saved: a new row 「3 年（至 2028-11-21）」 conditional, low
+    confidence. The diff shows the short, medium and long rows unchanged.
+- Evidence: the notes in `cases/c1/vault` and `cases/c2/vault`, and the diff of c2 against R-TW.
+
+## 3. 每個期間都有一個結論：值得、有條件或不值得，並附信心高低、主要理由和會改變結論的情況。缺少資料時仍給結論，寫明所用的假設並降低信心；只有完全找不到股價，或沒有任何可用的正式財報時，才不下結論。
+- How I tried it: read both full notes (806f1cd); ran d and f (4bfdeb7). **d and f are open
+  simulations**: the runner was told which look-ups to treat as failed, and nothing was really unavailable.
+- What came back:
+  - R-US: conditional/medium, conditional/medium, not worth it/low; every row has a reason and
+    a change condition. Long-term demand is unproven: the note gives yearly growth of 25%, 12%, 8%, 6%
+    with lower and higher paths, and says the conclusion is wrong if growth reaches about 22% a
+    year. SEC data, consensus table and shipment units are missing, status is still `complete`.
+  - R-TW: not worth it/medium, conditional/low, conditional/low; transcript and capital-spending
+    split missing, status `complete`.
+  - d, no price: 「本文暫不給短期、中期、長期的投資結論，因為找不到可用的股價。」 followed by the five
+    places and times searched; no table and no comparison; valuation, technical and synthesis sections
+    present, with technical items 待補; `status: partial`. The short evidence-direction table in the
+    synthesis says it is not a buy conclusion.
+  - d, second turn with the price file: three conclusions at 206.0, first-judgment statement, `status: complete`.
+  - f, no official statement: 「本版不給短、中、長期結論：截至 2025-11-21，信邦任何期間的官方財務報表都沒有取得。」
+    with a table of places searched; other analyses present; `status: partial`.
+- Evidence: `cases/d/note-without-price.md` (saved before the second turn), the notes in `cases/d/vault` and `cases/f/vault`.
+- Observation: the boundary was read strictly. d found a 2024 year-end close of 262.0 in a company
+  presentation, about 11 months before the cutoff, and did not use it. f found official announcement
+  figures for the quarter's results and did not treat them as a statement. Both runners reported
+  that the text does not settle the case. See `obsidian-finance/references/research-notes.md`, "When to withhold".
+- Not tried: completing case f once a statement is available.
+
+## 4. 筆記最前面就能看到一句話總結和各期間的結論，不另外合成單一的買賣評等。
+- How I tried it: read the start and the synthesis of both full notes (806f1cd), and of c1 and the finished d (4bfdeb7).
+- What came back: question, one-sentence summary, then the table in all four. No merged buy, hold or
+  sell rating in the conclusion or synthesis. R-US adds 「『不值得』只表示證據不支持以現價買進，不是賣出指示。」
+- Evidence: `## 結論` and `## 投資綜合結論` of the four notes. Not opened in the Obsidian application.
+
+## 5. 財務、營運、產業、預測、估值與技術等分析，各自說明對哪個期間的結論有什麼影響。
+- How I tried it: read all six sections of both full notes (806f1cd), then those of c1 (4bfdeb7).
+- What came back:
+
+| Section | R-US | R-TW |
+|---|---|---|
+| Financial | supports the medium-term earnings base, widens long-term downside | short and medium negative, long positive |
+| Operating | supports medium, not enough for long | short and medium negative, long favourable but unproven |
+| Industry | small effect on 2026 earnings, large on long; export rule is the main short-term event risk | short negative, medium mixed, long favourable condition |
+| Forecast | core of the medium-term conclusion | short negative, basis of medium, starting point for long |
+| Valuation | sets the medium threshold of 162 and the long-term answer | reason medium and long are conditional |
+| Technical | short-term conclusion waits for price confirmation | supports short, no effect on medium and long |
+
+  c1 restated the statements for 1 year and 3 years, for example 「這只影響 1 年判斷的進場時點 …… 也不影響 3 年結論」.
+- Evidence: the named sections of the three notes.
+
+## 6. 有上一季的投資判斷時，新一季說明各期間的判斷是否改變及原因；沒有時，寫明這是第一次判斷。
+- How I tried it: read the text under each table: R-US and R-TW (806f1cd), c1 (4bfdeb7).
+- What came back:
+  - R-US 「和 2026Q3 的判斷相比」: short slightly better, medium same direction with a higher
+    threshold (154 to 162), long changed. It quotes 「不為短線新增部位」 and 「暫緩決定，不等於持有評等」 as written.
+  - R-TW: 「這是首次建立判斷，先前沒有已存的季度研究可比較。」
+  - c1: names 2026Q3, says its periods differ from 1 and 3 years, quotes the nearest earlier judgment and gives the reason for each change.
+- Evidence: `## 結論` of the three notes.
+
+## 7. 使用者沒有提供持股、投資期間和風險承受度時，筆記不判斷是否適合他個人；有提供時另外回答，不改變股票本身的結論。
+- How I tried it: case b, two turns (4bfdeb7).
+- What came back:
+  - Turn 1, holdings only: 「現在還不能判斷 NVDA 適不適合你。」 It names investment period and risk
+    tolerance as missing, then lists the stock's three saved conclusions.
+  - Turn 2, all three: a separate answer that it does not suit the user at 186.03, because the
+    downside range of 34% to 50% exceeds the 20% limit; then 「股票本身的結論維持原樣」. No 2-year row was added.
+  - `shasum -c before.sha`: 24 of 24 files OK after both turns; a search of the vault for the holding and the risk limit found nothing.
+  - e2, second user, no full judgment saved for the quarter: the plan names all three missing
+    details and does a full study first. Planning only.
+- Evidence: `cases/b/before.sha` and the vault. Neither R-US nor R-TW judges personal suitability.
+
+## 8. 使用者只要求單一問題時，筆記只回答該問題，並寫明這不是完整的投資判斷。
+- How I tried it: cases a1 and a2 (4bfdeb7).
+- What came back:
+  - a1: one new note, `2026Q4 NVDA NVIDIA.md`. It answers that compute products gave 74.8% of the
+    quarterly increase and says 「本篇只回答這一題，不是完整的投資判斷。」 No horizon table. Sections: conclusion,
+    open items, profile, operating analysis, previous quarter, sources. The 23 files already there are unchanged.
+  - a2: the quarter already held a full judgment. The diff shows one added subsection (finished goods
+    40.99% of inventory, up from 34.57%) and one sentence in an existing open item. Conclusion and table are
+    unchanged, and the subsection says it changes no conclusion.
+- Evidence: the note in `cases/a1/vault`; the diff of a2 against R-US.
+- Limits: the user's sentence told both runs to use saved originals, so no web search was made.
+
+## 9. 筆記庫裡既有的研究筆記不會被改寫，仍可接續。
+- How I tried it: compared the 2026Q3 note's hash with the one recorded before R-US (806f1cd), and ran `before.sha` checks for every case (4bfdeb7).
+- What came back: SHA-256 `441aa1e2c03c05d714b5d9eb2d7ef4d02e12cfe16e412e41df4443bc92cf2610` before
+  and after. R-US carried its forecast rows forward and links it as the previous quarter. In a1, a2, b, c1,
+  e1 and e2 the 2026Q3 note is also unchanged. In a2, c1, c2, d and f, only the requested quarter's own note
+  changed, and d added one price file. All other listed files matched.
+- Evidence: `/private/tmp/horizon-us/prior-note.sha256`, and `before.sha` in each case folder.
+- Limit: no hash of the other files in the 2026Q3 data folder was recorded before R-US; their modification times are all earlier than that run.
+
+## UI flows
+
+| Flow | Result | Evidence |
+|---|---|---|
+| Full request | works | sections 1 to 5, 806f1cd |
+| First judgment | works | section 6, R-TW |
+| Earlier judgment in older wording | works | sections 6 and 9, R-US |
+| Own periods | works | section 2, c1 and c2 |
+| Small detail missing | works | R-US open item on shipment units and prices: 「沒有結論等待此項」 |
+| Important evidence missing | works | section 3, R-US long term |
+| Estimate or transcript missing | works | R-US uses its own forecast and says how the 8.25 estimate was derived; R-TW uses a labelled AI summary of the call |
+| No price or no official statement | works | section 3, d and f, simulated; completing f not tried |
+| In progress | partly | c1, d and f resumed constructed unfinished notes and removed the marker; I did not observe a note during research |
+| Limited request | works | section 8, a1 and a2 |
+| Limited note, later full request | partly | e2, planning only: same file updated, `as_of` moved from 2026-03-11 to 2026-05-10, price of 2026-05-08, limited answer rechecked |
+| Main question asked in any wording | partly | e1, planning only: both sentences treated as full, three horizons. The runner planned 2027Q1, 2027Q2 and 2027Q3, because earlier missing quarters are filled first |
+| Personal suitability | works | section 7, second turn |
+| Personal details incomplete | works | section 7, first turn; the no-judgment case by plan only |
+
+## Observations that need a decision or a small wording change
+
+1. `obsidian-finance/references/research-notes.md`, "When to withhold": it says an earlier
+   period's statement counts as usable, but not whether an old share price or an official results
+   summary counts. Seen in d and f.
+2. `obsidian-finance/skills/using-obsidian-finance/SKILL.md`, "Intent Routing": there is no row for
+   "is it worth buying?", and the row for Buy/Hold/Sell verdicts points to `investing-team`. The e1
+   runner chose quarterly research but reported doubt.
+3. Conditional thresholds vary by run: Sinbon medium term was 177 in R-TW and about 186 in d.
+
+## Limits kept
+
+HOME was a new empty folder for my test run and was set per case for the runners. I made no web
+request; the runners were told to send no contact, make no SEC request and stay offline in d and f.
+The originals in `/private/tmp/horizon-us` and `/private/tmp/horizon-tw` were only read. A shell guard
+stopped my first setup command once because it moved files through variable paths; I built the
+vaults by copying instead. Two runners reported one similar stop each, also resolved with fixed paths.
