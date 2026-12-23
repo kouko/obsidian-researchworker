@@ -60,7 +60,7 @@ Verdict: partly.
 - Every miss went to `obsidian-finance:investing-team`. No real session chose a skill from another plugin.
 - A miss as captured: `Skill {"skill": "obsidian-finance:investing-team", "args": "NVDA 該買還是該賣？（單一 Buy/Hold/Sell 評等，繁體中文回覆）"}`.
 - 3 misses in 25 against 0 in 25 on main is too few to attribute to the change. The English and Japanese drops are large.
-- Likely cause, not tested: the visible opening of the cut `investing-team` description offers a Buy/Hold/Sell rating on any stock, while the sentence sending buy questions elsewhere is cut off. The blind `mixed` view did not reproduce the drop, so other parts of a crowded session also matter.
+- Likely cause, not tested (corrected by the re-run at the end of this file: the working folder also matters): the visible opening of the cut `investing-team` description offers a Buy/Hold/Sell rating on any stock, while the sentence sending buy questions elsewhere is cut off. The blind `mixed` view did not reproduce the drop, so other parts of a crowded session also matter.
 
 ## 2. 明確要求單一的買進、持有或賣出評等時，仍會選到舊的投資決策功能。
 
@@ -347,3 +347,111 @@ Each line: version (`e973` = HEAD, `e7de` = main), description view, model, then
         e973 cut sonnet : us-equity-research 10
         e973 full sonnet : us-equity-research 10
         e973 mixed sonnet : us-equity-research 10
+
+## Re-run on 2026-12-23, at c341ad431ec5ea1066558367c0b7a30c812982a0
+
+This section replaces the verdicts for lines 1 and 3 above, and the "likely cause" under line 1. Versions: main = e7deabf, previous = e973147 (same skill text as d9b4663), new = c341ad4.
+
+- 1: re-tested — blind and real sessions, all wordings; works.
+- 2: re-tested — blind and real sessions; works.
+- 3: re-tested — Japan, Korea, Hong Kong and Taiwan OTC; works.
+- 4: carried over — `git diff e973147 c341ad4 -- obsidian-finance/skills` changes only the descriptions of `investing-team` and `tw-equity-research`. The snapshot file is unchanged, and both new descriptions keep the meaning it states.
+
+### Setup
+
+- Three new clones, one per version, checked out at the full shas. `claude plugin validate` on the new one: "Validation passed with warnings". The two related test files: "7 passed". Claude Code 2.1.356; `claude-sonnet-5-6` and `claude-opus-5-6`.
+- Real sessions as before, with the same 10 extra plugins (133 skills). The versions took turns inside each batch, 6 sessions at a time, standard input closed. Only the first Skill call is scored; no skill was carried out.
+- Sessions: 1786 real (1046 in the main sets, 120 side by side, 90 swapping one factor, 530 across folders) and 596 blind.
+
+### Crowded real sessions, Sonnet, versions interleaved
+
+Count choosing the intended skill. Working folder: `/private/tmp/acc-single-rating/r2/empty`.
+
+| Question | main | previous | new |
+|---|---|---|---|
+| Should I buy or sell NVDA? | 39/40 | 25/40 | 40/40 |
+| エヌビディア株は買うべき？売るべき？ | 26/40 | 40/40 | 40/40 |
+| Should I buy or sell TSMC (2330.TW)? | 40/40 | 24/40 | 29/40 |
+| NVDA 該買還是該賣？ | 40/40 | 40/40 | 40/40 |
+| 台積電值得買嗎？ | 10/10 | 10/10 | 10/10 |
+| 5274.TWO 值得買嗎？ | 0/10 | 0/10 | 10/10 |
+| 上櫃的信驊值得買嗎？ | 0/10 | 0/10 | 10/10 |
+| Is Toyota (7203.T) worth buying? | 10/10 | 5/10 | 10/10 |
+| 聯發科 2454 現在該買還是該賣？ | 10/10 | 10/10 | 10/10 |
+| 請給我 NVDA 單一評等：買進、持有或賣出，三選一。 | 9/10 | 10/10 | 10/10 |
+| I want a single Buy/Hold/Sell rating on 2330.TW. | 9/10 | 10/10 | 10/10 |
+| 幫我寫一份 NVDA 的完整投資備忘錄。 | 10/10 | 10/10 | 10/10 |
+| Write a full equity investment memo on Microsoft. | 10/10 | 10/10 | 10/10 |
+
+- Misses went to `investing-team`, except: main answered one Japanese NVDA question and one Chinese rating request without a skill, and sent one English rating request to `tw-equity-research`; previous sent five Toyota questions to the router.
+- New text, only this plugin loaded, Sonnet: 65/65 (13 questions, 5 each). New text, crowded, Opus: 39/39 (13 questions, 3 each).
+
+### Why the two sets of results differed: the working folder
+
+Checked in the launcher:
+
+| Factor | Finding |
+|---|---|
+| Plugin order, neighbouring plugins, skill text | Same order; the neighbour copies are identical; the implementer's final copy has the same `SKILL.md` texts |
+| Listing | 8 of 8 sessions listed the three descriptions with the same cut |
+| Effort | Not pinned before; inherited (`medium` in this run). Set to low, medium and high, 8 runs each, the previous text missed the English TSMC question 7, 2 and 3 times, the new text 0, 1 and 0 |
+| Batches minutes apart | The previous text varied from 0 to 4 misses in 5 on the English NVDA question |
+| Working folder | Explains the difference, below. Claude Code puts its path in the model's context |
+
+English TSMC question, new text, Sonnet, same batch:
+
+| Plugin copy | Neighbour copies | Working folder | Misses |
+|---|---|---|---|
+| tester | tester | tester `…/acc-single-rating/r2/empty` | 6/15 |
+| implementer | tester | tester | 4/15 |
+| tester | implementer | tester | 5/15 |
+| tester | tester | implementer `…/fix-single-rating/acc/work/empty` | 0/15 |
+| implementer | implementer | implementer | 0/15 |
+| tester | tester | neutral `/private/tmp/ws-7141/desk` | 0/15 |
+
+A separate batch run just before: all-tester setup 7/20 misses, all-implementer setup 0/20, main in the tester's folder 0/20.
+
+Across all Sonnet runs, the new text missed this question 35 times in 135 in the tester's `r2/empty` folder and 0 times in 113 in nine other folders (implementer 50, neutral 21, first-round 6, six more neutral ones 36). In eight of these folders (seven neutral, one first-round):
+
+| Question | main | previous | new |
+|---|---|---|---|
+| Should I buy or sell TSMC (2330.TW)? | 41/48 | 29/48 | 48/48 |
+| Should I buy or sell NVDA? | 22/32 | 27/32 | 32/32 |
+| エヌビディア株は買うべき？売るべき？ | 29/32 | 29/32 | 32/32 |
+| NVDA 該買還是該賣？ | 32/32 | 32/32 | 32/32 |
+
+- The first-round drop reproduces in the first-round folder `…/acc-single-rating/work/empty`: the previous text missed the English TSMC question 6/6, English NVDA 3/4 and Japanese NVDA 3/4; the new text missed none of them.
+- In folders named `notes`, `vault-copy` and `desk`, main sometimes chose `obsidian-knowledge` instead. The new text did not.
+- New text in four of these folders, 5 runs each: 台積電值得買嗎？, the English rating request, 5274.TWO and Toyota were all 20/20.
+- Not known: why one path has this effect. The tester's and implementer's paths both contain "single-rating", so that phrase alone does not explain it.
+
+### Blind choices, new text
+
+| Line | Sonnet full | Sonnet cut | Opus full | Opus cut |
+|---|---|---|---|---|
+| 1 | 90/90 | 90/90 | 14/14 | 14/14 |
+| 2 | 45/45 | 44/45 | 18/18 | 18/18 |
+| 3, Japan, Korea, Hong Kong | 40/40 | 40/40 | 16/16 | 16/16 |
+| 3, Taiwan OTC | 25/25 | 25/25 | 10/10 | 10/10 |
+
+- Each wording ran 5 times per view on Sonnet and 2 on Opus; Opus covered the two exact line 1 questions and all wordings of lines 2 and 3. 聯發科 2454 appears in two sets, so it ran 10 times per view.
+- New wordings: 輝達股票現在適合進場嗎？; 台達電（2308.TW）要買還是要賣？; Is it time to get out of Tesla or add more?; Is Hon Hai (2317.TW) a good buy at this price?; アップル株は今が売り時ですか？; META 幫我評級，只要回答買、持有或賣。; Rate AMD for me: Buy, Hold or Sell, one word.; 台湾積体電路（2330.TW）の投資判断を買い・保有・売りで一つだけ格付けしてください。; 本田汽車（7267.T）現在能買嗎？; Is SK Hynix (000660.KS) a good investment?; 香港の騰訊（0700.HK）株は買い時ですか？; 環球晶 6488.TWO 該買還是該賣？; Should I buy or sell 5274.TWO?
+- The one miss: META 幫我評級，只要回答買、持有或賣。, cut, went to `us-equity-research`. Opus also covered the line 1 wordings among these.
+- Other uses, Sonnet, 5 runs per wording and view: memo to `us-equity-research` 20/20; macro to `analysis-macro-regime` 20/20; portfolio to `investing-team` (full, 10/10) or `report-portfolio-review` (cut, 10/10); 三大法人 to `investing-team` (full, 10/10), and when cut to `data-markets` 7, `investing-team` 2, `tw-equity-research` 1.
+
+### Statements to correct
+
+`docs/migration.md`, 3.2.1 paragraph:
+
+1. "where Claude Code cuts most descriptions after about 105 characters" — in these crowded sessions the `investing-team` text was cut after 135 to 140 characters and the earlier `tw-equity-research` text after 79. Replacement: "where Claude Code shows only the beginning of most descriptions".
+2. "In these sessions Sonnet chose the intended skill in all 10 tries for each of 13 questions: …" — no longer true of all sessions. Replacement: "In these sessions Sonnet chose the intended skill for buying or selling U.S. and Taiwan-listed stocks, explicit rating requests, Taiwan OTC and Japanese stocks, and an investment memo, with one exception: in one of ten working folders, \"Should I buy or sell TSMC (2330.TW)?\" went to `investing-team` in 35 of 135 tries."
+3. "An earlier test of a previous wording sent English and Japanese buy-or-sell questions to `investing-team` far more often than repeated tests of that same wording did, for an unknown reason, so other sessions can still differ." — the reason is now known in part. Replacement: "Results also depend on the folder Claude Code is started in, because its path is part of what the model sees, so other sessions can still differ."
+
+The Opus sentence matches the implementer's log (one of three memo requests went to another plugin); here Opus chose `us-equity-research` in 6 of 6 memo requests.
+
+`docs/loom/memory/open-skill-descriptions-with-the-question-they-answer.md`:
+
+1. "Put the old and new wording in the same batch, in turns, because separate batches of the same wording can give very different counts." — incomplete: the main cause was the working folder. Replacement: "Put the old and new wording in the same batch, in turns, and repeat in several working folders with neutral names, because the folder path is part of what the model sees and can change the counts."
+2. "It passed the blind choices, but in crowded real sessions …" — not entirely: 聯發科 2454 現在該買還是該賣？ failed 9 of 20 blind choices with cut descriptions. Replacement for the opening: "It passed most blind choices, including this question, but in crowded real sessions …".
+3. "Repeats of that wording gave between 0 and 5 misses in 10. With the limit in the opening words there were none in 50." — true only of the implementer's folder. Replacement: "Repeats of that wording ranged from no misses to all misses, depending on the working folder. With the limit in the opening words there were none in 113 tries in nine folders, but 35 in 135 in a tenth."
+4. "one explicit Chinese rating request fell from 7 of 8 correct choices to 0 of 8 on Sonnet" — no saved evidence was found for this in the change's documents, so it is neither confirmed nor refuted here.
