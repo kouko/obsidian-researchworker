@@ -119,12 +119,13 @@ not establish a full investment case. Look up the call with
 ### SEC contact
 
 Run acquisition before opening any SEC site. When it reports
-`SEC_CONTACT_REQUIRED`, ask the user once and continue without waiting for the
-answer. When a contact is saved or the user gives one, acquire missing SEC evidence
-as above, unless the user asks to leave SEC out. This rule also covers an industry
-study started from this company quarter.
+`SEC_CONTACT_REQUIRED`, ask the user once per request, for every quarter and company
+in it, and continue without waiting for the answer. When a contact is saved or the
+user gives one, acquire missing SEC evidence as above, unless the user asks to leave
+SEC out. This rule also covers an industry study started from this company quarter.
 
-When the user declines, leaves the request unanswered or asks to leave SEC out:
+When the user declines, leaves the request unanswered or asks to leave SEC out, or
+while another `SEC_CONTACT` error leaves the contact unusable:
 
 - Do not open or request any SEC site, sec.gov pages included, even where the search
   scope or the earnings-call guide names EDGAR. Do not run the acquisition script or
@@ -133,10 +134,10 @@ When the user declines, leaves the request unanswered or asks to leave SEC out:
   investor site.
 - List under Open items that SEC was not used because no contact was given, and
   exactly which data is missing as a result. If the user asked to leave SEC out,
-  give that reason instead.
+  or an error left the contact unusable, give that reason instead.
 - When the user declined or asked to leave SEC out, a gap row for data only SEC has
-  is acceptable without consulting SEC. While the request is unanswered, say that the
-  item still waits for the contact.
+  is acceptable without consulting SEC. While the request is unanswered or the error
+  remains, say that the item still waits for the contact.
 
 ### Select the analysis framework
 
