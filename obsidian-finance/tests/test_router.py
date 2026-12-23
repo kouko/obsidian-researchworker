@@ -117,6 +117,9 @@ def test_single_rating_is_offered_only_on_request_or_for_uncovered_stocks():
     assert _affirms(_frontmatter(skill("us-equity-research")), "answers",
                     r"（美股值得買嗎、該買還是該賣）, by horizon; an explicit request for a single buy/hold/sell rating.* goes to investing-team")
     assert _affirms(_frontmatter(skill("tw-equity-research")), "回答", "（值得買嗎、該買還是該賣），分期間給結論；明確要求單一買賣評等時，改用 investing-team")
+    # Claude Code lists about 105 characters of a description, so the question must come before that.
+    for name in ("us-equity-research", "tw-equity-research"):
+        assert "值得買嗎、該買還是該賣" in _frontmatter(skill(name)).split("description: ")[1][:105]
 
 
 def test_no_using_investing_toolkit_shipped():
