@@ -86,14 +86,15 @@ def _affirms(passage, verb, literal):
     """True when one sentence has the verb before the literal and no negation."""
     text = " ".join(passage.replace("`", "").split()).lower()
     return any(re.search(rf"(?:{verb}).*{literal}", sentence)
-               and not re.search(r"\b(?:not|never|cannot)\b|不", sentence)
+               and not re.search(r"\b(?:not|never|cannot|no longer)\b|n['’]t\b|不", sentence)
                for sentence in re.split(r"(?<=\.)(?<!u\.s\.)\s+|。", text))
 
 
 def test_rating_limit_check_rejects_negated_wording():
     offer = "a single Buy/Hold/Sell rating on any stock, U.S. and Taiwan included, only when explicitly requested."
     assert _affirms(f"Give {offer}", "give", RATING)
-    assert not _affirms(f"Do not give {offer}", "give", RATING)
+    for negation in ("Do not", "Don't", "No longer"):
+        assert not _affirms(f"{negation} give {offer}", "give", RATING)
 
 
 def test_single_rating_is_offered_only_on_request_or_for_uncovered_stocks():
@@ -124,6 +125,11 @@ def test_single_rating_is_offered_only_on_request_or_for_uncovered_stocks():
     assert "上櫃股票（.TWO）" in _frontmatter(skill("tw-equity-research")).split("description: ")[1][:105]
     opening = description.strip()[:105]
     assert opening.startswith("Rates stocks only on explicit request") and "Buy/Hold/Sell" not in opening
+    assert "or if listed in e.g. " in opening, "the uncovered markets must stay an open list"
+    # A plain buy question that still reaches investing-team is sent on.
+    first_exclusion = team.split("## When NOT to Use")[1].split("\n- ")[1]
+    assert _affirms(first_exclusion, "without an explicit rating request → load",
+                    "us-equity-research or tw-equity-research instead and give no single rating")
 
 
 def test_no_using_investing_toolkit_shipped():

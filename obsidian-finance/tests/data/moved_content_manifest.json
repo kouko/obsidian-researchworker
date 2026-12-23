@@ -725,7 +725,7 @@
     },
     "obsidian-finance/skills/investing-team/SKILL.md": {
       "sha256": "cecaeb2bea09427de0379f0f0fc48d7020135f113ef6d7b509ba1807e173a3d0",
-      "shipped_sha256": "e026bb69e206e2d8ae5146641c1aff965acf764ca803add71801448187adc99a",
+      "shipped_sha256": "4af943c95377a26b7bab5489fe275deddffe5328f48d699bfd5bc5ac33a8a79a",
       "source": "domain-teams/skills/investing-team/SKILL.md"
     },
     "obsidian-finance/skills/investing-team/checklists/investment-thesis-soundness-checklist.md": {
@@ -832,7 +832,7 @@
     },
     "obsidian-finance/skills/report-kpi-tearsheet/SKILL.md": {
       "sha256": "61e94552d71d1dd7153a8082940eab80c280747de5ed2f496cd9115dcdcc4147",
-      "shipped_sha256": "371e4b0e9732814ab478245f65246b5a46bad61a0c18c02ee1b588da03e534aa",
+      "shipped_sha256": "3975be4ff05cbd8eb34ae549ab805b17398a66903dad13948f1eab5bb8c3183d",
       "source": "investing-toolkit/skills/report-kpi-tearsheet/SKILL.md"
     },
     "obsidian-finance/skills/report-kpi-tearsheet/scripts/tearsheet_format.py": {
