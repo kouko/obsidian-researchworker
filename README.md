@@ -1,7 +1,7 @@
 # Obsidian ResearchWorker
 
 Seventeen agent skills in `obsidian` 5.2.4 for notes, research, diagrams, Canvas
-and daily work, plus the optional 18-skill finance package `obsidian-finance` 3.1.0.
+and daily work, plus the optional 18-skill finance package `obsidian-finance` 3.2.0.
 Version 5.1.0 added `obsidian-headless` and `knap` and syncs the official Obsidian skills with upstream v1.2.3.
 Version 5.0.0 retires File Intel and uses native OpenCode skill selection.
 Version 4.2.0 introduced local vault search from any project through
@@ -53,7 +53,7 @@ former resume skill without migrating them. For a single research note, use
 
 ## Optional finance package
 
-The separate [obsidian-finance plugin](obsidian-finance/README.md) 3.1.0 provides
+The separate [obsidian-finance plugin](obsidian-finance/README.md) 3.2.0 provides
 [`us-equity-research`](obsidian-finance/skills/us-equity-research/README.md)
 for quarterly research on U.S.-listed companies, with source-linked SEC
 acquisition when required evidence is missing.
@@ -69,8 +69,11 @@ seven analysis skills, the four report skills), the `investing-team`
 framework skill moved from domain-teams, and the `using-obsidian-finance`
 router covering all 18 skills.
 Research is saved as [plain Obsidian notes](obsidian-finance/references/research-notes.md)
-with the originals they cite, and the next quarter continues from those notes;
-horizon judgments remain conditional or insufficient when evidence is missing.
+with the originals they cite, and the next quarter continues from those notes.
+A full company note says whether the stock is worth investing in for the short,
+medium and long term. Missing evidence lowers the confidence of those conclusions;
+they are withheld only when no share price or no usable official financial
+statement can be found.
 Select its marketplace entry independently of `obsidian`.
 
 Runtime uses Python 3.11+ and the standard library. For live SEC acquisition,
