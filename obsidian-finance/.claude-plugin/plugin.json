@@ -1,6 +1,6 @@
 {
   "name": "obsidian-finance",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "18 finance skills for quarterly U.S. equity research with SEC evidence, Taiwan-listed issuer research with tw-equity-research, topic-global quarterly market research, market-qualified stock storage, the investing-toolkit data, analysis and report pipeline skills with the investing-team framework, and standalone stock technical analysis with source cutoffs and indicator computation. Quarterly research is saved as plain Obsidian notes with their cited originals.",
   "author": {"name": "kouko", "url": "https://github.com/kouko"},
   "homepage": "https://github.com/kouko/obsidian-researchworker",

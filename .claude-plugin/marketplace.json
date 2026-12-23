@@ -9,7 +9,7 @@
   }, {
     "name": "obsidian-finance",
     "source": "./obsidian-finance",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "description": "18 finance skills that save research as plain Obsidian notes: quarterly U.S. equity research with SEC data, Taiwan-listed company research with tw-equity-research, quarterly market research, standalone U.S. stock technical analysis, and the investing data, analysis and report pipeline skills with investing-team."
   }]
 }

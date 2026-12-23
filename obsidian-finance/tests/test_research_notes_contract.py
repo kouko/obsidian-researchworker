@@ -6,6 +6,7 @@ import pytest
 
 from test_research_paths_contract import affirmative_instruction
 
+# concern: a note falsely says "not saved" about an oversized original already in the vault
 # Guards against: the shared convention letting machine data into notes, losing
 # user edits, guessing unclear forecasts, or dropping source dates and cutoffs.
 
@@ -207,6 +208,36 @@ def test_post_cutoff_excluded():
     assert instructs(CONVENTION, 'information published after the cutoff', 'exclude')
 
 
+def test_every_saved_file_limit():
+    # Guards against: a 48 MB annual report, or any other oversized file, filling the vault.
+    assert instructs(CONVENTION, 'originals, data files and charts alike', 'limit covers')
+    assert instructs(CONVENTION, "each file's size before it goes into the vault", 'check')
+    assert instructs(CONVENTION, 'only the rows the note uses', 'data would exceed the limit', 'save')
+
+
+def test_exactly_5_mb_saved():
+    assert instructs(CONVENTION, 'only when it is at most 5 MB (5,000,000 bytes)', 'save a file in the vault')
+
+
+def test_oversized_source_row():
+    # Guards against: an unsaved original being skipped, or untraceable from the note.
+    assert instructs(CONVENTION, 'in the temporary folder and read it there as needed',
+                     'keep', 'original over the limit')
+    assert instructs(CONVENTION, 'its Sources row with the official link and publication date',
+                     'one left out by the size limit', 'keep')
+
+
+def test_link_without_reason():
+    assert instructs(CONVENTION, '`over 5 MB, not saved` in its Local original cell', 'write')
+    assert instructs(CONVENTION, 'that cell empty for every other source that is only linked', 'leave')
+
+
+def test_existing_files_kept():
+    assert instructs(CONVENTION, 'already in the vault whatever its size', 'link', 'original')
+    assert instructs(CONVENTION, 'never a reason to delete, move or change a file already in the vault, '
+                     'larger ones included', 'the limit is')
+
+
 # --- W1-01: U.S. quarterly skill
 
 def us_quarterly_text():
@@ -225,7 +256,8 @@ def test_us_single_note():
     assert instructs(skill, '`<YYYYQq> <ticker> <company>.md` directly in the company folder', 'save', 'one note')
     assert instructs(skill, 'main conversation writes the note', 'only')
     assert instructs(skill, 'before starting the next one', 'finish', 'unfinished')
-    assert instructs(US / 'references/sec-acquisition.md', '`data/<YYYYQq>/` in the company folder', 'copy')
+    assert instructs(US / 'references/sec-acquisition.md', '`data/<YYYYQq>/` in the company folder',
+                     'copy only the cited filings', 'convention allows into')
     assert 'cycles/' not in us_quarterly_text()
     template = re.search(r'^```markdown\n(.*?)^```$', (US / 'references/synthesis.md').read_text(), re.M | re.S)[1]
     assert re.findall(r'^#+', template, re.M) == ['###', '###', '###', '####']
@@ -264,6 +296,59 @@ def test_us_old_format_prior():
 
 def test_us_old_file_edit():
     assert instructs(US / 'SKILL.md', "the convention's `- Update` note", 'saved as several notes', 'add')
+
+
+SEC_GUIDE = US / 'references/sec-acquisition.md'
+
+
+def test_declined_uses_issuer_site():
+    # Guards against: a run stopping, or improvising a route, when the user gives no contact.
+    skill = US / 'SKILL.md'
+    assert instructs(skill, 'once per request, for every quarter and company in it, and continue without '
+                     'waiting for the answer', 'ask the user')
+    assert instructs(skill, "and other documents from the company's official investor site",
+                     'take filings', 'results releases')
+    assert instructs(SEC_GUIDE, '[SEC contact](../SKILL.md#sec-contact) rule', 'quarterly research',
+                     'declines or leaves the request unanswered', 'follow')
+
+
+def test_sec_requested_anyway():
+    skill = US / 'SKILL.md'
+    assert instructs(skill, 'Do not open or request any SEC site, sec.gov pages included, even where the search '
+                     'scope or the earnings-call guide names EDGAR', 'user declines', 'leaves the request unanswered',
+                     'or asks to leave sec out', 'error leaves the contact unusable')
+    assert instructs(skill, 'an industry study started from this company quarter', 'this rule also covers')
+    assert instructs(skill, 'Do not run the acquisition script or any other tool against SEC, '
+                     'and do not invent a contact')
+    assert instructs(SEC_GUIDE, "on the issuer's site, or on the SEC filing page only when the SEC contact "
+                     'rule allows using SEC', 'read 8-k exhibits')
+
+
+def test_note_names_gaps():
+    assert instructs(US / 'SKILL.md', 'that SEC was not used because no contact was given, and exactly which data '
+                     'is missing as a result', 'list under open items')
+    assert instructs(US / 'SKILL.md', 'give that reason instead', 'user asked to leave sec out',
+                     'or an error left the contact unusable')
+
+
+def test_silent_gap():
+    # Guards against: the exemption reaching gaps nobody declined, or data found elsewhere.
+    skill = US / 'SKILL.md'
+    assert instructs(skill, 'a gap row for data only SEC has is acceptable without consulting SEC',
+                     'when the user declined or asked to leave sec out')
+    assert instructs(skill, 'that the item still waits for the contact', 'unanswered or the error remains', 'say')
+
+
+def test_contact_still_acquires():
+    assert instructs(US / 'SKILL.md', 'acquire missing SEC evidence as above, unless the user asks to leave SEC out',
+                     'when a contact is saved or the user gives one')
+    assert instructs(US / 'SKILL.md', '[sec-acquisition.md](references/sec-acquisition.md)',
+                     'required sec evidence is missing', 'follow')
+
+
+def test_fallback_replaces_acquisition():
+    # Guards against: opening SEC pages, or using the investor site, before the contact check.
+    assert instructs(US / 'SKILL.md', 'before opening any SEC site', 'run acquisition')
 
 
 # --- W1-03: industry skill
