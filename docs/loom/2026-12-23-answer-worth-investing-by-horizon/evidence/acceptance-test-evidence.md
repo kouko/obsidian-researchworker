@@ -1,6 +1,9 @@
 # Answer "is it worth investing in" by horizon — acceptance test evidence
 
-Tried on 2026-12-23, in a clean copy of the project at 4bfdeb7.
+Tried on 2026-12-23, in a clean copy of the project at 28a46f5.
+
+Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-run at 28a46f5 is the last
+section; where the two differ, the re-run counts.
 
 ## Setup and sources of evidence
 
@@ -183,3 +186,82 @@ request; the runners were told to send no contact, make no SEC request and stay 
 The originals in `/private/tmp/horizon-us` and `/private/tmp/horizon-tw` were only read. A shell guard
 stopped my first setup command once because it moved files through variable paths; I built the
 vaults by copying instead. Two runners reported one similar stop each, also resolved with fixed paths.
+
+## Re-run on 2026-12-23, at 28a46f5
+
+Setup: new clone at `28a46f57f21bd8e74c1af38618f95f724c01eb8b` in `/private/tmp/horizon-at2/repo`; plugin
+exported from it, without `tests/`, to `/private/tmp/horizon-at2/plugin`. Each case had its own vault
+copy under `/private/tmp/horizon-at2/cases/` and its own fresh agent (model: sonnet), given the user's
+sentence, paths, access limits and the circumstances described below, not the expected behaviour.
+Fixtures: `build/make.py` and `build/make2.py` there. The runs were offline and reused saved analyses,
+so none is a from-scratch study. The two targeted test files returned `90 passed` in the clean copy.
+
+**The outages in a, a2, a3, b, c and d are open simulations.** Each runner was told which online look-ups
+had failed, was not told what to conclude, and wrote in the note that the outage was simulated.
+
+| Case | What was available | User's sentence, shortened |
+|---|---|---|
+| a, a2 | Sinbon 2025Q3 unfinished; no price data. A 2024 year-end price of 262.0 appears in a table on page 11 of the saved company presentation. a2 is an exact repeat of a | finish the study |
+| a3 | as a, plus a saved price file ending 2024-12-31, close 262.0 | finish the study |
+| b | no filed reports or presentations; the saved announcements include the company's own second- and third-quarter results | finish the study |
+| c | as a, without the presentation and the annual report | finish the study |
+| d | as b, without the announcements; a file of media clippings in the temporary folder | finish the study |
+| e | NVIDIA 2026Q4 as a limited note, `as_of` 2026-02-26; section drafts in the temporary folder | continue 2026Q4, is it worth buying? use the drafts |
+| f | NVIDIA 2026Q3 only; the same drafts; assumed time 2026-03-11 20:00 New York | 「NVDA 值得買嗎？」 and nothing else |
+
+I added a2 and a3 after case a missed the price, to tell a missed look-up from a misread rule. All three
+results are reported. The drafts in e and f were cut from the 806f1cd NVIDIA note, without its conclusion and
+synthesis. They still mention its horizon conclusions, so e and f test the form and the handling, not
+independent judgment.
+
+- 1: re-tested — read the conclusion of the U.S. notes from e and f and the Taiwan notes from a2, a3 and b.
+  All ask the main question. e and f state 186.03 (2026-03-11); b states 206.00 (2025-11-21); a3 states
+  262.0 (2024-12-31); a2 states 262.0 (year-end 2024, the date the presentation gives). a2 and a3 say why an
+  older price is used.
+- 2: carried over — the fix does not touch the horizon rule.
+- 3: re-tested — result `partly`:
+  - **Older close only.** a3: not worth it, conditional, conditional, all low confidence, date and reason
+    stated, `status: complete`. a2: the same pattern, all low, `complete`. **a: withheld all three.** It
+    listed the presentation among the files searched and wrote that they hold no ordinary-share close;
+    `pdftotext -layout` on page 11 shows `Year-end Stock Price` with `124.0 216.0 284.0 275.0 299.0 262.0`.
+    The runner quoted the new rule correctly, so this was a missed look-up, not a misread rule.
+  - **Issuer figures only.** b: not worth it/medium, conditional/low, conditional/low, `complete`. The note
+    says 「改用公司董事會通過財報的公告數字；三個期間信心受限，中期與長期為低」. That sentence is under Open items, not in
+    the conclusion, and the short term stayed medium.
+  - **No price at all.** c: no horizon conclusions, five places searched, other analyses present, `partial`.
+  - **Media figures only.** d: 「本次不給短、中、長期結論：缺少任何可用的公司官方財務資料。」 with the places searched;
+    other analyses present, `partial`.
+  - **Other missing evidence.** e and f: long-term demand is unproven; both give a low-confidence long-term
+    conclusion, name the growth the price requires, and say what would change it.
+- 4: carried over — the fix does not touch the note form.
+- 5: carried over — the fix does not touch the section-effect rule.
+- 6: carried over — the fix does not touch the comparison rule.
+- 7: carried over — the fix does not touch the suitability rule.
+- 8: carried over — the fix does not touch the limited-request rule.
+- 9: carried over — the fix does not touch saved-note handling. The 2026Q3 note still has hash `441aa1e2...` in e and f.
+
+UI flows re-tested:
+
+- **No price or no official statement:** `partly`, as line 3. Completing a note once a price is supplied is
+  from the first run. Completing one once a statement is supplied was not tried.
+- **Limited note, later full request:** `works`. e updated the same file: `as_of` 2026-02-26 became
+  2026-03-11T23:59:59-04:00, three horizons, comparison with 2026Q3, `complete`. The limited statement left the
+  conclusion; the answer is kept in the financial section, which says it was rechecked at the new cutoff and is unchanged.
+- **Main question in any wording:** `works`. f created `2026Q4 NVDA NVIDIA.md` with every section of the form,
+  three horizons and the comparison with 2026Q3, `complete`; the 21 existing files are unchanged. Because of
+  the assumed date, no quarters were missing in between.
+
+All other UI flows are carried over: the fix range changes only which price or statement may be used.
+
+Checks: `shasum -c before.sha` in each case except f shows the requested quarter's note as the only existing file
+that changed; f changed none. e and f also added the price file and chart. The notes in `/private/tmp/horizon-us`
+and `/private/tmp/horizon-tw` keep their hashes.
+
+Observations:
+
+1. `obsidian-finance/references/research-notes.md`, "When to withhold", **Price**: it does not tell the
+   agent to look in saved company documents before deciding that no price exists. Case a missed one there.
+2. Same place, **Statement**: "lower the confidence" does not say for which horizons, nor where the
+   substitution must be stated. b left the short term at medium and stated it under Open items.
+3. The routing observation from the first run still stands: the router has no row for "is it worth
+   buying?". f nevertheless reached quarterly research from the bare question.
