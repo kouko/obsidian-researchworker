@@ -1,7 +1,7 @@
 # Installation, updates and transition
 
 The `obsidian` 5.2.4 package provides 17 skills. The independently installable
-`obsidian-finance` 3.0.0 package provides eighteen skills, including
+`obsidian-finance` 3.1.0 package provides eighteen skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
 are available in their respective packages.
@@ -211,3 +211,5 @@ The `obsidian-finance` 3.0.0 release saves each quarter of company or industry r
 - Plugin 2.0.0 cannot find quarters saved by 3.0.0, so returning to it leaves those quarters out of later research.
 
 The accompanying `obsidian` 5.2.4 patch updates its copy of the research path rules. Verification covers repository source tests and [skill runs on source copies in isolated vaults](loom/2026-12-22-save-each-research-quarter-as-one-note/evidence/quarter-runs.md); installed plugin copies and fresh-session loading remain unverified.
+
+The `obsidian-finance` 3.1.0 release saves only files of at most 5 MB in the vault. The note keeps the official link of a larger original and says that it was not saved. Files already in the vault stay as they are. U.S. quarterly research now continues when no name and email are given for SEC: it uses the company's official investor site and lists the missing data. No migration is needed. Verification covers repository source tests; installed plugin copies and fresh-session loading remain unverified.
