@@ -1,8 +1,11 @@
 # Limit saved file size and research without SEC contact — acceptance test evidence
 
-Tried on 2026-12-23, in a clean copy of the project at f9d54eb.
+Tried on 2026-12-23, in a clean copy of the project at 078f16f.
 
-Commit: `f9d54eb0802b764f54bfe558e8a912cbf89ac187`. Clean copy: `git clone` into
+The first run was at f9d54eb: sections 0 to 6 record that run, and "this commit" there means
+f9d54eb. What was tried again at 078f16f is in "Re-run" at the end.
+
+First-run commit: `f9d54eb0802b764f54bfe558e8a912cbf89ac187`. Clean copy: `git clone` into
 `/private/tmp/accept-f9d54eb.l3QVeK/repo` (called `$T/repo` below).
 
 ## What each observation rests on
@@ -117,3 +120,45 @@ Commit: `f9d54eb0802b764f54bfe558e8a912cbf89ac187`. Clean copy: `git clone` into
   holds a fixed contact for SEC requests. Unchanged from base; read only, not run.
 - Topic notes: `obsidian-finance/references/research-paths.md:54` allows large originals
   without a size limit.
+
+## Re-run on 2026-12-23, at 078f16f
+
+Fix range `f9d54eb..078f16f`. For users it changes only `### SEC contact` in
+`obsidian-finance/skills/us-equity-research/SKILL.md`: ask once per request for every quarter
+and company, and use the no-SEC route while another `SEC_CONTACT` error leaves the contact
+unusable. `git diff` over that range shows no change in `obsidian-finance/references/`, the
+package README, or the Taiwan and industry skills.
+
+- Setup: re-tested — new clone at `078f16fbb4883ea7e80fa85a492fb7cfa7513024`, marketplace add
+  and install with a temporary `HOME` and `CLAUDE_CONFIG_DIR`. `plugin list` shows 3.1.0,
+  enabled; the installed copy equals the clone and holds the new wording. This is one
+  isolated Claude Code installation; no session was started from it.
+- 1: carried over — the size rule in `references/research-notes.md` is unchanged.
+- 2: carried over — the Sources row rule in the same file is unchanged.
+- 3: re-tested — ran the installed `acquire.py` in a temporary home, with outbound connections
+  denied except to the recording proxy:
+  - no contact file: `SEC_CONTACT_REQUIRED`, exit code 64 in the summary;
+  - truncated JSON in the contact file: `SEC_CONTACT_UNUSABLE`, 64;
+  - valid fake contact with file mode 0644: `SEC_CONTACT_UNUSABLE`, 64;
+  - after all three, the proxy had recorded 0 requests and the output folder was empty.
+  - [own trial] With the unusable contact, the tester continued by the new text: a one-question
+    NVIDIA 2026Q4 note from the CFO commentary (85,132 bytes) on NVIDIA's investor file host.
+    No SEC request and no invented contact.
+  - The [blind run] in section 3 still supports a refusal: the fix left the instructions for
+    that case as they were, apart from "once per request".
+- 4: re-tested — [own trial] that note's open item says SEC was not used because the saved
+  contact file is unusable, names the missing companyfacts cross-check, accession numbers and
+  amendments, and says the item still waits for the contact. The [blind run] note in section 4
+  covers a refusal.
+- 5: re-tested — after the fake contact file was repaired (mode 0600), the same command went
+  on without asking; the proxy recorded `CONNECT www.sec.gov:443` three times and refused it.
+  The skill's `scripts/` are unchanged from base f03b7a5. Covering tests in the new clone,
+  158 passed (the first-run list without the probe file that was folded into the contract
+  tests):
+  `python3 -m pytest -q -p no:cacheprovider tests/test_research_notes_contract.py tests/test_acquire.py tests/test_sec_client.py tests/test_sec_source_identity.py tests/test_sec_filing_identifier.py tests/test_quarter_publication.py`
+- 6: carried over — the rule about files already in the vault is unchanged.
+- Limits: no uninformed agent ran the final wording. Asking only once across several quarters
+  or companies was not run. No live SEC download was made.
+- Places that state the 5 MB figure: `references/research-notes.md` (the limit and the
+  Local original wording), the package `README.md`, `docs/migration.md` (release history) and
+  `tests/test_research_notes_contract.py`. That test pins the shared rule, not the README.
