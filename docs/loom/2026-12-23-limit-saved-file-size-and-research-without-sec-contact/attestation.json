@@ -1,0 +1,83 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-23-limit-saved-file-size-and-research-without-sec-contact",
+  "content_digest": "b87e2abd370e82417233330eff76d353b8deff77",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "078f16fbb4883ea7e80fa85a492fb7cfa7513024",
+        "ran_at": "2026-12-23T02:06:39.147054+00:00",
+        "content_digest": "b87e2abd370e82417233330eff76d353b8deff77"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_research_notes_contract.py",
+      "artifact": "obsidian-finance/tests/test_research_notes_contract.py",
+      "result": "pass",
+      "command_digest": "99c27a84766ed94a66c4f9a5dfd1a3693d366778902ae8c03143ce7df7ffab8e"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-a-skill",
+      "vendor": "anthropic",
+      "lens": "skill",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "reviewer": "reviewer-b-code-docs",
+      "vendor": "anthropic",
+      "lens": "code",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-23-limit-saved-file-size-and-research-without-sec-contact/acceptance-test-report.md",
+          "text": "The report at the review target said changing the 5 MB value means editing one place; the convention, README and tests also state it. The acceptance tester corrected the report after this review.",
+          "fix": "Say that changing it means updating the limit and cell wording in the convention, the README, and their tests."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "e080165cef1559fe6979e832dc07b2fee86ea0f0",
+  "tested_commit": "078f16f",
+  "reviewed_commit": "1d9e1f52977da5c2a3c53e3ad7572ca551110afa",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    }
+  ]
+}
