@@ -106,9 +106,10 @@ affected ones pending.
 
 Reuse saved SEC evidence that covers the requested work. If required SEC
 evidence is missing, follow [sec-acquisition.md](references/sec-acquisition.md)
-within the [SEC contact](#sec-contact) rule and continue the analysis in the same request. If acquisition is partial or
-fails, report the missing evidence and continue work supported by eligible
-evidence. Items reachable by web search follow the search scope's gap rule instead.
+within the [SEC contact](#sec-contact) rule and continue the analysis in the same
+request. If acquisition is partial or fails, report the missing evidence and
+continue work supported by eligible evidence. Items reachable by web search follow
+the search scope's gap rule instead.
 
 Read the original filing passages each claim depends on, including notes, risks,
 MD&A and governance or proxy material. Companyfacts and issuer releases alone do
@@ -120,11 +121,12 @@ not establish a full investment case. Look up the call with
 Run acquisition before opening any SEC site. When it reports
 `SEC_CONTACT_REQUIRED`, ask the user once and continue without waiting for the
 answer. When a contact is saved or the user gives one, acquire missing SEC evidence
-as above, unless the user asks to leave SEC out.
+as above, unless the user asks to leave SEC out. This rule also covers an industry
+study started from this company quarter.
 
 When the user declines, leaves the request unanswered or asks to leave SEC out:
 
-- do not open or request any SEC site, sec.gov pages included, even where the search
+- Do not open or request any SEC site, sec.gov pages included, even where the search
   scope or the earnings-call guide names EDGAR. Do not run the acquisition script or
   any other tool against SEC, and do not invent a contact.
 - Take filings, results releases and other documents from the company's official

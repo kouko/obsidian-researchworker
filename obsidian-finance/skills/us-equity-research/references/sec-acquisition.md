@@ -72,13 +72,13 @@ profile directory must be a real directory at its configured location.
 
 The command covers only 10-K and 10-Q filings and companyfacts. Read 8-K exhibits,
 such as the press release or CFO commentary, on the issuer's site, or on the SEC
-filing page only when that rule allows using SEC.
+filing page only when the SEC contact rule allows using SEC.
 
 For quarterly research, use a temporary folder outside the vault. Then copy only
 the cited filings and exhibits that the
 [research notes](../../../references/research-notes.md#files) convention allows into
-`data/<YYYYQq>/` in the company folder, under readable names. An update to a quarter saved as several notes uses that quarter's own
-`data/` instead.
+`data/<YYYYQq>/` in the company folder, under readable names. An update
+to a quarter saved as several notes uses that quarter's own `data/` instead.
 For a standalone download, use the user's requested destination. The destination's
 direct parent must already exist;
 each invocation creates a distinct run directory and preserves previous output.

@@ -126,10 +126,11 @@ updated: 2025-06-12
 - **Local files.** Link a file as `[[data/<YYYYQq>/<file>]]` and embed it with `!` in
   front; a bare filename can open another quarter's copy. Link a data or
   original file belonging to an earlier-layout quarter by its full vault path; for any
-  note, the filename is enough. Give an original over the size limit its
-  Sources row with the official link and publication date. Write
-  `over 5 MB, not saved` in its Local original cell, in the note's language. Leave
-  that cell empty for every other source that is only linked.
+  note, the filename is enough. Link an original already in the vault whatever its
+  size. For one left out by the size limit, keep its Sources row with the official
+  link and publication date. Write `over 5 MB, not saved` in its Local original cell,
+  in the note's language. Leave that cell empty for every other source that is only
+  linked.
 - **Key numbers.** Give the source link, publication date and period even when the
   number came from an earlier note.
 - **Status.** Set `partial` whenever an open item names a conclusion on a requested

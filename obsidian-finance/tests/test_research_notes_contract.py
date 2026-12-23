@@ -223,7 +223,7 @@ def test_oversized_source_row():
     assert instructs(CONVENTION, 'in the temporary folder and read it there as needed',
                      'keep', 'original over the limit')
     assert instructs(CONVENTION, 'its Sources row with the official link and publication date',
-                     'give', 'original over the size limit')
+                     'one left out by the size limit', 'keep')
 
 
 def test_link_without_reason():
@@ -309,12 +309,13 @@ def test_declined_uses_issuer_site():
 
 def test_sec_requested_anyway():
     skill = US / 'SKILL.md'
-    assert instructs(skill, 'do not open or request any SEC site, sec.gov pages included, even where the search '
+    assert instructs(skill, 'Do not open or request any SEC site, sec.gov pages included, even where the search '
                      'scope or the earnings-call guide names EDGAR', 'user declines', 'leaves the request unanswered')
+    assert instructs(skill, 'an industry study started from this company quarter', 'this rule also covers')
     assert instructs(skill, 'Do not run the acquisition script or any other tool against SEC, '
                      'and do not invent a contact')
-    assert instructs(SEC_GUIDE, "on the issuer's site, or on the SEC filing page only when that rule allows "
-                     'using SEC', 'read 8-k exhibits')
+    assert instructs(SEC_GUIDE, "on the issuer's site, or on the SEC filing page only when the SEC contact "
+                     'rule allows using SEC', 'read 8-k exhibits')
 
 
 def test_note_names_gaps():
