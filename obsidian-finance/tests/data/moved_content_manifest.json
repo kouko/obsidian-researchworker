@@ -725,7 +725,7 @@
     },
     "obsidian-finance/skills/investing-team/SKILL.md": {
       "sha256": "cecaeb2bea09427de0379f0f0fc48d7020135f113ef6d7b509ba1807e173a3d0",
-      "shipped_sha256": "1b20bdc7187ad7974defb913b44f8cdab22d9effd521096c1d5a3fcd10f63e39",
+      "shipped_sha256": "786a03d9bbfca64165603164b161dd43b4448392e406cbe3f7af14340ab16fde",
       "source": "domain-teams/skills/investing-team/SKILL.md"
     },
     "obsidian-finance/skills/investing-team/checklists/investment-thesis-soundness-checklist.md": {
@@ -860,7 +860,7 @@
     },
     "obsidian-finance/skills/report-stock-snapshot/SKILL.md": {
       "sha256": "49989d90023d15d14244b37fd3455b59c68fa963f4f91719061cb0a7ad8e7d41",
-      "shipped_sha256": "ec8a7111c9a7d721955ecac84b3d3ed2cffc2cbe7b18996b8acf2f19c105e8b8",
+      "shipped_sha256": "7393ec7d64cd30f53890b93bded4315f9e6fa0f7e70d3e47acc6e4216acec729",
       "source": "investing-toolkit/skills/report-stock-snapshot/SKILL.md"
     },
     "obsidian-finance/skills/report-stock-snapshot/scripts/snapshot_format.py": {

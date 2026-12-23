@@ -141,7 +141,7 @@ Snapshot card is a leaf output. For deeper analysis, hand off to:
 - `us-equity-research` — full investment memo via `investing-team`
 - `analysis-dcf` — 3-stage DCF valuation
 - `analysis-comps` — relative valuation against peer set
-- `investing-team` directly — single Buy/Hold/Sell rating with primary-source anchoring, only when explicitly requested or for a stock neither company research skill covers, such as Japan or Taiwan OTC (`.TWO`)
+- `investing-team` directly — single Buy/Hold/Sell rating on any stock, U.S. and Taiwan included, only when explicitly requested; also whether a stock neither company research skill covers is worth buying, such as Japan, Korea, Hong Kong or Taiwan OTC (`.TWO`)
 
 This skill does NOT call any of the above. Orchestration is the user / parent agent's responsibility.
 

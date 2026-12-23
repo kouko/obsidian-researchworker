@@ -1,6 +1,6 @@
 ---
 name: us-equity-research
-description: Start or continue quarterly equity research for U.S.-listed companies in Obsidian notes, including missing analysis and conditional investment judgments. Answers whether a U.S. stock is worth investing in（美股值得買嗎）. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
+description: Start or continue quarterly equity research for U.S.-listed companies in Obsidian notes, including missing analysis and conditional investment judgments. Answers whether a U.S. stock is worth investing in（美股值得買嗎、該買還是該賣）, by horizon; an explicit request for a single Buy/Hold/Sell rating（單一買賣評等） goes to investing-team. 美股公司季度研究・跨季接續。 Also runs a one-off equity investment memo (DCF, macro regime, comps, xval) delegating to the packaged investing-team protocol and gates. 美股一次性投資備忘錄・投資メモ。
 ---
 
 Before reading, saving or citing research, load and follow the packaged

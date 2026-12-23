@@ -1,6 +1,6 @@
 ---
 name: tw-equity-research
-description: 在指定的 Obsidian 研究資料夾建立或接續台灣上市公司的季度研究，取得月營收、財報、重大訊息與法說會資料，並用新證據檢視先前的預測。也回答台股是否值得投資（值得買嗎）。
+description: 在指定的 Obsidian 研究資料夾建立或接續台灣上市公司的季度研究，取得月營收、財報、重大訊息與法說會資料，並用新證據檢視先前的預測。也回答台股是否值得投資（值得買嗎、該買還是該賣），分期間給結論；明確要求單一買賣評等時，改用 investing-team。
 ---
 
 Before reading, saving or citing research, load and follow the packaged
