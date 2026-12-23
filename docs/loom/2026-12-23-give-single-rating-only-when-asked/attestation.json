@@ -1,0 +1,72 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-23-give-single-rating-only-when-asked",
+  "content_digest": "b59cb34f5c2ed94f26b754867682193a4f858371",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "188f519700d144a468c007936bd4771aac3341cc",
+        "ran_at": "2026-12-23T11:21:02.209506+00:00",
+        "content_digest": "b59cb34f5c2ed94f26b754867682193a4f858371"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "The adversary found that explicit Chinese rating requests lost investing-team on Sonnet. The defect is a model's probabilistic skill choice, which needs a logged-in model and varies by model and working folder, so no deterministic clean-tree test reproduces it. It was fixed and re-measured in repeated sessions."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "review-skill-rating",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "skill",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "reviewer": "review-code-docs-rating",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-23-give-single-rating-only-when-asked/acceptance-test-report.md :: 因為只改舊功能時，中文的評等要求會被 Sonnet 選到季度研究",
+          "text": "The report states this as an observed result, but the evidence file says that wording was never tested there; it comes from the adversary's and implementer's unsaved runs.",
+          "fix": "Attribute it to those runs, or drop the reason clause."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "03c73d9a87afadc033aa621ee1e1d0a8ad48af74",
+  "tested_commit": "188f519700d144a468c007936bd4771aac3341cc",
+  "reviewed_commit": "e3d4b8b601bfcb8a820ae0603c19006bd5f6bbbf",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    }
+  ]
+}
