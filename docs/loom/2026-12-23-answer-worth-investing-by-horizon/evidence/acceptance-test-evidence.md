@@ -1,9 +1,9 @@
 # Answer "is it worth investing in" by horizon — acceptance test evidence
 
-Tried on 2026-12-23, in a clean copy of the project at c033b20.
+Tried on 2026-12-23, in a clean copy of the project at 3264713.
 
-Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-runs at 28a46f5, 63e58e2 and
-c033b20 are the last three sections; where they differ, the later run counts.
+Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-runs at 28a46f5, 63e58e2, c033b20
+and 3264713 are the last four sections; where they differ, the later run counts.
 
 ## Setup and sources of evidence
 
@@ -399,3 +399,42 @@ Observations, none of which changes a result:
 4. `obsidian-finance/skills/data-markets/scripts/sec_edgar_client.py` line 68 holds a fixed SEC contact string
    with a person's name. This change did not touch it. The memo runner pointed out that a memo run would send
    it without asking. Read in the code only; no SEC request was made.
+
+## Re-run on 2026-12-23, at 3264713
+
+Fix range `d8f46cc..3264713`: in `obsidian-finance/references/research-notes.md`, a full request for an
+older-form quarter must put the new conclusion above the earlier one and keep that text unchanged under a
+`###` heading naming its cutoff or date; "horizon table" is now defined. The README, `docs/migration.md` and
+one test changed with it.
+
+Setup: new clone at `3264713b641acdff57f1124413fc598b3e7cc41b` in `/private/tmp/horizon-at5/repo`; plugin
+exported from it, without `tests/`, to `/private/tmp/horizon-at5/plugin`. One exact repeat of case k from the
+c033b20 run: same start hashes (`build/make.py`), same prompt with only the folder changed, one fresh agent
+(model: sonnet) not told the expected result, offline. The three targeted test files returned `93 passed`.
+
+User's sentence: 「NVDA 2026Q3 這一季值得投資嗎？」. Result, compared with the start file by `build/check.py`:
+
+- **New conclusion on top.** Main question with 179.59 (2025-12-03), one-sentence summary, three rows:
+  conditional/medium, conditional/medium, not worth it/low, each with a reason and what would change it.
+- **Earlier Conclusion kept.** The whole old section body, 885 characters, is found word for word in the new
+  section: question, summary, old table with 「既有部位限於能承受約 40% 至 55% 下跌的規模」, and the timing note. It
+  stands last in the section, under `### 先前的結論（資訊截止 2025-12-03，舊格式）`.
+- **Investment synthesis (`## 投資綜合結論`).** 13 lines were replaced in place and their old wording is not
+  kept there: the introduction, the recommendation rows of all three periods, the long-term outlook row, two
+  evidence paragraphs, five trigger rows and one gap line. The section says that the long term changed from
+  「暫緩決定」 to 「不值得（信心低）」 and why. The rule covers only the Conclusion, so this is not a failure.
+- **Open items (`## 未完成事項`).** Two lines reworded.
+- **Financial, operating, industry, forecast, valuation and technical sections.** No old line changed; one
+  effect line was added to each.
+- **Everything else.** `status` went from `partial` to `complete`; all other sections are identical. No other
+  file in the vault changed and none was added.
+
+Per line: 1 to 9 are carried over. The fix changes only how an older-form note is updated on a full request
+for its own quarter. That is a UI flow, re-tested here as `works`. Line 9 rests on the c033b20 runs for
+requests about other quarters, whose rule did not change. All other UI flows are carried over for the same reason.
+
+Observations, none of which changes a result:
+
+1. The unclear "horizon table" wording from the c033b20 run is settled by the new definition.
+2. `docs/migration.md`, 3.2.0 paragraph, says fixes after `63e58e2` are "covered by repository source tests
+   only". Runs at c033b20 and 3264713 now cover them too, so the sentence understates the evidence.
