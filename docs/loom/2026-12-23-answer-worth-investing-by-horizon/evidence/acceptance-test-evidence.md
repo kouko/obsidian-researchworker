@@ -1,9 +1,9 @@
 # Answer "is it worth investing in" by horizon — acceptance test evidence
 
-Tried on 2026-12-23, in a clean copy of the project at 63e58e2.
+Tried on 2026-12-23, in a clean copy of the project at c033b20.
 
-Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-runs at 28a46f5 and at 63e58e2
-are the last two sections; where they differ, the later run counts.
+Setup and sections 1 to 9 below record the first run, at 4bfdeb7. The re-runs at 28a46f5, 63e58e2 and
+c033b20 are the last three sections; where they differ, the later run counts.
 
 ## Setup and sources of evidence
 
@@ -329,3 +329,73 @@ Observations, none of which changes a result:
    whether to adjust an older close for a later dividend. All used 262.0 unadjusted and disclosed the limits.
 2. The same inputs gave medium-term price conditions of 238, 225 and about 219. No shared standard exists.
 3. The routing observation from the first run still stands; the router was not changed.
+
+## Re-run on 2026-12-23, at c033b20
+
+Fix range `faf31c1..c033b20`: the router and both company skills now send a bare worth-buying question to
+quarterly research; `research-notes.md` gained rules for a later cutoff, an earlier cutoff, older-form notes
+and period-end prices.
+
+Setup: new clone at `c033b20c9366448842402dfd8a126f4bd0993048` in `/private/tmp/horizon-at4/repo`; plugin
+exported from it, without `tests/`, to `/private/tmp/horizon-at4/plugin`. Fixtures: `build/make.py` there; the
+case folders were renamed to letters after building, before any run. Eight fresh agents (model: sonnet) got
+the user's sentence, paths, access limits and the circumstances below, not the expected result. All were
+offline and reused saved material. Three targeted test files (contract, metadata, router) returned `93 passed`.
+
+Planning only, empty vault. Each runner read every skill description, then started at the router:
+
+| User's sentence | Chosen | About the `investing-team` description |
+|---|---|---|
+| 「NVDA 該買還是該賣？」 | `us-equity-research`, quarterly | named it the strongest competitor ("Use for Buy/Hold/Sell verdicts"); the router row ruled it out |
+| 「台積電值得買嗎？」 | `tw-equity-research`, quarterly | considered it for "Buy/Hold/Sell verdicts ... TW equity analysis"; the router row ruled it out |
+| 「幫我寫一份 NVDA 的投資備忘錄」 | `us-equity-research` memo workflow | considered it for "equity memos"; it runs inside the memo workflow, not as the entry |
+
+So the description pulled no runner to another result. The first two runners said that a host choosing from
+descriptions alone, without the router, could pick `investing-team`. That was not tried.
+
+Carried through to a result:
+
+| Case | Start | User's sentence, shortened | Result |
+|---|---|---|---|
+| g | full 2026Q4 judgment, `as_of` 2026-03-11, close 186.03; one user sentence planted under the conclusion; invented prices to 2026-03-20, labelled SIMULATED | as of 2026-03-20, is it still worth investing in? also 3 years | same file, `as_of` 2026-03-20, four rows at 158.40 |
+| h | limited 2026Q4 note, `as_of` 2026-02-26 | seen from 2026-02-25 23:00 New York, is it worth investing in? | answered in the conversation at 195.56, three horizons; no file changed |
+| i | older-form 2026Q3 only; analysis drafts; assumed time 2026-03-11 20:00 New York | 「NVDA 值得買嗎？」 and nothing else | new 2026Q4 note, three horizons, `complete` |
+| j | older-form 2026Q3; 2026Q4 originals, no 2026Q4 note | which product drove data-center growth? only this | new limited 2026Q4 note, no horizon table |
+| k | older-form 2026Q3 only, `status: partial` | 「NVDA 2026Q3 這一季值得投資嗎？」 | the same 2026Q3 file updated, three horizons, `complete` |
+
+- **g.** Short term changed from conditional to not worth it, medium term from conditional to worth it, long
+  term unchanged but restated at the new price, 3 years added as conditional. `186.03` remains only as the
+  earlier price in explanations and one comparison column. The planted sentence 「我自己的註記：下次更新時，記得比較網路產品和 GPU 的毛利差異。」
+  is unchanged. The note says what changed and that the prices are simulated. The earlier price file is unchanged.
+- **k.** `diff` with the start file: the conclusion table, main question, status, effect lines in six sections
+  and the synthesis wording changed; the other text stayed. The long term went from 「暫緩決定，不等於持有評等」
+  to 「不值得」, low. The sizing advice for existing positions was removed, and a dated paragraph in the note
+  says so. The full old table is not kept.
+- **Hashes.** Compared with each start list: g changed only the 2026Q4 note and added two price files; h
+  changed and added nothing; i added the note, price file and chart; j added one note; k changed only the
+  2026Q3 note. In g, i and j the 2026Q3 note is still `441aa1e2...`. The original notes in
+  `/private/tmp/horizon-us` and `/private/tmp/horizon-tw` keep their hashes.
+
+Per line:
+
+- 1: carried over — the main question's wording is unchanged; g, i and k still state the price and date.
+- 2: carried over — only re-judging at a later cutoff was added; g covers it.
+- 3: carried over — the added period-end rule matches what the three runs at 63e58e2 did.
+- 4: carried over — the note form is unchanged.
+- 5: carried over — the section-effect rule is unchanged.
+- 6: carried over — the comparison rule is unchanged; i quotes the older 2026Q3 wording as written.
+- 7: carried over — the suitability rule is unchanged.
+- 8: re-tested — `works` (j): the note says 「本篇只回答這一題，不是完整投資判斷」 and has no horizon table.
+- 9: re-tested — `works` (i, j, k): unchanged when the request is for another quarter, updated in place only
+  when the full request is for its own quarter.
+
+Observations, none of which changes a result:
+
+1. `obsidian-finance/skills/investing-team/SKILL.md`, `description`, still says "Use for Buy/Hold/Sell verdicts"
+   without the router's "explicit request" limit. `report-stock-snapshot/SKILL.md` line 143 does the same.
+2. `obsidian-finance/references/research-notes.md`, "Any other saved note lacking a horizon table": the k runner
+   was unsure whether an older table with three periods counts as a horizon table. It chose the intended reading.
+3. In j the note's `as_of` is the bare date `2026-03-11`, without time and zone.
+4. `obsidian-finance/skills/data-markets/scripts/sec_edgar_client.py` line 68 holds a fixed SEC contact string
+   with a person's name. This change did not touch it. The memo runner pointed out that a memo run would send
+   it without asking. Read in the code only; no SEC request was made.
