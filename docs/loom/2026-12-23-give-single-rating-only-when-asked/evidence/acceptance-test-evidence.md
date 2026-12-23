@@ -576,3 +576,19 @@ The tables above for c341ad4 left out some runs, so four totals could not be tra
 1. "Repeats of that wording ranged from no misses to all misses, depending on the working folder. With the limit in the opening words there were none in 113 tries in nine folders, but 35 in 135 in a tenth." — incomplete. Replacement: "Repeats of that wording ranged from no misses to all misses, depending on the working folder and the time. With the limit in the opening words there were none in 113 tries in nine folders, but 35 in 135 in a tenth; about twenty minutes later there were none in 53 in that folder, and the older wordings passed there too. So compare wordings only within one batch, and do not read a later clean run as a fix."
 
 The other statements in both documents agree with this file. The note that one Chinese rating request "stopped reaching" `investing-team` remains untested here.
+
+## Re-run on 2026-12-23, at 188f519700d144a468c007936bd4771aac3341cc
+
+No new model session was run. All four lines are carried over from d181de8db1800a8acbafe2489baf260899de5d4c.
+
+- 1, 2, 3, 4: carried over — `git rev-parse <sha>:obsidian-finance` gives 761589c8629a027c19aa556be9eb80260f567e43 at both commits, so the tested skills are the ones here.
+- `git diff --stat d181de8 188f519` lists four files: `docs/migration.md`, the memory note, and this report and evidence file.
+- In a new clean clone at this commit, `test_router.py` and `test_cross_skill_references.py` gave "7 passed", and `claude plugin validate obsidian-finance` gave "Validation passed with warnings". The full suite was not run here.
+- Statements to correct, above: settled in both documents. The changed sentences agree with the counts in this file. The untested statement that a Chinese rating request "stopped reaching" `investing-team` was removed.
+- Known gap, still open: crowded Sonnet may still send "Should I buy or sell TSMC (2330.TW)?" to `investing-team`. The latest runs had no miss, but neither did the wording before it.
+
+### Added by the implementer, not re-run here
+
+Between the tester's sessions of 18:55 and 19:12, the implementer ran the English TSMC question in the same `fail` folder. At 19:04 and 19:06 the previous wording (c341ad4) missed 8 of 40; in the 19:06 batch the final wording (d181de8) missed 0 of 20.
+
+The tester read the implementer's log: it holds exactly 8 misses for the previous wording and none for the final one on this question, across all folders. It records no folder or time, so those two details rest on the implementer's word. One batch with 0 of 20 favours the final wording but does not show that the gap is closed.
