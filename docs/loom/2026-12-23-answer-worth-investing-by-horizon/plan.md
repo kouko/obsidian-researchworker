@@ -20,7 +20,12 @@ charter: 1.1
 - Test: A3 positive: gap-still-concludes; negative: defers-decision.
 - Risk: Spec "Rules that withhold conclusions today" and "Status". Edit only direct contradictions; keep single-figure and source checks. Memo files stay untouched. Preserves existing synthesis template and Taiwan unfinished-quarter cases.
 
-**W2-01 Release obsidian-finance 3.2.0**  after: W1-01  acceptance: 1, 3
+**W1-02 Clear the leftovers found while doing W1-01**  after: W1-01  acceptance: 3
+- Files: `obsidian-finance/skills/us-equity-research/README.md`, `obsidian-finance/skills/us-equity-research/references/industry-and-competition.md`, `obsidian-finance/skills/tw-equity-research/references/valuation-and-risk-template.md`, `obsidian-finance/tests/test_research_notes_contract.py`
+- Test: A3 positive: gap-still-concludes; negative: defers-decision.
+- Risk: Extends the W1-01 cases to three files. Added during Build: the README still says a full note stays partial when a conclusion waits for evidence. Comparison and source checks stay.
+
+**W2-01 Release obsidian-finance 3.2.0**  after: W1-02  acceptance: 1, 3
 - Files: `obsidian-finance/**/plugin.json`, `obsidian-finance/package.json`, `.claude-plugin/marketplace.json`, `README.md`, `docs/migration.md`, `obsidian-finance/README.md`, `obsidian-finance/tests/test_plugin_metadata.py`, `obsidian/tests/test_vault_search.py`
 - Test: A1 positive: version-consistent; negative: stale-version-rejected. A3 positive: version-consistent; negative: stale-version-rejected.
 - Risk: Spec "Version". Updates existing version assertions only. The root README sentence saying judgments stay insufficient becomes false and changes. Earlier release paragraphs in `docs/migration.md` stay as written.
