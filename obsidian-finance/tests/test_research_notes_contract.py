@@ -207,6 +207,35 @@ def test_post_cutoff_excluded():
     assert instructs(CONVENTION, 'information published after the cutoff', 'exclude')
 
 
+def test_every_saved_file_limit():
+    # Guards against: a 48 MB annual report, or any other oversized file, filling the vault.
+    assert instructs(CONVENTION, 'originals, data files and charts alike', 'limit covers')
+    assert instructs(CONVENTION, "each file's size before it goes into the vault", 'check')
+    assert instructs(CONVENTION, 'only the rows the note uses', 'data would exceed the limit', 'save')
+
+
+def test_exactly_5_mb_saved():
+    assert instructs(CONVENTION, 'only when it is at most 5 MB (5,000,000 bytes)', 'save a file in the vault')
+
+
+def test_oversized_source_row():
+    # Guards against: an unsaved original being skipped, or untraceable from the note.
+    assert instructs(CONVENTION, 'in the temporary folder and read it there as needed',
+                     'keep', 'original over the limit')
+    assert instructs(CONVENTION, 'its Sources row with the official link and publication date',
+                     'give', 'original over the size limit')
+
+
+def test_link_without_reason():
+    assert instructs(CONVENTION, '`over 5 MB, not saved` in its Local original cell', 'write')
+    assert instructs(CONVENTION, 'that cell empty for every other source that is only linked', 'leave')
+
+
+def test_existing_files_kept():
+    assert instructs(CONVENTION, 'never a reason to delete, move or change a file already in the vault, '
+                     'larger ones included', 'the limit is')
+
+
 # --- W1-01: U.S. quarterly skill
 
 def us_quarterly_text():

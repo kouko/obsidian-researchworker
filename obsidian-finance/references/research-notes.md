@@ -28,6 +28,13 @@ News articles, ordinary web pages and other companies' documents get only a link
 with the publication date in the note. In an industry study that includes every
 company's results announcement.
 
+**Size limit.** Save a file in the vault only when it is at most 5 MB (5,000,000
+bytes). The limit covers originals, data files and charts alike. Check each file's
+size before it goes into the vault. When data would exceed the limit, save only the
+rows the note uses. Keep an original over the limit in the temporary folder and read
+it there as needed. The limit is never a reason to delete, move or change a file
+already in the vault, larger ones included.
+
 **In a temporary folder outside the vault:** downloads, API responses, manifests,
 receipts, extracted text, drafts and calculation inputs. Copy each allowed original
 in once; a later quarter may link one saved for an earlier quarter instead. When a
@@ -119,8 +126,10 @@ updated: 2025-06-12
 - **Local files.** Link a file as `[[data/<YYYYQq>/<file>]]` and embed it with `!` in
   front; a bare filename can open another quarter's copy. Link a data or
   original file belonging to an earlier-layout quarter by its full vault path; for any
-  note, the filename is enough. Leave Local original empty for a
-  source that is only linked.
+  note, the filename is enough. Give an original over the size limit its
+  Sources row with the official link and publication date. Write
+  `over 5 MB, not saved` in its Local original cell, in the note's language. Leave
+  that cell empty for every other source that is only linked.
 - **Key numbers.** Give the source link, publication date and period even when the
   number came from an earlier note.
 - **Status.** Set `partial` whenever an open item names a conclusion on a requested
