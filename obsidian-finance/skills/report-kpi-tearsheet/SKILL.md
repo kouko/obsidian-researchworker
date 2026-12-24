@@ -120,8 +120,9 @@ Mirrors the brainstorming brief (`docs/loom/specs/2026-07-23-kpi-tearsheet.md`
   pool the memo pipeline consumes (TRUSTED quarterly feed); this skill reads
   the CURATED confirmed store instead.
 - Issue any analysis or verdict — it reads the store, it does not judge;
-  Buy/Hold/Sell-shaped verdicts belong to `us-equity-research` /
-  `investing-team`.
+  whether the stock is worth buying belongs to the company research skill for
+  its market, and an explicitly requested single Buy/Hold/Sell rating belongs
+  to `investing-team`.
 - Apply a retention/lookback policy, or switch to a periods-as-rows layout
   (a documented conditional reversal for a future JP-market variant only).
 

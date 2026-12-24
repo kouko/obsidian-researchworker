@@ -74,6 +74,64 @@ def test_buy_question_routes_to_company_research():
         assert trigger in _frontmatter((SKILLS / skill / "SKILL.md").read_text(encoding="utf-8"))
 
 
+RATING = r"single buy/hold/sell rating.* on any stock, u\.s\. and taiwan included, (?:only )?when .*explicitly request"
+UNCOVERED = (r"whether a stock neither company research skill covers is worth buying, "
+             r"such as japan, korea, hong kong or taiwan otc \(\.two\)")
+BUY_QUESTION = (r'whether a u\.s\. or taiwan-listed \(\.tw\) stock is worth buying, including "should i buy or '
+                r'sell it\?" and 值得買嗎, goes to us-equity-research / tw-equity-research')
+ANY_OFFER = r"\bbuy\W+(?:or\W+)?(?:hold\W+(?:or\W+)?)?sell\b"
+
+
+def _affirms(passage, verb, literal):
+    """True when one sentence has the verb before the literal and no negation."""
+    text = " ".join(passage.replace("`", "").split()).lower()
+    return any(re.search(rf"(?:{verb}).*{literal}", sentence)
+               and not re.search(r"\b(?:not|never|cannot|no longer)\b|n['’]t\b|不", sentence)
+               for sentence in re.split(r"(?<=\.)(?<!u\.s\.)\s+|。", text))
+
+
+def test_rating_limit_check_rejects_negated_wording():
+    offer = "a single Buy/Hold/Sell rating on any stock, U.S. and Taiwan included, only when explicitly requested."
+    assert _affirms(f"Give {offer}", "give", RATING)
+    for negation in ("Do not", "Don't", "No longer"):
+        assert not _affirms(f"{negation} give {offer}", "give", RATING)
+
+
+def test_single_rating_is_offered_only_on_request_or_for_uncovered_stocks():
+    # Guards against: a host that reads only descriptions or the snapshot hand-off sending
+    # "should I buy or sell NVDA?" to one rating, or explicit ratings and uncovered stocks losing their skill.
+    def skill(name):
+        return (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+
+    team, snapshot = skill("investing-team"), skill("report-stock-snapshot")
+    description = _frontmatter(team).split("description: |")[1]
+    when_to_use = team[team.index("## When to Use"):team.index("## When NOT to Use")]
+    handoff = snapshot[snapshot.index("hand off to:"):snapshot.index("This skill does NOT call any of the above")]
+    for passage, verb, offers in ((description, "give|judge", 2), (when_to_use, "use", 1), (handoff, "hand off", 1)):
+        assert _affirms(passage, verb, RATING) and _affirms(passage, verb, UNCOVERED), passage
+        assert len(re.findall(ANY_OFFER, passage, re.I)) == offers, f"a second, unlimited offer: {passage}"
+    assert len(description) < 1024
+    assert _affirms(description, "without a rating request", BUY_QUESTION)
+    assert _affirms(handoff, "hand off", r"us-equity-research \(u\.s\.\) or tw-equity-research \(taiwan-listed, \.tw\)"
+                    " — quarterly research, which answers whether the stock is worth buying")
+    # An explicit rating request leaves company research, whatever the market.
+    assert _affirms(_frontmatter(skill("us-equity-research")), "answers",
+                    r"（美股值得買嗎、該買還是該賣）, by horizon; an explicit request for a single buy/hold/sell rating.* goes to investing-team")
+    assert _affirms(_frontmatter(skill("tw-equity-research")), "回答", "（值得買嗎、該買還是該賣），分期間給結論；上櫃股票（.two）或明確要求單一買賣評等時，改用 investing-team")
+    # Claude Code can list only about 105 characters of a description, so the question and any limit
+    # on what is offered must come before that.
+    for name in ("us-equity-research", "tw-equity-research"):
+        assert "值得買嗎、該買還是該賣" in _frontmatter(skill(name)).split("description: ")[1][:105]
+    assert "上櫃股票（.TWO）" in _frontmatter(skill("tw-equity-research")).split("description: ")[1][:105]
+    opening = description.strip()[:105]
+    assert opening.startswith("Rates stocks only on explicit request") and "Buy/Hold/Sell" not in opening
+    assert "or if listed in e.g. " in opening, "the uncovered markets must stay an open list"
+    # A plain buy question that still reaches investing-team is sent on.
+    first_exclusion = team.split("## When NOT to Use")[1].split("\n- ")[1]
+    assert _affirms(first_exclusion, "without an explicit rating request → load",
+                    "us-equity-research or tw-equity-research instead and give no single rating")
+
+
 def test_no_using_investing_toolkit_shipped():
     """No using-investing-toolkit skill directory exists and no shipped
     SKILL.md declares name: using-investing-toolkit in its frontmatter."""

@@ -1,6 +1,6 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 3.2.0 provides `us-equity-research` for quarterly
+Optional `obsidian-finance` 3.2.1 provides `us-equity-research` for quarterly
 research saved as plain Obsidian notes, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing.
 The package also provides
@@ -25,7 +25,7 @@ for independently readable analysis, purpose-specific context and numerical
 tables, together with the [saving rules](#saved-research).
 
 Earlier revisions were verified in isolated Codex installations and fresh sessions.
-The evidence below describes those revisions, not 3.2.0.
+The evidence below describes those revisions, not 3.2.1.
 
 The [actual host-session evidence](../docs/loom/2026-11-16-finance-research-continuation/evidence/host-sessions.md)
 records source-invoked Codex CLI tests using public isolated fixtures. The

@@ -1,7 +1,7 @@
 ---
 name: investing-team
 description: |
-  Make defensible investment decisions from primary-source frameworks. Use for Buy/Hold/Sell verdicts, equity memos, portfolio rebalancing, macro regime calls (Investment Clock), or TW equity analysis (三大法人). Business strategy → research-team.
+  Rates stocks only on explicit request (單一買賣評等／評級), or if listed in e.g. Japan, China, Korea, Taiwan OTC (.TWO). Give a single Buy/Hold/Sell rating on any stock, U.S. and Taiwan included, when the user explicitly requests a rating. Also judge whether a stock neither company research skill covers is worth buying, such as Japan, Korea, Hong Kong or Taiwan OTC (.TWO). Without a rating request, whether a U.S. or Taiwan-listed (.TW) stock is worth buying, including "should I buy or sell it?" and 值得買嗎, goes to us-equity-research / tw-equity-research. Use for defensible investment decisions from primary-source frameworks: equity memos, portfolio rebalancing, macro regime calls (Investment Clock), or TW equity analysis (三大法人). Business strategy → research-team.
 ---
 
 # Investing Team
@@ -51,7 +51,10 @@ valuation basis for verdicts and the sizing rationale.
 
 ## When to Use
 
-- Buy/Hold/Sell verdict on individual securities
+- Single Buy/Hold/Sell rating on any stock, U.S. and Taiwan included, only when
+  explicitly requested
+- Whether a stock neither company research skill covers is worth buying, such as
+  Japan, Korea, Hong Kong or Taiwan OTC (`.TWO`)
 - Full equity research memo (quick screen or deep 4–8k-word memo)
 - Portfolio allocation review + rebalancing
 - Macro regime diagnosis (L1 Investment Clock / GIP call)
@@ -63,6 +66,9 @@ valuation basis for verdicts and the sizing rationale.
 
 ## When NOT to Use
 
+- Whether a U.S. or Taiwan-listed (`.TW`) stock is worth buying, or should be
+  bought or sold, without an explicit rating request → load `us-equity-research`
+  or `tw-equity-research` instead and give no single rating
 - Business strategy, competitive analysis, market entry analysis → `research-team`
   (operator perspective, not investor perspective)
 - Academic research, tech evaluation, OSS audits, market sizing → `research-team`
