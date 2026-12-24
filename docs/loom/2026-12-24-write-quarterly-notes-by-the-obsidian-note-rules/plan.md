@@ -37,3 +37,5 @@ charter: 1.1
 ## Risks
 1. Text tests cannot show that an agent follows the form; acceptance needs real notes written by fresh sessions, including a finance-only install and an update.
 2. Shortening `obsidian-research` could change ordinary research notes; acceptance compares a new research note's form with the unchanged example.
+
+user-decided — second-vendor selection-confirmed: codex
