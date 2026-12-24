@@ -143,20 +143,27 @@ updated: 2025-06-12
   market question below it instead of the table and comparison.
 - **Contents.** In the contents, list every section below it that the note already has,
   in order, one line each. Conclusion stands above it and is left out.
-- **Citations.** Use one number for each source throughout the note: the next free
-  number when the source is first cited while writing. Add the page, table or
+- **Citations.** Use one number for each source throughout the note, given in the
+  order sources are first cited while writing. Add the page, table or
   recording time when the reader needs it to find the passage: `[3]`, `[3, p. 7]`,
   `[5, 61:35]`, in the note's language (`[3, 第 7 頁]`), and `[1][3]` for several
   sources. Never start a list item with a citation, because Obsidian shows `- [1]` as a
   checkbox, and never put `(` directly after one, because that makes it a link.
-- **Numbers on update.** When updating a note, keep every existing source number, and
-  number new sources after the last one. Keep the entry of a source no longer cited,
-  marked `no longer cited` in the note's language. Numbers belong to one note: renumber
-  text carried into another quarter by that note's own source list.
-- **What counts as a source.** One document or page is one source; its local original is
-  not a second one. A data file the researcher compiled names the sources it came from;
-  cite those.
-- **Source entries.** Use the entry in the form above, with its words translated. When
+- **Numbers on update.** Save a source's entry before any text that cites it. When
+  updating or resuming a note, first restore the entry of any cited number that lacks
+  one. If the source it stood for is unclear, find the claim's source again instead of
+  guessing. Then keep every existing source number, and number new sources after the
+  highest number in the text or the source list. Keep the entry of a source no longer
+  cited, marked `no longer cited` in the note's language.
+- **Citations in carried text.** Numbers belong to one note. In text carried or quoted
+  from another note, forecast rows and older judgments included, replace each number or
+  source link with this note's own citation and add its source entry.
+- **What counts as a source.** Each separately published document, web page or release
+  version the note cites gets its own number, even at the same URL. Its local original
+  is not a second source. A data file the researcher compiled names the sources it came
+  from; cite those.
+- **Source entries.** Use the entry in the form above, with its words translated. Put
+  the document type, version and status such as preliminary or revised in the title. When
   the publication date is unknown, write `published unknown`. Leave out `covers` only
   when the source concerns no particular period.
 - **Method and limitations.** Cover the searches and checks as a whole, the main gaps
@@ -197,15 +204,16 @@ updated: 2025-06-12
 
 ### Notes in the earlier form
 
-A saved note with neither a Contents section nor a numbered source list is in the
-**earlier form**. Keep that form in every update, new passages and the remaining
+A saved note that cites with source links in its text instead of numbers is in the
+**earlier form**, whatever other sections it has. So is one that has no citations yet
+and no Contents section. Keep that form in every update, new passages and the remaining
 sections of an unfinished note included:
 
 - Write the question and the one-sentence conclusion as plain lines under Conclusion.
 - Use a source link in the text wherever this page or a skill asks for a citation.
 - Wherever they ask for a source entry, add a row to its Sources table: source link,
   publication date, period, local original.
-- Add no summary box, contents or method section to it.
+- Add no summary box, contents or method section to it, and leave any the user added.
 
 ### Money amounts in Chinese notes
 
@@ -216,9 +224,9 @@ keep the value in the currency's basic unit, such as 0.76 美元.
 
 Convert exactly, compute differences from the unrounded values, and round only for
 display. When copying a prior forecast row, convert its forecast to the 億 or 兆 unit
-of the actual, and leave its metric, basis and period as written. Paraphrase and
-convert a Chinese quotation that contains 十億 or 百萬; quote other languages
-verbatim. Data files keep their source units.
+of the actual, and leave its metric, basis and period as written, citations apart.
+Paraphrase and convert a Chinese quotation that contains 十億 or 百萬; quote other
+languages verbatim. Data files keep their source units.
 
 ## Company investment judgment
 
@@ -297,9 +305,9 @@ other analyses and set `partial`.
 changed since the most recent earlier saved quarter that holds an investment
 judgment, and why, naming that quarter. One saved in the earlier layout counts as an
 earlier quarter; skip any quarter that holds no investment judgment, such as one saved
-for a limited request. Quote a judgment in older wording as written instead of mapping
-it to the three conclusions. If the periods differ, say so. If no earlier quarter holds
-an investment judgment, say that this is the first judgment. Omit the comparison when
+for a limited request. Quote a judgment in older wording as written, citations apart,
+instead of mapping it to the three conclusions. If the periods differ, say so. If no
+earlier quarter holds an investment judgment, say that this is the first judgment. Omit the comparison when
 conclusions are withheld. Leave every earlier note unedited when making this comparison.
 
 **Limited requests.** Any other request for one question, or only named topics, gets a
@@ -421,7 +429,7 @@ answer in the conversation.
    the marker. Add any other section's heading, and its line in the contents, only when
    its content is ready.
    Save each section as soon as it is finished: its originals and data files first,
-   then the section with its source entries, then the shortened marker. Write the
+   then its source entries, then the section, then the shortened marker. Write the
    conclusion last, replacing the box's unfinished text, then remove the marker and set
    the `status` the findings call for. Read back what was written, and check its links
    and that every citation has its source entry.

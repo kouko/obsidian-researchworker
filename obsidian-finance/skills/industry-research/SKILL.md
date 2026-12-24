@@ -67,9 +67,9 @@ tracking it separately.
 2. Search the source types the search scope requires, then acquire and read
    eligible originals. For each material claim cite every source it rests on,
    with where in it the figure appears, and state the observation period. The
-   source's entry gives the release version, the original URL, the publication date
-   or timestamp, and status such as preliminary or revised. Company results
-   announcements, news and web pages get only that entry; the convention says which
+   source's entry gives the original URL and the publication date or timestamp, and puts
+   the release version and status such as preliminary or revised in its title. Company
+   results announcements, news and web pages get only that entry; the convention says which
    originals to save.
    Keep unknown or late releases out of historical claims; for an intraday
    cutoff, that includes a same-day release dated without a time. Label a modern

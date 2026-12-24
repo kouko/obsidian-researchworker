@@ -160,7 +160,7 @@ def test_marker_remaining():
     assert instructs(CONVENTION, 'heading, and its line in the contents, only when its content is ready', 'add',
                      'other section')
     assert instructs(CONVENTION, 'as soon as it is finished', 'save each section')
-    assert instructs(CONVENTION, 'then the section with its source entries', 'originals and data files first')
+    assert instructs(CONVENTION, 'then its source entries, then the section', 'originals and data files first')
     assert instructs(CONVENTION, 'that every citation has its source entry', 'read back', 'check')
 
 
@@ -324,8 +324,8 @@ def test_first_judgment():
 def test_older_judgment_as_written():
     # Guards against: old wording being forced into the three conclusions, or an earlier
     # note being rewritten to fit. test_multi_note_edit covers earlier-layout files.
-    assert instructs(CONVENTION, 'a judgment in older wording as written instead of mapping it to the three '
-                     'conclusions', 'quote')
+    assert instructs(CONVENTION, 'a judgment in older wording as written, citations apart, instead of mapping it to '
+                     'the three conclusions', 'quote')
     assert instructs(CONVENTION, 'every earlier note unedited when making this comparison', 'leave')
     # Guards against: asking about a quarter saved in an older form getting no conclusions, or
     # any other request rewriting it.
@@ -446,6 +446,9 @@ def test_numbered_citations():
     text = ' '.join(CONVENTION.read_text().split())
     assert 'Never start a list item with a citation' in text
     assert 'never put `(` directly after one' in text
+    assert instructs(CONVENTION, 'its own number, even at the same URL', 'separately published document',
+                     'release version', 'gets')
+    assert 'Its local original is not a second source.' in text
 
 
 def test_source_columns_present():
@@ -453,6 +456,10 @@ def test_source_columns_present():
     assert ('\n1. <title> — <publisher> — <URL> — <language> — published <YYYY-MM-DD> — covers <period> — '
             'accessed <YYYY-MM-DD> — [[data/<YYYYQq>/<file, with extension>|local original]]\n') in note
     assert instructs(CONVENTION, '`published unknown`', 'write', 'publication date')
+    for path, literal in ((CONVENTION, 'document type, version and status such as preliminary or revised in the title'),
+                          (INDUSTRY, 'the release version and status such as preliminary or revised in its title'),
+                          (US / 'references/earnings-call-sources.md', "in its source entry's title the issuer")):
+        assert instructs(path, literal, '(?:put|puts)'), path.name
     assert '| Actual | Difference | Actual source and publication date | Result |' in note
     # Guards against: news, web pages and other companies' releases filling data/.
     assert instructs(CONVENTION, 'official documents of the company or market being studied', 'originals')
@@ -750,21 +757,32 @@ def test_quarterly_links_stay_in_plugin():
 
 def test_source_numbers_kept_on_update():
     # Guards against: an update renumbering sources, or dropping one and shifting the rest.
-    assert instructs(CONVENTION, 'every existing source number, and number new sources after the last one',
-                     'updating', 'keep')
+    assert instructs(CONVENTION, 'every existing source number, and number new sources after the highest number in '
+                     'the text or the source list', 'keep')
     assert instructs(CONVENTION, 'the entry of a source no longer cited, marked `no longer cited`', 'keep')
-    assert instructs(CONVENTION, "text carried into another quarter by that note's own source list", 'renumber')
+    # Guards against: an interrupted save giving one number to two sources.
+    assert instructs(CONVENTION, "a source's entry before any text that cites it", 'save')
+    assert instructs(CONVENTION, 'the entry of any cited number that lacks one', 'updating or resuming', 'first restore')
+    assert instructs(CONVENTION, "the claim's source again instead of guessing", 'is unclear', 'find')
+    # Guards against: a copied row or quotation keeping the numbers of the note it came from.
+    assert instructs(CONVENTION, "each number or source link with this note's own citation and add its source entry",
+                     'carried or quoted from another note', 'forecast rows and older judgments included', 'replace')
+    assert instructs(CONVENTION, 'its metric, basis and period as written, citations apart',
+                     'copying a prior forecast row', 'leave')
 
 
 def test_earlier_form_kept():
     # Guards against: an older note converted or left with two citation styles, or its
     # sources ignored by the next quarter.
-    assert instructs(CONVENTION, 'neither a Contents section nor a numbered source list is in the **earlier form**',
-                     'a saved note')
+    assert instructs(CONVENTION, 'with source links in its text instead of numbers is in the **earlier form**, '
+                     'whatever other sections it has', 'a saved note that cites')
+    assert instructs(CONVENTION, 'has no citations yet and no Contents section', 'so is one that')
     assert instructs(CONVENTION, 'that form in every update, new passages and the remaining sections of an unfinished '
                      'note included', 'keep')
     assert instructs(CONVENTION, 'source link in the text wherever this page or a skill asks for a citation', 'use')
-    assert 'Add no summary box, contents or method section to it.' in ' '.join(CONVENTION.read_text().split())
+    assert instructs(CONVENTION, 'a row to its Sources table', 'ask for a source entry', 'add')
+    assert ('Add no summary box, contents or method section to it, and leave any the user added.'
+            in ' '.join(CONVENTION.read_text().split()))
     assert instructs(CONVENTION, 'source links and Sources table of a note in the earlier form as well as numbered '
                      'sources', 'read')
 
