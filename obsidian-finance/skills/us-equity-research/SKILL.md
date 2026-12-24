@@ -162,7 +162,7 @@ Open only the references needed for the affected questions.
 Write each framework's findings in its section of the
 [note form](../../references/research-notes.md#note-form): forward forecast in
 Forecast, synthesis in Investment synthesis, the others under their own names.
-Sections refer to the note's single company profile, sources table and open items
+Sections refer to the note's single company profile, source list and open items
 for shared content.
 
 For a full quarterly review, start with financial, operating and industry

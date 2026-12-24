@@ -520,8 +520,8 @@ def test_us_single_note():
 
 def test_us_shared_sources():
     # Guards against: every section repeating the company profile or its own source list.
-    assert instructs(US / 'references/research-method.md', "once in the note's sources table", 'list', 'each source')
-    assert instructs(US / 'SKILL.md', "the note's single company profile, sources table and open items", 'refer')
+    assert instructs(US / 'references/research-method.md', "once in the note's source list", 'list', 'each source')
+    assert instructs(US / 'SKILL.md', "the note's single company profile, source list and open items", 'refer')
 
 
 def test_us_storage_call():
@@ -717,6 +717,56 @@ def test_company_question_before_marker_removed():
     assert instructs(INDUSTRY, 'after the marker is removed', 'start', 'company studies', 'only')
     assert instructs(INDUSTRY, 'still lists `company question`', 'ask', 'when')
     assert instructs(INDUSTRY, 'before starting or continuing company studies', 'holds the marker', 'finish it')
+
+
+# --- One citation form in all three quarterly skills
+
+QUARTERLY_FILES = [*US_QUARTERLY_FILES, TW / 'SKILL.md', *sorted((TW / 'references').glob('*.md')), INDUSTRY,
+                   FINANCE / 'references/report-writing.md', FINANCE / 'references/search-scope.md']
+
+
+def test_skills_cite_by_number():
+    # Guards against: a skill still asking for links in the text beside the shared numbered form.
+    old = re.compile(r'sources? links?|sources table|Sources rows?|link all operands|來源連結|附連結|附原始來源|附可回查來源', re.I)
+    assert {p.name: found for p in QUARTERLY_FILES if (found := old.findall(' '.join(p.read_text().split())))} == {}
+    assert instructs(US / 'references/research-method.md', 'claim that could change the conclusion', 'cite', 'each')
+    assert instructs(INDUSTRY, 'every source it rests on', 'cite', 'each material claim')
+    assert affirms((TW / 'SKILL.md').read_text(), '`[3, 第 7 頁]`', ('標註資料來源的編號',))
+    assert affirms((TW / 'references/analysis-framework.md').read_text(), '來源編號', ('重要主張標註',))
+
+
+def test_prose_follows_sentence_rules():
+    assert instructs(CONVENTION, '[sentence-clarity](sentence-clarity.md)', 'follow', 'paragraphs')
+
+
+def test_quarterly_links_stay_in_plugin():
+    # Guards against: a finance-only install missing a rule its quarter notes need.
+    for path in [*QUARTERLY_FILES, CONVENTION]:
+        text = re.sub(r'^````?.*?^````?$', '', path.read_text(), flags=re.M | re.S)
+        for target in re.findall(r'\]\((?!https?:|#)([^)#\s]+)', text):
+            linked = (path.parent / target).resolve()
+            assert linked.is_file() and FINANCE in linked.parents, (path.name, target)
+
+
+def test_source_numbers_kept_on_update():
+    # Guards against: an update renumbering sources, or dropping one and shifting the rest.
+    assert instructs(CONVENTION, 'every existing source number, and number new sources after the last one',
+                     'updating', 'keep')
+    assert instructs(CONVENTION, 'the entry of a source no longer cited, marked `no longer cited`', 'keep')
+    assert instructs(CONVENTION, "text carried into another quarter by that note's own source list", 'renumber')
+
+
+def test_earlier_form_kept():
+    # Guards against: an older note converted or left with two citation styles, or its
+    # sources ignored by the next quarter.
+    assert instructs(CONVENTION, 'neither a Contents section nor a numbered source list is in the **earlier form**',
+                     'a saved note')
+    assert instructs(CONVENTION, 'that form in every update, new passages and the remaining sections of an unfinished '
+                     'note included', 'keep')
+    assert instructs(CONVENTION, 'source link in the text wherever this page or a skill asks for a citation', 'use')
+    assert 'Add no summary box, contents or method section to it.' in ' '.join(CONVENTION.read_text().split())
+    assert instructs(CONVENTION, 'source links and Sources table of a note in the earlier form as well as numbered '
+                     'sources', 'read')
 
 
 # --- W2-01: the replaced saving method is gone

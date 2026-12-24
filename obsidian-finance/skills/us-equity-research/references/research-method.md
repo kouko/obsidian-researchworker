@@ -5,11 +5,11 @@ sections or formulas substitutes for a researched answer.
 
 ## Evidence and time
 
-For every material claim keep the source link, publication time, observation
-period, fiscal period where applicable, and the passage, table or cell used. A
-retrieval date does not establish historical availability. For filings give the
-issuer, form, accession and official filing date, and check amendments and
-original versus restated definitions. Companyfacts labels only suggest evidence;
+For every material claim cite the source with the passage, table or cell used, and
+state the observation period and, where applicable, the fiscal period. The source's
+entry gives its publication time. A retrieval date does not establish historical
+availability. A filing's entry gives the issuer, form, accession and official filing
+date. Check amendments and original versus restated definitions. Companyfacts labels only suggest evidence;
 the original filing's declarations establish the fiscal period.
 
 Use only economic information eligible at the assessment cutoff. A later
@@ -50,9 +50,9 @@ answer. Keep valid independent answers. Redo dependent synthesis when evidence,
 assumptions or methods change. Do not drop required questions to create apparent
 completion.
 
-Give each answer its own source links, including earlier-period values used in a
+Give each answer its own citations, including earlier-period values used in a
 difference and evidence used only as counterevidence, even when another section
-already cites them. List each source once in the note's sources table. When using another study's model, interpretation or judgment,
+already cites them. List each source once in the note's source list. When using another study's model, interpretation or judgment,
 name the study and its date, check what it currently says, and keep it distinct
 from the economic facts beneath it.
 
@@ -78,9 +78,8 @@ The shared checks draw on [CFA Institute V(A)](https://www.cfainstitute.org/stan
 [V(B)](https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-b)
 and [V(C)](https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-c).
 
-- **Evidence and cutoff.** Place a source link next to each claim that could
-  change the conclusion, naming the table, section, page or dated observation in
-  the original. Verify the observed period, measurement basis, and
+- **Evidence and cutoff.** Cite the source of each claim that could change the
+  conclusion, with the table, section, page or dated observation in the original. Verify the observed period, measurement basis, and
   version available by the cutoff. Reported financial figures use the original
   financial filing when available. Every section can cite eligible public data or
   viewpoints, including synthesis. When only
@@ -104,7 +103,7 @@ and [V(C)](https://www.cfainstitute.org/standards/professionals/code-ethics-stan
   observed facts, management statements, external opinions and analyst
   assumptions. State material limitations and what would change the finding.
 - **Readback.** After saving, read the note back and open its cited evidence
-  through the note's own links. Verify earlier findings against their original cutoff
+  through the note's source list. Verify earlier findings against their original cutoff
   and source before relying on them.
 
 Correct failed checks before finishing the affected section. When missing evidence

@@ -62,7 +62,10 @@ quarters.
 ## Note form
 
 For every new quarter note, load and follow the shared
-[research-note-rules](research-note-rules.md). This page adds the finance form, and wins where the two differ.
+[research-note-rules](research-note-rules.md). For the sentences in its paragraphs,
+load and follow [sentence-clarity](sentence-clarity.md). This page adds the finance
+form, and wins where they differ. To update a note saved before this form, follow
+[Notes in the earlier form](#notes-in-the-earlier-form).
 
 Replace every `<...>` and example value. `title` is the filename without `.md`;
 `as_of` is the data cutoff, with time and timezone when they matter. Keep the
@@ -146,6 +149,10 @@ updated: 2025-06-12
   `[5, 61:35]`, in the note's language (`[3, 第 7 頁]`), and `[1][3]` for several
   sources. Never start a list item with a citation, because Obsidian shows `- [1]` as a
   checkbox, and never put `(` directly after one, because that makes it a link.
+- **Numbers on update.** When updating a note, keep every existing source number, and
+  number new sources after the last one. Keep the entry of a source no longer cited,
+  marked `no longer cited` in the note's language. Numbers belong to one note: renumber
+  text carried into another quarter by that note's own source list.
 - **What counts as a source.** One document or page is one source; its local original is
   not a second one. A data file the researcher compiled names the sources it came from;
   cite those.
@@ -187,6 +194,18 @@ updated: 2025-06-12
 - **Forecast comparison.** Say that no earlier forecast exists to compare, in place of
   the table, in a first quarter or when the previous quarter has no forecast or
   still-open row.
+
+### Notes in the earlier form
+
+A saved note with neither a Contents section nor a numbered source list is in the
+**earlier form**. Keep that form in every update, new passages and the remaining
+sections of an unfinished note included:
+
+- Write the question and the one-sentence conclusion as plain lines under Conclusion.
+- Use a source link in the text wherever this page or a skill asks for a citation.
+- Wherever they ask for a source entry, add a row to its Sources table: source link,
+  publication date, period, local original.
+- Add no summary box, contents or method section to it.
 
 ### Money amounts in Chinese notes
 
@@ -362,9 +381,10 @@ first. Take dates from the note as written; they do not prove when it was writte
 
 [Find](#finding-saved-quarters) the previous quarter and read its note, or every note
 in an earlier-layout quarter's folder including `- Update <date>` notes, plus the
-originals needed. Notes and originals are enough to continue; earlier conversations
-are not needed. For an earlier-layout quarter, take forecasts from its forecast or
-outlook note and any update note, take still-open rows from its overview and any
+originals needed. Read the source links and Sources table of a note in the earlier form
+as well as numbered sources. Notes and originals are enough to continue; earlier
+conversations are not needed. For an earlier-layout quarter, take forecasts from its
+forecast or outlook note and any update note, take still-open rows from its overview and any
 update note, and link that overview and any update note under Previous quarter.
 
 An old-format quarter has notes with a `finance_schema` property or machine-data
@@ -377,8 +397,9 @@ note, `<prefix> - Update <YYYY-MM-DD>.md`, in that quarter's folder, where `<pre
 is what its filenames share before the topic. When the quarter is unfinished, that note
 also covers the missing work. If today's already exists, update that
 one; if an update note still holds the `Update in progress` marker, resume it
-whatever its date. Use the note form above with the conclusion, open items, profile,
-sources and only the other sections that change; new files go in that quarter's own
+whatever its date. Write a new update note in the note form above with the conclusion,
+contents, open items, profile, method and limitations, sources and only the other
+sections that change; new files go in that quarter's own
 `data/`. Its `status` describes the whole quarter. It replaces only the rows, items
 and conclusions it restates, later update notes over earlier ones; a new dated
 forecast row adds to the earlier rows.

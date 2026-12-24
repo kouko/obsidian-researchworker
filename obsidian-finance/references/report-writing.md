@@ -31,7 +31,7 @@ headings and metadata, using suitable subsections for context.
 State the research question and supported conclusion. Develop each material
 argument through evidence, comparison, interpretation and consequence. Explain
 why the evidence favors the conclusion, its strongest competing explanation,
-and what would change the answer. Source links alone do not explain reasoning.
+and what would change the answer. Naming sources alone does not explain reasoning.
 Synthesis must carry enough key evidence to explain its own combined judgment,
 even when detailed calculations remain in other sections or linked reports.
 

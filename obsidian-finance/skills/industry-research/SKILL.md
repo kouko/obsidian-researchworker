@@ -65,11 +65,12 @@ tracking it separately.
    and how each series is collected. Distinguish shipments from end-customer
    sales, registrations from sales, and revenue from volumes.
 2. Search the source types the search scope requires, then acquire and read
-   eligible originals. For each material claim give every source it rests on,
-   naming the release version, the original URL and where in it the figure
-   appears, the observation period, the publication date or timestamp, and
-   status such as preliminary or revised. Link company results announcements,
-   news and web pages; the convention says which originals to save.
+   eligible originals. For each material claim cite every source it rests on,
+   with where in it the figure appears, and state the observation period. The
+   source's entry gives the release version, the original URL, the publication date
+   or timestamp, and status such as preliminary or revised. Company results
+   announcements, news and web pages get only that entry; the convention says which
+   originals to save.
    Keep unknown or late releases out of historical claims; for an intraday
    cutoff, that includes a same-day release dated without a time. Label a modern
    historical reconstruction. Separate publication time, collection period and

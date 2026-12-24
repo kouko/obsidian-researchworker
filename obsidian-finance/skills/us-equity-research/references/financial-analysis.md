@@ -44,7 +44,7 @@ periods or metrics that cannot be compared.
 
 ## Completion
 
-Record reconciled metrics, material drivers and counterevidence, and link all
-operands to their original eligible sources. Leave unsupported metrics or
+Record reconciled metrics, material drivers and counterevidence, and cite
+the original eligible source of every operand. Leave unsupported metrics or
 required reconciliations pending. Pass the supported results and limitations
 to dependent valuation or synthesis when applicable.
