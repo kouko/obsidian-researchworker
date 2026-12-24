@@ -61,6 +61,9 @@ quarters.
 
 ## Note form
 
+For every new quarter note, load and follow the shared
+[research-note-rules](research-note-rules.md). This page adds the finance form, and wins where the two differ.
+
 Replace every `<...>` and example value. `title` is the filename without `.md`;
 `as_of` is the data cutoff, with time and timezone when they matter. Keep the
 property names in English. An industry note uses `market`, the market name in its
@@ -81,8 +84,8 @@ updated: 2025-06-12
 # <title>
 
 ## Conclusion
-<the main question, with the closing price and its date>
-<one-sentence summary>
+> [!summary] <the main question, with the closing price and its date>
+> <one-sentence conclusion>
 
 | Horizon | Conclusion | Confidence | Main reason | What would change it |
 |---|---|---|---|---|
@@ -91,6 +94,9 @@ updated: 2025-06-12
 | Long term (to <YYYY-MM-DD>) | <conclusion, with its condition if conditional> | <high, medium or low> | <reason> | <event or evidence> |
 
 <for each horizon, whether the judgment changed since <YYYYQq> and why; or that this is the first judgment>
+
+## Contents
+- [[#<heading>|<heading>]]
 
 ## Open items
 - [ ] <what is missing, where it was searched, and which conclusion waits for it or has lower confidence because of it, or that none does>
@@ -101,7 +107,7 @@ updated: 2025-06-12
 |---|---|---|---|---|---|---|---|---|---|---|
 
 ## Financial analysis
-<in this and each later analysis section: evidence, comparisons and reasoning, with a source link beside each key number>
+<in this and each later analysis section: evidence, comparisons and reasoning, with a citation for each key number>
 
 ## Operating analysis
 ## Industry and competition
@@ -111,44 +117,64 @@ updated: 2025-06-12
 ## Investment synthesis
 <the reasoning behind the conclusion>
 
+## Method and limitations
+<what was searched and checked, what was not found, and the likely bias of the sources>
+
 ## Previous quarter
 [[<previous quarter's note>]]
 
 ## Sources
-| Source | Published | Period | Local original |
-|---|---|---|---|
-| [<document name>](<URL>) | <YYYY-MM-DD> | <period covered> | [[data/<YYYYQq>/<file, with extension>]] |
+1. <title> — <publisher> — <URL> — <language> — published <YYYY-MM-DD> — covers <period> — accessed <YYYY-MM-DD> — [[data/<YYYYQq>/<file, with extension>|local original]]
 ````
 
 - **Sections.** Keep this order. An industry note uses `Market profile` for the
-  profile. Between the prior forecasts and `Previous quarter` an industry note uses
+  profile. Between the prior forecasts and `Method and limitations` an industry note uses
   `Size and market share`, `Supply chain`, `Companies`, `Outlook` in place of the
   company sections, with one `###` section per company under `Companies`. Leave out
   only analysis sections that were not researched. Use `##` for these sections alone;
   headings inside them, including those from a skill's template, start at `###`.
 - **Conclusion.** The form above is for a full company note, defined under
   [Company investment judgment](#company-investment-judgment). A limited company note
-  follows the limited-request rule there. An industry note gives instead the research
-  question, then a short judgment for each horizon or market question.
+  follows the limited-request rule there. An industry note puts its research question
+  and a one-sentence answer in the box, then a short judgment for each horizon or
+  market question below it instead of the table and comparison.
+- **Contents.** In the contents, list every section below it that the note already has,
+  in order, one line each. Conclusion stands above it and is left out.
+- **Citations.** Use one number for each source throughout the note: the next free
+  number when the source is first cited while writing. Add the page, table or
+  recording time when the reader needs it to find the passage: `[3]`, `[3, p. 7]`,
+  `[5, 61:35]`, in the note's language (`[3, 第 7 頁]`), and `[1][3]` for several
+  sources. Never start a list item with a citation, because Obsidian shows `- [1]` as a
+  checkbox, and never put `(` directly after one, because that makes it a link.
+- **What counts as a source.** One document or page is one source; its local original is
+  not a second one. A data file the researcher compiled names the sources it came from;
+  cite those.
+- **Source entries.** Use the entry in the form above, with its words translated. When
+  the publication date is unknown, write `published unknown`. Leave out `covers` only
+  when the source concerns no particular period.
+- **Method and limitations.** Cover the searches and checks as a whole, the main gaps
+  and the likely source bias. Refer to Open items for individual gaps instead of
+  repeating them.
 - **Effect on the conclusions.** In a full company note, each financial, operating,
   industry, forecast, valuation or technical section says which horizon's conclusion
   it affects and how, or that it affects none.
 - **Headings.** Translate them and the table labels to the note's language, reusing the
-  previous quarter's translation. In Chinese: 結論, 未完成事項, 公司概況 (市場概況),
+  previous quarter's translation. In Chinese: 結論, 目錄, 未完成事項, 公司概況 (市場概況),
   前期預測與實績, 財務分析, 營運分析, 產業與競爭, 預測, 估值與風險, 技術分析,
-  投資綜合結論, 上一季, 資料來源; industry: 規模與市佔率, 供應鏈, 個別公司, 指引與展望.
-- **Shared content.** Keep one profile, one sources table and one list of open items
+  投資綜合結論, 研究方法與限制, 上一季, 資料來源; industry: 規模與市佔率, 供應鏈,
+  個別公司, 指引與展望. Source entries: 發布, 涵蓋, 查閱, 本機原件.
+- **Shared content.** Keep one profile, one source list and one list of open items
   per note; other sections refer to them.
 - **Local files.** Link a file as `[[data/<YYYYQq>/<file>]]` and embed it with `!` in
   front; a bare filename can open another quarter's copy. Link a data or
   original file belonging to an earlier-layout quarter by its full vault path; for any
   note, the filename is enough. Link an original already in the vault whatever its
-  size. For one left out by the size limit, keep its Sources row with the official
-  link and publication date. Write `over 5 MB, not saved` in its Local original cell,
-  in the note's language. Leave that cell empty for every other source that is only
-  linked.
-- **Key numbers.** Give the source link, publication date and period even when the
-  number came from an earlier note.
+  size. For one left out by the size limit, keep its source entry with the official
+  URL and publication date. Write `over 5 MB, not saved` in place of the local original
+  link, in the note's language. End the entry after the access date for every other
+  source that is only linked.
+- **Key numbers.** Cite the original source and state the period even when the number
+  came from an earlier note.
 - **Status.** A full company note is `complete` once every horizon has a conclusion
   and nothing else the user asked for is unanswered; other gaps are open items.
   Otherwise it is `partial`. In any other note, set `partial` whenever an open item
@@ -231,9 +257,10 @@ comparison or section finding, never to a horizon conclusion.
 **When to withhold.** Withhold horizon conclusions only when no share price can be
 found at all, or no usable official financial statement exists, by the cutoff.
 Before withholding, search every saved original and data file, including the tables
-inside them, as well as the web sources. In place of the summary and table, say which
-is missing and list what was searched. Then complete the other analyses and set
-`partial`.
+inside them, as well as the web sources. In place of the one-sentence conclusion and the
+table, say in the summary box which is missing, and list what was searched below it.
+When there is no price, the box title is the main question alone. Then complete the
+other analyses and set `partial`.
 
 - **Price.** When the last completed close cannot be found, use the most recent older
   close that can be found, however old, state its date in the Conclusion, and set low
@@ -257,8 +284,9 @@ an investment judgment, say that this is the first judgment. Omit the comparison
 conclusions are withheld. Leave every earlier note unedited when making this comparison.
 
 **Limited requests.** Any other request for one question, or only named topics, gets a
-limited company note. Its Conclusion states and answers that question or those topics,
-says that the note is not a full investment judgment, and has no horizon table. When a
+limited company note. Its summary box states that question or those topics, answers in
+one sentence and says that the note is not a full investment judgment. Its Conclusion
+has no horizon table; put any detail of the answer below the box. When a
 later full request covers that quarter, update the same note under
 [Saving and updating](#saving-and-updating), and replace the limited conclusion and its
 statement with the full conclusion. Unless the user gives a cutoff, use the later of
@@ -367,14 +395,17 @@ answer in the conversation.
    first set `status` to `partial` and add
    `- [ ] Update in progress: <sections still to do>` under Open items, keeping the
    words `Update in progress` in English in every note language. Create the note
-   early with the research question under Conclusion, the profile, the previous-quarter
-   link and the marker. Add any other section's heading only when its content is ready.
+   early with the summary box holding the research question and saying that the
+   research is not finished, the contents, the profile, the previous-quarter link and
+   the marker. Add any other section's heading, and its line in the contents, only when
+   its content is ready.
    Save each section as soon as it is finished: its originals and data files first,
-   then the section with its Sources rows, then the shortened marker. Write the
-   conclusion last, then remove the marker and set the `status` the findings call for.
-   Read back what was written and check its links.
-2. **One writer.** Parallel helpers return drafts in the temporary folder; only the
-   main conversation writes the note.
+   then the section with its source entries, then the shortened marker. Write the
+   conclusion last, replacing the box's unfinished text, then remove the marker and set
+   the `status` the findings call for. Read back what was written, and check its links
+   and that every citation has its source entry.
+2. **One writer.** Parallel helpers return drafts in the temporary folder, naming their
+   sources; only the main conversation writes the note and numbers the sources.
 3. **Keep the user's edits.** Read the note immediately before each write, edit only
    the affected passages, set `updated`, and keep the text the user edited or added.
    If a user edit conflicts with evidence, leave it, place the dated finding beside it

@@ -58,12 +58,19 @@ def test_quarter_note_skeleton():
     # Guards against: a quarter split over several notes, or sections a later
     # session cannot find because their order or headings vary.
     assert re.findall(r'^## (.*)$', skeleton(), re.M) == [
-        'Conclusion', 'Open items', 'Company profile', 'Prior forecasts against actuals',
+        'Conclusion', 'Contents', 'Open items', 'Company profile', 'Prior forecasts against actuals',
         'Financial analysis', 'Operating analysis', 'Industry and competition', 'Forecast',
         'Valuation and risk', 'Technical analysis', 'Investment synthesis',
-        'Previous quarter', 'Sources']
+        'Method and limitations', 'Previous quarter', 'Sources']
     assert instructs(CONVENTION, '`Size and market share`, `Supply chain`, `Companies`, `Outlook`',
-                     'industry note', 'uses')
+                     'between the prior forecasts and `method and limitations', 'industry note', 'uses')
+    # Guards against: a contents list that is missing, or that names sections the note lacks.
+    assert '\n## Contents\n- [[#<heading>|<heading>]]\n' in skeleton()
+    assert instructs(CONVENTION, 'every section below it that the note already has, in order', 'contents', 'list')
+    # Guards against: a note silent on what was searched, or repeating its open items there.
+    assert '\n## Method and limitations\n<what was searched and checked, what was not found, and the likely ' \
+           'bias of the sources>\n' in skeleton()
+    assert instructs(CONVENTION, 'to Open items for individual gaps instead of repeating them', 'refer')
     text = CONVENTION.read_text()
     assert '`<YYYYQq> <ticker> <company>.md`' in text and '`<YYYYQq> <market name>.md`' in text
     assert instructs(CONVENTION, '`[[data/<YYYYQq>/<file>]]`', 'link')
@@ -101,7 +108,7 @@ def test_retired_note_wording_absent(path):
 
 
 def test_profile_once():
-    assert instructs(CONVENTION, 'one profile, one sources table and one list of open items', 'keep')
+    assert instructs(CONVENTION, 'one profile, one source list and one list of open items', 'keep')
     assert instructs(FINANCE / 'references/report-writing.md', 'once per note', 'introduce', 'background')
 
 
@@ -147,15 +154,18 @@ def test_marker_remaining():
                      'quarter lacking `as_of` at the one its notes state', 'unless the user gives another cutoff')
     # Guards against: one write at the end losing everything when interrupted, or
     # empty headings passing for saved sections.
-    assert instructs(CONVENTION, 'the research question under Conclusion, the profile, '
-                     'the previous-quarter link and the marker', 'create the note early')
-    assert instructs(CONVENTION, 'heading only when its content is ready', 'add', 'other section')
+    assert instructs(CONVENTION, 'the summary box holding the research question and saying that the research is not '
+                     'finished, the contents, the profile, the previous-quarter link and the marker',
+                     'create the note early')
+    assert instructs(CONVENTION, 'heading, and its line in the contents, only when its content is ready', 'add',
+                     'other section')
     assert instructs(CONVENTION, 'as soon as it is finished', 'save each section')
-    assert instructs(CONVENTION, 'then the section with its Sources rows', 'originals and data files first')
+    assert instructs(CONVENTION, 'then the section with its source entries', 'originals and data files first')
+    assert instructs(CONVENTION, 'that every citation has its source entry', 'read back', 'check')
 
 
 def test_open_items_second():
-    assert re.search(r'^## Conclusion\n(?:(?!##).*\n)*## Open items\n- \[ \] <what is missing, '
+    assert re.search(r'^## Contents\n(?:(?!##).*\n)*## Open items\n- \[ \] <what is missing, '
                      r'where it was searched, and which conclusion waits for it or has lower confidence '
                      r'because of it, or that none does>$', skeleton(), re.M)
     # Guards against: a requested conclusion that waits for evidence passing for a detail
@@ -168,7 +178,7 @@ def test_open_items_second():
 # --- One investment judgment for full company notes
 
 def conclusion_form():
-    return re.search(r'^## Conclusion\n(.*?)\n\n## Open items$', skeleton(), re.M | re.S)[1].splitlines()
+    return re.search(r'^## Conclusion\n(.*?)\n\n## Contents$', skeleton(), re.M | re.S)[1].splitlines()
 
 
 def test_main_question_fixed():
@@ -184,9 +194,9 @@ def test_main_question_fixed():
 def test_agent_worded_question():
     # Guards against: the free-form question returning to full company notes, or
     # the table being forced on industry notes and limited requests.
-    assert conclusion_form()[0] == '<the main question, with the closing price and its date>'
-    assert instructs(CONVENTION, 'the research question, then a short judgment for each horizon or market question',
-                     'industry note', 'gives', 'instead')
+    assert conclusion_form()[0] == '> [!summary] <the main question, with the closing price and its date>'
+    assert instructs(CONVENTION, 'its research question and a one-sentence answer in the box, then a short judgment '
+                     'for each horizon or market question', 'industry note', 'puts')
 
 
 def test_three_horizons():
@@ -269,14 +279,14 @@ def test_no_price_withholds():
     # Guards against: withholding for a price that sits in a table of a saved presentation.
     assert instructs(CONVENTION, 'every saved original and data file, including the tables inside them, as well as '
                      'the web sources', 'before withholding', 'search')
-    assert instructs(CONVENTION, 'which is missing and list what was searched', 'in place of the summary and table',
-                     'say')
+    assert instructs(CONVENTION, 'say in the summary box which is missing, and list what was searched below it',
+                     'in place of the one-sentence conclusion and the table')
     assert instructs(CONVENTION, 'complete the other analyses and set `partial`', 'then')
 
 
 def test_conclusion_table():
     question, summary, header, _, *rows, _ = [line for line in conclusion_form() if line]
-    assert summary == '<one-sentence summary>'
+    assert summary == '> <one-sentence conclusion>'
     assert header == '| Horizon | Conclusion | Confidence | Main reason | What would change it |'
     assert [row.split(' (to ')[0] for row in rows] == ['| Short term', '| Medium term', '| Long term']
     assert all('| <high, medium or low> |' in row for row in rows)
@@ -365,8 +375,9 @@ def test_companyrequest_askingmainquestion_getsfullnote():
 
 def test_unlabelled_partial_view():
     # Guards against: a partial answer passing for a full judgment.
-    assert instructs(CONVENTION, 'states and answers that question or those topics, says that the note is not a full '
-                     'investment judgment, and has no horizon table', 'its conclusion')
+    assert instructs(CONVENTION, 'states that question or those topics, answers in one sentence and says that the note '
+                     'is not a full investment judgment', 'its summary box')
+    assert instructs(CONVENTION, 'has no horizon table', 'its conclusion')
     assert instructs(CONVENTION, 'follows the limited-request rule there', 'limited company note')
 
 
@@ -424,9 +435,24 @@ def test_unclear_forecast_open():
     assert instructs(CONVENTION, 'step 3 would choose that later row', 'close', 'superseded', 'same author')
 
 
+def test_numbered_citations():
+    # Guards against: long links in the text, a source with two numbers, or a citation
+    # Obsidian draws as a checkbox or a link.
+    assert 'with a citation for each key number>' in skeleton()
+    assert not re.search(r'\]\(', skeleton())
+    assert instructs(CONVENTION, '[research-note-rules](research-note-rules.md)', 'follow', 'new quarter note')
+    assert instructs(CONVENTION, 'one number for each source throughout the note', 'use')
+    assert instructs(CONVENTION, '`[3]`, `[3, p. 7]`, `[5, 61:35]`', 'add the page', 'recording time')
+    text = ' '.join(CONVENTION.read_text().split())
+    assert 'Never start a list item with a citation' in text
+    assert 'never put `(` directly after one' in text
+
+
 def test_source_columns_present():
     note = skeleton()
-    assert '| Source | Published | Period | Local original |' in note
+    assert ('\n1. <title> — <publisher> — <URL> — <language> — published <YYYY-MM-DD> — covers <period> — '
+            'accessed <YYYY-MM-DD> — [[data/<YYYYQq>/<file, with extension>|local original]]\n') in note
+    assert instructs(CONVENTION, '`published unknown`', 'write', 'publication date')
     assert '| Actual | Difference | Actual source and publication date | Result |' in note
     # Guards against: news, web pages and other companies' releases filling data/.
     assert instructs(CONVENTION, 'official documents of the company or market being studied', 'originals')
@@ -452,13 +478,13 @@ def test_oversized_source_row():
     # Guards against: an unsaved original being skipped, or untraceable from the note.
     assert instructs(CONVENTION, 'in the temporary folder and read it there as needed',
                      'keep', 'original over the limit')
-    assert instructs(CONVENTION, 'its Sources row with the official link and publication date',
+    assert instructs(CONVENTION, 'its source entry with the official URL and publication date',
                      'one left out by the size limit', 'keep')
 
 
 def test_link_without_reason():
-    assert instructs(CONVENTION, '`over 5 MB, not saved` in its Local original cell', 'write')
-    assert instructs(CONVENTION, 'that cell empty for every other source that is only linked', 'leave')
+    assert instructs(CONVENTION, '`over 5 MB, not saved` in place of the local original link', 'write')
+    assert instructs(CONVENTION, 'the entry after the access date for every other source that is only linked', 'end')
 
 
 def test_existing_files_kept():
