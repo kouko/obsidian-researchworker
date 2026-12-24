@@ -1,6 +1,6 @@
 # Installation, updates and transition
 
-The `obsidian` 5.2.5 package provides 17 skills. The independently installable
+The `obsidian` 5.3.1 package provides 17 skills. The independently installable
 `obsidian-finance` 3.3.0 package provides eighteen skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
@@ -220,4 +220,4 @@ The `obsidian-finance` 3.2.1 patch corrects how skills are described, so that a 
 
 The `obsidian-finance` 3.3.0 release writes new U.S., Taiwan and industry quarter notes by the same note rules as ordinary research notes. A note opens with its conclusion in a summary box, followed by a table of contents. The text cites sources by number, such as `[3, p. 7]`, and the note ends with a numbered source list that adds each source's publication date, period covered and saved original. A new section states what was searched, what was not found and the likely bias of the sources. Updating a note keeps its source numbers. Notes saved by earlier versions keep their form, also when updated, and the next quarter can continue from them. No migration is needed. The finance plugin ships its own copy of the rules and does not need the `obsidian` plugin.
 
-The accompanying `obsidian` 5.2.5 patch moves the form rules of `obsidian-research` into the file shared with finance; ordinary research notes keep their form. Verification of both versions covers repository source tests of the wording only; notes written by an agent under these rules, installed plugin copies and fresh-session loading remain unverified.
+The accompanying `obsidian` 5.3.1 patch moves the form rules of `obsidian-research` into the file shared with finance; ordinary research notes keep their form. Verification of both versions covers repository source tests of the wording only; notes written by an agent under these rules, installed plugin copies and fresh-session loading remain unverified.

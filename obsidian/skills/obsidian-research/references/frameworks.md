@@ -41,3 +41,13 @@ If the topic is unsettled (experts disagree, the situation is changing fast), ma
 **Checks on the finished note**: the checkpoints in SKILL.md Step 5 and the citation check in Step 6.
 
 **Guardrail**: an empty gap check is an honest result. Running a checklist is not the goal; ticking cells without thinking adds nothing.
+
+## Presentation shape (Step 5)
+
+Frameworks decide what a chapter argues; the shape pass decides how it is
+presented. The mapping and quality rules live in
+[tables.md](tables.md): claim checks, comparisons, number comparisons,
+disagreements, and next actions are tables at 3+ items sharing 2+
+attributes; key–value material is a bulleted list; causal reasoning stays
+prose; process and reasoning chains may be Mermaid, with diagram or table
+as the single primary form.

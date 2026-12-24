@@ -54,3 +54,25 @@ source_languages: [zh-TW, en, ja]
 1. 電動機車換電站統計 — 交通部 — https://example.com/1 — zh-TW — accessed 2026-09-23
 8. 電動バイク電池交換の実証事業 — 経済産業省 — https://example.com/8 — ja — accessed 2026-09-23; mirror: https://example.com/8m
 ```
+
+**A claim-check table** (verdict and confidence live here once, not repeated in prose):
+
+```markdown
+| 宣稱 | 查核結果 | 信心度 | 依據 |
+|---|---|---|---|
+| 換電站密度已高於通勤所需 | 六都成立，偏鄉未查證 | Medium | [1][3] |
+| 成長放緩主因是站點不足 | 被推翻：補助縮減才是主因 | High | [2][5] |
+```
+
+**A comparison table** (conditions in the line above; one source for the whole table is stated there once):
+
+```markdown
+下表數字為 2026 年 9 月業者公告口徑 [4]。
+
+| 營運商 | 站點數 | 月費（元） | 判定 |
+|---|---|---|---|
+| A 公司 | 2,400 | 899 | ◎ 覆蓋最廣 |
+| B 公司 | 1,100 | 699 | ○ 價格較低 |
+```
+
+判定符號：◎ 已具備、○ 部分、△ 缺失、× 方向相反——全篇定義一次。
