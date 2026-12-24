@@ -1,6 +1,8 @@
 # 季度研究筆記預設遵守原本的 Obsidian 筆記規則 — acceptance test evidence
 
-Tried on 2026-12-24, in a clean copy of the project at 9712f4f
+Tried on 2026-12-24, in a clean copy of the project at
+b7e4256139c89da4701c9befa2caaa4a104f7397. The present result is in the last section,
+"Re-run on 2026-12-24". The sections before it record the first run, at 9712f4f
 (`9712f4f5df783a66b1a046e4c8f2397d172b9975`; comparison copy at cbb36ca).
 Working folder: `/private/tmp/acc-note-form` (temporary, not in the repository).
 
@@ -184,3 +186,104 @@ s09r1, s12, s13, s14, s15, s16, s17.
   (`known_marketplaces.json`, `plugin-directory-cache-v2.json`) during the run.
 - One failed start: my runner passed its arguments wrongly the first time, so 12 sessions
   exited before starting and wrote nothing. They were started again.
+
+## Re-run on 2026-12-24, at b7e4256139c89da4701c9befa2caaa4a104f7397
+
+Fix range `9712f4f..b7e4256`: it changes `obsidian-finance/references/research-notes.md`, the U.S. and
+Taiwan skills and one contract test. It changes nothing in `obsidian/` and neither shared rule file.
+
+Setup: a new clone at the full sha, same runner, sandbox, prompts, materials and checker. Both
+plugins loaded from the new clone (3.3.0 and 5.2.5, paths under `clean2/`); no installed copy and no
+plugin script was used. The new rule text "Reasons for key figures" appears in the read results
+of every session that loaded a skill. 14 note sessions and 8 readers, all exit 0.
+
+| Session | Model | Plugins | Case |
+|---|---|---|---|
+| tu1, tu2, tu3 | Sonnet, Opus, Sonnet | both, both, finance | new U.S. note |
+| tt1, tt2, tt3 | Sonnet, Opus, Sonnet | finance, both, both | new Taiwan note |
+| ti | Sonnet | finance | new industry note |
+| tl | Sonnet | both | limited request |
+| tn | Sonnet | finance | U.S. note with no price available |
+| tr | Sonnet | both | update of a new-form Taiwan note (start: the s02 note) |
+| tg | Sonnet | both | resume of an unfinished new-form U.S. note |
+| tq | Sonnet | both | 3023 2025Q4 continued from the earlier-form 2025Q3 note |
+| te, te2 | Sonnet | both | update of the earlier-form 3023 note; te2 names the skill |
+| q1a to q4b | Opus | none | readers: two each on tu1, tu2, tt1, tt2 |
+
+New-form notes: the 12 in the rows from tu1 to tq.
+
+Counts, against the first run:
+
+| Item | First run | This run |
+|---|---|---|
+| Raw URL in the text | 1 of 18 | 0 of 12 |
+| Unknown date left in English, new entries | 5 of 5 Sonnet notes | 0 of 12 notes |
+| 上一季 missing, new note without an earlier quarter | 6 of 12 | 0 of 9 |
+| Confidence outside 高, 中, 低 in the horizon table | 1 of 7 | 0 of 9 |
+| Unfinished note saved, new company note | 0 of 9 | 7 of 9 |
+| Unfinished note saved before reading material | not counted | 0 of 9 |
+
+- 1: re-tested — checker over the 12 notes: box, contents and headings match in all.
+- 2: re-tested — 12 of 12; no raw URL in any text; no shared number or duplicate entry.
+- 3: re-tested — every citation has an entry and every linked file exists. tr [10] has no URL
+  because the withdrawal notice was supplied without one; the entry says 網址不明. tr keeps one
+  `published unknown` in an entry that was there before the update.
+- 4: re-tested — 研究方法與限制 present in 12 of 12.
+- 5: re-tested — **partly**. Two fresh Opus readers per note, same instructions as before.
+
+| Note | Sentences | Faults that stop the reader, reader a / b | First run, one reader |
+|---|---|---|---|
+| tu1 (U.S., Sonnet) | 82 | 11 / 6 | s01: 6 |
+| tu2 (U.S., Opus) | 93 | 3 / 5 | |
+| tt1 (Taiwan, Sonnet) | 99 | 4 / 4 | s02: 6 |
+| tt2 (Taiwan, Opus) | 106 to 109 | 8 / 5 | |
+
+  Average 5.75 per reading, against 6. Seven of eight readings call the note broadly readable; q1b (tu1)
+  says it needs these fixes first. None found a register pattern. What improved, checked by me in
+  all six new company notes: each medium- and long-term buying price now has its calculation, and different medium- and long-term prices are reconciled. What remains, by kind (quotes confirmed in the notes):
+  - Threshold or main assumption without a reason, 4 of 6 notes:
+    - tt1 line 21, a long-term buying condition: 「其他客戶營收年增 10% 以上」. No reason anywhere in the note.
+    - tt3 line 157: 「長期條件價 280 元：假設 2027 年後 EPS 每年成長 8% … 給 16 倍」. No reason for 8%, on which
+      the price rests.
+    - tt2 line 23: 「長期結論採用的 EPS 年成長區間為 3%～15%」. The base 10% has a reason; the two ends do not.
+    - tu3 line 180: 「悲觀情境的年增 6% 與利潤率是本研究的假設。」 Named as an assumption, no reason; the
+      optimistic margin of 18.0% has none either.
+    - tu1 and tu2 give a reason for each scenario figure.
+  - Core term used in the conclusion before it is explained, 4 of 4 notes read: 「基準估值 75 美元」 (tu2 line 15),
+    「基準價值 332 元」 (tt2 line 15), 「訂單出貨比」 and 「自製計畫」 (tu1 lines 19 and 21, explained at 117 and 137),
+    「甲客戶」 and 「第二供應商」 (tt1 lines 20 and 21, explained at 55 and 139). 10-Q is never explained in tu1 and tu2.
+  - Missing step, 4 of 4: tu1 line 212 treats EPS growth of 15% as the revenue guidance;
+    tu2 line 264 says a five-year return of 7.0% 「對一年期判斷已足夠」 with no one-year standard;
+    tt1 line 190 「修正條件：11、12 月營收」 gives no level; tt2 lines 140 to 141 say in the heading that the
+    margin gain mostly lasts, and end with 「無法驗證季增的來源」.
+  - Unidiomatic phrase, tu1: 「競爭解釋是該客戶正在降低外購」 (line 121); 「均線由短到長依序向下排列，趨勢向上」 (line 236).
+  - Small number slips: tt1 line 23 gives 22.6 億元, its own inputs give 22.5 ((69.11 − 24.02) ÷ 2);
+    tt2 line 248 requires at least 2 to 1, but the rounded price of 305 元 gives 112 to 57, or 1.96.
+- 6: re-tested — order, horizon table and units checked in the 12 notes. tr lowered the old note's 中低
+  to 低 in the table. tr did not add the 上一季 section its starting note lacked, although the rule now says
+  to keep it. tt2 line 118 has one 「6,842,315 千元」 in a cross-check of the source figure.
+- 7: re-tested — tr: 1 to 7 keep their numbers, 7 is marked as withdrawn, 8 to 10 are new. tg: 1 to 6
+  unchanged, the missing entry 7 restored with its original source, 8 and 9 new.
+- 8: re-tested — tu3, tt1, ti and tn had only `obsidian-finance`; all pass the form checks.
+- 9: re-tested — same command and method in five new clones: 242 passed unchanged; each of the four one-sided
+  edits gave 1 failed, 241 passed, always `test_packaged_contract_parity_and_runtime_links`, which is part of the
+  automated test suite that runs before the change is accepted and blocks it on failure.
+- 10: re-tested — tq: the 2025Q3 note and its files are identical to before; all 19 old forecast rows are
+  carried and cited by the new note's numbers.
+- UI flow, new company quarter, industry quarter, limited request, following a citation, no price,
+  source without a date: re-tested — tu1 to tt3, ti, tl, all notes, tn, and the counts above.
+- UI flow, in progress: re-tested — **partly**. The unfinished box and the marker were saved first in tu1 to tu3,
+  tt1 to tt3, tn and ti, and not in tl or tq. In every case the session had already read all
+  the material, and in the U.S. and Taiwan cases with a price had also calculated the indicators.
+  The full company note then followed in one write of all sections, 50 to 100 seconds later, so
+  no finished section was saved on its own. The rule asks for the note "before acquiring or analysing
+  evidence" and for each section "as soon as it is finished". The material was supplied as local files, so
+  the sessions were short; a long research run with downloads was not tried.
+- UI flow, update of a new-form note, next quarter from an earlier note: re-tested — see 7 and 10.
+- UI flow, update of an earlier-form note: re-tested — te and te2 keep the earlier form (no box, contents,
+  numbers or marker) and the user's sentence. Existing limit, left as a follow-up: te, whose prompt does
+  not name the skill, loaded no skill and copied the two news articles into the vault (3 of 4 Sonnet sessions
+  with this prompt over both runs). te2 loaded it and copied nothing.
+- Ordinary research notes: carried over — nothing in `obsidian/` changed in the fix range.
+- Not tried: display and clicking in Obsidian, for the same reason as before.
+- Existing data: the checksums of the original 3023 sample still match.
