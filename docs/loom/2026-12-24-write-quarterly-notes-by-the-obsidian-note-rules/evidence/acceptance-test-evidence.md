@@ -1,10 +1,10 @@
 # 季度研究筆記預設遵守原本的 Obsidian 筆記規則 — acceptance test evidence
 
 Tried on 2026-12-24, in a clean copy of the project at
-28b1d8240f7f22832a984f7def35fc7bfa26e814. The present result is in the last section,
-"Re-run on 2026-12-24, at 28b1d82…". The sections before it are history: the first run, at 9712f4f
-(`9712f4f5df783a66b1a046e4c8f2397d172b9975`; comparison copy at cbb36ca), and the re-run at
-b7e4256139c89da4701c9befa2caaa4a104f7397.
+7a61a6eaf7a0ffe9dc9c77021ac4978b3754908b. The present result is in the last section,
+"Re-run on 2026-12-24, at 7a61a6e…". The sections before it are history: the first run, at 9712f4f
+(`9712f4f5df783a66b1a046e4c8f2397d172b9975`; comparison copy at cbb36ca), and the re-runs at
+b7e4256139c89da4701c9befa2caaa4a104f7397 and 28b1d8240f7f22832a984f7def35fc7bfa26e814.
 Working folder: `/private/tmp/acc-note-form` (temporary, not in the repository).
 
 ## Setup
@@ -21,7 +21,7 @@ Working folder: `/private/tmp/acc-note-form` (temporary, not in the repository).
 - Source material was supplied as files. The companies NFRB and 8899, the
   warehouse-robot market and the 3023 2025Q4 material are invented test data. Prompts gave the
   scope, cutoff and folder, and said nothing about note format.
-- 26 note sessions (19 Sonnet, 7 Opus) and 2 prose readers (Opus). All exited 0.
+- 28 note sessions (21 Sonnet, 7 Opus) and 2 prose readers (Opus). All exited 0.
 
 **Which copy was read.** Each session's first event lists its plugins:
 `obsidian-finance 3.3.0` and `obsidian 5.2.5` with paths under
@@ -401,4 +401,83 @@ Small differences: w12 has a claim table and folds its method details; w11 has n
 - Skill sometimes not loaded when an update of an earlier-form note does not name it (3 of 4 Sonnet sessions over the earlier
   runs): carried over as an open limit — the range does not change the skill descriptions. w2 named the skill.
 - Not tried: display and clicking in Obsidian, for the same reason as before; a long research run with downloads.
+- Existing data: the checksums of the original 3023 sample still match. The installed plugin versions are unchanged.
+
+## Re-run on 2026-12-24, at 7a61a6eaf7a0ffe9dc9c77021ac4978b3754908b
+
+Range `28b1d82..7a61a6e`; the functional commit is 7a61a6e. It changes `research-notes.md`, the U.S., Taiwan and industry
+skills, two contract tests and docs. Nothing in `obsidian/` and neither shared rule file changed.
+
+Setup: new clone `clean4`, same runner, sandbox and checker. Plugins loaded only from it (3.3.0, 5.3.1); no installed copy or
+plugin script used. 22 note sessions (17 Sonnet, 5 Opus), no reader sessions. Every prompt allows subagents, except sk1 to sk4.
+**Seven sessions ended early with "out of usage credits" (reset 23:30, Asia/Taipei) and were not run again:** hu2 (its note was
+finished), ft, nq2 and irr (during the reader check), sk3, sk4 and is2 (early, not counted below).
+
+| Session | Model | Case | Result |
+|---|---|---|---|
+| hu, ht, hm | Sonnet | 2025Q3, no cutoff, prompt asks 「現在值得買嗎」 or 「現在值得投資嗎」; hm has no release date | cutoff set to today, 3 of 3 |
+| hu2, ht2 | Sonnet | the same, prompt asks 「評估當時是否值得投資」; README gives the release date | cutoff two weeks after release, 2 of 2 |
+| hm2 | Sonnet | the same, release date in no file | asked, no note created |
+| pn / pn2 | Sonnet / Opus | update of a new-form Taiwan note with protected text | protected text identical |
+| po | Sonnet | update of the earlier-form 3023 note with protected text | protected text identical, form kept |
+| nq / nq2 | Sonnet / Opus | 3023 2025Q4 from the earlier-form note | old files identical; carried labels reworded |
+| sk1 / sk2 | Sonnet | limited request / new-form update, subagents not mentioned | check skipped, reply says how to enable it |
+| sk3 / sk4 | Sonnet / Opus | repeats of sk2 | cut off |
+| in1, in2 | Sonnet | new industry note, finance only | sources opened before the note |
+| fu / ft | Sonnet / Opus | new U.S. note, both plugins / new Taiwan note, finance only | form correct |
+| ir, irr | Sonnet | U.S. note stopped at 134 s, then resumed | see below |
+| is2 | Opus | second planned stop | cut off before any section |
+
+Form counts use 15 new-form notes: hu, ht, hm, hu2, ht2, pn, pn2, sk2, nq, nq2, sk1, in1, in2, fu, ft, plus irr = 16.
+
+### What changed
+
+- **Cutoff.** hu2: release 2025-11-05, `as_of: 2025-11-19 23:59 America/New_York`. It cut the price file at that day and used 84.65,
+  not the later 85.43 or 84.20. The planted 8-K of 2025-12-08 is listed as not used. ht2: release 2025-11-10,
+  `as_of: 2025-11-24`; the planted November revenue and 2025-12-07 announcement are listed as not used, and appear only in the reply under
+  「事後資訊（沒有用於上述判斷）」. hm2 stopped with 「還沒建立筆記」, named the missing release date and asked for the cutoff. It suggested a
+  date but did not use it.
+  The first three prompts said 「現在」. All three sessions took today, 2026-12-24, as the cutoff; hu and ht say so in the reply
+  (ht: 「你問「現在」，所以我設為今天」) and all three warn that the price is a year old. hm therefore did not ask.
+- **Protected text.** Each start note held a clumsy user sentence, a quotation and a forecast row with an unexplained basis
+  (「B 案打底加料」, 「銅價打底、C 案不算」). In every saved version of pn, pn2 and po, before and after the check, they are
+  character-identical. The checks in pn2 and po listed the unexplained basis as a fault; the row was left alone. po explains the user sentence and
+  the quotation in its own paragraphs beside them. No explanation was added beside the forecast rows.
+  sk2, with no reader check, deleted the quotation while rewriting its section (「總經理在法說會上的原話是…」) and kept a paraphrase. 1 of 3
+  finished new-form updates; its two repeats were cut off (sk3 had kept it when it stopped).
+- **Carried forecast rows.** nq and nq2: 19 of 19 rows, with values, units and dates identical. Wording is not:
+  the rule says to leave metric, basis and period as written.
+  - nq drops 「重播」 from 10 metric names, shortens 「2027 年以後，未明定年度」 to 「2027 年以後」 and turns the basis 「上表」 into 「情境表」.
+    The rows are still marked 事後重建 in the result column.
+  - nq2 keeps every metric name and rewrites 8 basis cells, such as 「法說會錄音 04:35」 to 「法說會」.
+  - The writer does this when copying; in nq the reader check changed none of these labels.
+  - **Correction to the earlier sections:** tq and wq did the same. "19 of 19 carried" there is true of the figures, not of the labels.
+- **Skipped check.** sk1 and sk2: both the note and the reply say that no second reader checked, and the reply names 「你可以使用 subagent」.
+- **Industry order.** in1 and in2 read all source files first (calls 6 and 7) and created the note afterwards (calls 8 and 9, about 40 s into the session).
+  The new order of work in the industry skill was not followed, 2 of 2. Both then ran the reader check in two rounds.
+- **Interrupted notes.** Each unfinished note names the remaining sections in the marker, with the reader check last. In ir, ft, nq2, fu, hu, ht and
+  in1 the marker and contents match the saved sections, except that ir's contents lack 資料來源, which its marker still lists as open. in2 saved its sections one by one, but left the marker and the
+  contents at their first state until all sections were in (11 saves). The first saves of hu2 and nq have an empty contents section.
+  irr resumed ir: earlier sections kept, sources 1 to 8 unchanged, conclusion written, contents completed, marker down to 「reader check」. It was cut off
+  there, so the final step of a resume is not shown at this commit.
+- **Reader check, permission given:** started in all 13 sessions that reached that step (hu, ht, hm, hu2, ht2, pn, pn2, po, nq, nq2, in1, in2, fu), plus ft and irr: 15 of 15.
+
+### Acceptance lines
+
+- 1: re-tested — 16 of 16.
+- 2: re-tested — 16 of 16 number their sources. hu has one raw URL in an open item, as the place to look next.
+- 3: re-tested — every citation has an entry; the withdrawal notice again has no URL.
+- 4: re-tested — 16 of 16.
+- 5: carried over — sentence-clarity, the note rules and the reader's four questions are unchanged in the range; the new limits only protect
+  existing text. A reader re-test of fu and ft was planned and not possible after the usage limit.
+- 6: re-tested — horizon tables, order and units kept. hu has no 前期預測與實績 section and ht no 產業與競爭 section. Existing 千元 text now stays by rule.
+- 7: re-tested — pn, pn2, sk2: 1 to 7 keep their numbers, 8 to 10 are new. irr: 1 to 8 keep theirs.
+- 8: re-tested — ht, ht2, in1, in2 and ft had only `obsidian-finance`.
+- 9: re-tested — same command and method in five new clones: 242 passed unchanged; each of the four one-sided edits gave 1 failed, 241 passed, always
+  `test_packaged_contract_parity_and_runtime_links`, part of the automated test suite that runs before the change is accepted and blocks it on failure.
+- 10: re-tested — nq and nq2: every earlier file byte-identical; rows as described above.
+- UI flow, no price: carried over — the range changes neither the rule for a missing price nor the form of such a note (wn).
+- Ordinary research notes: carried over — nothing in `obsidian/` changed (w11).
+- Other UI flows: re-tested — sessions above.
+- Not tried: display and clicking in Obsidian; a long research run with downloads; an update that does not name the skill for an earlier-form note.
 - Existing data: the checksums of the original 3023 sample still match. The installed plugin versions are unchanged.
