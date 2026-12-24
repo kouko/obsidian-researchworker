@@ -56,6 +56,9 @@ note (prose-only → 24 tables at 49% of lines, overcorrected → 14 tables at
   the table gives structure, the prose gives the judgment's reasons.
 - An opening verdict summary covers every chapter's verdict or is
   omitted; a partial summary duplicates the conclusion and misleads.
+  It does not substitute for the claim-check table: verdicts on the
+  conclusion's load-bearing claims still get their own table (or are
+  folded into the chapter tables with confidence shown).
 - Limitations stay unfolded. Method details and the source list may use
   foldable callouts (`> [!note]-`).
 

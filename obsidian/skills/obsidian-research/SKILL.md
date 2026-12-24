@@ -93,7 +93,7 @@ Record the video URL, creator, publication date, and relevant timestamps when av
    - A source whose publisher or funder benefits from the result, or whose sample is non-random or undisclosed, caps the claim at **Medium** unless an independent source agrees. A figure that is an estimate, model output, or of unstated method cannot raise a claim above **Low** on its own.
    - "Only X", "X does not exist", "X was removed" need a source that says so; not having checked is not evidence of absence.
    - **Refuted / outdated** — moves to the disagreements section; never silently dropped.
-4. Write every subagent's full report from Steps 3 and 4 into one scratch file outside the vault — the **source packet** Step 6 checks against.
+4. Write every subagent's full report from Steps 3 and 4 into one scratch file outside the vault — the **source packet** Step 6 checks against. A packet of summaries or source lists alone makes tier 1 useless; it must carry the supporting quotes.
 
 ## Step 5 — Write the note
 
