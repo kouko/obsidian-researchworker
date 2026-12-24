@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.3.0
+
+- `obsidian-research` writes table-first notes: a per-chapter shape pass makes tables mandatory for claim checks, comparisons, number comparisons, disagreements, and next actions at 3+ items; key–value material uses lists instead of two-column tables or prose walls; placeholders are banned with a fixed cell vocabulary; limitations stay unfolded. New `references/tables.md` holds table types, quality rules, and density defaults from a two-round rewrite trial. Step 6 adds a readability check beside the citation check.
 ## 5.2.4
 
 - Research path rules say that company quarters saved earlier are in `cycles/<YYYYQq>/`, and no longer require a quarter overview note to judge whether a company's quarter is complete.

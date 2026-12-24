@@ -93,7 +93,7 @@ Record the video URL, creator, publication date, and relevant timestamps when av
    - A source whose publisher or funder benefits from the result, or whose sample is non-random or undisclosed, caps the claim at **Medium** unless an independent source agrees. A figure that is an estimate, model output, or of unstated method cannot raise a claim above **Low** on its own.
    - "Only X", "X does not exist", "X was removed" need a source that says so; not having checked is not evidence of absence.
    - **Refuted / outdated** — moves to the disagreements section; never silently dropped.
-4. Write every subagent's full report from Steps 3 and 4 into one scratch file outside the vault — the **source packet** Step 6 checks against.
+4. Write every subagent's full report from Steps 3 and 4 into one scratch file outside the vault — the **source packet** Step 6 checks against. A packet of summaries or source lists alone makes tier 1 useless; it must carry the supporting quotes.
 
 ## Step 5 — Write the note
 
@@ -101,25 +101,36 @@ Write in the **user's conversation language**, whatever the source languages wer
 
 **Reading order differs from research order**: the conclusion and TOC come first; the chapters after them follow the skeleton from Step 1 (or the topic's dimensions). Drop skeleton steps that have nothing to say — never write an empty chapter. Inside a chapter, use a layer-2 tool when it makes the material clearer (options × criteria → a comparison table; causes → a fishbone-style breakdown).
 
+**Shape pass (before writing each chapter)**: classify the chapter's information shape and pick its presentation — table, list, prose, or diagram. [references/tables.md](references/tables.md) holds the table types, quality rules, and density defaults.
+
+- **Tables are mandatory** for five shapes when they hold 3+ items sharing 2+ attributes: claim checks (claim | verdict | confidence | basis), comparisons of options or subjects, number comparisons, disagreements, and next actions. Below that size, a list or a sentence is enough.
+- **Lists are the third form**, not a fallback: key–value material (method, limitations, design parameters, convention lists) goes in a bulleted list — never forced into a two-column table, never compressed into a semicolon prose wall.
+- **Prose** carries causal reasoning, narrative, and nuance. The table gives the verdict and the structure; the prose gives the qualifiers and the reasons. Restating the conclusion is allowed; restating the table's details is not.
+- **No placeholders**: a finished note never keeps "not stated / to be filled" cells. Fill the value or drop the column. Cell vocabulary is fixed: "not verified" means checked and not found, "not applicable" means the attribute does not apply, "—" means no corresponding value. Do not mix them.
+- **Symbols and confidence**: define ◎○△× (or any graded symbol) once for the whole note; each item's confidence appears in exactly one place.
+- **Citations in tables**: when one source backs a whole table, state it in the line above the table once; with multiple sources, cite per row.
+- **Limitations stay visible**: limitations are part of how the conclusion is read, so never fold them away. Method details and the source list may sit in foldable callouts.
+- Line growth from tables is a structural cost (one row per line), not content growth. Never return to prose to save lines; judge by scanning speed.
+
 The note must pass these checkpoints (layer 3 — they play the role a reporting checklist plays in science writing):
 
 1. **Frontmatter**: follow the vault's frontmatter convention when its CLAUDE.md defines one; otherwise use `title`, `type: research`, `date`, `tags`, `status: completed`. Always add `source_count: <n>` and `source_languages: [en, ja, …]`. `related_notes` only for notes confirmed to exist in the vault.
 2. **Conclusion first**: a native `> [!summary]` callout with a conclusion title in the note's language and a one-line bottom-line body. After a blank line, write one paragraph of 2–3 sentences outside the callout. Anything longer belongs in a chapter.
 3. **Table of contents** right after the summary: one line per `##` section except the TOC itself, written as `[[#<exact heading text>|<label>]]`. After writing, check that every link target matches a heading character for character.
-4. **Chapters follow the skeleton or the topic's dimensions**. A comparison gets a comparison table; when rows were produced under different conditions (hardware, version, configuration, measurement method), state them in the column headers or the line directly above the table.
-5. **Citations**: every non-obvious claim cites a numbered source `[n]`; key claims show their confidence.
-6. **Disagreements and open questions**: where sources disagree, which claims were refuted or outdated, and what remains unresolved (omit only if none).
-7. **Method and limitations**: the angles, the skeleton used, how many claims were checked and refuted, the Step 6 counts copied from its table (never claim a check that has no table), languages searched and any that yielded nothing, source bias, time sensitivity. Describe what was done without the names this skill gives its own parts (subagent, gap check, layer, step numbers), in the same report register as the rest of the note.
-8. **Next actions**: concrete recommendations for the reader, most important first. When the note recommends something, add the key assumptions it rests on and one line saying the most likely reason it would turn out wrong.
-9. **Source list**: a numbered list matching the `[n]` citations — `1. Title — publisher — URL — language — accessed YYYY-MM-DD`, one URL per entry (a mirror may follow as `; mirror: URL`).
+4. **Chapters follow the skeleton or the topic's dimensions**, each written after its shape pass. When table rows were produced under different conditions (hardware, version, configuration, measurement method), state them in the column headers or the line directly above the table. An opening verdict summary, when present, covers every chapter's verdict; a partial summary is dropped instead.
+5. **Citations**: every non-obvious claim cites a numbered source `[n]`, including claims inside table cells; key claims show their confidence once.
+6. **Disagreements and open questions**: a table (issue | positions | what evidence would settle it | basis) when 3+ items; where sources disagree, which claims were refuted or outdated, and what remains unresolved (omit only if none).
+7. **Method and limitations**: the angles, the skeleton used, how many claims were checked and refuted, the Step 6 counts copied from its table (never claim a check that has no table), languages searched and any that yielded nothing, source bias, time sensitivity. Method details may fold into a callout; limitations stay unfolded. Describe what was done without the names this skill gives its own parts (subagent, gap check, layer, step numbers), in the same report register as the rest of the note.
+8. **Next actions**: a table (action | priority | trigger | how to verify) when 3+ actions, most important first. When the note recommends something, add the key assumptions it rests on and one line saying the most likely reason it would turn out wrong — as a list under the table, not extra columns.
+9. **Source list**: a numbered list matching the `[n]` citations — `1. Title — publisher — URL — language — accessed YYYY-MM-DD`, one URL per entry (a mirror may follow as `; mirror: URL`). It may sit in a foldable callout.
 
 Use `obsidian-markdown` for Obsidian syntax (callouts, wikilinks). Link other vault notes only if they exist.
 
-[references/research-note-example.md](references/research-note-example.md) shows the exact form of the frontmatter, TOC, a claim with confidence, the method section, and source entries. It is not a structure to copy.
+[references/research-note-example.md](references/research-note-example.md) shows the exact form of the frontmatter, TOC, a claim with confidence, claim-check and comparison tables, the method section, and source entries. It is not a structure to copy.
 
 Save to `<vault-root>/research/YYYY-MM-DD <title>.md`. In the filename, replace `/` and `:` with full-width `／` and `：`. If that file exists, append ` (2)`, ` (3)`, … — never overwrite.
 
-## Step 6 — Check citations (required)
+## Step 6 — Check citations and readability (required)
 
 Dispatch one fresh subagent (a cheaper model when the host lets you choose) with the note path and the source packet path. It must:
 
@@ -127,6 +138,7 @@ Dispatch one fresh subagent (a cheaper model when the host lets you choose) with
 2. Tier 1, text only: find the supporting passage in the packet under the same URL as the item's `[n]`. For a causal claim, the passage must state the cause, not only the dates. The note must also keep the source's qualifiers ("more than", "about", under which settings) and describe how the figure was obtained as the packet records it (measured, reported, vendor claim, estimate, not stated).
 3. Tier 2, only for items that fail tier 1: open the cited URL and check there.
 4. Return a table — item, line, `[n]`, verdict, fix — with counts: items checked, passed, failed.
+5. **Readability check**, reported in the same table: structured material (3+ items sharing attributes) left in prose or semicolon walls; sentence-length table cells; tables over 5 columns; prose restating table details; placeholder cells ("not stated", "to be filled"); graded symbols used without the note-wide legend; confidence stated twice for one item; limitations folded away. Fix each or record why it stays.
 
 Apply every fix to the saved note (correct, re-cite, or remove), keep the source list and `source_count` in step, run tier 1 again on the items you changed, then fill checkpoint 7's counts from the table. If subagents are unavailable, run tiers 1–2 yourself and write "self-checked" in the method section.
 
