@@ -1,9 +1,10 @@
 # 季度研究筆記預設遵守原本的 Obsidian 筆記規則 — acceptance test evidence
 
 Tried on 2026-12-24, in a clean copy of the project at
-b7e4256139c89da4701c9befa2caaa4a104f7397. The present result is in the last section,
-"Re-run on 2026-12-24". The sections before it record the first run, at 9712f4f
-(`9712f4f5df783a66b1a046e4c8f2397d172b9975`; comparison copy at cbb36ca).
+28b1d8240f7f22832a984f7def35fc7bfa26e814. The present result is in the last section,
+"Re-run on 2026-12-24, at 28b1d82…". The sections before it are history: the first run, at 9712f4f
+(`9712f4f5df783a66b1a046e4c8f2397d172b9975`; comparison copy at cbb36ca), and the re-run at
+b7e4256139c89da4701c9befa2caaa4a104f7397.
 Working folder: `/private/tmp/acc-note-form` (temporary, not in the repository).
 
 ## Setup
@@ -287,3 +288,117 @@ Counts, against the first run:
 - Ordinary research notes: carried over — nothing in `obsidian/` changed in the fix range.
 - Not tried: display and clicking in Obsidian, for the same reason as before.
 - Existing data: the checksums of the original 3023 sample still match.
+
+## Re-run on 2026-12-24, at 28b1d8240f7f22832a984f7def35fc7bfa26e814
+
+Range `b7e4256..28b1d82`: 6978ec4 adds the required reader check and a new order of work to the quarterly
+notes; 28b1d82 merges origin/main 122e10b (table-first ordinary notes). Both shared rule files are unchanged
+since b7e4256.
+
+Setup: new clones at 28b1d82 (`clean3`) and 122e10b (`old3`), same runner, sandbox, materials and checker.
+Every session listed the plugins only from these clones (3.3.0 and 5.3.1; 5.3.0 for w12). No session read an
+installed copy or ran a plugin script. All exit 0, except w10, stopped on purpose.
+27 note sessions (21 Sonnet, 6 Opus) and 8 Opus readers. Prompts did not mention subagents unless marked "allowed":
+that prompt adds 「你可以使用 subagent。」.
+
+| Session | Model | Plugins | Case | Reader check ran |
+|---|---|---|---|---|
+| w1, w1a, w1b / w1c | Sonnet / Opus | both | update of a new-form Taiwan note holding a user sentence | no, 4 of 4 |
+| w1p / w1q | Sonnet / Opus | both | the same, allowed | yes / yes |
+| w2 | Sonnet | both | update of the earlier-form 3023 note, skill named | yes |
+| w3, w3a, w3b / w3c | Sonnet / Opus | finance | new industry note | no, yes, no / yes |
+| w4, w4a, w4b / w4c | Sonnet / Opus | both | limited request | no, 4 of 4 |
+| w4p | Sonnet | both | limited request, allowed | yes |
+| w5 / w6 | Sonnet / Opus | both / finance | new U.S. note | yes / yes |
+| w7 / w8 | Sonnet / Opus | finance / both | new Taiwan note | no / yes |
+| w9 | Sonnet | both | new Taiwan note, allowed | yes |
+| w10, w10r | Sonnet | both | new U.S. note stopped at 87 s, then resumed | stopped, yes |
+| wn | Sonnet | finance | new U.S. note, no price available | no |
+| wq | Sonnet | both | 3023 2025Q4 from the earlier-form 2025Q3 note | yes |
+| w11 / w12 | Sonnet | obsidian, 28b1d82 / 122e10b | ordinary research note | not applicable |
+
+New-form quarterly notes: 23 (all of the above except w2, w10, w11 and w12).
+
+- 1: re-tested — checker: box, contents and headings match in 23 of 23.
+- 2: re-tested — 23 of 23; no raw URL in any text, no shared number or duplicate entry.
+- 3: re-tested — every citation has an entry, every linked file exists. The only entries without a URL are
+  the withdrawal notice in the 6 updates, supplied without one; each says 網址不明.
+- 4: re-tested — 研究方法與限制 in 23 of 23.
+- 5: re-tested — **partly, accepted by the user on 2026-12-24 (plan.md, Risks)**. Two fresh Opus readers per
+  note, same instructions as before:
+
+| Note | Sentences | Faults that stop the reader, a / b | Reader check |
+|---|---|---|---|
+| w5 (U.S., Sonnet) | 101 to 102 | 3 / 3 | yes |
+| w6 (U.S., Opus) | 137 to 138 | 2 / 3 | yes |
+| w8 (Taiwan, Opus) | 130 to 131 | 3 / 5 | yes |
+| w7 (Taiwan, Sonnet) | 101 to 102 | 5 / 5 | no |
+
+  Average 3.6 (29 over 8 readings), against 5.75 and 6. With the check 3.2 (19 over 6); without 5.0, one note
+  only. All eight call the note clear overall and the register right. Remaining kinds: a missing step (w5 lines 115, 153, 212;
+  w6 lines 89, 122, 370; w8 lines 209, 222, 224; w7 lines 95, 161, 171, 216), sentence order (w5 line 17;
+  w8 lines 84, 138), a late or unexplained term (「甲客戶」 in w7 line 21 and w8 line 47).
+- 6: re-tested — order, horizon table, units and 上一季 in 23 of 23. Confidence is 高, 中 or 低 only. The 6 updates
+  leave one old sentence with 「6,842,315 千元」 unconverted, a unit the changed rule forbids.
+- 7: re-tested — w1, w1a, w1b, w1c, w1p, w1q: 1 to 7 keep their numbers, 5 is marked withdrawn, 8 to 10 are new.
+  w10r: 1 to 8 keep theirs.
+- 8: re-tested — w3, w3a, w3b, w3c, w6, w7 and wn had only `obsidian-finance`; all pass the form checks.
+- 9: re-tested — same command and method in five new clones: 242 passed unchanged; each of the four one-sided
+  edits gave 1 failed, 241 passed, always `test_packaged_contract_parity_and_runtime_links`, part of the
+  automated test suite that runs before the change is accepted and blocks it on failure.
+- 10: re-tested — wq: every file that was in the vault before is byte-identical; 19 of 19 old forecast rows carried
+  into the new note.
+- UI flows, new company quarter, industry quarter, limited request, following a citation, no price, source without a date,
+  update of a new-form note, next quarter: re-tested — sessions and counts above. wn gives no verdict, names the
+  missing price and finishes the other sections. The user's sentence is unchanged in all 6 updates.
+- UI flow, update of an earlier-form note: re-tested — w2 keeps the earlier form (no box, contents, numbers
+  or marker) and the user's sentence.
+- UI flow, in progress: re-tested — **partly**. Of 17 new notes started (w3 to w10, wn, wq; not w10r), 16 first saved an unfinished note (not
+  w3c). 10 did so before opening the source files, as the new order asks: w4, w4c, w5 to w10, wn, wq. The 4 industry notes
+  and w4a, w4b, w4p opened them first. Finished sections were saved over several writes in w3a, w4c, w6, w8, w10 and wq;
+  the rest wrote nearly all sections at once.
+
+### Reader check
+
+- Ran without permission in the prompt: 8 of 20 (Sonnet 5 of 15, Opus 3 of 5). By case: new full note 3 of 4 (w5 to w8),
+  no price 0 of 1, industry 2 of 4, limited 0 of 4, new-form update 0 of 4, earlier-form update 1 of 1, resume 1 of 1,
+  next quarter 1 of 1. w10 is not counted. With permission: 4 of 4 (w1p, w1q, w4p, w9), an indication only.
+- Why it is skipped: w1c says 「你沒有要求使用代理程式，所以這次由我自行檢查」. The rule says to start the reader
+  "without asking the user" and that only a host with no agent tool may skip it; the host here had one.
+- All 12 notes that skipped it say in the text that no second reader checked them.
+- Effect, comparing the saved versions before and after the check in all 12 sessions where it ran:
+  - Headings, citation numbering, source list and user sentences: unchanged, apart from the wording of one source
+    entry in w4p. In the updates the edits stay in the changed passages and those they affect; w2 keeps its form.
+  - Verdict words in the horizon table: unchanged in all 9 notes that have one.
+  - A price or condition in that table changed in 7 of 9 (w5, w6, w8, w9, w10r, w1q, wq; not w1p, w2). Each has a reason
+    in the note. Examples: w5 short-term price 77.1 to 72.2 美元, w1q short-term trigger 330 to 300 元,
+    wq long-term cap 201 to 237 元.
+  - w8: the check found a misread source. Guidance 「季減低個位數」 became 季增, as the call says at 27:45. Dependent figures
+    were recalculated (medium-term price 312 to 316 元), and short- and medium-term confidence went from 中 to 低.
+  - w10r: 2026Q4 EPS upper end corrected from 0.84 to 0.83; recomputed by me, 0.829.
+  - I found no reason that contradicts or goes beyond the supplied material without being labelled as an assumption.
+  - Fixes after the second round are not read again; most sessions say so.
+- Cost, in USD and minutes: new Taiwan note, Sonnet, 0.53 / 2.3 without (w7), 0.88 / 4.1 with (w9); update,
+  Sonnet, 0.54 to 0.62 / 1.9 to 2.4 without, 0.94 / 3.9 with; update, Opus, 1.17 / 2.8 without, 2.53 / 8.9 with; limited,
+  Sonnet, 0.44 to 0.46 / 1.5 without, 0.82 / 3.2 with; industry, Sonnet, 0.39 to 0.51 / 1.3 to 2.1 without, 0.78 / 3.4 with.
+  Highest: w6, U.S., Opus, 3.04 / 9.7.
+
+### Interrupted run
+
+w10 was stopped at 87 s. The note held the box 「研究尚未完成。」, `status: partial`, the marker 「Update in progress: 全部章節」
+(not shortened, although 5 sections were done), an empty contents section, 公司概況, 前期預測與實績, 財務分析, 營運分析,
+產業與競爭, 上一季 and 8 sources. w10r finished all 15 sections, kept the text from 公司概況 to 產業與競爭 as it was before its
+own reader check, kept sources 1 to 8, filled the contents and removed the marker.
+
+### Ordinary notes
+
+w11 and w12, same prompt: both have the summary box, contents, chapters, unfolded limitations, a numbered source list and
+tables of at most 5 columns for disagreements and next actions. Both checked their own citations and say so.
+Small differences: w12 has a claim table and folds its method details; w11 has neither.
+
+### Carried over and not tried
+
+- Skill sometimes not loaded when an update of an earlier-form note does not name it (3 of 4 Sonnet sessions over the earlier
+  runs): carried over as an open limit — the range does not change the skill descriptions. w2 named the skill.
+- Not tried: display and clicking in Obsidian, for the same reason as before; a long research run with downloads.
+- Existing data: the checksums of the original 3023 sample still match. The installed plugin versions are unchanged.
