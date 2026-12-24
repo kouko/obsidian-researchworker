@@ -1,0 +1,186 @@
+# 季度研究筆記預設遵守原本的 Obsidian 筆記規則 — acceptance test evidence
+
+Tried on 2026-12-24, in a clean copy of the project at 9712f4f
+(`9712f4f5df783a66b1a046e4c8f2397d172b9975`; comparison copy at cbb36ca).
+Working folder: `/private/tmp/acc-note-form` (temporary, not in the repository).
+
+## Setup
+
+- Two fresh clones, `clean` at 9712f4f and `old` at cbb36ca. Both plugins loaded from
+  them with `claude -p --plugin-dir`; no setup step failed.
+- Each session: `claude -p <prompt> --model <sonnet|opus> --setting-sources project
+  --strict-mcp-config --plugin-dir <clean>/... --disallowedTools WebSearch WebFetch
+  Bash(curl:*) Bash(wget:*) Bash(git:*) --output-format stream-json`. HOME and the Claude
+  login were the normal ones.
+- `sandbox-exec` wrapped every session: no read of `~/.config/obsidian-finance`
+  (checked: `ls` returned `Operation not permitted`), no access to the real vault, no
+  write to the installed plugin cache, `~/GitHub` or the original 3023 sample.
+- Source material was supplied as files. The companies NFRB and 8899, the
+  warehouse-robot market and the 3023 2025Q4 material are invented test data. Prompts gave the
+  scope, cutoff and folder, and said nothing about note format.
+- 26 note sessions (19 Sonnet, 7 Opus) and 2 prose readers (Opus). All exited 0.
+
+**Which copy was read.** Each session's first event lists its plugins:
+`obsidian-finance 3.3.0` and `obsidian 5.2.5` with paths under
+`/private/tmp/acc-note-form/clean/`, and `obsidian 5.2.4` under `old/` for s11 and s11r1.
+The user's settings were not loaded, so no installed copy was present. No session
+used a path in `~/.claude/plugins/cache`. The sentence "Never start a list item with
+a citation, because Obsidian shows", which exists only in the new text, appears in the
+read results of every finance session except s05 and s05r1, which loaded no skill.
+
+**Checker.** `tools/check.py` checks the box under Conclusion, contents targets against
+headings (exact match, order, none missing), section order, citation-to-entry match,
+shared URLs or titles, entry fields, list items starting with a citation, a citation
+followed by `(`, source links in the text, units, local files and a leftover marker. Before
+use it passed a correct sample and caught all 12 seeded faults.
+
+| Session | Model | Plugins | Case |
+|---|---|---|---|
+| s01 | Opus | both | new U.S. note |
+| s04 | Sonnet | finance | new U.S. note |
+| s02, s02r1, s02r2 | Sonnet | finance | new Taiwan note |
+| s03, s03r1, s03r2 | Sonnet | finance | new industry note |
+| s16 | Opus | finance | new industry note |
+| s09 / s09r1 | Sonnet / Opus | both / finance | limited request |
+| s17 | Sonnet | both | U.S. note with no price available |
+| s12 / s13 | Sonnet / Opus | both / finance | update of the s01 / s02 note: two new sources, one withdrawn |
+| s14 / s15 | Sonnet / Opus | both | resume of the s04 note: text cites [7], list ends at 6 |
+| s05, s05r1, s05r2 | Sonnet | both | update of the earlier-form 3023 note, skill not named |
+| s05c / s06 | Sonnet / Opus | both | same update; s05c names the skill |
+| s08 | Sonnet | both | resume of an unfinished earlier-form 3023 note |
+| s07 / s07b | Opus / Sonnet | both | 3023 2025Q4 continued from the earlier-form 2025Q3 note |
+| s10, s10r1 / s11, s11r1 | Sonnet | obsidian new / old | ordinary research note |
+
+18 new-form notes: s01, s02, s02r1, s02r2, s03, s03r1, s03r2, s04, s07, s07b, s09,
+s09r1, s12, s13, s14, s15, s16, s17.
+
+## 1. 新的美股、台股與產業季度筆記，開頭用醒目的摘要框寫出結論，接著有目錄，目錄的每一項都能跳到對應的章節。
+- How I tried it: the 18 notes above, run through the checker, and most read in full.
+- What came back: 18 of 18 have the box directly under 結論 and a contents list in heading
+  order. Every link equals a heading character for character; none is missing or extra.
+- Not tried: rendering and clicking in Obsidian. The app is installed, but opening a test
+  vault would register it in the user's own app settings, which was out of bounds.
+
+## 2. 正文以論文式的編號標示來源，需要時附上頁碼或錄音時間；同一個來源在整份筆記只用一個編號。
+- What came back: 18 of 18 use numbers. The 10-Q was cited at pages 4, 6, 7, 14, 21 and 24
+  under one number, the call at `[3, 12:40]`, `[3, 21:05]`, `[3, 38:15]` and `[3, 61:35]`. No two entries
+  share a URL or title, no list item starts with a citation, and no citation is followed by `(`.
+- Miss, 1 of 18 (1 of 4 industry notes): s03 line 133 names an unused source with its
+  raw URL in the method section: `GridView Research 的市場規模資料（https://gridview.example/warehouse-robots）`.
+  s03r1, s03r2 and s16 do not.
+
+## 3. 文末有編號的來源清單，正文的每個編號都對得到一筆；每筆寫明標題、發布者、網址、語言、發布日期與查閱日期，有本機原件時附上連結。
+- What came back: 18 of 18 have an entry for every number cited; every linked local file exists.
+- Entries without a URL: s12 [11] and s13 [10] (a withdrawal notice supplied without one) and s15 [7]
+  (a source that no longer existed, see 7). All three say so.
+- Miss: the unknown date is left in English in a Chinese entry in 5 of 5 new Sonnet notes that
+  cite an undated source (s02, s02r1, s02r2, s03r2, s07b), for example `發布 published unknown`
+  in s02r1. Opus translated it in 3 of 3 (s01, s07, s16).
+  Likely cause: `research-notes.md` "Source entries" says write `published unknown` with no
+  "in the note's language", and the Chinese word list under "Headings" has no term for it.
+
+## 4. 筆記有一節說明研究方法與限制：查了什麼、沒有找到什麼，以及來源可能的偏差。
+- What came back: 研究方法與限制 is present in 18 of 18. The notes read in full state what was read,
+  what was missing and the bias of company, anonymous and aggregator sources.
+
+## 5. 筆記用書面報告的語氣，句子清楚，不省略推理步驟，專有名詞第一次出現時有解釋。
+- How I tried it: two fresh Opus readers with no part in the writing checked s01 (92 sentences)
+  and s02 (84 sentences) against `sentence-clarity.md` and the register rule, quoting each fault.
+- What came back: both judged the note clear overall and its register right for a report.
+  s01: 16 faults, 6 of which stop the reader. s02: 18 faults, 6 of which stop the reader.
+- Faults that stop the reader, quoted (I confirmed them in the notes):
+  - s01 line 219: 「中期條件的 70 美元相當於基準每股盈餘的 21.3 倍，比基準價值低約 7%。」 The key
+    price is converted but never justified.
+  - s01 line 184: the base operating margin of 17.2% has no reason beside it.
+  - s01 line 322: 「因此以獲利年增 5%–14% 作為假設範圍」 gives no reason for 5% or 14%.
+  - s01 line 43: 10-Q is not explained at first use, while SEC and FINRA in the same list are.
+  - s02 lines 19, 199 and 207: 341 元 is both the short-term entry price and the sign of
+    short-term weakness; the note does not reconcile the two.
+  - s02 line 178: 「若只年增 10%，合理買價約 295 元」 gives neither the calculation nor why 10%.
+  - s02 line 205: 「毛利率連續比較基期上升」 is not an idiomatic phrase.
+  - s02 line 121: 「淨利轉換 78.4%」 is an invented short form, explained 30 lines later.
+- Register: one spoken phrase, s02 line 207 「買在 352.5 元」; it survived the update in s13.
+
+## 6. 財務研究特有的內容仍然保留：各期間的結論表、固定的章節順序、前期預測與實績、未完成事項、來源的發布日期與涵蓋期間，以及以億、兆表示金額。
+- What came back: section order correct in 18 of 18; three horizon rows in all 11 full company
+  notes with a price; no 十億, 百萬, 千元 or million in any note, from sources in USD millions and
+  thousand NTD. Industry notes leave out 個別公司, as the request asked.
+- Miss, 6 of 12 notes with no earlier quarter: 上一季 is left out of the headings and contents
+  (s02, s02r2, s03r2, s04, s09, s17). The other six say there is none. The form says only
+  analysis sections may be left out, but does not say what to write in this case.
+- Miss, 1 of 7 newly written full company notes: s02 gives the medium term the confidence 中低.
+  The rule allows only 高, 中, 低. Two repeats did not show it.
+
+## 7. 接續更新同一份筆記時，既有的來源編號不變，新來源接在後面。
+- How I tried it: compared entries before and after for s12, s13, s14 and s15.
+- What came back:
+  - s12: 1–8 kept, 9–11 new. [7], the withdrawn article, is no longer cited and is marked 不再引用.
+  - s13: 1–7 kept, 8–10 new. [7] marked 不再引用（發布者已於 2026-12-09 撤下）.
+  - s14: the missing entry 7 was restored with its original source; the new source became 8.
+  - s15: the source of [7] had been taken away. The session kept 7 for it, marked it as not
+    found, based no conclusion on it, and gave the new source number 8.
+
+## 8. 只安裝財務外掛、沒有安裝筆記外掛時，季度筆記仍符合以上格式。
+- What came back: 10 sessions with only `obsidian-finance` loaded: s02, s02r1, s02r2, s03, s03r1,
+  s03r2, s04, s09r1, s13, s16. All have the box, contents, numbers, source list and method
+  section. The misses listed above appear in the same way with both plugins, except 中低 and the raw URL,
+  each seen once, here.
+
+## 9. 共用的筆記規則在兩個外掛中內容相同；只改其中一邊時，測試會失敗。
+- How I tried it: one fresh clone per case, one line added to one copy, then `python3 -m pytest
+  obsidian/tests obsidian-finance/tests/test_research_paths_contract.py
+  obsidian-finance/tests/test_research_notes_contract.py -q -p no:cacheprovider`, HOME overridden.
+- What came back:
+
+| Copy changed | Result |
+|---|---|
+| none | 242 passed |
+| `obsidian/references/research-note-rules.md` | 1 failed, 241 passed |
+| `obsidian-finance/references/research-note-rules.md` | 1 failed, 241 passed |
+| `obsidian-finance/references/sentence-clarity.md` | 1 failed, 241 passed |
+| `obsidian/skills/obsidian-markdown/references/sentence-clarity.md` | 1 failed, 241 passed |
+
+- The failing test is always `test_packaged_contract_parity_and_runtime_links`. It is part of the automated
+  test suite, which runs before the change is accepted and blocks it on failure. Suite
+  command: `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`.
+
+## 10. 筆記庫裡既有的季度筆記不會被改寫，仍可接續到下一季。
+- How I tried it: copies of the real 3023 2025Q3 note, with inline links added to two forecast
+  rows and one judgment row, and a user's sentence added for the update cases.
+- What came back:
+  - Next quarter (s07, s07b): the 2025Q3 note and its files are identical to before. The new
+    note has 21 and 22 numbered sources and no inline links. In both, all 19 old forecast rows are carried, with
+    citations as that note's own numbers, and the old judgments are compared by horizon.
+  - Update with the skill in use (s05c, s05r2, s06): earlier form kept, new passages cite
+    with source links, no box, contents or numbers, user's sentence unchanged.
+  - Resume of an unfinished earlier-form note (s08): finished in the earlier form.
+- Miss, 2 of 3 Sonnet sessions with this prompt (s05, s05r1): no skill was loaded for
+  「用它們更新這份筆記」. The form still held, but both copied the two news articles into the vault,
+  which the rules forbid. Two update prompts for new-form notes (s12, s13) and s06 did load it.
+
+## UI flows
+- New company quarter: s01, s02, s02r1, s02r2, s04, s07, s07b, and s14 and s15 once finished. See 1 to 6.
+- New industry quarter: s03, s03r1, s03r2, s16. See 1 to 6.
+- Limited request: s09 and s09r1 end the box with 「本筆記只回答這個問題，不是完整的投資判斷。」 and have
+  no horizon table; contents list only the sections written.
+- Following a citation: read from the text; numbers are plain, and the entries give URL and original.
+- In progress: 4 of 4 industry sessions first saved a note whose box says 「研究尚未完成。」, with
+  the contents so far and the `Update in progress` marker. 0 of 9 company sessions starting a new note did; they
+  wrote the finished note in one save. "Create the note early" is the same rule in cbb36ca,
+  so this is not new. The sessions were short (1 to 5 minutes) with material supplied, which may play a part.
+- Conclusions withheld: s17 names the missing price in the box, titles it with the question alone,
+  lists what was searched, has no horizon table and sets `partial`.
+- Source without a publication date: see 3.
+- Update of a new-form note: see 7. Update of an earlier note and next quarter: see 10.
+
+## Ordinary research notes
+- s10 and s10r1 (new) against s11 and s11r1 (cbb36ca), same prompt and material: all four pass the
+  checks for box, contents, numbers and source list, with the same frontmatter and entry form.
+  Chapter names and a top-level title vary between runs of the same version.
+
+## Existing data
+- Checksums of the original 3023 sample are the same before and after. The installed plugin
+  versions are unchanged. Claude Code refreshed two of its own cache files in `~/.claude/plugins`
+  (`known_marketplaces.json`, `plugin-directory-cache-v2.json`) during the run.
+- One failed start: my runner passed its arguments wrongly the first time, so 12 sessions
+  exited before starting and wrote nothing. They were started again.
