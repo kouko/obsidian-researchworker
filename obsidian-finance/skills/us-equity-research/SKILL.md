@@ -20,6 +20,20 @@ Before stating conclusions, complete the required search and the gap-row re-read
 Ordinary notes, diary summaries and unrelated research do not enter this
 workflow.
 
+**Order of work for a new quarter:**
+
+1. Read only what identifies the company, quarter and cutoff: the request, the company
+   folder and the names of the source files. Leave the files themselves closed.
+2. Create the note now, with the unfinished summary box and the `Update in progress`
+   marker, as [saving and updating](../../references/research-notes.md#saving-and-updating)
+   says. Load the other references and open the sources only once it is on disk.
+3. Read the rest: earlier research, filings, prices and other sources.
+4. Write one section, save it into the note before starting the next, and repeat. Each
+   section gets its own write.
+5. Write the conclusion. Start a fresh subagent for the required
+   [reader check](../../references/research-notes.md#reader-check), fix what it lists,
+   then remove the marker.
+
 ## 1. Establish the boundary
 
 Use the folder, company, questions and assessment cutoff the user gave. Ask only
@@ -100,11 +114,6 @@ unless it was. A failed source check is not a no-change result.
 
 Save a new quarter as one note, `<YYYYQq> <ticker> <company>.md` directly in the
 company folder, with its originals and data files in `data/<YYYYQq>/` there.
-
-Once the quarter and cutoff are known, create a new quarter's note before any
-acquisition or analysis, with the unfinished summary box and the `Update in progress`
-marker that [saving and updating](../../references/research-notes.md#saving-and-updating)
-describes. Then save each section into it as soon as it is finished.
 
 ## 3. Acquire and execute only the required work
 

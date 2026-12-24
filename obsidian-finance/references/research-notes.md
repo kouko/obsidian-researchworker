@@ -137,7 +137,8 @@ updated: 2025-06-12
   only analysis sections that were not researched. Use `##` for these sections alone;
   headings inside them, including those from a skill's template, start at `###`.
 - **Empty sections.** Keep Open items and Previous quarter even when empty, and state
-  there that nothing is open or that no earlier quarter is saved.
+  there that nothing is open or that no earlier quarter is saved. An update adds a
+  missing one to a note in the form above.
 - **Conclusion.** The form above is for a full company note, defined under
   [Company investment judgment](#company-investment-judgment). A limited company note
   follows the limited-request rule there. An industry note puts its research question
@@ -229,14 +230,14 @@ sections of an unfinished note included:
 ### Money amounts in Chinese notes
 
 In a Chinese note, state aggregate money amounts in 億 or 兆 with the currency, such
-as 440.62 億美元, in text, tables and chart labels. Convert figures given in 十億 or
-百萬. Those two units never appear in the note. For per-share amounts and unit prices,
+as 440.62 億美元, in text, tables and chart labels. Convert figures given in 十億,
+百萬 or 千元. Those units never appear in the note. For per-share amounts and unit prices,
 keep the value in the currency's basic unit, such as 0.76 美元.
 
 Convert exactly, compute differences from the unrounded values, and round only for
 display. When copying a prior forecast row, convert its forecast to the 億 or 兆 unit
 of the actual, and leave its metric, basis and period as written, citations apart.
-Paraphrase and convert a Chinese quotation that contains 十億 or 百萬; quote other
+Paraphrase and convert a Chinese quotation that contains 十億, 百萬 or 千元; quote other
 languages verbatim. Data files keep their source units.
 
 ## Company investment judgment
@@ -436,21 +437,19 @@ answer in the conversation.
 1. **Save in steps.** When creating a note, or updating more than one section of one,
    first set `status` to `partial` and add
    `- [ ] Update in progress: <sections still to do>` under Open items, keeping the
-   words `Update in progress` in English in every note language. Create the note
-   before acquiring or analysing evidence, with the summary box holding the research
-   question and saying that the research is not finished, the contents, the marker and
-   the previous-quarter section. Add any other section's heading, and its line in the
-   contents, only when its content is ready.
-   Save each section as soon as it is finished: its originals and data files first,
-   then its source entries, then the section, then the shortened marker. Write the
-   conclusion last, replacing the box's unfinished text.
-   Reread every paragraph added or changed since the marker was set against
-   sentence-clarity, and rewrite those that fail. Check by name that each condition
-   price, threshold and key assumption has its reason and calculation, that a price with
-   two purposes is reconciled, that each term is explained at first use, and that usual
-   phrases replace invented short forms. Then remove the marker and set the `status` the
-   findings call for. Read back what was written, and check its links
-   and that every citation has its source entry.
+   words `Update in progress` in English in every note language.
+   For a new note, read only what identifies the quarter and cutoff, and create the
+   note with the summary box holding the research question and saying that the research
+   is not finished, the contents, the marker and the previous-quarter section. Then
+   read the rest. Add any other section's heading, and its line in the contents, only
+   when its content is ready.
+   Save each section before starting the next, in a write of its own: its originals and
+   data files first, then its source entries, then the section, then the shortened
+   marker. Write the
+   conclusion last, replacing the box's unfinished text, and run the
+   [reader check](#reader-check). Then remove the marker and set the `status` the
+   findings call for. Read back what was written, and check its links and that every
+   citation has its source entry.
 2. **One writer.** Parallel helpers return drafts in the temporary folder, naming their
    sources; only the main conversation writes the note and numbers the sources.
 3. **Keep the user's edits.** Read the note immediately before each write, edit only
@@ -481,6 +480,43 @@ answer in the conversation.
 
 Saving does not keep earlier versions, detect altered originals or coordinate two
 runs on the same study, so do not claim that it does.
+
+## Reader check
+
+A writer does not notice the gaps in its own text, so another reader looks for them. This
+step is required for every new or updated note. Once the conclusion is written, and before
+removing the marker or closing an update that has none, start one fresh subagent with the
+host's agent tool, without asking the user. Give it only the note's path, the path of
+[sentence-clarity](sentence-clarity.md) and this task:
+
+> Read the note as someone who sees it, the company and its market for the first time.
+> Change nothing. Return a table of every place where such a reader would stop, in text,
+> lists and tables: line, quoted words, what is missing. Go through the whole note once
+> for each point:
+> 1. **Figures.** Every condition, threshold, target price, growth rate, margin,
+>    multiple, required return, formula factor and end of a range: does the text say why
+>    this value was chosen and how it was calculated? Recompute it from the numbers shown.
+> 2. **Terms.** Every technical term, abbreviation, short name, customer code, event and
+>    named estimate, such as "base value": is it explained where it first appears? The
+>    Conclusion comes first and must be understandable alone.
+> 3. **Steps.** Every "so", "because", comparison, competing explanation and effect on a
+>    conclusion: is the inference written out? Look for facts listed without what follows
+>    from them, contrary evidence without the claim it contradicts, one-year figures
+>    compared with five-year ones or revenue with earnings, and an effect that the
+>    calculation does not contain.
+> 4. **Sentences.** The four rules of sentence-clarity, and phrases a native writer of
+>    such a report would not use, including names for the writer's own procedure.
+
+Fix every place it lists from evidence already in the note's sources: add the missing
+words or step, or delete a sentence that adds nothing. Where the sources leave a figure
+open, say that it is an assumption, why this value was chosen and what another value
+would change. Never invent a reason. Then have the same subagent, or a fresh one, check
+the changed passages once with the same list, and fix what it finds.
+
+For an update, check the changed paragraphs and those they affect. A note in the earlier
+form keeps that form. Only a host that has no agent tool leaves the check to the writer:
+work through the same list yourself and say in the method section, or in the reply when a
+note has none, that no second reader checked the text.
 
 ## Evidence details
 

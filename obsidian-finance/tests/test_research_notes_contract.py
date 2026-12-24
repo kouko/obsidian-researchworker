@@ -114,7 +114,7 @@ def test_profile_once():
 
 def test_chinese_units():
     assert instructs(CONVENTION, 'in 億 or 兆 with the currency', 'in a chinese note', 'state', 'aggregate')
-    assert instructs(CONVENTION, 'figures given in 十億 or 百萬', 'convert')
+    assert instructs(CONVENTION, 'figures given in 十億, 百萬 or 千元', 'convert')
     assert instructs(CONVENTION, 'differences from the unrounded values', 'compute')
     assert instructs(CONVENTION, 'its forecast to the 億 or 兆 unit of the actual', 'copying a prior forecast row', 'convert')
 
@@ -157,17 +157,18 @@ def test_marker_remaining():
     # empty headings passing for saved sections.
     assert instructs(CONVENTION, 'the summary box holding the research question and saying that the research is not '
                      'finished, the contents, the marker and the previous-quarter section',
-                     'create the note before acquiring or analysing evidence')
+                     'read only what identifies the quarter and cutoff, and create the note')
+    assert instructs(CONVENTION, 'before starting the next, in a write of its own', 'save each section')
     # Guards against: a company skill saving the whole note once at the end.
-    assert instructs(US / 'SKILL.md', "a new quarter's note before any acquisition or analysis", 'create')
-    us = (US / 'SKILL.md').read_text()
-    assert us.index("create a new quarter's note") < us.index('## 3. Acquire')
-    tw = (TW / 'SKILL.md').read_text()
-    assert affirms(tw, '在取數與分析之前先建立當季筆記', ('季度確定後',))
-    assert tw.index('在取數與分析之前先建立當季筆記') < tw.index('scripts/acquire.py')
+    us, tw = (US / 'SKILL.md').read_text(), (TW / 'SKILL.md').read_text()
+    assert instructs(US / 'SKILL.md', 'identifies the company, quarter and cutoff', 'read only')
+    assert instructs(US / 'SKILL.md', 'only once it is on disk', 'open the sources')
+    assert instructs(US / 'SKILL.md', 'save it into the note before starting the next', 'write one section')
+    assert us.index('Create the note') < us.index('Read the rest') < us.index('## 1.')
+    assert affirms(tw, '存進筆記後才開始下一節', ('寫完一節',))
+    assert tw.index('只讀能確定公司、季度與截至時間的資料') < tw.index('建立筆記') < tw.index('才載入其他參考文件並打開來源') < tw.index('再讀其餘資料') < tw.index('## 確定')
     assert instructs(CONVENTION, 'heading, and its line in the contents, only when its content is ready', 'add',
                      'other section')
-    assert instructs(CONVENTION, 'as soon as it is finished', 'save each section')
     assert instructs(CONVENTION, 'then its source entries, then the section', 'originals and data files first')
     assert instructs(CONVENTION, 'that every citation has its source entry', 'read back', 'check')
 
@@ -471,6 +472,7 @@ def test_source_columns_present():
     # Guards against: a section dropped, or a cell left blank, because it has nothing to hold.
     assert instructs(CONVENTION, 'Open items and Previous quarter even when empty, and state there that nothing is '
                      'open or that no earlier quarter is saved', 'keep')
+    assert instructs(CONVENTION, 'a missing one to a note in the form above', 'an update adds')
     assert instructs(CONVENTION, '`—` in the empty cells of such a row', 'put')
     for path, literal in ((CONVENTION, 'document type, version and status such as preliminary or revised in the title'),
                           (INDUSTRY, 'the release version and status such as preliminary or revised in its title'),
@@ -764,13 +766,19 @@ def test_prose_follows_sentence_rules():
     assert instructs(CONVENTION, 'the reason for choosing it and its calculation', 'where the text first derives a '
                      'condition price, threshold or key assumption', 'each end of a range', 'give')
     assert instructs(CONVENTION, 'how the two fit together', 'one price serves two purposes', 'explain')
-    assert instructs(CONVENTION, 'every paragraph added or changed since the marker was set against sentence-clarity, '
-                     'and rewrite those that fail', 'reread')
-    assert instructs(CONVENTION, 'has its reason and calculation, that a price with two purposes is reconciled, that '
-                     'each term is explained at first use, and that usual phrases replace invented short forms',
-                     'check by name', 'condition price, threshold and key assumption')
+    # Guards against: the writer judging its own prose, or a reason made up to satisfy the reader.
     text = ' '.join(CONVENTION.read_text().split())
-    assert text.index('Reread every paragraph') < text.index('Then remove the marker')
+    assert instructs(CONVENTION, 'required for every new or updated note', 'this step')
+    assert ("before removing the marker or closing an update that has none, start one fresh subagent with the host's "
+            'agent tool, without asking the user.' in text)
+    assert instructs(CONVENTION, 'the changed passages once with the same list', 'the same subagent, or a fresh one', 'check')
+    assert instructs(US / 'SKILL.md', 'a fresh subagent for the required [reader check]', 'start')
+    assert affirms((TW / 'SKILL.md').read_text(), '全新的 subagent 執行必做的[讀者檢查]', ('啟動',))
+    assert instructs(CONVENTION, "from evidence already in the note's sources", 'fix every place')
+    assert instructs(CONVENTION, 'an assumption, why this value was chosen and what another value would change', 'say')
+    assert 'Never invent a reason.' in text
+    assert 'Only a host that has no agent tool leaves the check to the writer' in text
+    assert instructs(CONVENTION, 'the changed paragraphs and those they affect', 'for an update', 'check')
 
 
 def test_quarterly_links_stay_in_plugin():
