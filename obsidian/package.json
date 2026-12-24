@@ -1,6 +1,6 @@
 {
   "name": "obsidian",
-  "version": "5.2.4",
+  "version": "5.2.5",
   "type": "module",
   "exports": {
     ".": "./.opencode-plugin/index.js"

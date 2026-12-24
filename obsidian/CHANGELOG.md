@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.2.5
+
+- Move the form rules of `obsidian-research` (register, summary box, table of contents, citations, method section, source list) into `references/research-note-rules.md`, shared with `obsidian-finance`. Ordinary research notes keep their form.
+
 ## 5.2.4
 
 - Research path rules say that company quarters saved earlier are in `cycles/<YYYYQq>/`, and no longer require a quarter overview note to judge whether a company's quarter is complete.
