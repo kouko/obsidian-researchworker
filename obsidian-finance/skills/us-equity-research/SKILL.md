@@ -101,6 +101,11 @@ unless it was. A failed source check is not a no-change result.
 Save a new quarter as one note, `<YYYYQq> <ticker> <company>.md` directly in the
 company folder, with its originals and data files in `data/<YYYYQq>/` there.
 
+Once the quarter and cutoff are known, create a new quarter's note before any
+acquisition or analysis, with the unfinished summary box and the `Update in progress`
+marker that [saving and updating](../../references/research-notes.md#saving-and-updating)
+describes. Then save each section into it as soon as it is finished.
+
 ## 3. Acquire and execute only the required work
 
 Do the affected analysis; do not stop at a work list when evidence permits

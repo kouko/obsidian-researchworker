@@ -124,7 +124,7 @@ updated: 2025-06-12
 <what was searched and checked, what was not found, and the likely bias of the sources>
 
 ## Previous quarter
-[[<previous quarter's note>]]
+<[[the previous quarter's note]], or that no earlier quarter is saved>
 
 ## Sources
 1. <title> — <publisher> — <URL> — <language> — published <YYYY-MM-DD> — covers <period> — accessed <YYYY-MM-DD> — [[data/<YYYYQq>/<file, with extension>|local original]]
@@ -136,6 +136,8 @@ updated: 2025-06-12
   company sections, with one `###` section per company under `Companies`. Leave out
   only analysis sections that were not researched. Use `##` for these sections alone;
   headings inside them, including those from a skill's template, start at `###`.
+- **Empty sections.** Keep Open items and Previous quarter even when empty, and state
+  there that nothing is open or that no earlier quarter is saved.
 - **Conclusion.** The form above is for a full company note, defined under
   [Company investment judgment](#company-investment-judgment). A limited company note
   follows the limited-request rule there. An industry note puts its research question
@@ -161,14 +163,20 @@ updated: 2025-06-12
 - **What counts as a source.** Each separately published document, web page or release
   version the note cites gets its own number, even at the same URL. Its local original
   is not a second source. A data file the researcher compiled names the sources it came
-  from; cite those.
+  from; cite those. A source the note names only as rejected or unused also gets a
+  numbered entry, cited where it is named.
 - **Source entries.** Use the entry in the form above, with its words translated. Put
   the document type, version and status such as preliminary or revised in the title. When
-  the publication date is unknown, write `published unknown`. Leave out `covers` only
+  the publisher, URL or publication date is unknown, say so in its place in the note's
+  language, such as `published unknown` (發布日期不明). Leave out `covers` only
   when the source concerns no particular period.
 - **Method and limitations.** Cover the searches and checks as a whole, the main gaps
   and the likely source bias. Refer to Open items for individual gaps instead of
   repeating them.
+- **Reasons for key figures.** Where the text first derives a condition price,
+  threshold or key assumption, or each end of a range, give the reason for choosing it
+  and its calculation. A table may state it briefly. When one price serves two purposes,
+  explain how the two fit together.
 - **Effect on the conclusions.** In a full company note, each financial, operating,
   industry, forecast, valuation or technical section says which horizon's conclusion
   it affects and how, or that it affects none.
@@ -177,6 +185,9 @@ updated: 2025-06-12
   前期預測與實績, 財務分析, 營運分析, 產業與競爭, 預測, 估值與風險, 技術分析,
   投資綜合結論, 研究方法與限制, 上一季, 資料來源; industry: 規模與市佔率, 供應鏈,
   個別公司, 指引與展望. Source entries: 發布, 涵蓋, 查閱, 本機原件.
+  Translate the set phrases for source entries and comparison results too. In Chinese:
+  超過 5 MB，未保存; 不再引用; 尚未公布，待比較 (`open: not yet published`);
+  已被後續預測取代 (`superseded`); 事後重建 (`reconstructed`).
 - **Shared content.** Keep one profile, one source list and one list of open items
   per note; other sections refer to them.
 - **Local files.** Link a file as `[[data/<YYYYQq>/<file>]]` and embed it with `!` in
@@ -265,7 +276,8 @@ the main reason and what would change it:
 - **Not worth it**: the evidence does not support buying at the stated price. This is
   not an instruction to sell.
 
-In Chinese: 值得, 有條件, 不值得; confidence 高, 中, 低.
+In Chinese: 值得, 有條件, 不值得; confidence 高, 中, 低. Reduce an in-between confidence
+such as 中低 to one of the three.
 
 **Missing evidence.** Give every horizon a conclusion even when evidence is missing.
 Low confidence still needs a judgment and a reason.
@@ -369,10 +381,11 @@ unknown, keep both open. Mark the closed row once in the comparison table, then 
 carrying it to later quarters; it stays in the note that first made it.
 
 1. Match metric, measurement basis, target period and unit with an actual published
-   by the new cutoff. Until one exists, mark the row `open: not yet published`. A
-   measure that only approximates the forecast's basis leaves the row open. If the
-   actual was restated by the cutoff, compare with the latest version and name both;
-   steps 2 and 3 use the first version's publication date.
+   by the new cutoff. Until one exists, mark the row `open: not yet published`.
+   Put `—` in the empty cells of such a row. A measure that only approximates the forecast's
+   basis leaves the row open. If the actual was restated by the cutoff, compare with
+   the latest version and name both; steps 2 and 3 use the first version's publication
+   date.
 2. Consider only rows whose information cutoff precedes the actual's publication.
    If there are none, leave the comparison open and say so.
 3. Among them use the last one written before that publication. If all were written
@@ -424,14 +437,19 @@ answer in the conversation.
    first set `status` to `partial` and add
    `- [ ] Update in progress: <sections still to do>` under Open items, keeping the
    words `Update in progress` in English in every note language. Create the note
-   early with the summary box holding the research question and saying that the
-   research is not finished, the contents, the profile, the previous-quarter link and
-   the marker. Add any other section's heading, and its line in the contents, only when
-   its content is ready.
+   before acquiring or analysing evidence, with the summary box holding the research
+   question and saying that the research is not finished, the contents, the marker and
+   the previous-quarter section. Add any other section's heading, and its line in the
+   contents, only when its content is ready.
    Save each section as soon as it is finished: its originals and data files first,
    then its source entries, then the section, then the shortened marker. Write the
-   conclusion last, replacing the box's unfinished text, then remove the marker and set
-   the `status` the findings call for. Read back what was written, and check its links
+   conclusion last, replacing the box's unfinished text.
+   Reread every paragraph added or changed since the marker was set against
+   sentence-clarity, and rewrite those that fail. Check by name that each condition
+   price, threshold and key assumption has its reason and calculation, that a price with
+   two purposes is reconciled, that each term is explained at first use, and that usual
+   phrases replace invented short forms. Then remove the marker and set the `status` the
+   findings call for. Read back what was written, and check its links
    and that every citation has its source entry.
 2. **One writer.** Parallel helpers return drafts in the temporary folder, naming their
    sources; only the main conversation writes the note and numbers the sources.

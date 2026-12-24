@@ -145,7 +145,8 @@ def test_marker_remaining():
     # Guards against: an interrupted run passing for a finished quarter.
     marker = '`- [ ] Update in progress: <sections still to do>`'
     assert instructs(CONVENTION, marker, 'creating', 'more than one section', 'partial', 'add')
-    assert instructs(CONVENTION, 'remove the marker', 'conclusion last')
+    assert instructs(CONVENTION, 'remove the marker', 'then')
+    assert instructs(CONVENTION, "replacing the box's unfinished text", 'write the conclusion last')
     assert instructs(CONVENTION, 'is unfinished while it holds the marker', 'a quarter')
     assert instructs(CONVENTION, 'when it has notes but no overview', 'earlier-layout quarter', 'unfinished')
     assert instructs(CONVENTION, 'before the requested quarters, even when zero quarters count as saved',
@@ -155,8 +156,15 @@ def test_marker_remaining():
     # Guards against: one write at the end losing everything when interrupted, or
     # empty headings passing for saved sections.
     assert instructs(CONVENTION, 'the summary box holding the research question and saying that the research is not '
-                     'finished, the contents, the profile, the previous-quarter link and the marker',
-                     'create the note early')
+                     'finished, the contents, the marker and the previous-quarter section',
+                     'create the note before acquiring or analysing evidence')
+    # Guards against: a company skill saving the whole note once at the end.
+    assert instructs(US / 'SKILL.md', "a new quarter's note before any acquisition or analysis", 'create')
+    us = (US / 'SKILL.md').read_text()
+    assert us.index("create a new quarter's note") < us.index('## 3. Acquire')
+    tw = (TW / 'SKILL.md').read_text()
+    assert affirms(tw, '在取數與分析之前先建立當季筆記', ('季度確定後',))
+    assert tw.index('在取數與分析之前先建立當季筆記') < tw.index('scripts/acquire.py')
     assert instructs(CONVENTION, 'heading, and its line in the contents, only when its content is ready', 'add',
                      'other section')
     assert instructs(CONVENTION, 'as soon as it is finished', 'save each section')
@@ -227,6 +235,7 @@ def test_gap_still_concludes():
         assert instructs(CONVENTION, meaning)
     assert instructs(CONVENTION, 'exactly one, with high, medium or low confidence, the main reason and what would '
                      'change it', 'give each horizon')
+    assert instructs(CONVENTION, 'an in-between confidence such as 中低 to one of the three', 'reduce')
     assert instructs(CONVENTION, 'the condition in the same cell', 'always write')
     assert instructs(CONVENTION, 'a conclusion even when evidence is missing', 'give every horizon')
     assert instructs(CONVENTION, 'is only an open item', 'small detail')
@@ -449,13 +458,20 @@ def test_numbered_citations():
     assert instructs(CONVENTION, 'its own number, even at the same URL', 'separately published document',
                      'release version', 'gets')
     assert 'Its local original is not a second source.' in text
+    assert instructs(CONVENTION, 'also gets a numbered entry', 'names only as rejected or unused')
 
 
 def test_source_columns_present():
     note = skeleton()
     assert ('\n1. <title> — <publisher> — <URL> — <language> — published <YYYY-MM-DD> — covers <period> — '
             'accessed <YYYY-MM-DD> — [[data/<YYYYQq>/<file, with extension>|local original]]\n') in note
-    assert instructs(CONVENTION, '`published unknown`', 'write', 'publication date')
+    assert instructs(CONVENTION, "in its place in the note's language, such as `published unknown` (發布日期不明)",
+                     'publication date is unknown', 'say so')
+    assert instructs(CONVENTION, 'the set phrases for source entries and comparison results too', 'translate')
+    # Guards against: a section dropped, or a cell left blank, because it has nothing to hold.
+    assert instructs(CONVENTION, 'Open items and Previous quarter even when empty, and state there that nothing is '
+                     'open or that no earlier quarter is saved', 'keep')
+    assert instructs(CONVENTION, '`—` in the empty cells of such a row', 'put')
     for path, literal in ((CONVENTION, 'document type, version and status such as preliminary or revised in the title'),
                           (INDUSTRY, 'the release version and status such as preliminary or revised in its title'),
                           (US / 'references/earnings-call-sources.md', "in its source entry's title the issuer")):
@@ -744,6 +760,17 @@ def test_skills_cite_by_number():
 
 def test_prose_follows_sentence_rules():
     assert instructs(CONVENTION, '[sentence-clarity](sentence-clarity.md)', 'follow', 'paragraphs')
+    # Guards against: a price, threshold or assumption the reader cannot trace, and a check that never runs.
+    assert instructs(CONVENTION, 'the reason for choosing it and its calculation', 'where the text first derives a '
+                     'condition price, threshold or key assumption', 'each end of a range', 'give')
+    assert instructs(CONVENTION, 'how the two fit together', 'one price serves two purposes', 'explain')
+    assert instructs(CONVENTION, 'every paragraph added or changed since the marker was set against sentence-clarity, '
+                     'and rewrite those that fail', 'reread')
+    assert instructs(CONVENTION, 'has its reason and calculation, that a price with two purposes is reconciled, that '
+                     'each term is explained at first use, and that usual phrases replace invented short forms',
+                     'check by name', 'condition price, threshold and key assumption')
+    text = ' '.join(CONVENTION.read_text().split())
+    assert text.index('Reread every paragraph') < text.index('Then remove the marker')
 
 
 def test_quarterly_links_stay_in_plugin():
