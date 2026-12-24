@@ -97,21 +97,21 @@ Record the video URL, creator, publication date, and relevant timestamps when av
 
 ## Step 5 — Write the note
 
-Write in the **user's conversation language**, whatever the source languages were. A quote may stay in its original language, but its translation into the note's language always follows it. Match the style of the vault's recent research notes: open the two or three newest files in `research/` and follow their heading style and tone (if `research/` is empty, use plain numbered headings); write plainly, define terms on first use. Keep the written register of an analytical report in the note's language: plain means clear and precise, not conversational. No spoken turns of phrase, and no "we" for the research process (✗ 「這家公司到底賺多少，沒人說得準」「價格跌掉一半」「我們沒找到」 → ✓ 「該公司的獲利沒有公開數字」「價格下跌一半」「本次研究未找到」). For the sentences in paragraphs, follow the sentence-clarity rules in the `obsidian-markdown` skill.
+Write in the **user's conversation language**, whatever the source languages were. A quote may stay in its original language, but its translation into the note's language always follows it. Match the style of the vault's recent research notes: open the two or three newest files in `research/` and follow their heading style and tone (if `research/` is empty, use plain numbered headings). Load and follow the packaged [research-note-rules](../../references/research-note-rules.md) for the register and for the parts the checkpoints below call shared. For the sentences in paragraphs, follow the sentence-clarity rules in the `obsidian-markdown` skill.
 
 **Reading order differs from research order**: the conclusion and TOC come first; the chapters after them follow the skeleton from Step 1 (or the topic's dimensions). Drop skeleton steps that have nothing to say — never write an empty chapter. Inside a chapter, use a layer-2 tool when it makes the material clearer (options × criteria → a comparison table; causes → a fishbone-style breakdown).
 
 The note must pass these checkpoints (layer 3 — they play the role a reporting checklist plays in science writing):
 
 1. **Frontmatter**: follow the vault's frontmatter convention when its CLAUDE.md defines one; otherwise use `title`, `type: research`, `date`, `tags`, `status: completed`. Always add `source_count: <n>` and `source_languages: [en, ja, …]`. `related_notes` only for notes confirmed to exist in the vault.
-2. **Conclusion first**: a native `> [!summary]` callout with a conclusion title in the note's language and a one-line bottom-line body. After a blank line, write one paragraph of 2–3 sentences outside the callout. Anything longer belongs in a chapter.
-3. **Table of contents** right after the summary: one line per `##` section except the TOC itself, written as `[[#<exact heading text>|<label>]]`. After writing, check that every link target matches a heading character for character.
+2. **Conclusion first**: the shared summary box. After a blank line, write one paragraph of 2–3 sentences outside the callout. Anything longer belongs in a chapter.
+3. **Table of contents** right after the summary: the shared form.
 4. **Chapters follow the skeleton or the topic's dimensions**. A comparison gets a comparison table; when rows were produced under different conditions (hardware, version, configuration, measurement method), state them in the column headers or the line directly above the table.
-5. **Citations**: every non-obvious claim cites a numbered source `[n]`; key claims show their confidence.
+5. **Citations**: the shared form; key claims also show their confidence.
 6. **Disagreements and open questions**: where sources disagree, which claims were refuted or outdated, and what remains unresolved (omit only if none).
-7. **Method and limitations**: the angles, the skeleton used, how many claims were checked and refuted, the Step 6 counts copied from its table (never claim a check that has no table), languages searched and any that yielded nothing, source bias, time sensitivity. Describe what was done without the names this skill gives its own parts (subagent, gap check, layer, step numbers), in the same report register as the rest of the note.
+7. **Method and limitations**: the shared form, covering the angles, the skeleton used, how many claims were checked and refuted, the Step 6 counts copied from its table (never claim a check that has no table), and the languages searched and any that yielded nothing. The names to leave out are this skill's own (subagent, gap check, layer, step numbers).
 8. **Next actions**: concrete recommendations for the reader, most important first. When the note recommends something, add the key assumptions it rests on and one line saying the most likely reason it would turn out wrong.
-9. **Source list**: a numbered list matching the `[n]` citations — `1. Title — publisher — URL — language — accessed YYYY-MM-DD`, one URL per entry (a mirror may follow as `; mirror: URL`).
+9. **Source list**: the shared form.
 
 Use `obsidian-markdown` for Obsidian syntax (callouts, wikilinks). Link other vault notes only if they exist.
 
