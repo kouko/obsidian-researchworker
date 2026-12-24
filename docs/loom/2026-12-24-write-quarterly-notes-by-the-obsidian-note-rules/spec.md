@@ -77,7 +77,8 @@ between the plugins.
 - **Older notes.** An update to a note in the earlier form keeps that form, new
   passages included, so one note never mixes two citation styles. An `- Update` note
   for an earlier-layout quarter is a new file and uses the new form. agent-decided.
-- **Versions.** `obsidian-finance` 3.3.0; `obsidian` 5.2.5, per AGENTS.md rule 6.
+- **Versions.** `obsidian-finance` 3.3.0; `obsidian` 5.3.1 (main released 5.3.0
+  meanwhile), per AGENTS.md rule 6.
 
 One-way doors: none. No existing data is rewritten and the text can be reverted.
 

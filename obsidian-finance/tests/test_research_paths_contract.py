@@ -48,9 +48,12 @@ def test_note_rules_stated_once():
         research, '[research-note-rules](../../references/research-note-rules.md)', ('load', 'follow'))
     for rule in ('written register of an analytical report', 'native `> [!summary]` callout',
                  '`[[#<exact heading text>|<label>]]`', 'Every non-obvious claim cites a numbered source `[n]`',
-                 '`1. Title — publisher — URL — language — accessed YYYY-MM-DD`', 'time sensitivity'):
+                 '`1. Title — publisher — URL — language — accessed YYYY-MM-DD`', 'time sensitivity',
+                 'define terms on first use', 'every link target matches a heading character for character'):
         assert ' '.join(rules.split()).count(rule) == 1, rule
         assert rule.lower() not in research.lower(), rule
+    # The research skill repeats these words to say what they cover there.
+    assert 'what was not found' in rules
     assert '](' not in rules
 
 

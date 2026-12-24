@@ -10,7 +10,7 @@ updating, forecast comparison and reading earlier quarters.
 
 # Quarterly industry and market research
 
-Before authoring or assessing reports, read the shared
+Before writing an analysis section or assessing a note, read the shared
 [report reading standard](../../references/report-writing.md) and apply its standalone-industry row alongside the methods below.
 Before stating conclusions, complete the required search and the gap-row re-read in the shared
 [search scope](../../references/search-scope.md).
@@ -19,6 +19,13 @@ Use for starting, updating, resuming or citing a quarterly market study.
 For single-issuer financial analysis use sibling `us-equity-research` or
 `tw-equity-research`. For
 one-off questions without a quarterly research record, answer directly.
+
+**Order of work for a new quarter**, as in
+[saving and updating](../../references/research-notes.md#saving-and-updating): read only
+what identifies the study, quarter and cutoff, and create the note before opening any
+source. Then read the rest, save each section on its own, write the conclusion and run the
+[reader check](../../references/research-notes.md#reader-check). Settle the
+[company question](#quarterly-cycle-with-company-studies) next, then remove the marker.
 
 ## Establish the study
 

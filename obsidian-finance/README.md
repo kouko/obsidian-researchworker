@@ -83,6 +83,12 @@ quarter continues from them, including quarters saved earlier as several notes.
 A new note opens with its conclusion in a summary box and a table of contents, cites
 sources by number and ends with a numbered source list. Notes saved in the earlier form
 keep it.
+
+After writing or updating a note, the skill asks a second AI reader to check it, which
+takes about twice the time and cost. The check is often skipped unless your request
+allows subagents (separate AI helpers): add 「你可以使用 subagent」 (you may use subagents)
+to enable it. The reply says when it was skipped, and so does the note's method section.
+
 [Research notes](references/research-notes.md) defines the files, note form,
 forecast comparison and update rules; [research paths](references/research-paths.md)
 defines the folders. Research saved by earlier versions stays readable, and

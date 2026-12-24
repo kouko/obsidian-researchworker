@@ -11,8 +11,8 @@ Before reading, saving or citing research, load and follow the packaged
 
 Save and continue the research as described in
 [research notes](../../references/research-notes.md): one readable note per quarter,
-the issuer's official documents it cites and useful data files. Before writing or assessing a note,
-read the shared [report reading standard](../../references/report-writing.md)
+the issuer's official documents it cites and useful data files. Before writing an analysis
+section or assessing a note, read the shared [report reading standard](../../references/report-writing.md)
 and the [research method](references/research-method.md).
 Before stating conclusions, complete the required search and the gap-row re-read in the shared
 [search scope](../../references/search-scope.md).
@@ -23,7 +23,14 @@ workflow.
 **Order of work for a new quarter:**
 
 1. Read only what identifies the company, quarter and cutoff: the request, the company
-   folder and the names of the source files. Leave the files themselves closed.
+   folder and the names of the source files. Leave the files themselves closed. Check
+   [both places](../../references/research-notes.md#finding-saved-quarters) for a saved
+   quarter or a filename already in use. When these leave the company or its latest
+   fiscal quarter unclear, or a historical quarter lacks a cutoff and its earnings release
+   date is unknown, look up that fact alone, outside SEC sites until the
+   [SEC contact](#sec-contact) rule allows them. Set the cutoff by the default in
+   [section 2](#2-discover-before-deciding). If the release date stays unverified, stop
+   here for that quarter: ask the user for the cutoff and create the note after the answer.
 2. Create the note now, with the unfinished summary box and the `Update in progress`
    marker, as [saving and updating](../../references/research-notes.md#saving-and-updating)
    says. Load the other references and open the sources only once it is on disk.
@@ -31,8 +38,8 @@ workflow.
 4. Write one section, save it into the note before starting the next, and repeat. Each
    section gets its own write.
 5. Write the conclusion. Start a fresh subagent for the required
-   [reader check](../../references/research-notes.md#reader-check), fix what it lists,
-   then remove the marker.
+   [reader check](../../references/research-notes.md#reader-check), fix what it lists
+   within that section's limits, then remove the marker.
 
 ## 1. Establish the boundary
 

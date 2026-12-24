@@ -231,8 +231,9 @@ sections of an unfinished note included:
 
 In a Chinese note, state aggregate money amounts in 億 or 兆 with the currency, such
 as 440.62 億美元, in text, tables and chart labels. Convert figures given in 十億,
-百萬 or 千元. Those units never appear in the note. For per-share amounts and unit prices,
-keep the value in the currency's basic unit, such as 0.76 美元.
+百萬 or 千元. Never write those units in new or changed text. An update leaves existing
+text in those units as it is unless it changes that passage. For per-share amounts and
+unit prices, keep the value in the currency's basic unit, such as 0.76 美元.
 
 Convert exactly, compute differences from the unrounded values, and round only for
 display. When copying a prior forecast row, convert its forecast to the 億 or 兆 unit
@@ -437,19 +438,21 @@ answer in the conversation.
 1. **Save in steps.** When creating a note, or updating more than one section of one,
    first set `status` to `partial` and add
    `- [ ] Update in progress: <sections still to do>` under Open items, keeping the
-   words `Update in progress` in English in every note language.
+   words `Update in progress` in English in every note language. List each section still
+   to do by name in the marker, and the reader check last.
    For a new note, read only what identifies the quarter and cutoff, and create the
    note with the summary box holding the research question and saying that the research
-   is not finished, the contents, the marker and the previous-quarter section. Then
-   read the rest. Add any other section's heading, and its line in the contents, only
-   when its content is ready.
+   is not finished, the contents, the marker and the previous-quarter section. When a
+   skill's default cutoff depends on a release date that is unknown, look up that date
+   alone first, and ask the user when it cannot be verified; the note waits for the
+   cutoff. Then read the rest. Add any other section's heading, and its line in the
+   contents, only when its content is ready.
    Save each section before starting the next, in a write of its own: its originals and
-   data files first, then its source entries, then the section, then the shortened
-   marker. Write the
-   conclusion last, replacing the box's unfinished text, and run the
-   [reader check](#reader-check). Then remove the marker and set the `status` the
-   findings call for. Read back what was written, and check its links and that every
-   citation has its source entry.
+   data files first, then its source entries, then the section. With every section save,
+   add the section to the contents and take it off the marker. Write the conclusion last,
+   replacing the box's unfinished text, and run the [reader check](#reader-check).
+   Then remove the marker and set the `status` the findings call for. Read back what was
+   written, and check its links and that every citation has its source entry.
 2. **One writer.** Parallel helpers return drafts in the temporary folder, naming their
    sources; only the main conversation writes the note and numbers the sources.
 3. **Keep the user's edits.** Read the note immediately before each write, edit only
@@ -487,7 +490,8 @@ A writer does not notice the gaps in its own text, so another reader looks for t
 step is required for every new or updated note. Once the conclusion is written, and before
 removing the marker or closing an update that has none, start one fresh subagent with the
 host's agent tool, without asking the user. Give it only the note's path, the path of
-[sentence-clarity](sentence-clarity.md) and this task:
+[sentence-clarity](sentence-clarity.md) and the task below. For an update, also give it
+the names of the changed sections.
 
 > Read the note as someone who sees it, the company and its market for the first time.
 > Change nothing. Return a table of every place where such a reader would stop, in text,
@@ -507,16 +511,26 @@ host's agent tool, without asking the user. Give it only the note's path, the pa
 > 4. **Sentences.** The four rules of sentence-clarity, and phrases a native writer of
 >    such a report would not use, including names for the writer's own procedure.
 
-Fix every place it lists from evidence already in the note's sources: add the missing
-words or step, or delete a sentence that adds nothing. Where the sources leave a figure
-open, say that it is an assumption, why this value was chosen and what another value
-would change. Never invent a reason. Then have the same subagent, or a fresh one, check
-the changed passages once with the same list, and fix what it finds.
+Fix every place it lists from evidence already in the note's sources and published by the
+cutoff: add the missing words or step, or delete a sentence that adds nothing. Where the
+sources leave a figure open, say that it is an assumption, why this value was chosen and
+what another value would change. Never invent a reason. Make every fix within these limits:
 
-For an update, check the changed paragraphs and those they affect. A note in the earlier
-form keeps that form. Only a host that has no agent tool leaves the check to the writer:
-work through the same list yourself and say in the method section, or in the reply when a
-note has none, that no second reader checked the text.
+- Never change or delete text the user wrote or edited, a quotation, an earlier conclusion
+  or forecast row the note keeps, the metric, basis or period of a carried forecast row,
+  the search record of a gap, or the entry of a source no longer cited. Put a needed
+  explanation beside it.
+- In an update, act only on places in the changed passages and what they affect. The
+  update rules still apply: when a fix changes a saved conclusion, figure or forecast, say
+  so as they require. A note in the earlier form keeps that form.
+
+Then have the same subagent, or a fresh one, check the changed passages once with the same
+list, and fix what it finds.
+
+When the host has no agent tool, or its rules bar starting an agent the user did not
+request, work through the same list yourself. Say in the reply and in any method section
+that no second reader checked the text. In the second case, also tell the user in the reply
+that adding 「你可以使用 subagent」 (you may use subagents) to a request enables the check.
 
 ## Evidence details
 

@@ -116,6 +116,7 @@ def test_chinese_units():
     assert instructs(CONVENTION, 'in 億 or 兆 with the currency', 'in a chinese note', 'state', 'aggregate')
     assert instructs(CONVENTION, 'figures given in 十億, 百萬 or 千元', 'convert')
     assert instructs(CONVENTION, 'differences from the unrounded values', 'compute')
+    assert instructs(CONVENTION, 'existing text in those units as it is unless it changes that passage', 'an update leaves')
     assert instructs(CONVENTION, 'its forecast to the 億 or 兆 unit of the actual', 'copying a prior forecast row', 'convert')
 
 
@@ -145,8 +146,9 @@ def test_marker_remaining():
     # Guards against: an interrupted run passing for a finished quarter.
     marker = '`- [ ] Update in progress: <sections still to do>`'
     assert instructs(CONVENTION, marker, 'creating', 'more than one section', 'partial', 'add')
-    assert instructs(CONVENTION, 'remove the marker', 'then')
-    assert instructs(CONVENTION, "replacing the box's unfinished text", 'write the conclusion last')
+    # Guards against: the check running on an unfinished note, or after the note already counts as saved.
+    assert re.search(r"Write the conclusion last, replacing the box's unfinished text[^.]*, and run the "
+                     r'\[reader check\]\(#reader-check\)\. Then remove the marker', ' '.join(CONVENTION.read_text().split()))
     assert instructs(CONVENTION, 'is unfinished while it holds the marker', 'a quarter')
     assert instructs(CONVENTION, 'when it has notes but no overview', 'earlier-layout quarter', 'unfinished')
     assert instructs(CONVENTION, 'before the requested quarters, even when zero quarters count as saved',
@@ -159,7 +161,19 @@ def test_marker_remaining():
                      'finished, the contents, the marker and the previous-quarter section',
                      'read only what identifies the quarter and cutoff, and create the note')
     assert instructs(CONVENTION, 'before starting the next, in a write of its own', 'save each section')
-    # Guards against: a company skill saving the whole note once at the end.
+    # Guards against: a stopped note whose marker or contents ignore the sections it already has.
+    assert instructs(CONVENTION, 'add the section to the contents and take it off the marker', 'with every section save')
+    assert instructs(CONVENTION, 'each section still to do by name in the marker', 'list')
+    # Guards against: a skill saving the whole note once at the end, or reading its sources first.
+    assert instructs(INDUSTRY, 'before opening any source', 'read only', 'study, quarter and cutoff', 'create the note')
+    # Guards against: a historical quarter saved with a guessed cutoff, or over a file already there.
+    assert instructs(CONVENTION, 'look up that date alone first, and ask the user when it cannot be verified',
+                     'default cutoff depends on a release date')
+    assert instructs(US / 'SKILL.md', 'that fact alone', 'historical quarter lacks a cutoff', 'release date is unknown', 'look up')
+    assert instructs(US / 'SKILL.md', 'and create the note after the answer', 'ask the user for the cutoff')
+    assert instructs(US / 'SKILL.md', '[both places](../../references/research-notes.md#finding-saved-quarters)', 'check')
+    assert affirms((TW / 'SKILL.md').read_text(), '只查這一項', ('先查財報發布日',))
+    assert affirms((TW / 'SKILL.md').read_text(), '請使用者提供截至時間，得到答覆後再建立筆記', ('查證失敗時',))
     us, tw = (US / 'SKILL.md').read_text(), (TW / 'SKILL.md').read_text()
     assert instructs(US / 'SKILL.md', 'identifies the company, quarter and cutoff', 'read only')
     assert instructs(US / 'SKILL.md', 'only once it is on disk', 'open the sources')
@@ -777,8 +791,23 @@ def test_prose_follows_sentence_rules():
     assert instructs(CONVENTION, "from evidence already in the note's sources", 'fix every place')
     assert instructs(CONVENTION, 'an assumption, why this value was chosen and what another value would change', 'say')
     assert 'Never invent a reason.' in text
-    assert 'Only a host that has no agent tool leaves the check to the writer' in text
-    assert instructs(CONVENTION, 'the changed paragraphs and those they affect', 'for an update', 'check')
+    # Guards against: a fix rewriting what the user or an earlier judgment said, or an update
+    # turning into a rewrite of the whole note.
+    limits = text.split('within these limits:')[1]
+    for kept in ('text the user wrote or edited', 'a quotation', 'an earlier conclusion or forecast row the note keeps',
+                 'the metric, basis or period of a carried forecast row', 'the search record of a gap'):
+        assert kept in limits.split('Never change or delete ')[1].split('.')[0], kept
+    assert instructs(CONVENTION, 'a needed explanation beside it', 'put')
+    assert instructs(CONVENTION, 'the names of the changed sections', 'for an update', 'give')
+    assert instructs(CONVENTION, 'only on places in the changed passages and what they affect', 'act')
+    assert instructs(CONVENTION, 'and published by the cutoff', 'fix every place')
+    # Guards against: a skipped check the user never hears about.
+    assert re.search(r'When the host has no agent tool, or its rules bar starting an agent the user did not request, '
+                     r'work through the same list yourself', text)
+    assert re.search(r'in the reply and in any method section that no second reader checked the text', text)
+    assert '「你可以使用 subagent」' in text
+    assert '「你可以使用 subagent」' in (FINANCE / 'README.md').read_text()
+    assert 'Do not skip a step of the reasoning' in (FINANCE / 'references/sentence-clarity.md').read_text()
 
 
 def test_quarterly_links_stay_in_plugin():
