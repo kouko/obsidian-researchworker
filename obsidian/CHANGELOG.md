@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.3.1
+
+- `obsidian-research` claim-check tables now cover every Step 4 claim (refuted and outdated included), with the row count matching the method section; every table declares its basis — evidence tables cite sources, synthesis tables are labelled as the author's synthesis with their source range instead of carrying padded citations. Step 6 checks both. Based on a 30-note retrospective plus three trial notes under 5.3.0.
+
 ## 5.3.0
 
 - `obsidian-research` writes table-first notes: a per-chapter shape pass makes tables mandatory for claim checks, comparisons, number comparisons, disagreements, and next actions at 3+ items; key–value material uses lists instead of two-column tables or prose walls; placeholders are banned with a fixed cell vocabulary; limitations stay unfolded. New `references/tables.md` holds table types, quality rules, and density defaults from a two-round rewrite trial. Step 6 adds a readability check beside the citation check.
