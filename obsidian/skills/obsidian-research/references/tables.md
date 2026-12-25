@@ -10,7 +10,7 @@ note (prose-only → 24 tables at 49% of lines, overcorrected → 14 tables at
 
 | Information shape | Presentation | Notes |
 |---|---|---|
-| Claim checks (3+ claims with verdicts) | Table | Claim \| verdict \| confidence \| basis `[n]` |
+| Claim checks (3+ claims with verdicts) | Table | Claim \| verdict \| confidence \| basis `[n]`; covers every Step 4 claim, refuted/outdated included; row count = method section's checked count |
 | Options or subjects × shared criteria | Table | One row per option; conditions in headers |
 | Numbers to compare | Table | Unit in the header, basis and source per row |
 | Disagreements / open questions | Table | Issue \| positions \| evidence that would settle it \| basis |
@@ -38,9 +38,14 @@ note (prose-only → 24 tables at 49% of lines, overcorrected → 14 tables at
   (attribute does not apply), "—" (no corresponding value).
 - Graded symbols (◎○△×) are defined once for the whole note, at first
   use; the same symbol keeps the same meaning in every table.
-- One source backing a whole table is stated once above it; multiple
-  sources are cited per row. Citations inside cells are checked in
-  Step 6 like any other.
+- Every table declares its basis. Evidence tables: one source backing
+  the whole table is stated once above it; multiple sources are cited
+  per row. Synthesis tables (the author's grouping or judgment) are
+  labelled "author's synthesis" (in the note's language) with the
+  chapters or source range they rest on, and legitimately carry no
+  per-row citations — never pad them with unrelated citations to look
+  sourced. A table with neither declaration is a Step 6 readability
+  failure. Citations inside cells are checked in Step 6 like any other.
 - Escape `|` inside wikilinks in cells (`[[note\|label]]`).
 - Order rows by importance or verdict, not by discovery order.
 
@@ -57,8 +62,9 @@ note (prose-only → 24 tables at 49% of lines, overcorrected → 14 tables at
 - An opening verdict summary covers every chapter's verdict or is
   omitted; a partial summary duplicates the conclusion and misleads.
   It does not substitute for the claim-check table: verdicts on the
-  conclusion's load-bearing claims still get their own table (or are
-  folded into the chapter tables with confidence shown).
+  conclusion's load-bearing claims still get their own table covering
+  every Step 4 claim (refuted and outdated included), with a row count
+  matching the method section.
 - Limitations stay unfolded. Method details and the source list may use
   foldable callouts (`> [!note]-`).
 
