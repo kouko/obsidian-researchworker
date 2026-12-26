@@ -8,8 +8,17 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 SKILL = Path(__file__).resolve().parents[1] / "skills/technical-analysis"
 SCRIPT = SKILL / "scripts/ta_compute.py"
+PRICES = json.loads(
+    (Path(__file__).parent / "analysis/fixtures/ohlcv_full.json").read_text()
+)["history"]
+ALL_INDICATORS = {
+    "rsi_14", "macd", "bollinger", "atr_14", "sma_20", "sma_50", "sma_200",
+}
+CLOSE_INDICATORS = ALL_INDICATORS - {"atr_14"}
 
 RSI_SIGNALS = {"oversold", "neutral", "overbought", "n/a"}
 MACD_SIGNALS = {"bullish", "bearish", "n/a"}
@@ -141,6 +150,7 @@ def test_insufficient_rows_named_unavailable(tmp_path):
     ten_payload = json.loads(ten.stdout)
     indicators = ten_payload["indicators"]
     warnings_10 = " ".join(ten_payload["_provenance"]["warnings"])
+    assert all("rows_consumed=10 " in w for w in ten_payload["_provenance"]["warnings"])
     assert indicators["rsi_14"] is None
     assert "rsi_14" in warnings_10
     assert indicators["bollinger"]["upper"] is None
@@ -158,6 +168,192 @@ def test_insufficient_rows_named_unavailable(tmp_path):
     empty_payload = json.loads(empty.stdout)
     assert "error" in empty_payload
     assert empty_payload["ticker"] == "TEST"
+
+
+def _compute(tmp_path, payload, returncode=0):
+    """Run the command and parse its stdout, rejecting NaN and Infinity."""
+    result = _run_ta_compute(tmp_path, payload)
+    assert result.returncode == returncode, result.stderr
+
+    def reject(token):
+        raise AssertionError(f"non-strict JSON token {token}")
+
+    return json.loads(result.stdout, parse_constant=reject)
+
+
+def _unavailable(output):
+    """Names of the null indicators, checked against signals and warnings."""
+    indicators, signals = output["indicators"], output["signals"]
+    values = {
+        "rsi_14": [indicators["rsi_14"]],
+        "macd": list(indicators["macd"].values()),
+        "bollinger": [indicators["bollinger"][k] for k in ("upper", "mid", "lower")],
+        "atr_14": [indicators["atr_14"]],
+        **{f"sma_{n}": [value] for n, value in indicators["sma"].items()},
+    }
+    missing = {name for name, group in values.items() if group[0] is None}
+    for name, group in values.items():
+        assert {value is None for value in group} == {name in missing}
+    named = {
+        warning.split()[0] for warning in output["_provenance"]["warnings"]
+        if " unavailable: " in warning
+    }
+    assert named - {"close"} == missing
+    for name, signal in (
+        ("rsi_14", "rsi_signal"), ("macd", "macd_crossover"),
+        ("bollinger", "bb_signal"), ("sma_200", "price_vs_sma200"),
+        ("sma_200", "trend_alignment"),
+    ):
+        assert (signals[signal] == "n/a") == (name in missing), signal
+    if "atr_14" in missing:
+        assert indicators["atr_pct"] is None
+    return missing
+
+
+# RSI, ATR and MACD literals come from TA-Lib 0.8.4 (Python wheel) on the same
+# rows, rounded to 4 decimals: RSI(14), ATR(14), and EMA(12) - EMA(26) with
+# EMA(9) of that line. talib.MACD() is not used because it seeds its fast EMA
+# on a later bar. Bollinger, SMA and close are what this command printed
+# before the formulas were corrected; TA-Lib gives the same values.
+def test_reference_values(tmp_path):
+    output = _compute(tmp_path, {"ticker": "TEST", "history": PRICES})
+    assert output["close"] == 95.7063
+    assert output["indicators"] == {
+        "rsi_14": 41.0848,
+        "macd": {"line": -2.5799, "signal": -2.6176, "histogram": 0.0377},
+        "bollinger": {
+            "upper": 104.2236, "mid": 97.1976, "lower": 90.1716, "pct_b": 0.3939,
+        },
+        "atr_14": 1.7088,
+        "atr_pct": 1.79,
+        "sma": {"20": 97.1976, "50": 101.7491, "200": 112.0152},
+    }
+    assert output["signals"] == {
+        "rsi_signal": "neutral",
+        "macd_crossover": "bullish",
+        "bb_signal": "lower_half",
+        "price_vs_sma200": "below",
+        "trend_alignment": "strong_bearish",
+    }
+    assert output["_provenance"]["warnings"] == []
+
+
+MACD_35 = {"line": -3.2409, "signal": -3.6102, "histogram": 0.3693}
+
+
+@pytest.mark.parametrize("count, expected", [
+    (15, {"rsi_14": 36.3792, "atr_14": 1.7633, "atr_pct": 1.84}),
+    (35, {"rsi_14": 42.1808, "atr_14": 1.738, "atr_pct": 1.82, "macd": MACD_35}),
+])
+def test_minimum_history_values(tmp_path, count, expected):
+    indicators = _compute(tmp_path, {"history": PRICES[-count:]})["indicators"]
+    assert {name: indicators[name] for name in expected} == expected
+
+
+@pytest.mark.parametrize("bad_row", [{**PRICES[-36], "Close": None}, "not a row"])
+def test_older_gap_keeps_supported_indicators(tmp_path, bad_row):
+    output = _compute(
+        tmp_path, {"history": [*PRICES[:-36], bad_row, *PRICES[-35:]]}
+    )
+    assert _unavailable(output) == {"sma_50", "sma_200"}
+    assert all(
+        "rows_consumed=35 " in warning and "missing or invalid" in warning
+        for warning in output["_provenance"]["warnings"]
+    )
+    indicators = output["indicators"]
+    assert indicators["rsi_14"] == 42.1808
+    assert indicators["macd"] == MACD_35
+    assert indicators["atr_14"] == 1.738
+    assert indicators["bollinger"]["upper"] == 104.2236
+    assert indicators["sma"]["20"] == 97.1976
+
+
+def _latest(**changes):
+    return [*PRICES[:-1], {**PRICES[-1], **changes}]
+
+
+def _bars(closes):
+    return [{"High": c, "Low": c, "Close": c} for c in closes]
+
+
+@pytest.mark.parametrize("history, missing, close, reason", [
+    (_latest(Close=None), ALL_INDICATORS, None, "missing or invalid close"),
+    (_latest(Close=float("nan")), ALL_INDICATORS, None, "missing or invalid close"),
+    (_latest(Close=float("inf")), ALL_INDICATORS, None, "missing or invalid close"),
+    (_latest(Close="n/a"), ALL_INDICATORS, None, "missing or invalid close"),
+    (_latest(Close=True), ALL_INDICATORS, None, "missing or invalid close"),
+    ([*PRICES, None], ALL_INDICATORS, None, "missing or invalid close"),
+    (_latest(High=None), {"atr_14"}, 95.7063, "missing or invalid high, low or close"),
+    (_latest(Low=float("nan")), {"atr_14"}, 95.7063,
+     "missing or invalid high, low or close"),
+    (PRICES[-14:], ALL_INDICATORS, 95.7063, "rows_consumed=14 < 15"),
+    (PRICES[-34:], {"macd", "sma_50", "sma_200"}, 95.7063, "rows_consumed=34 < 35"),
+    (_bars([100.1] * 220), {"rsi_14"}, 100.1, "did not move"),
+    # A crash whose size overflows: a naive RSI would report 0 / oversold.
+    (_bars([1.5e308] * 100 + [-1.5e308] * 120), ALL_INDICATORS, -1.5e308,
+     "not a finite number"),
+], ids=[
+    "no-close", "nan-close", "infinite-close", "text-close", "boolean-close",
+    "non-object-row", "no-high", "nan-low", "14-bars", "34-bars", "flat",
+    "overflow",
+])
+def test_unusable_input_is_unavailable_valid_json(
+    tmp_path, history, missing, close, reason
+):
+    # A supplied latest_close must not stand in for a missing latest bar.
+    supplied = {"latest_close": 95.0} if close is None else {}
+    output = _compute(tmp_path, {"history": history, **supplied})
+    assert _unavailable(output) == missing
+    assert output["close"] == close
+    warnings = output["_provenance"]["warnings"]
+    assert any(reason in warning for warning in warnings), warnings
+    assert any(w.startswith("close unavailable") for w in warnings) == (close is None)
+
+
+def test_one_directional_and_flat_prices(tmp_path):
+    rising = _compute(tmp_path, {"history": _bars(range(100, 320))})
+    assert rising["indicators"]["rsi_14"] == 100.0
+    assert rising["signals"]["rsi_signal"] == "overbought"
+    # Flat Bollinger output is pinned to what the command printed before.
+    flat = _compute(tmp_path, {"history": _bars([100] * 220)})
+    assert flat["indicators"]["bollinger"] == {
+        "upper": 100.0, "mid": 100.0, "lower": 100.0, "pct_b": None,
+    }
+    assert flat["signals"]["bb_signal"] == "above_upper"
+
+
+NAN = float("nan")
+
+
+@pytest.mark.parametrize("top, last_row, expected, warning", [
+    ({"latest_close": NAN}, {}, {"close": 95.7063}, "latest_close ignored"),
+    ({"latest_close": "n/a"}, {}, {"close": 95.7063}, "latest_close ignored"),
+    ({"latest_close": "96.5"}, {}, {"close": 96.5}, None),
+    ({"latest_date": "2025-09-08"}, {}, {"as_of": "2025-09-11"}, None),
+    ({"latest_date": "2025-09-08"}, {"date": NAN}, {"as_of": "2025-09-08"}, None),
+    ({"latest_date": NAN}, {"date": None}, {"as_of": None}, None),
+    ({"ticker": NAN}, {}, {"ticker": None}, None),
+    ({"ticker": "\ud800"}, {}, {"ticker": None}, None),
+    # A percentage that overflows although the ATR itself is finite.
+    ({"latest_close": 1e-320}, {}, {"close": 1e-320}, "atr_pct unavailable"),
+])
+def test_summary_fields(tmp_path, top, last_row, expected, warning):
+    output = _compute(tmp_path, {"history": _latest(**last_row), **top})
+    assert {name: output[name] for name in expected} == expected
+    assert output["indicators"]["rsi_14"] == 41.0848
+    warnings = output["_provenance"]["warnings"]
+    assert len(warnings) == (warning is not None), warnings
+    assert warning is None or warning in warnings[0]
+
+
+@pytest.mark.parametrize("payload, shape", [
+    ([1, 2], "JSON object"),
+    (NAN, "JSON object"),
+    ({"ticker": NAN, "history": {"0": {"Close": 1}}}, "'history' must be a list"),
+    ({"bars": "rows"}, "'bars' must be a list"),
+])
+def test_malformed_shape_is_json_error(tmp_path, payload, shape):
+    assert shape in _compute(tmp_path, payload, returncode=1)["error"]
 
 
 def test_ta_compute_writes_no_files(tmp_path):

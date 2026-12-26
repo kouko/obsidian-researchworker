@@ -310,7 +310,14 @@ OHLCV JSON shape — the row list may sit under `history`, `data` or `bars`
 
 Row keys work either capitalised (`Open / High / Low / Close`) or lowercase
 (`open / high / low / close`); fetch_daily.py `bars` rows carry lowercase
-keys plus `session_close`. Minimum 200 rows are needed for SMA-200.
+keys plus `session_close`. Numbers may be given as numeric strings.
+
+Each indicator uses only the latest unbroken run of usable bars, ending at
+the last row. A bar is usable when its close is a finite number; ATR also
+needs a finite high and low. A missing, non-numeric, NaN or infinite value,
+or a row that is not an object, ends the run and is never bridged. Usable
+bars needed: RSI 15, MACD 35, Bollinger 20, ATR 15, SMA-n n (200 for
+SMA-200). A trading day with no row at all is not detected, so check `as_of`.
 
 ### Usage
 
@@ -355,25 +362,33 @@ the input lives beside files that must stay untouched.
   },
   "_provenance": {
     "skill": "technical-analysis",
-    "ta_client_version": "v1.16.4",
+    "ta_client_version": "v1.17.0",
     "ta_client_role": "canonical-master",
     "rows_consumed": 252,
-    "indicators_requested": ["rsi", "macd", "bb", "atr", "sma"],
+    "indicators_requested": ["atr", "bb", "macd", "rsi", "sma"],
     "warnings": []
   }
 }
 ```
+
+An unavailable indicator is `null` and its signals are `"n/a"`; the other
+indicators are still reported. `as_of` is the last row's date, or the
+top-level `latest_date` when that row has no valid date. `close` is the
+top-level `latest_close` when it is valid, otherwise the last row's close; it
+is `null` whenever the last row has no usable close. The output is strict
+JSON, without NaN or Infinity. Input with no rows, or JSON in the wrong
+shape, returns an `error` message instead of indicators.
 
 ### Provenance fields
 
 | Field | Description |
 |-------|-------------|
 | `skill` | Always `"technical-analysis"` (the producing skill). |
-| `ta_client_version` | Version tag for the TA-logic file `ta_client.py` shipped in this skill. Bumped whenever it is edited so consumers can detect TA-logic changes. |
+| `ta_client_version` | Version tag for the indicator logic shipped in this skill. Bumped whenever a calculation or its data rule changes so consumers can detect it. `v1.17.0` corrected MACD, RSI and ATR; values from earlier versions are not comparable. |
 | `ta_client_role` | Role of this skill's local `ta_client.py` copy: `"canonical-master"`. |
 | `rows_consumed` | Number of OHLCV rows received from the input. |
 | `indicators_requested` | Sorted list of indicator slugs requested via `--indicators`. |
-| `warnings` | Human-readable strings naming any indicator that returned `None` because the input had fewer rows than the indicator's lookback (e.g. `"sma_200 unavailable: rows_consumed=50 < 200"`). Empty list when all requested indicators computed cleanly. Present an indicator named here as unavailable, not as a computed value. |
+| `warnings` | Human-readable strings, empty when everything requested was computed. `"<name> unavailable: …"` names a `null` value and its reason: too few usable bars (e.g. `"sma_200 unavailable: rows_consumed=50 < 200"`, where the first number is the usable bars in the latest run and a note is added when a missing or invalid value cut it short), a price that did not move (RSI), a result that is not a finite number, or no usable latest close. `"latest_close ignored: …"` means the supplied value was invalid and the last row's close was used. Present a value named unavailable as unavailable, with its reason, not as a computed value. |
 
 ### Signal vocabulary (closed enums)
 
@@ -395,7 +410,7 @@ vocabulary.
 
 | Indicator | Formula | Parameters |
 |-----------|---------|------------|
-| RSI | Wilder EMA of gains/losses | period=14 |
+| RSI | 100 × G/(G+L), where G and L are the Wilder averages of gains and losses; undefined when the price did not move | period=14 |
 | MACD line | EMA(12) − EMA(26) | fast=12, slow=26 |
 | MACD signal | EMA(9) of MACD line | signal=9 |
 | MACD histogram | MACD − signal | — |
@@ -403,9 +418,12 @@ vocabulary.
 | Bollinger Mid | SMA(20) | — |
 | Bollinger Lower | SMA(20) − 2σ | — |
 | %B | (close−lower)/(upper−lower) | — |
-| ATR | EMA of True Range | period=14 |
+| ATR | Wilder average of True Range, starting at the second bar | period=14 |
 | ATR % | ATR-14 as % of latest close (volatility normalised to price) | derived from `atr_14` and `close` |
 | SMA | Simple moving average | 20, 50, 200 |
+
+EMA(n) uses α = 2/(n+1) and the Wilder average uses α = 1/n; each starts from
+the mean of its first n values.
 
 Signal interpretation:
 
@@ -421,7 +439,7 @@ Signal interpretation:
 
 ### Limitations
 
-- ≥ 200 rows required for SMA-200 (use a longer history at the data layer).
+- ≥ 200 usable bars required for SMA-200 (use a longer history at the data layer).
 - Lagging by nature — indicator extremes do not guarantee reversal without
   fundamental + regime context. Route synthesis to `us-equity-research`
   (memo workflow) or `investing-team`.
