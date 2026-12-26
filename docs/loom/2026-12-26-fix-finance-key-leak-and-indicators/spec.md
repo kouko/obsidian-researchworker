@@ -1,6 +1,6 @@
 # Fix the finance key leak and technical indicators — spec
 intent: 2026-12-26-fix-finance-key-leak-and-indicators@d968950
-confirmed-behavior: 2026-12-26 @8e13cf8
+confirmed-behavior: 2026-12-26 @6ce78f4
 pre-build-review: required — the change affects credential privacy and the published indicator output contract
 
 ## Requirements
