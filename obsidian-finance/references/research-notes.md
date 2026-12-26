@@ -447,9 +447,10 @@ answer in the conversation.
    alone first, and ask the user when it cannot be verified; the note waits for the
    cutoff. Then read the rest. Add any other section's heading, and its line in the
    contents, only when its content is ready.
-   Save each section before starting the next, in a write of its own: its originals and
-   data files first, then its source entries, then the section. With every section save,
-   add the section to the contents and take it off the marker. Write the conclusion last,
+   You may write and save the note in stages or as a whole once ready — a separate write
+   per section is optional, not mandatory. Whenever you save a stage, save its originals
+   and data files first, then its source entries, then the section, and update the
+   contents and marker to match. Write the conclusion last,
    replacing the box's unfinished text, and run the [reader check](#reader-check).
    Then remove the marker and set the `status` the findings call for. Read back what was
    written, and check its links and that every citation has its source entry.

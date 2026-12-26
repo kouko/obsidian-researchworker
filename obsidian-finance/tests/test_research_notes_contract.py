@@ -162,9 +162,9 @@ def test_marker_remaining():
     assert instructs(CONVENTION, 'the summary box holding the research question and saying that the research is not '
                      'finished, the contents, the marker and the previous-quarter section',
                      'read only what identifies the quarter and cutoff, and create the note')
-    assert instructs(CONVENTION, 'before starting the next, in a write of its own', 'save each section')
+    assert instructs(CONVENTION, 'optional, not mandatory', 'in stages or as a whole once ready')
     # Guards against: a stopped note whose marker or contents ignore the sections it already has.
-    assert instructs(CONVENTION, 'add the section to the contents and take it off the marker', 'with every section save')
+    assert instructs(CONVENTION, 'update the contents and marker to match', 'whenever you save a stage')
     assert instructs(CONVENTION, 'each section still to do by name in the marker', 'list')
     # Guards against: a skill saving the whole note once at the end, or reading its sources first.
     assert instructs(INDUSTRY, 'before opening any source', 'read only', 'study, quarter and cutoff', 'create the note')
@@ -895,4 +895,12 @@ def test_report_writing_checks_version_timing_filing_items_and_forecast_table():
     assert 'company-defined' in text.lower() and 'simplified' in text.lower()
     assert '7-column table' in text.lower()
     assert 'research-notes.md' in text
+
+
+def test_research_notes_flexible_staging_without_mandatory_per_section_save():
+    # Guards against: REQ-12 regression where saving rules still mandate a
+    # separate write per section instead of flexible staging.
+    text = ' '.join(CONVENTION.read_text().split())
+    assert 'Save each section before starting the next' not in text
+    assert 'optional, not mandatory' in text
 
