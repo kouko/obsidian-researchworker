@@ -1,6 +1,6 @@
 # 季度研究筆記預設遵守原本的 Obsidian 筆記規則 — 我試了什麼、結果如何
 
-Tried on feat/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules at 7672195 (merged with `origin/main` at `71c5d77`; `obsidian` 5.3.2, `obsidian-finance` 3.3.0).
+Tried on feat/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules at 1494fd4 (merged with `origin/main` at `71c5d77`; `obsidian` 5.3.2, `obsidian-finance` 3.3.0).
 2026-12-24 試用，使用專案在 7a61a6eaf7a0ffe9dc9c77021ac4978b3754908b 的乾淨副本；2026-12-26 在 `e7c74c1` 補充驗證第 8、11、12 項，並於 `7672195` 修正第 12 項的舊敘述後重測。每一項怎麼試、得到什麼：`docs/loom/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules/evidence/acceptance-test-evidence.md`。
 
 **目前結果：你要求的 12 項中，11 項做到，第 5 項（文字清楚）部分達成。** 第 5 項是你已決定接受的結果。
