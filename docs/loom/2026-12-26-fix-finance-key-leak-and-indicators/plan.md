@@ -36,3 +36,5 @@ charter: 1.1
 ## Risks
 1. MACD, RSI and ATR numbers change for users; saved notes keep old values. The migration entry says so.
 2. A trading day with no row at all stays undetected, as the spec's Boundary states.
+3. agent-decided: a zero price counts as an invalid number (REQ-3), because it produced sell signals without a warning.
+4. agent-decided: row order is documented, not checked; reversed input still reports the oldest day, visible in `as_of`.
