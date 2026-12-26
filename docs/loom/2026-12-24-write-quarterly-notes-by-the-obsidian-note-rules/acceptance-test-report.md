@@ -1,8 +1,9 @@
 # 季度研究筆記預設遵守原本的 Obsidian 筆記規則 — 我試了什麼、結果如何
 
-2026-12-24 試用，使用專案在 7a61a6eaf7a0ffe9dc9c77021ac4978b3754908b 的乾淨副本。每一項怎麼試、得到什麼：`docs/loom/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules/evidence/acceptance-test-evidence.md`。
+Tried on feat/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules at 7672195 (merged with `origin/main` at `71c5d77`; `obsidian` 5.3.2, `obsidian-finance` 3.3.0).
+2026-12-24 試用，使用專案在 7a61a6eaf7a0ffe9dc9c77021ac4978b3754908b 的乾淨副本；2026-12-26 在 `e7c74c1` 補充驗證第 8、11、12 項，並於 `7672195` 修正第 12 項的舊敘述後重測。每一項怎麼試、得到什麼：`docs/loom/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules/evidence/acceptance-test-evidence.md`。
 
-**目前結果：你要求的 10 項中，9 項做到，第 5 項（文字清楚）部分達成，這是你已決定接受的結果。** 這次修正的重點大多有效：檢查不再改動你寫的文字，跳過檢查時會告訴你怎麼啟用。還有兩處沒做到：續寫下一季時會改寫舊預測的名稱或依據說明；產業筆記仍是先讀完材料才建立。
+**目前結果：你要求的 12 項中，11 項做到，第 5 項（文字清楚）部分達成。** 第 5 項是你已決定接受的結果。
 
 我請 22 個全新的 AI 工作階段寫或更新筆記（17 個用 Sonnet、5 個用 Opus），其中 7 個因帳號用量用完而提早停止。得到 16 份可檢查格式的新格式筆記，其中 3 份停在最後的檢查步驟。公司、市場與新材料大多是我編的測試資料，沒有上網。
 
@@ -17,9 +18,11 @@
 | 5 | 筆記用書面報告的語氣，句子清楚，不省略推理步驟，專有名詞第一次出現時有解釋。 | partly | **部分達成，你在 2026-12-24 決定接受。** 上一次 8 次檢查都認為整體清楚，但每份仍有 2 至 5 處會卡住讀者，平均 3.6 處。 | carried over — 寫作規則與檢查問題都沒有改 |
 | 6 | 財務研究特有的內容仍然保留：各期間的結論表、固定的章節順序、前期預測與實績、未完成事項、來源的發布日期與涵蓋期間，以及以億、兆表示金額。 | works | 內容都保留。有 1 份第一次研究的筆記少了「前期預測與實績」一節，當時沒有舊預測可比。 | re-tested |
 | 7 | 接續更新同一份筆記時，既有的來源編號不變，新來源接在後面。 | works | 3 次更新和 1 次中斷後續寫都沒有動到舊編號。 | re-tested |
-| 8 | 只安裝財務外掛、沒有安裝筆記外掛時，季度筆記仍符合以上格式。 | works | 5 個工作階段只裝財務外掛，台股與產業都符合格式。 | re-tested |
+| 8 | 只安裝財務外掛、沒有安裝筆記外掛時，季度筆記仍符合以上格式。 | works | 5 個工作階段只裝財務外掛，台股與產業都符合格式。合併 `origin/main` 後版本一致：`obsidian` 5.3.2、`obsidian-finance` 3.3.0。 | re-tested (version parity at e7c74c1) |
 | 9 | 共用的筆記規則在兩個外掛中內容相同；只改其中一邊時，測試會失敗。 | works | 涵蓋這一項的測試全部通過；只改一邊試了 4 次，每次都失敗。這項檢查屬於自動化測試，會在接受修改前執行，失敗就會擋下。 | re-tested |
 | 10 | 筆記庫裡既有的季度筆記不會被改寫，仍可接續到下一季。 | works | 用信邦筆記的副本續寫 2 次：舊筆記一個字都沒變，19 項舊預測的數字與日期都正確帶入。 | re-tested |
+| 11 | 季度研究完成前，會檢查來源、金額單位和各部分之間的一致性。 | works | `obsidian-finance/references/report-writing.md` 已加入版本與日期區分、高頻財報揭露核對（客戶集中度、存貨備抵、採購義務、現金流定義）與 7 欄預測表檢查；自動化契約測試通過。 | re-tested at e7c74c1 |
+| 12 | 季度研究可以分階段進行，但不強制每個段落各存一次，也不強制先產生分段草稿。 | works | `7672195` 已將 `obsidian-finance/references/research-notes.md` 的「Saving and updating」第 1 點改為可分段或一次寫完（每節單獨存檔為選用，非強制），並更新 `test_marker_remaining` 與新增 `test_research_notes_flexible_staging_without_mandatory_per_section_save`；契約測試 144 passed。 | re-tested at 7672195 |
 | 流程 | 新的公司季度 | works | 美股、台股都符合格式。補寫歷史季度的情形見下文。 | re-tested |
 | 流程 | 新的產業季度 | works | 2 份，形式正確，摘要框放市場問題。 | re-tested |
 | 流程 | 只問一個問題 | works | 1 份，寫明範圍，沒有期間結論表。 | re-tested |

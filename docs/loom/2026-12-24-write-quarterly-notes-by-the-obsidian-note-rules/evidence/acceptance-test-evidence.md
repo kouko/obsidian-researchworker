@@ -481,3 +481,36 @@ Form counts use 15 new-form notes: hu, ht, hm, hu2, ht2, pn, pn2, sk2, nq, nq2, 
 - Other UI flows: re-tested — sessions above.
 - Not tried: display and clicking in Obsidian; a long research run with downloads; an update that does not name the skill for an earlier-form note.
 - Existing data: the checksums of the original 3023 sample still match. The installed plugin versions are unchanged.
+
+
+## Re-test on 2026-12-26, at e7c74c1 (`feat/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules`)
+
+Range since prior re-test: `7a61a6e..e7c74c1`. Merged `origin/main` at `71c5d77` and bumped `obsidian` to `5.3.2` (`obsidian-finance` remains `3.3.0`). Functional commit for REQ-11/12 checks: `2e50b96`.
+
+### Automated checks
+- Targeted pytest: `python3 -m pytest obsidian-finance/tests/test_research_notes_contract.py obsidian-finance/tests/test_research_paths_contract.py obsidian/tests/test_vault_search.py -q -p no:cacheprovider` → **143 passed in 4.35s**.
+- Full package suite (reported at `ee9ead7`): `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider` → `2075 passed, 89 skipped in 74.44s`.
+
+### Acceptance checks at e7c74c1
+- **1–4, 6–7, 9–10:** carried over — `7a61a6e..e7c74c1` does not invalidate their earlier verified evidence; targeted contract tests pass.
+- **5:** carried over — **partly**, accepted by the user on 2026-12-24.
+- **8:** **works** — version consistency verified after merging `origin/main`:
+  - `obsidian`: `5.3.2` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `package.json`, and root `.claude-plugin/marketplace.json`.
+  - `obsidian-finance`: `3.3.0` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `package.json`, and root `.claude-plugin/marketplace.json`.
+- **11 (REQ-11):** **works** — `obsidian-finance/references/report-writing.md` includes:
+  - Source version and timing check (event date vs publication/version date; quote date vs earnings-release date; unverified pre-cutoff versions or missing timezones disclosed and excluded from valuation).
+  - High-frequency primary-filing disclosures check (material customer concentration keeping direct and indirect shares separate without summing, inventory provisions, purchase/supply obligations including cancellable or adjustable terms, and company-defined vs simplified cash-flow definitions).
+  - 7-column Forecast table check referencing `research-notes.md`.
+  - Covered by `test_report_writing_checks_version_timing_filing_items_and_forecast_table` in `obsidian-finance/tests/test_research_notes_contract.py`.
+- **12 (REQ-12):** **partly** — `2e50b96` added quotation-preservation text to `obsidian-finance/references/research-notes.md` (`Keep existing quotations unless the user asks to change them.`), and contract tests pass. However, `Saving and updating` step 1 in `obsidian-finance/references/research-notes.md` still states `Save each section before starting the next, in a write of its own`.
+
+### Existing data
+- Read-only inspection and targeted pytest checks only; no source, test, vault note, or installed plugin files were modified or committed.
+
+
+## Re-test at 7672195 (REQ-12 fix)
+
+- Fixed `obsidian-finance/references/research-notes.md` `Saving and updating` step 1 so per-section writes are explicitly optional (`You may write and save the note in stages or as a whole once ready — a separate write per section is optional, not mandatory.`).
+- Updated `test_marker_remaining` and added `test_research_notes_flexible_staging_without_mandatory_per_section_save` in `obsidian-finance/tests/test_research_notes_contract.py`.
+- Re-ran `python3 -m pytest obsidian-finance/tests/test_research_notes_contract.py obsidian-finance/tests/test_research_paths_contract.py obsidian/tests/test_vault_search.py -q -p no:cacheprovider`: **144 passed in 5.53s**.
+- Acceptance 12 updated from `partly` to `works`.
