@@ -1,5 +1,5 @@
 # Write quarterly notes by the Obsidian note rules — plan
-intent: 2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules@2d6705b
+intent: 2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules@5184f86
 spec: docs/loom/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules/spec.md@6aa51b2
 charter: 1.1
 
