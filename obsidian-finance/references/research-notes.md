@@ -457,6 +457,7 @@ answer in the conversation.
    sources; only the main conversation writes the note and numbers the sources.
 3. **Keep the user's edits.** Read the note immediately before each write, edit only
    the affected passages, set `updated`, and keep the text the user edited or added.
+   Keep existing quotations unless the user asks to change them.
    If a user edit conflicts with evidence, leave it, place the dated finding beside it
    and report the difference. When a conclusion changes, say in the note what changed,
    when and why. When an update rechecks only part of a note to a later cutoff, set

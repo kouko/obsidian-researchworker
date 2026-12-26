@@ -1,7 +1,7 @@
 # Write quarterly notes by the Obsidian note rules — spec
-intent: 2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules@2d6705b
-confirmed-behavior: 2026-12-24 @1b8fa92
-pre-build-review: not-required — wording of note rules shared by two plugins; no saved note is rewritten, no script, path or property changes, and older notes stay readable
+intent: 2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules@5184f86
+pre-build-review: required — changes the user-visible saving and completion behavior of the shared finance research contract
+confirmed-behavior: 2026-12-26 @96bcef0
 
 ## Requirements
 
@@ -34,6 +34,12 @@ REQ-9 — Same rules in both plugins
 
 REQ-10 — Existing notes stay as they are
   WHEN research continues from a quarter note saved before this change, the plugin shall leave its existing format unchanged and shall still use its forecasts, judgments and sources for the next quarter → Acceptance #10
+
+REQ-11 — Check the finished research
+  WHEN a quarter note is completed, the research workflow shall check its claims against their sources, check the stated money units, and check consistency among its sections → Acceptance #11
+
+REQ-12 — Flexible research stages
+  The research workflow shall allow stages without requiring one save per section or a separate draft for each section → Acceptance #12
 
 ## Design decision
 
@@ -79,6 +85,17 @@ between the plugins.
   for an earlier-layout quarter is a new file and uses the new form. agent-decided.
 - **Versions.** `obsidian-finance` 3.3.0; `obsidian` 5.3.1 (main released 5.3.0
   meanwhile), per AGENTS.md rule 6.
+- **Research stages and checking.** user-decided: per-section writes and separate draft
+  files are not mandatory; staged work remains available. Before delivery, check sources,
+  monetary units and consistency among sections. In `obsidian-finance/references/report-writing.md`,
+  the pre-delivery reader check also verifies source version/timing distinctions (event
+  date vs publication/version date, quote date vs earnings-release date), high-frequency
+  primary-filing disclosures (direct/indirect customer concentration without summing,
+  inventory provisions, cancellable/adjustable purchase obligations, and company-defined
+  vs simplified FCF), and the 7-column `Forecast` table format. agent-decided: retain
+  disclosure of missing evidence and the protection of user edits; a file save does not
+  prove a shorter model context. The interrupted-run evidence from prior versions remains
+  historical and must not be reused to claim the revised saving behavior was tested.
 
 One-way doors: none. No existing data is rewritten and the text can be reverted.
 
@@ -93,6 +110,8 @@ One-way doors: none. No existing data is rewritten and the text can be reverted.
 - A formatting pass by another skill after writing — rejected: rewrites checked text and
   is unavailable when that plugin is absent.
 - Converting older notes on update — rejected: the intent leaves saved notes as they are.
+- Mandatory separate drafts or one write per section — declined: the matched exploratory
+  comparison did not establish a quality advantage; optional staging preserves the choice.
 
 ## Current state evidence
 
@@ -140,9 +159,11 @@ A finished company note (Chinese example; figures illustrative):
 | New industry quarter | asks for a market quarter | the same form, with the market question in the box and the industry sections |
 | Limited request | asks one question or named topics | the box holds that question and its answer, says it is not a full investment judgment; contents list only the sections written |
 | Following a citation | reads `[1, 第 7 頁]` | the number is plain text; entry 1 at the end gives the URL and the saved original |
-| In progress | opens the note during research | the box holds the question and says the research is not finished; contents list the sections saved so far; the "Update in progress" item is there |
+| In progress | opens an existing unfinished note during research | the note identifies unfinished work; unsaved work may be lost if the research stops |
 | Conclusions withheld | asks for a quarter with no price or official statement | the box says which is missing; the rest keeps the form |
 | Source without a publication date | reads its entry | the entry says the date is unknown |
 | Update of a new-form note | asks to update it | old numbers are unchanged; new sources follow the last number; a source no longer used keeps its entry, marked as no longer cited |
 | Update of a note saved before this change | asks to update it | the note keeps its earlier form, new passages included |
 | Next quarter after an older note | asks for the next quarter | the new quarter has the new form; the older note is unchanged |
+| Research method | asks for a quarter | research may be done in stages or continuously; it need not save each section separately or make a draft per section |
+| Before delivery | receives the completed note | sources, money units and consistency between sections have been checked; unresolved gaps are disclosed |

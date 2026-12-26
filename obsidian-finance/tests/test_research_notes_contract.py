@@ -138,6 +138,8 @@ def test_unrelated_note():
 
 def test_edits_preserved():
     assert instructs(CONVENTION, 'keep the text the user edited or added', 'edit only the affected passages')
+    update = CONVENTION.read_text().split('3. **Keep the user\'s edits.**')[1].split('4. **Unfinished quarters.**')[0]
+    assert affirmative_instruction(' '.join(update.split()), 'existing quotations unless the user asks to change them', ('keep',))
     assert instructs(CONVENTION, 'immediately before each write', 'read')
     assert instructs(CONVENTION, 'main conversation writes the note', 'only')
 
@@ -876,3 +878,21 @@ def test_shipped_storage_reference():
              for term in removed.findall(' '.join(p.read_text(errors='ignore').split()))}
     # Reading old notes needs their marker; nothing else may mention it.
     assert found == {('obsidian-finance/references/research-notes.md', 'finance_schema')}
+
+
+def test_report_writing_checks_version_timing_filing_items_and_forecast_table():
+    # Guards against: repeating the observed multi-company research errors —
+    # conflating event vs publication/version dates or quote vs earnings-release
+    # dates, omitting high-frequency primary-filing disclosures, and dropping
+    # the 7-column Forecast table format required by research-notes.md.
+    report = FINANCE / 'references/report-writing.md'
+    text = ' '.join(report.read_text().split())
+    assert 'event date' in text.lower() and 'publication' in text.lower()
+    assert 'quote date' in text.lower() and 'earnings-release date' in text.lower()
+    assert 'customer concentration' in text.lower() and 'without summing' in text.lower()
+    assert 'inventory provisions' in text.lower()
+    assert 'purchase' in text.lower() and 'cancellable' in text.lower()
+    assert 'company-defined' in text.lower() and 'simplified' in text.lower()
+    assert '7-column table' in text.lower()
+    assert 'research-notes.md' in text
+

@@ -25,6 +25,11 @@ charter: 1.1
 - Test: A8 positive: version-consistent; negative: stale-version.
 - Risk: agent-decided: minor for finance, patch for obsidian because its notes do not change. Updates existing version assertions. Earlier migration paragraphs stay as history.
 
+**W2-02 Enforce pre-delivery quality checks and flexible staging**  after: W2-01  acceptance: 11, 12
+- Files: `obsidian-finance/references/report-writing.md`, `obsidian-finance/references/research-notes.md`, `obsidian-finance/tests/test_research_notes_contract.py`
+- Test: A11 positive: version-timing-filing-forecast-checks; negative: check-missing. A12 positive: staged-without-mandatory-drafts; negative: mandatory-per-section-save.
+- Risk: agent-decided: REQ-11, REQ-12; adds targeted reader checks from multi-company research without mandating per-section saves or extra agents.
+
 ## Simplicity check
 - Leave `test_obsidian_markdown_sentence_clarity.py` untouched and compare both copies in `test_research_paths_contract.py` — taken
 - Merge W1-02 into W1-01 — declined: nine Acceptance pairs exceed the Test field cap; one implementer does both in turn
@@ -33,6 +38,7 @@ charter: 1.1
 ① — what — 照這個範圍做嗎（季度筆記預設遵守原本的 Obsidian 筆記規則）？→ 回答：好
 ① — what — 以上需求正確嗎（10 項完成標準，含自動推送並開 PR 的授權；合併另行決定）？→ 回答：是
 ② — behaviour — 新筆記照這個樣子寫，對嗎？→ 回答：對，照這個樣子寫
+② — behaviour — 更新後的 REQ-11（版本／時序、高頻財報必查項、7 欄預測表）與 REQ-12（彈性分段）行為符合嗎？→ 回答：ＯＫ
 
 ## Risks
 1. Text tests cannot show that an agent follows the form; acceptance needs real notes written by fresh sessions, including a finance-only install and an update.
