@@ -20,7 +20,7 @@ charter: 1.1
 - Test: A5 positive: prose-rules-followed; negative: prose-rules-unlinked. A7 positive: append-number; negative: renumber. A8 positive: finance-links-resolve; negative: outside-plugin-link. A10 positive: old-form-kept; negative: old-note-converted.
 - Risk: agent-decided: REQ-5, REQ-7, REQ-8, REQ-10; every "source link beside the claim" instruction for quarter notes becomes a citation. The memo workflow and standalone technical report keep theirs.
 
-**W2-01 Release obsidian-finance 3.3.0 and obsidian 5.3.1 (main has 5.3.0)**  after: W1-02  acceptance: 8
+**W2-01 Release obsidian-finance 3.3.0 and obsidian 5.3.2 (main has 5.3.1)**  after: W1-02  acceptance: 8
 - Files: `**/plugin.json`, `{obsidian,obsidian-finance}/package.json`, `.claude-plugin/marketplace.json`, `{README,ROADMAP}.md`, `docs/migration.md`, `obsidian/{README*,CHANGELOG}.md`, `obsidian-finance/README.md`, `obsidian/tests/test_vault_search.py`
 - Test: A8 positive: version-consistent; negative: stale-version.
 - Risk: agent-decided: minor for finance, patch for obsidian because its notes do not change. Updates existing version assertions. Earlier migration paragraphs stay as history.
