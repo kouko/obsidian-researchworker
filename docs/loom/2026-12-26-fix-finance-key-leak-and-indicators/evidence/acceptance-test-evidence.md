@@ -235,3 +235,81 @@ price           seed 3: max %B / signal changes    seed 99: max %B / signal chan
     found before the rejection are not returned.
   - Partial failure: 2 filings kept, 3 failed dates with the cause.
   - Zero price, invalid recent row and a day with no row: as in section 3.
+
+## Re-run on 2026-12-26, at 77a187a
+
+New clone at `77a187aff6821f16ca7feff80d5051c6d39506e3`, new caches.
+`git diff 33bcf37 HEAD`: among scripts only `pack_jp.py` changed. `edinet_client.py`,
+`ta_compute.py`, `ta_client.py`, `pack.py`, the other markets' packs and
+`yfinance_client.py` are unchanged since cdd153d.
+
+- Setup check: the documented `uv run` and `python3` commands ran from the new clone.
+- 2, 3, 6: carried over — no indicator script changed. The new sentences in the
+  technical-analysis guide were checked against the shipped command: 21 of 21
+  checks matched (flat prices, ties, exact 30/70 and band boundaries, `as_of`
+  cases, null values without a warning, `ta_client.py` printing nothing).
+- 1: re-tested.
+  - The 66 `edinet_client.py` runs of section 1 and the 4 forced tracebacks were
+    repeated: no key in any output, traceback or file. The base control still leaked.
+  - Japan pack, `pack.py --ticker 7203 --pack memo-fetch`. Yahoo and TDnet
+    succeeded through the local stub, so EDINET alone decided the status. EDINET
+    was never contacted. No leak and no traceback in any of the 16 scenarios:
+
+| scenario | 33bcf37 | 77a187a | sections named at 77a187a |
+|---|---|---|---|
+| complete | ok, exit 0 | ok, exit 0 | none |
+| complete, no filings | ok, exit 0 | ok, exit 0 | none |
+| some dates fail, filings found | ok, exit 0 | partial, exit 2 | `fundamentals`, `material_events` |
+| some dates fail, no filings found | ok, exit 0 | partial, exit 2 | `fundamentals`, `material_events` |
+| only dates older than 200 days fail | ok, exit 0 | partial, exit 2 | `fundamentals` |
+| one date fails once, then recovers | ok, exit 0 | partial, exit 2 | `fundamentals` |
+| annual download fails | ok, exit 0 | partial, exit 2 | `fundamentals` |
+| quarterly download fails | ok, exit 0 | partial, exit 2 | `fundamentals` |
+| both downloads fail (error in HTTP 200) | ok, exit 0 | partial, exit 2 | `fundamentals` |
+| 429 after 2 dates | ok, exit 0 | partial, exit 2 | `fundamentals`, `material_events` |
+| 429 after 5 dates | ok, exit 0 | partial, exit 2 | `fundamentals`, `material_events` |
+| 429 on the first date | partial, exit 2 | partial, exit 2 | `fundamentals`, `material_events` |
+| every date fails (500) | partial, exit 2 | partial, exit 2 | `fundamentals`, `material_events` |
+| key rejected on the first date | partial, exit 2 | partial, exit 2 | `fundamentals`, `material_events` |
+| key rejected mid-scan (in HTTP 200) | partial, exit 2 | partial, exit 2 | `fundamentals`, `material_events` |
+| company code list fails | partial, exit 2 | partial, exit 2 | `fundamentals`, `material_events` |
+
+```text
+head-partial-without-filings: exit=2 status=partial leaks=[] key_sent=369
+  fundamentals._status: partial | scan_failures {"failed_dates": 4, "causes": {"HTTP 500": 4}}, latest_annual null, latest_quarterly null
+  material_events: _status partial, count 0, scan_failures {"failed_dates": 4, "causes": {"HTTP 500": 4}}
+head-429-after5: exit=2 status=partial leaks=[] key_sent=9 doc_requests=2
+```
+
+  - The cause was visible in every failing scenario. All 16 outputs validated
+    against the shipped Japan schema.
+  - Seven of these scenarios first ran against a mistake in my stub (it answered
+    the code-list request with a document). I fixed the stub and repeated them;
+    the table shows the corrected runs.
+  - After a 429 the summary sent two more download requests in `429 after 5
+    dates` (one in `429 after 2 dates`), and the separate material-events lookup
+    sent one more list request.
+- 4: re-tested.
+  - 7,500 generated series: bands and averages identical to base; %B and signal
+    figures as in the seed 3 table above. The %B difference is awaiting the
+    user's decision; no answer is recorded here.
+  - Other packs, 33bcf37 against 77a187a: exit code and status block identical for
+    `snapshot` and `comps-multiples` of AAPL, 2330.TW, 005930.KS, 600519.SS and
+    7203, and for the Japan pack without a key. The 2330.TW snapshot was `partial`
+    in both because the stub refused the Taiwan sources; the pack without a key
+    was `partial` in both because the stub served no financial statements.
+  - DCF, comps, portfolio, screener, xval, macro-regime and the outlook report:
+    identical to base.
+  - Versions: 3.3.1 in every location listed in section 4.
+  - Documentation: the new `partial` sentences in the migration entry, the
+    data-markets guide, the Japan reference and the schema match the table. The
+    roadmap says PR #61 was merged on 2026-12-26; GitHub shows the same.
+  - Related tests run by me (ten files): `191 passed, 7 skipped`; the seven
+    skipped ones need network access.
+  - **Complete suite:** passed at 77a187a (`package-tests` exit 0), and both kept
+    adversarial test files passed (23 and 40). Run by the main agent and reported
+    to me; I did not run them.
+- 5: re-tested — success, no filings, server error, some dates failed, failed
+  download, rate limit and rejected key in the table; progress lines identical to
+  base; connection failures `ReadTimeout`, `ConnectionError`, `ProxyError` and
+  `SSLError` in the repeated client runs.
