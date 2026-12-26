@@ -51,6 +51,7 @@ import re
 import sys
 import time
 import zipfile
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -246,25 +247,99 @@ def _throttle() -> None:
     _last_call_ts = time.time()
 
 
-def _http_get(url: str, *, params: dict | None = None,
-              headers: dict | None = None, timeout: int = 60) -> requests.Response:
+STATUS_HINTS = {
+    "401": " Unauthorized; check that the EDINET_API_KEY setting is valid",
+    "429": " Too Many Requests; wait about 60 minutes before retrying",
+}
+
+
+class EdinetError(Exception):
+    """A failed EDINET request, described without its URL or the API key."""
+
+    def __init__(self, operation: str, cause: str, status: str | None = None) -> None:
+        super().__init__(f"{operation} failed: {cause}")
+        self.cause = cause
+        self.status = status
+
+
+def _parse_json(content: bytes):
+    """Return the parsed body, or None when it is not JSON (e.g. a ZIP)."""
+    try:
+        return json.loads(content)
+    except ValueError:
+        return None
+
+
+def _reported_error_status(body) -> str | None:
+    """Return the status of an EDINET error body, None for any other body.
+
+    EDINET API v2 (spec 3-3) sends its errors with HTTP status 200 and puts
+    the real status in `StatusCode` or `metadata.status`.
+    """
+    if not isinstance(body, dict):
+        return None
+    metadata = body.get("metadata")
+    reported = [
+        body.get("StatusCode"),
+        metadata.get("status") if isinstance(metadata, dict) else None,
+    ]
+    return next((str(s) for s in reported if s is not None and str(s) != "200"), None)
+
+
+def _http_get(url: str, *, operation: str, params: dict | None = None,
+              headers: dict | None = None, timeout: int = 60) -> bytes:
+    """Return the response body, or raise EdinetError naming `operation`.
+
+    The library's exceptions carry the full URL, API key included. Any of them
+    is reduced to its type name, and EdinetError is raised after the handler
+    ends so the original is not chained as its context.
+    """
     _throttle()
     hdr = {"User-Agent": DEFAULT_USER_AGENT}
     if headers:
         hdr.update(headers)
-    r = requests.get(url, params=params, headers=hdr, timeout=timeout)
-    if r.status_code == 401:
-        raise SystemExit(
-            f"EDINET API returned 401 Unauthorized. Check EDINET_API_KEY is "
-            f"valid (url={url})."
-        )
-    if r.status_code == 429:
-        raise SystemExit(
-            "EDINET API returned 429 Too Many Requests. Community guidance: "
-            "wait ~60 min before retrying; reduce parallelism."
-        )
-    r.raise_for_status()
-    return r
+    failure = None
+    try:
+        r = requests.get(url, params=params, headers=hdr, timeout=timeout)
+    except Exception as e:
+        failure = type(e).__name__
+    if failure:
+        raise EdinetError(operation, failure)
+
+    if r.status_code >= 400:
+        status = str(r.status_code)
+    else:
+        status = _reported_error_status(_parse_json(r.content))
+    if status:
+        # `status` may come from the body, so print it only when it is a number.
+        cause = f"HTTP {status}" if status.isdigit() else "unrecognized error status"
+        raise EdinetError(operation, cause + STATUS_HINTS.get(status, ""), status)
+    return r.content
+
+
+# A response is accepted, and cached, only after its content has been parsed.
+# The parsers below return None for content that is not the expected result.
+
+NOT_A_ZIPPED_CSV = "the response is not a ZIP with the expected CSV data"
+
+
+def _read_zipped_csv(content: bytes, choose_name, **read_csv_options):
+    """Return (name, data frame) of one CSV in a ZIP, or None if unreadable.
+
+    `choose_name` picks the member from the ZIP's entries, None if absent.
+    """
+    import pandas as pd
+
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as z:
+            name = choose_name(z.infolist())
+            if name is None:
+                return None
+            with z.open(name) as f:
+                return name, pd.read_csv(f, dtype=str, **read_csv_options)
+    except Exception:
+        # Damaged input fails in many ways (zip, zlib, decoding, CSV parsing).
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -276,21 +351,32 @@ def _load_code_list(refresh: bool = False) -> dict[str, dict]:
     cache = cache_util.cache_path("edinet", "code_list")
     if not refresh:
         cached = cache_util.load_cache(cache, CODE_LIST_TTL_SECONDS)
-        if cached is not None:
-            return _strip_cache_meta(cached)
+        # An empty list is a failed parse cached by an earlier version: a miss.
+        if cached is not None and _strip_cache_meta(cached):
+            return cached
 
-    import pandas as pd
+    operation = "EDINET code list download"
+    mapping = _parse_code_list(_http_get(CODE_LIST_URL, operation=operation))
+    if mapping is None:
+        raise EdinetError(operation, NOT_A_ZIPPED_CSV)
+    cache_util.save_cache(cache, mapping)
+    return mapping
 
-    r = _http_get(CODE_LIST_URL)
-    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
-        # File name is 'EdinetcodeDlInfo.csv' in the ZIP root.
-        names = [n for n in z.namelist() if n.endswith("EdinetcodeDlInfo.csv")]
-        if not names:
-            raise SystemExit(
-                f"EdinetcodeDlInfo.csv not found in ZIP from {CODE_LIST_URL}"
-            )
-        with z.open(names[0]) as f:
-            df = pd.read_csv(f, encoding="cp932", skiprows=1, dtype=str)
+
+def _parse_code_list(content: bytes) -> dict[str, dict] | None:
+    """Parse the code list ZIP; None when it lists no company."""
+    # File name is 'EdinetcodeDlInfo.csv' in the ZIP root.
+    parsed = _read_zipped_csv(
+        content,
+        lambda entries: next(
+            (e.filename for e in entries if e.filename.endswith("EdinetcodeDlInfo.csv")),
+            None,
+        ),
+        encoding="cp932", skiprows=1,
+    )
+    if parsed is None:
+        return None
+    _, df = parsed
 
     def _s(v) -> str:
         """Coerce any pandas cell to stripped string; NaN/None → ''."""
@@ -304,11 +390,12 @@ def _load_code_list(refresh: bool = False) -> dict[str, dict]:
     mapping: dict[str, dict] = {}
     for _, row in df.iterrows():
         ticker5 = _s(row.get("証券コード"))
-        if not ticker5:
+        edinet_code = _s(row.get("ＥＤＩＮＥＴコード"))
+        if not ticker5 or not edinet_code:
             continue
         ticker4 = ticker5.rstrip("0")[:4] if len(ticker5) == 5 else ticker5[:4]
         entry = {
-            "edinet_code": _s(row.get("ＥＤＩＮＥＴコード")),
+            "edinet_code": edinet_code,
             "name": _s(row.get("提出者名")),
             "name_en": _s(row.get("提出者名（英字）")),
             "name_yomi": _s(row.get("提出者名（ヨミ）")),
@@ -323,8 +410,7 @@ def _load_code_list(refresh: bool = False) -> dict[str, dict]:
         }
         mapping[ticker4] = entry
 
-    cache_util.save_cache(cache, mapping)
-    return mapping
+    return mapping or None
 
 
 def resolve_edinet_code(ticker: str) -> dict:
@@ -351,17 +437,27 @@ def resolve_edinet_code(ticker: str) -> dict:
 # /documents.json — per-date disclosure listing
 # ---------------------------------------------------------------------------
 
+def _is_filing_list(body) -> bool:
+    if not isinstance(body, dict) or _reported_error_status(body) is not None:
+        return False
+    results = body.get("results")
+    return isinstance(results, list) and all(isinstance(r, dict) for r in results)
+
+
 def _fetch_documents_list(target_date: date) -> dict:
     """Return EDINET disclosure listing for a single date (cached 1 day)."""
     date_str = target_date.strftime("%Y-%m-%d")
     cache = cache_util.cache_path("edinet", f"documents_{date_str}")
     cached = cache_util.load_cache(cache, DOCUMENTS_LIST_TTL_SECONDS)
-    if cached is not None:
+    # Earlier versions cached any body; one that is not a filing list is a miss.
+    if _is_filing_list(cached):
         return cached
 
     api_key = _require_api_key()
-    r = _http_get(
+    operation = f"EDINET filing list for {date_str}"
+    content = _http_get(
         f"{API_BASE}/documents.json",
+        operation=operation,
         params={
             "date": date_str,
             "type": 2,  # 提出書類一覧及び取得
@@ -369,7 +465,9 @@ def _fetch_documents_list(target_date: date) -> dict:
         },
         timeout=30,
     )
-    data = r.json()
+    data = _parse_json(content)
+    if not _is_filing_list(data):
+        raise EdinetError(operation, "the response is not a filing list")
     cache_util.save_cache(cache, data)
     return data
 
@@ -388,6 +486,7 @@ def list_filings(
     today = date.today()
     form_filter = set(forms) if forms else None
     results: list[dict] = []
+    failed_dates: Counter[str] = Counter()  # cause → number of dates
 
     for offset in range(days):
         target = today - timedelta(days=offset)
@@ -395,18 +494,25 @@ def list_filings(
             _log(f"list-filings [day {offset}/{days}]", f"{len(results)} hit(s) so far")
         try:
             listing = _fetch_documents_list(target)
-        except SystemExit:
-            raise
         except Exception as e:
+            status = e.status if isinstance(e, EdinetError) else None
+            if status == "401":
+                raise
             # Non-fatal — one bad date shouldn't stop the scan
             print(
                 f"[edinet_client] warn: documents.json fetch failed for "
                 f"{target.isoformat()}: {e}",
                 file=sys.stderr,
             )
+            cause = e.cause if isinstance(e, EdinetError) else type(e).__name__
+            if status == "429":
+                # More requests would prolong the limit: count the rest as failed.
+                failed_dates[cause] += days - offset
+                break
+            failed_dates[cause] += 1
             continue
 
-        for item in listing.get("results", []) or []:
+        for item in listing["results"]:
             if item.get("edinetCode") != edinet_code:
                 continue
             doc_type = item.get("docTypeCode") or ""
@@ -430,9 +536,21 @@ def list_filings(
         if len(results) >= limit:
             break
 
+    scan_failures = {
+        "failed_dates": failed_dates.total(),
+        "causes": dict(failed_dates),
+    }
+    if failed_dates and failed_dates.total() == days:
+        return {
+            "error": f"EDINET filing list failed for all {days} dates: "
+                     + "; ".join(f"{cause} ({n} dates)" for cause, n in failed_dates.items()),
+            "scan_failures": scan_failures,
+            "fetched_at": _now_iso(),
+        }
+
     results.sort(key=lambda r: r.get("submit_datetime") or "", reverse=True)
     _log("list-filings done", f"{ticker} {len(results)} filings in {time.monotonic() - t0:.1f}s")
-    return {
+    listing_result = {
         "ticker": ticker,
         "edinet_code": edinet_code,
         "name": resolved.get("name"),
@@ -446,54 +564,66 @@ def list_filings(
             if results else None,
         ),
     }
+    if failed_dates:
+        listing_result["scan_failures"] = scan_failures
+    return listing_result
 
 
 # ---------------------------------------------------------------------------
 # /documents/{docID} — fetch CSV (type=5) and parse structured statements
 # ---------------------------------------------------------------------------
 
-def _fetch_document_csv_zip(doc_id: str) -> bytes:
-    """Download the type=5 CSV ZIP for a filing (cached 30 days, raw bytes —
-    not JSON, so it bypasses cache_util's JSON envelope and only borrows
-    `resolve_cache_dir()` for the writable base directory, lazily)."""
+def _fetch_main_csv(doc_id: str) -> tuple[str, list[dict]]:
+    """Return the parsed main CSV of a filing's type=5 ZIP.
+
+    The ZIP is cached 30 days as raw bytes — not JSON, so it bypasses
+    cache_util's JSON envelope and only borrows `resolve_cache_dir()` for the
+    writable base directory, lazily."""
     cache = cache_util.resolve_cache_dir() / "edinet" / f"doc_{doc_id}_csv.zip"
     if cache.exists() and time.time() - cache.stat().st_mtime < DOCUMENT_CSV_ZIP_TTL_SECONDS:
-        return cache.read_bytes()
+        # Earlier versions cached any body; one that does not parse is a miss.
+        parsed = _extract_main_csv(cache.read_bytes())
+        if parsed is not None:
+            return parsed
 
     api_key = _require_api_key()
-    r = _http_get(
+    operation = f"EDINET document download for {doc_id}"
+    content = _http_get(
         f"{API_BASE}/documents/{doc_id}",
+        operation=operation,
         params={"type": 5, "Subscription-Key": api_key},
         timeout=120,
     )
+    parsed = _extract_main_csv(content)
+    if parsed is None:
+        raise EdinetError(operation, NOT_A_ZIPPED_CSV)
     cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_bytes(r.content)
-    return r.content
+    cache.write_bytes(content)
+    return parsed
 
 
-def _extract_main_csv(zip_bytes: bytes) -> tuple[str, list[dict]]:
+def _main_csv_name(entries: list[zipfile.ZipInfo]) -> str | None:
+    csvs = [e for e in entries if e.filename.endswith(".csv")]
+    # Heuristic: the main 本文 CSV has the largest file size and filename
+    # starting with 'XBRL_TO_CSV/jpcrp' or 'XBRL_TO_CSV/jpigp'.
+    main_csvs = [e for e in csvs if re.search(r"jp(crp|igp|pfs)", e.filename)]
+    # Largest file wins if multiple.
+    largest = max(main_csvs or csvs, key=lambda e: e.file_size, default=None)
+    return largest.filename if largest else None
+
+
+def _extract_main_csv(zip_bytes: bytes) -> tuple[str, list[dict]] | None:
     """Pick the main 本文 CSV from a type=5 ZIP and parse rows.
 
-    Returns (csv_filename, rows). Each row is a dict with keys:
+    Returns (csv_filename, rows), or None when the ZIP or CSV is unreadable or
+    no row has an element ID. Each row is a dict with keys:
       element_id, item_name, context_id, relative_year, consolidated,
       period_type, unit_id, unit, value
     """
-    import pandas as pd
-
-    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as z:
-        names = [n for n in z.namelist() if n.endswith(".csv")]
-        if not names:
-            raise SystemExit("Type=5 ZIP contained no CSV files.")
-        # Heuristic: the main 本文 CSV has the largest file size and filename
-        # starting with 'XBRL_TO_CSV/jpcrp' or 'XBRL_TO_CSV/jpigp'.
-        main_csvs = [n for n in names if re.search(r"jp(crp|igp|pfs)", n)]
-        candidates = main_csvs or names
-        # Largest file wins if multiple.
-        sizes = {n: z.getinfo(n).file_size for n in candidates}
-        main_name = max(sizes, key=sizes.get)
-
-        with z.open(main_name) as f:
-            df = pd.read_csv(f, encoding="utf-16", sep="\t", dtype=str)
+    parsed = _read_zipped_csv(zip_bytes, _main_csv_name, encoding="utf-16", sep="\t")
+    if parsed is None:
+        return None
+    main_name, df = parsed
 
     def _s(v) -> str:
         if v is None:
@@ -515,6 +645,8 @@ def _extract_main_csv(zip_bytes: bytes) -> tuple[str, list[dict]]:
             "value": _s(r.get("値")),
         })
 
+    if not any(row["element_id"] for row in rows):
+        return None
     return main_name, rows
 
 
@@ -559,8 +691,7 @@ def fetch_statements(doc_id: str, include_raw: bool = False) -> dict:
     """Fetch a filing's type=5 CSV and return structured BS/PL/CF extract."""
     _log("fetch-statements", doc_id)
     t0 = time.monotonic()
-    zip_bytes = _fetch_document_csv_zip(doc_id)
-    main_csv, rows = _extract_main_csv(zip_bytes)
+    main_csv, rows = _fetch_main_csv(doc_id)
     key_metrics = _extract_key_metrics(rows)
     _log("fetch-statements done", f"{doc_id} {len(rows)} rows in {time.monotonic() - t0:.1f}s")
 
@@ -607,6 +738,8 @@ def filing_summary(ticker: str, days: int = 365) -> dict:
         "latest_quarterly": None,
         "_provenance": _make_provenance(tier="tier_a"),
     }
+    if "scan_failures" in filings:
+        summary["scan_failures"] = filings["scan_failures"]
 
     latest_annual = next(
         (f for f in filings["filings"] if f["doc_type_code"] == "120"), None,
@@ -687,10 +820,21 @@ def main() -> None:
     global _QUIET
     _QUIET = args.quiet
 
+    try:
+        result = _run_action(args)
+    except EdinetError as e:
+        result = {"error": str(e), "fetched_at": _now_iso()}
+
+    print(json.dumps(result, default=str, ensure_ascii=False, indent=2))
+
+    if "error" in result:
+        sys.exit(1)
+
+
+def _run_action(args: argparse.Namespace) -> dict:
     if args.refresh_code_list:
         _load_code_list(refresh=True)
-        print(json.dumps({"ok": True, "message": "Code list refreshed"}, indent=2))
-        return
+        return {"ok": True, "message": "Code list refreshed"}
 
     if args.action == "resolve-code":
         if not args.ticker:
@@ -713,11 +857,7 @@ def main() -> None:
         result = filing_summary(args.ticker, days=args.days)
     else:
         raise SystemExit(f"Unknown action: {args.action}")
-
-    print(json.dumps(result, default=str, ensure_ascii=False, indent=2))
-
-    if "error" in result:
-        sys.exit(1)
+    return result
 
 
 if __name__ == "__main__":

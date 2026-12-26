@@ -95,11 +95,50 @@
               "type": "string",
               "const": "Tier A (EDINET)"
             },
+            "_status": {
+              "type": "string",
+              "const": "partial",
+              "description": "Present only when `filing_summary` is incomplete: it has `scan_failures`, or `latest_annual` / `latest_quarterly` has an `error`."
+            },
             "filing_summary": {
               "description": "edinet_client.py --action filing-summary output. Object or error envelope.",
               "oneOf": [
                 {
-                  "type": "object"
+                  "type": "object",
+                  "required": ["latest_annual", "latest_quarterly"],
+                  "properties": {
+                    "latest_annual": {
+                      "type": ["object", "null"],
+                      "description": "Latest annual (120) report: listing details plus `key_metrics`, or null when none was found. `error` replaces `key_metrics` when its download failed.",
+                      "properties": {
+                        "error": {"type": "string"}
+                      }
+                    },
+                    "latest_quarterly": {
+                      "type": ["object", "null"],
+                      "description": "Latest quarterly (140) report: listing details plus `key_metrics`, or null when none was found. `error` replaces `key_metrics` when its download failed.",
+                      "properties": {
+                        "error": {"type": "string"}
+                      }
+                    },
+                    "scan_failures": {
+                      "type": "object",
+                      "required": ["failed_dates", "causes"],
+                      "description": "Present only when some dates of the scan could not be read. Filings from those dates are missing, so an empty result does not mean the company has no filings.",
+                      "properties": {
+                        "failed_dates": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Number of dates not read, including dates skipped after a rate limit."
+                        },
+                        "causes": {
+                          "type": "object",
+                          "description": "Cause of failure → number of dates.",
+                          "additionalProperties": {"type": "integer"}
+                        }
+                      }
+                    }
+                  }
                 },
                 {
                   "$ref": "https://monkey-skills/investing-toolkit/data-jp/error-envelope.json"
@@ -177,6 +216,28 @@
             "filings": {
               "type": "array",
               "description": "List of filing entries from edinet_client list-filings."
+            },
+            "_status": {
+              "type": "string",
+              "const": "partial",
+              "description": "Present only when `scan_failures` is present."
+            },
+            "scan_failures": {
+              "type": "object",
+              "required": ["failed_dates", "causes"],
+              "description": "Present only when some dates of the scan could not be read. Filings from those dates are missing, so an empty result does not mean the company has no filings.",
+              "properties": {
+                "failed_dates": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Number of dates not read, including dates skipped after a rate limit."
+                },
+                "causes": {
+                  "type": "object",
+                  "description": "Cause of failure → number of dates.",
+                  "additionalProperties": {"type": "integer"}
+                }
+              }
             }
           },
           "description": "Tier A list-filings payload — always carries `filings` array (cannot satisfy Tier 2 `_skipped` requirement)."

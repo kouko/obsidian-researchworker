@@ -1,0 +1,93 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-26-fix-finance-key-leak-and-indicators",
+  "content_digest": "295a7672eb70adafd80b461e0f1bc809b87ff000",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "52032b5fb7dccb87a4f4ad5cff8d933fd620ddca",
+        "ran_at": "2026-12-26T16:56:37.878248+00:00",
+        "content_digest": "295a7672eb70adafd80b461e0f1bc809b87ff000"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/data/test_edinet_key_redaction.py",
+      "artifact": "obsidian-finance/tests/data/test_edinet_key_redaction.py",
+      "result": "pass",
+      "command_digest": "28aba25fdae4bf8fb7a349f2a428383f07b9f1800d64d5c2880b8eab7d4b45f6"
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_technical_analysis_indicators.py",
+      "artifact": "obsidian-finance/tests/test_technical_analysis_indicators.py",
+      "result": "pass",
+      "command_digest": "239125b78310f5e2202e71ec750e37786bb797a5236b5b7252017c2cacb2e941"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "claude",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "obsidian-finance/skills/data-markets/scripts/edinet_client.py:753",
+          "text": "suggestion (non-blocking): DISMISSED in Round 2, still true of the code. After a 429, filing_summary can send up to two more downloads and the pack then sends one list request. The number is small and fixed, and the acceptance report records the limit.",
+          "fix": "None required now. If it is taken up later, skip uncached EDINET requests once the scan has stopped on 429."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "obsidian-finance/tests/data/test_edinet_key_redaction.py:299",
+          "text": "suggestion (non-blocking): UNFIXED, carried from Round 2. No committed test validates memo-fetch output against the changed schema, so a later edit could make filing_summary errors fail validation again with the suite still green. The current schema is correct: six stubbed packs validated in Round 2.",
+          "fix": "In test_memo_pack_reports_incomplete_edinet_sections, when jsonschema is installed, validate fundamentals and material_events against jp-schema-memo-fetch.json, reusing _build_validator from test_pack_schemas.py."
+        }
+      ],
+      "reviewed_sha": "3c15c3f21da5d19fe902c238e8937b0053a49c36",
+      "review_target_sha": "52032b5fb7dccb87a4f4ad5cff8d933fd620ddca"
+    },
+    {
+      "reviewer": "reviewer-skill-docs",
+      "vendor": "claude",
+      "model": "claude-opus-5-6",
+      "lens": "skill",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewed_sha": "3c15c3f21da5d19fe902c238e8937b0053a49c36",
+      "review_target_sha": "52032b5fb7dccb87a4f4ad5cff8d933fd620ddca"
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "e709ca5dbca21c695b01facba566f610c92cb792",
+  "tested_commit": "52032b5",
+  "reviewed_commit": "1c1834223fe5c449fd8b989eef6e3211e3381924",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "partly"
+    }
+  ]
+}

@@ -356,6 +356,17 @@ def pack_snapshot(ticker_code: str, period: str = "2y") -> dict[str, Any]:
 # --------------------------------------------------------------------------- #
 
 
+def _is_incomplete(payload: dict[str, Any]) -> bool:
+    """True when an EDINET result is usable but misses dates or a download.
+
+    A payload that is itself an error envelope is a failure, not incomplete.
+    """
+    if "error" in payload:
+        return False
+    reports = (payload.get("latest_annual"), payload.get("latest_quarterly"))
+    return "scan_failures" in payload or any(r and "error" in r for r in reports)
+
+
 def pack_memo_fetch(
     ticker_code: str, period: str = "2y", days: int = 365
 ) -> dict[str, Any]:
@@ -407,6 +418,11 @@ def pack_memo_fetch(
             "filing_summary": filing_summary,
         }
         base["material_events"] = material_events
+        # These failures sit too deep for pack.py to infer, so declare them.
+        if _is_incomplete(filing_summary):
+            base["fundamentals"]["_status"] = "partial"
+        if _is_incomplete(material_events):
+            material_events["_status"] = "partial"
         base["_provenance"] = {
             "tier": "tier_a",
             "tier_label": "Tier A (EDINET 金融庁 primary-source)",

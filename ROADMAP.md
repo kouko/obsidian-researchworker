@@ -77,15 +77,16 @@ Still required: the user's manual edits, source links and data cutoff dates.
 | 4a-3. File size limit and no SEC contact | Saved originals over 5 MB are linked instead of kept; research continues from company sites when no SEC contact is given | [Intent](docs/loom/intent/2026-12-23-limit-saved-file-size-and-research-without-sec-contact.md) merged (PR #56, 2026-12-23) |
 | 4a-4. Worth investing, by horizon | Each full U.S. or Taiwan company quarter answers whether the stock is worth investing in for the short, medium and long term, with a confidence level; missing data lowers confidence instead of withholding the conclusion | [Intent](docs/loom/intent/2026-12-23-answer-worth-investing-by-horizon.md) merged (PR #57, 2026-12-23) |
 | 4a-5. Single rating only when asked | A plain question whether a U.S. or Taiwan-listed stock is worth buying goes to the quarterly research; `investing-team` gives a single rating on explicit request | [Intent](docs/loom/intent/2026-12-23-give-single-rating-only-when-asked.md) merged (PR #58, 2026-12-24) |
-| 4a-6. Quarter notes by the Obsidian note rules | New U.S., Taiwan and industry quarter notes open with a summary box and table of contents, cite sources by number and end with a numbered source list; older notes keep their form | [Intent](docs/loom/intent/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules.md) in progress |
-| 4b. One company flow | Valuation and peer comparison are part of U.S. and Taiwan company research, with a short version for a quick look; technical indicator errors fixed | Not started |
+| 4a-6. Quarter notes by the Obsidian note rules | New U.S., Taiwan and industry quarter notes open with a summary box and table of contents, cite sources by number and end with a numbered source list; older notes keep their form | [Intent](docs/loom/intent/2026-12-24-write-quarterly-notes-by-the-obsidian-note-rules.md) merged (PR #61, 2026-12-26) |
+| 4b. One company flow | Valuation and peer comparison are part of U.S. and Taiwan company research, with a short version for a quick look | Not started |
 | 4c. Remove the rest | Proposed: screener, portfolio review, KPI store, Korea and China code, shared cache | Not started; list needs confirmation |
-| 4d. Japan | Japanese companies in the same flow; the EDINET key leak is fixed before the key is used | Not started |
+| 4d. Japan | Japanese companies in the same flow | Not started |
 
 4a comes first because every run adds clutter, and because later stages would
 otherwise have to integrate with the saving code it removes.
 
 Paused: `fix/2026-12-21-fix-finance-key-leak-indicators-and-memo` holds an intent
-and a draft spec only. Its indicator and key-leak parts move to 4b and 4d; 4b
-supersedes its memo part. Until then, do not set an EDINET key for the current
-version or rely on its MACD values.
+and a draft spec only. Its indicator and key-leak parts are fixed in
+`obsidian-finance` 3.3.1 under a [separate intent](docs/loom/intent/2026-12-26-fix-finance-key-leak-and-indicators.md);
+4b supersedes its memo part. With versions before 3.3.1, do not set an EDINET key
+or rely on MACD values.

@@ -15,6 +15,10 @@ cache read/write path changed (local per-skill cache helpers → shared
 | KR | `23d3d4a2` |
 | CN | `c8b38f01` |
 
+**Changed since the migration**: `edinet_client.py` and `pack_jp.py`
+(error handling, 3.3.1). Their endpoints are unchanged; the byte-identical
+statements in this file describe them as migrated, not as shipped now.
+
 No new external surface, endpoint, or SDK call was introduced by any
 migration — grounding basis for every row below is **"byte-identical
 migration; live-verified pre-migration"** unless noted otherwise.

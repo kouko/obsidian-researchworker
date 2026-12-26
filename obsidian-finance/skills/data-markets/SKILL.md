@@ -211,7 +211,9 @@ split cross-market batches at the caller.
 This is the fail-loud contract: **never consume a pack payload without
 checking `_status.status` first**. A `partial` (exit 2) result still
 emits every section it could fetch — only `_status.failed_sections`
-tells you which ones to distrust.
+tells you which ones to distrust. A listed section may be incomplete
+rather than absent: an empty list in it is not evidence that nothing
+exists (JP EDINET fields: `references/market-jp.md` §Error dialect).
 
 ## Cache-hit metadata
 

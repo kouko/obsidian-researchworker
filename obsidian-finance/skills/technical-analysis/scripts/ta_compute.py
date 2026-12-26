@@ -21,6 +21,7 @@ Usage:
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -32,8 +33,8 @@ from ta_client import (  # noqa: E402
     compute_bollinger,
     compute_macd,
     compute_rsi,
-    last,
     macd_crossover,
+    price_vs_average,
     rsi_signal,
     sma,
     trend_alignment,
@@ -42,12 +43,11 @@ from ta_client import (  # noqa: E402
 
 SUPPORTED_INDICATORS = {"rsi", "macd", "bb", "atr", "sma"}
 
-# Minimum OHLCV rows each indicator needs before its value is meaningful.
-# ta_client's ema() seeds from the first observation (Wilder smoothing, no
-# warm-up window), so without these gates MACD and ATR report numbers even
-# from a handful of rows. The warnings below name the same thresholds.
+# Consecutive usable bars each indicator needs. The warnings name the same
+# thresholds.
 _RSI_MIN_ROWS = 15   # period 14 + 1 close for the first delta
 _MACD_MIN_ROWS = 35  # slow EMA 26 + signal EMA 9
+_BB_MIN_ROWS = 20
 _ATR_MIN_ROWS = 15   # 14 true ranges; TR starts at the second row
 
 # ---------------------------------------------------------------------------
@@ -98,34 +98,111 @@ def _normalize(value: str, mapping: dict, fallback: str = "n/a") -> str:
     return mapping.get(value, fallback)
 
 
-def _row_field(row: dict, *keys: str):
+def _row_field(row, *keys: str):
     """Return the first present key (handles capitalised + lower-case aliases)."""
+    if not isinstance(row, dict):
+        return None
     for k in keys:
         if k in row and row[k] is not None:
             return row[k]
     return None
 
 
-def _rows_available(rows: list, *series: list) -> int:
-    """Count of bars the indicator series actually received.
+def _price(value) -> float | None:
+    """The value as a float, or None when it is not a finite, non-zero number."""
+    if isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if math.isfinite(number) and number != 0 else None
 
-    Reports the number of non-None closes when series are given (an
-    indicator cannot use a row whose close is missing); falls back to the
-    raw row count when no series is supplied.
+
+def _printable(value) -> bool:
+    """Whether the value can be printed as strict UTF-8 JSON."""
+    try:
+        json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except ValueError:  # NaN, Infinity or an unpaired surrogate
+        return False
+    return True
+
+
+def _latest_run(series: list) -> list:
+    """The unbroken run of usable (non-None) entries that ends at the last bar."""
+    start = len(series)
+    while start > 0 and series[start - 1] is not None:
+        start -= 1
+    return series[start:]
+
+
+def _as_of(last_row, latest_date):
+    """Latest row's date, else the supplied latest_date.
+
+    None when dates were supplied but none can be printed; "N/A" when no date
+    was supplied.
     """
-    if series:
-        return sum(1 for v in series[0] if v is not None)
-    return len(rows)
+    supplied = [d for d in (_row_field(last_row, "date", "Date"), latest_date) if d]
+    if not supplied:
+        return "N/A"
+    return next((d for d in supplied if _printable(d)), None)
+
+
+def _calculate(name: str, warnings: list[str], function, *args):
+    """The function's unrounded number or tuple of numbers.
+
+    None plus a warning when it overflows or any number is not finite.
+    """
+    try:
+        result = function(*args)
+    except ArithmeticError:
+        result = math.nan
+    values = result if isinstance(result, tuple) else (result,)
+    if not all(math.isfinite(v) for v in values):
+        warnings.append(f"{name} unavailable: the result is not a finite number")
+        return None
+    return result
+
+
+def _rounded(value: float | None, digits: int = 4) -> float | None:
+    """For output only: signals and derived figures use the unrounded value."""
+    return None if value is None else round(value, digits)
+
+
+def _has_enough(
+    name: str, run: list, needed: int, total: int, fields: str, warnings: list[str]
+) -> bool:
+    """Whether the run is long enough; adds a warning when it is not."""
+    if len(run) >= needed:
+        return True
+    reason = f"{name} unavailable: rows_consumed={len(run)} < {needed}"
+    if len(run) < total:
+        reason += f" (only bars after the latest missing or invalid {fields} count)"
+    warnings.append(reason)
+    return False
+
+
+def _read_rows(ohlcv_json) -> list:
+    """The row list of the input; ValueError names the expected shape."""
+    if not isinstance(ohlcv_json, dict):
+        raise ValueError(
+            "expected a JSON object with a row list under "
+            "'history', 'data' or 'bars'"
+        )
+    for key in ("history", "data", "bars"):
+        rows = ohlcv_json.get(key)
+        if rows:
+            if not isinstance(rows, list):
+                raise ValueError(f"'{key}' must be a list of rows")
+            return rows
+    return []
 
 
 def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
+    rows = _read_rows(ohlcv_json)
     ticker = ohlcv_json.get("ticker", "UNKNOWN")
-    rows = (
-        ohlcv_json.get("history")
-        or ohlcv_json.get("data")
-        or ohlcv_json.get("bars")
-        or []
-    )
+    if not _printable(ticker):
+        ticker = None
 
     if not rows:
         return {
@@ -137,148 +214,125 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
         }
 
     # Build aligned series. Accept both capitalised and lower-case keys.
-    closes = [
-        float(c) if (c := _row_field(r, "Close", "close")) is not None else None
-        for r in rows
-    ]
-    highs = [
-        float(h) if (h := _row_field(r, "High", "high")) is not None else None
-        for r in rows
-    ]
-    lows = [
-        float(l) if (l := _row_field(r, "Low", "low")) is not None else None
-        for r in rows
-    ]
-
-    as_of = (
-        ohlcv_json.get("latest_date")
-        or _row_field(rows[-1], "date", "Date")
-        or "N/A"
-    )
-    latest_close = ohlcv_json.get("latest_close")
-    if latest_close is None:
-        latest_close = _row_field(rows[-1], "Close", "close")
-    close = float(latest_close) if latest_close is not None else last(closes)
+    closes = [_price(_row_field(r, "Close", "close")) for r in rows]
+    highs = [_price(_row_field(r, "High", "high")) for r in rows]
+    lows = [_price(_row_field(r, "Low", "low")) for r in rows]
 
     out_indicators: dict = {}
     out_signals: dict = {}
     warnings: list[str] = []
 
-    if "rsi" in indicators:
-        rsi_inputs = [v for v in closes if v is not None]
-        rsi_vals = compute_rsi(rsi_inputs, 14)
-        rsi_val = last(rsi_vals)
-        out_indicators["rsi_14"] = rsi_val
-        out_signals["rsi_signal"] = _normalize(rsi_signal(rsi_val), _RSI_SIGNAL_MAP)
-        if rsi_val is None:
+    close = closes[-1]
+    supplied_close = ohlcv_json.get("latest_close")
+    if close is None:
+        # A supplied latest_close may belong to an earlier day.
+        warnings.append(
+            "close unavailable: the latest bar has a missing or invalid close"
+        )
+    elif supplied_close is not None:
+        number = _price(supplied_close)
+        if number is None:
             warnings.append(
-                f"rsi_14 unavailable: rows_consumed={_rows_available(rows, rsi_inputs)} < {_RSI_MIN_ROWS}"
+                "latest_close ignored: not a finite, non-zero number; "
+                "using the latest bar's close"
             )
+        else:
+            close = number
+
+    # Every indicator uses only the latest unbroken run of usable bars, so a
+    # gap is never bridged and an old value is never reported as current.
+    close_run = _latest_run(closes)
+    bar_run = _latest_run([
+        None if None in bar else bar for bar in zip(highs, lows, closes)
+    ])
+
+    def enough_closes(name: str, needed: int) -> bool:
+        return _has_enough(name, close_run, needed, len(rows), "close", warnings)
+
+    if "rsi" in indicators:
+        rsi_val = None
+        if enough_closes("rsi_14", _RSI_MIN_ROWS):
+            if min(close_run) == max(close_run):
+                warnings.append("rsi_14 unavailable: the price did not move")
+            else:
+                rsi_val = _calculate("rsi_14", warnings, compute_rsi, close_run)
+        out_indicators["rsi_14"] = _rounded(rsi_val)
+        out_signals["rsi_signal"] = _normalize(rsi_signal(rsi_val), _RSI_SIGNAL_MAP)
 
     if "macd" in indicators:
-        macd_n = _rows_available(rows, closes)
-        if macd_n >= _MACD_MIN_ROWS:
-            macd_line, signal_line, histogram = compute_macd(closes)
-            macd_val = last(macd_line)
-            sig_val = last(signal_line)
-            hist_val = last(histogram)
-        else:
-            # Fewer rows than the MACD lookback (slow EMA 26 + signal EMA 9):
-            # ema() seeds from the first bar, so the raw computation would
-            # emit a "MACD" built from warm-up noise. Report unavailable.
-            macd_val = sig_val = hist_val = None
+        result = None
+        if enough_closes("macd", _MACD_MIN_ROWS):
+            result = _calculate("macd", warnings, compute_macd, close_run)
+        macd_val, sig_val, hist_val = result or (None, None, None)
         out_indicators["macd"] = {
-            "line": macd_val,
-            "signal": sig_val,
-            "histogram": hist_val,
+            "line": _rounded(macd_val),
+            "signal": _rounded(sig_val),
+            "histogram": _rounded(hist_val),
         }
         out_signals["macd_crossover"] = _normalize(
             macd_crossover(macd_val, sig_val), _MACD_CROSSOVER_MAP
         )
-        if macd_val is None:
-            warnings.append(
-                f"macd unavailable: rows_consumed={macd_n} < {_MACD_MIN_ROWS}"
-            )
 
     if "bb" in indicators:
-        bb_upper, bb_mid, bb_lower = compute_bollinger(closes)
-        bb_u = last(bb_upper)
-        bb_m = last(bb_mid)
-        bb_l = last(bb_lower)
+        result = None
+        if enough_closes("bollinger", _BB_MIN_ROWS):
+            result = _calculate("bollinger", warnings, compute_bollinger, close_run)
+        bb_u, bb_m, bb_l = result or (None, None, None)
         pct_b = None
-        if bb_u is not None and bb_l is not None and close is not None and (bb_u - bb_l) != 0:
-            pct_b = round((close - bb_l) / (bb_u - bb_l), 4)
+        if result and bb_u != bb_l:
+            pct_b = _calculate(
+                "bb_pct_b", warnings, lambda: (close - bb_l) / (bb_u - bb_l)
+            )
         out_indicators["bollinger"] = {
-            "upper": bb_u,
-            "mid": bb_m,
-            "lower": bb_l,
-            "pct_b": pct_b,
+            "upper": _rounded(bb_u),
+            "mid": _rounded(bb_m),
+            "lower": _rounded(bb_l),
+            "pct_b": _rounded(pct_b),
         }
         out_signals["bb_signal"] = _normalize(
             bb_signal(close, bb_u, bb_l), _BB_SIGNAL_MAP
         )
-        if bb_u is None:
-            warnings.append(f"bollinger unavailable: rows_consumed={len(rows)} < 20")
 
     if "atr" in indicators:
-        atr_n = _rows_available(rows, closes)
-        if atr_n >= _ATR_MIN_ROWS:
-            atr_vals = compute_atr(highs, lows, closes)
-            atr_val = last(atr_vals)
-        else:
-            # Fewer rows than the ATR lookback (14 true ranges need 15
-            # closes): the EMA would report a number from warm-up noise.
-            atr_val = None
-        atr_pct = None
-        if atr_val is not None and close and close > 0:
-            atr_pct = round(atr_val / close * 100, 2)
-        out_indicators["atr_14"] = atr_val
-        out_indicators["atr_pct"] = atr_pct
-        if atr_val is None:
-            warnings.append(
-                f"atr_14 unavailable: rows_consumed={atr_n} < {_ATR_MIN_ROWS}"
+        atr_val = atr_pct = None
+        if _has_enough(
+            "atr_14", bar_run, _ATR_MIN_ROWS, len(rows), "high, low or close", warnings
+        ):
+            atr_val = _calculate("atr_14", warnings, compute_atr, bar_run)
+        if atr_val is not None and close > 0:
+            atr_pct = _calculate(
+                "atr_pct", warnings, lambda: atr_val / close * 100
             )
+        out_indicators["atr_14"] = _rounded(atr_val)
+        out_indicators["atr_pct"] = _rounded(atr_pct, 2)
 
     if "sma" in indicators:
-        sma20_val = last(sma(closes, 20))
-        sma50_val = last(sma(closes, 50))
-        sma200_val = last(sma(closes, 200))
-        out_indicators["sma"] = {
-            "20": sma20_val,
-            "50": sma50_val,
-            "200": sma200_val,
-        }
-        if close and sma200_val and close > sma200_val:
-            out_signals["price_vs_sma200"] = "above"
-        elif close and sma200_val:
-            out_signals["price_vs_sma200"] = "below"
-        else:
-            out_signals["price_vs_sma200"] = "n/a"
+        averages = {}
+        for period in (20, 50, 200):
+            name = f"sma_{period}"
+            averages[period] = None
+            if enough_closes(name, period):
+                averages[period] = _calculate(name, warnings, sma, close_run, period)
+        out_indicators["sma"] = {str(n): _rounded(value) for n, value in averages.items()}
+        out_signals["price_vs_sma200"] = price_vs_average(close, averages[200])
         out_signals["trend_alignment"] = _normalize(
-            trend_alignment(close, sma20_val, sma50_val, sma200_val),
+            trend_alignment(close, averages[20], averages[50], averages[200]),
             _TREND_ALIGNMENT_MAP,
         )
-        if sma20_val is None:
-            warnings.append(f"sma_20 unavailable: rows_consumed={len(rows)} < 20")
-        if sma50_val is None:
-            warnings.append(f"sma_50 unavailable: rows_consumed={len(rows)} < 50")
-        if sma200_val is None:
-            warnings.append(f"sma_200 unavailable: rows_consumed={len(rows)} < 200")
 
     return {
         "ticker": ticker,
-        "as_of": as_of,
+        "as_of": _as_of(rows[-1], ohlcv_json.get("latest_date")),
         "close": close,
         "indicators": out_indicators,
         "signals": out_signals,
         "_provenance": {
             "skill": "technical-analysis",
-            # Version tag for the ta_client.py logic this skill ships — bump
-            # when the file is edited so consumers can detect TA-logic changes.
-            # v1.16.4: ta_compute gates MACD/ATR/RSI on their full lookbacks
-            # so short histories are named unavailable instead of reporting
-            # warm-up-noise values.
-            "ta_client_version": "v1.16.4",
+            # Version tag for the indicator logic this skill ships — bump when
+            # a calculation or its data rule changes so consumers can tell.
+            # v1.17.0: standard EMA for MACD, seeded Wilder smoothing for RSI
+            # and ATR, and only the latest unbroken run of usable bars counts.
+            "ta_client_version": "v1.17.0",
             # Role of this skill's local ta_client.py copy. This is the single
             # packaged copy in obsidian-finance; no other skill in the package
             # embeds or imports ta_client.
@@ -320,19 +374,22 @@ def main() -> None:
         )
         sys.exit(2)
 
-    if args.input == "-":
-        raw = sys.stdin.read()
-    else:
-        raw = Path(args.input).read_text()
-
+    # Readable input always gets JSON. ValueError covers bad text or JSON,
+    # integers over Python's digit limit and a wrong input shape;
+    # RecursionError covers nesting too deep to parse or to print.
     try:
-        ohlcv_json = json.loads(raw)
-    except json.JSONDecodeError as e:
-        print(json.dumps({"error": f"Invalid JSON input: {e}"}))
+        if args.input == "-":
+            raw = sys.stdin.read()
+        else:
+            raw = Path(args.input).read_text()
+        output = json.dumps(
+            compute(json.loads(raw), requested),
+            ensure_ascii=False, indent=2, allow_nan=False,
+        )
+    except (ValueError, RecursionError) as e:
+        print(json.dumps({"error": f"Invalid input: {e}"}))
         sys.exit(1)
-
-    output = compute(ohlcv_json, requested)
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+    print(output)
 
 
 if __name__ == "__main__":
