@@ -1,6 +1,6 @@
 # Fix the finance key leak and technical indicators — spec
 intent: 2026-12-26-fix-finance-key-leak-and-indicators@d968950
-confirmed-behavior: 2026-12-26 @6ce78f4
+confirmed-behavior: 2026-12-27 @81af3a5
 pre-build-review: required — the change affects credential privacy and the published indicator output contract
 
 ## Requirements
@@ -15,7 +15,7 @@ REQ-3 — Unusable recent data makes an indicator unavailable
   IF the most recent consecutive usable bars are fewer than an indicator needs, because of a gap, an invalid number or a short history, or RSI is undefined because prices did not move, or a result is not a finite number, THEN the technical analysis skill shall report that indicator as null, its signal as `n/a` and a warning naming the reason, and shall print valid JSON for every readable input → Acceptance #3
 
 REQ-4 — Other behavior is preserved
-  The finance plugin shall keep Bollinger Band and moving-average values unchanged for complete data, keep the existing behavior of its other skills, pass the complete package tests, and record one new version consistently in every version location → Acceptance #4
+  The finance plugin shall keep the Bollinger upper, middle and lower bands and the moving-average values unchanged for complete data, except that %B and the signals may differ from 3.3.0 because they use unrounded values, keep the existing behavior of its other skills, pass the complete package tests, and record one new version consistently in every version location → Acceptance #4
 
 ## Design decision
 
@@ -29,7 +29,8 @@ REQ-4 — Other behavior is preserved
 - Take `as_of` from the latest row's date, falling back to `latest_date` when the row has none or its date is not finite. `agent-decided` — a supplied older date would hide a missing recent row.
 - Replace a non-finite ticker with null, and `as_of` with null when only non-finite dates are supplied, and return a JSON error for a non-object top level or a row container that is not a list. `agent-decided` — these inputs crash or print invalid JSON today.
 - Separate the conventional EMA (alpha 2/(n+1), seeded with the first n-value mean) from Wilder smoothing (alpha 1/n, seeded with the first n-value mean). MACD uses the former; RSI and ATR use the latter. `agent-decided` — these are the textbook definitions. ATR's first true range needs a previous close, so it starts at the second bar.
-- Report RSI as unavailable when no price moved in the run, instead of 100/overbought; a run with gains and no losses stays 100. Bollinger output for flat prices stays as it is today. `agent-decided` — 0/0 is undefined, and REQ-4 keeps Bollinger values unchanged.
+- Report RSI as unavailable when no price moved in the run, instead of 100/overbought; a run with gains and no losses stays 100. Bollinger output for flat prices stays as it is today. `agent-decided` — 0/0 is undefined, and REQ-4 keeps the Bollinger bands unchanged.
+- Calculate %B and the signals from unrounded values, and accept that they can differ from 3.3.0. `user-decided` — on 2026-12-27 the user accepted this exception at acceptance, after seeing that 1 of 3,000 sample series at prices of 10 and above, and 90 of 1,500 below 0.1, changed a signal. Restoring the 4-decimal inputs was the rejected option, because rounding can produce wrong signals at low prices.
 - Treat a non-finite computed result or a numeric overflow as unavailable. `agent-decided` — it cannot be represented in valid JSON.
 - Keep field names, signal vocabulary and minimum counts (RSI 15, MACD 35, ATR 15, Bollinger 20, SMA n). MACD is first defined at 34 closes; 35 is a retained threshold. Keep the `rows_consumed=<n>` token in short-history warnings, bump the indicator logic version tag, and update the skill's formula, warning and version text. `agent-decided` — consumers keep working and can detect the calculation change.
 - Remove `ta_client.py`'s own command and its `compute_indicators`. `agent-decided` — they duplicate the calculation with the same defects, are undocumented, have no caller, and the fetch option points to a file that does not ship beside it.
