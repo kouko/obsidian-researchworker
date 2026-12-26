@@ -44,6 +44,6 @@ charter: 1.1
 1. Text tests cannot show that an agent follows the form; acceptance needs real notes written by fresh sessions, including a finance-only install and an update.
 2. Shortening `obsidian-research` could change ordinary research notes; acceptance compares a new research note's form with the unchanged example.
 
-user-decided — second-vendor selection-confirmed: codex
+user-decided — second-vendor selection-confirmed: none
 
 user-decided — keep the fresh reader check at about twice the writing cost and accept Acceptance 5 as partly met; the measured limits are disclosed in the PR (2026-12-24)
