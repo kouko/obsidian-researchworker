@@ -3,8 +3,8 @@ originator: kouko
 kind: product
 needs-design: yes — 季度筆記的開頭、引用方式、來源清單與方法說明都會改變，現有的 UI flows 沒有涵蓋這些形式
 evidence: [docs/loom/2026-12-23-answer-worth-investing-by-horizon/spec.md, docs/loom/2026-12-22-save-each-research-quarter-as-one-note/spec.md]
-status: confirmed 2026-12-24
-intent_confirmed_sha: 6ea019147af7c06bb260180cf14c764dee7e55f1
+status: confirmed 2026-12-26
+intent_confirmed_sha: 12d599b455c60111213577f89b3c3a94d80fe302
 publication: automatic — authorized 2026-12-24 by kouko
 
 ## Problem
@@ -35,6 +35,8 @@ kouko 在 Obsidian 裡閱讀研究筆記。一般研究筆記和財務季度筆�
 8. 只安裝財務外掛、沒有安裝筆記外掛時，季度筆記仍符合以上格式。
 9. 共用的筆記規則在兩個外掛中內容相同；只改其中一邊時，測試會失敗。
 10. 筆記庫裡既有的季度筆記不會被改寫，仍可接續到下一季。
+11. 季度研究完成前，會檢查來源、金額單位和各部分之間的一致性。
+12. 季度研究可以分階段進行，但不強制每個段落各存一次，也不強制先產生分段草稿。
 
 ## Constraints
 
