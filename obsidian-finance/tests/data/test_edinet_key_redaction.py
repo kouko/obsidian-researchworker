@@ -131,7 +131,11 @@ def edinet(tmp_path, monkeypatch) -> Edinet:
     stubs.mkdir()
     (stubs / "requests.py").write_text(REQUESTS_STUB)
     (stubs / "pandas.py").write_text(PANDAS_STUB)
-    (stubs / "uv").write_text(f'#!/bin/sh\nshift\nexec "{sys.executable}" "$@"\n')
+    # `uv run` executes the EDINET client; the pack's other sources just succeed.
+    (stubs / "uv").write_text(
+        '#!/bin/sh\nshift\ncase "$1" in\n'
+        f'*/edinet_client.py) exec "{sys.executable}" "$@" ;;\n'
+        '*) echo \'{"ticker": "7203", "period": "2y", "data": [{"close": 1}]}\' ;;\nesac\n')
     (stubs / "uv").chmod(0o755)
 
     rows = io.StringIO()
@@ -271,6 +275,42 @@ def test_failed_scan_error_body_rate_limit_and_download_report_cause_without_key
     edinet.assert_no_key(json.dumps(failed, ensure_ascii=False))
     assert "filing list" in failed["error"] and "HTTP 500" in failed["error"]
     assert failed["scan_failures"]["failed_dates"] == 3
+
+
+BOTH = ["fundamentals", "material_events"]
+
+
+@pytest.mark.parametrize("answers, incomplete, failed, filings_found", [
+    pytest.param({"listings": [listing(), HTTP_429]}, BOTH, BOTH, 0,
+                 id="partial-scan-without-filings"),
+    pytest.param({"listings": [listing(("S1", "120"), ("E1", "180")), HTTP_429],
+                  "S1": DOCUMENT}, BOTH, BOTH, 1, id="partial-scan-with-filings"),
+    pytest.param({"listings": [listing(("S1", "120")), listing()], "S1": HTTP_500},
+                 ["fundamentals"], ["fundamentals"], 0, id="failed-annual-download"),
+    pytest.param({"listings": [listing(("S2", "140")), listing()], "S2": HTTP_500},
+                 ["fundamentals"], ["fundamentals"], 0, id="failed-quarterly-download"),
+    pytest.param({"listings": [listing(("S1", "120")), listing()], "S1": DOCUMENT},
+                 [], [], 0, id="complete"),
+    # Every date failed: each section is an error envelope, not an incomplete one.
+    pytest.param({"listings": [HTTP_429]}, [], BOTH, None, id="full-failure"),
+])
+def test_memo_pack_reports_incomplete_edinet_sections(
+    edinet, answers, incomplete, failed, filings_found,
+):
+    edinet.routes(**answers)
+    proc = edinet.python("pack.py", "--ticker", "7203", "--pack", "memo-fetch")
+    result = json.loads(proc.stdout)
+
+    assert result["_status"]["failed_sections"] == failed
+    assert result["_status"]["status"] == ("partial" if failed else "ok")
+    assert proc.returncode == (2 if failed else 0)
+    assert {name: result[name]["_status"] for name in BOTH
+            if "_status" in result[name]} == dict.fromkeys(incomplete, "partial")
+    events = result["material_events"]
+    if filings_found is None:
+        assert "error" in events and "error" in result["fundamentals"]["filing_summary"]
+    else:
+        assert len(events["filings"]) == filings_found
 
 
 def test_error_body_cached_by_an_earlier_version_is_fetched_again(edinet):

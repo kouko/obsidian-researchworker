@@ -1,8 +1,10 @@
 # Market reference — JP
 
 Distilled from the pre-migration `data-jp` skill's `SKILL.md`. All clients
-below are byte-identical migrations (cache-layer only) — see
-`references/migration-grounding.md` for the external-surface grounding.
+below are byte-identical migrations (cache-layer only), except
+`edinet_client.py`, whose error handling changed in 3.3.1 together with
+`pack_jp.py`'s — see `references/migration-grounding.md` for the
+external-surface grounding.
 
 ## Sources + authority tiers
 
@@ -46,3 +48,16 @@ the Tier 2 fallback variant additionally carries
 `_provenance.upgrade_hint`. Section-level failures still nest an
 `error`/`_error` marker one level below the top-level section key
 (same one-level walk `pack.py`'s classifier applies to every market).
+
+An EDINET result in `memo-fetch` can also be incomplete rather than failed:
+
+| Field | Meaning |
+|---|---|
+| `scan_failures` in `fundamentals.filing_summary` or `material_events` | Some dates could not be read: `failed_dates` is their number, `causes` maps each cause to its number of dates |
+| `error` in `filing_summary.latest_annual` or `latest_quarterly` | That report was found but its download failed, so it has no `key_metrics` |
+
+The section then carries `_status: "partial"`, and the pack is `partial`
+(exit 2) and names it in `failed_sections`. An empty `filings` list, or a
+null `latest_annual` / `latest_quarterly`, next to `scan_failures` does
+**not** mean the company has no filings: report the result as incomplete,
+with the number of dates not read and why.
