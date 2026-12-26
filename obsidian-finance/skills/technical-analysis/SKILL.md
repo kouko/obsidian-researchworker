@@ -312,12 +312,15 @@ Row keys work either capitalised (`Open / High / Low / Close`) or lowercase
 (`open / high / low / close`); fetch_daily.py `bars` rows carry lowercase
 keys plus `session_close`. Numbers may be given as numeric strings.
 
+Supply rows oldest first; the script does not reorder them.
+
 Each indicator uses only the latest unbroken run of usable bars, ending at
-the last row. A bar is usable when its close is a finite number; ATR also
-needs a finite high and low. A missing, non-numeric, NaN or infinite value,
-or a row that is not an object, ends the run and is never bridged. Usable
-bars needed: RSI 15, MACD 35, Bollinger 20, ATR 15, SMA-n n (200 for
-SMA-200). A trading day with no row at all is not detected, so check `as_of`.
+the last row. A bar is usable when its close is a finite, non-zero number;
+ATR also needs such a high and low. A missing, zero, non-numeric, NaN or
+infinite price, or a row that is not an object, ends the run and is never
+bridged. Usable bars needed: RSI 15, MACD 35, Bollinger 20, ATR 15, SMA-n n
+(200 for SMA-200). A trading day with no row at all is not detected, so check
+`as_of`.
 
 ### Usage
 

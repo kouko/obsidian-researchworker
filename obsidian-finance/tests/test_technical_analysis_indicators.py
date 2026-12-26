@@ -327,12 +327,25 @@ def test_one_directional_and_flat_prices(tmp_path):
     assert flat["signals"]["bb_signal"] == "above_upper"
 
 
+def test_signals_do_not_depend_on_price_scale(tmp_path):
+    """Quoting the same history in a larger unit keeps every signal and ratio."""
+    scaled = [
+        {key: row[key] * 1e-5 for key in ("High", "Low", "Close")} for row in PRICES
+    ]
+    original = _compute(tmp_path, {"history": PRICES})
+    output = _compute(tmp_path, {"history": scaled})
+    assert output["signals"] == original["signals"]
+    assert output["indicators"]["bollinger"]["pct_b"] == 0.3939
+    assert output["indicators"]["atr_pct"] == 1.79
+
+
 NAN = float("nan")
 
 
 @pytest.mark.parametrize("top, last_row, expected, warning", [
     ({"latest_close": NAN}, {}, {"close": 95.7063}, "latest_close ignored"),
     ({"latest_close": "n/a"}, {}, {"close": 95.7063}, "latest_close ignored"),
+    ({"latest_close": 0}, {}, {"close": 95.7063}, "latest_close ignored"),
     ({"latest_close": "96.5"}, {}, {"close": 96.5}, None),
     ({"latest_date": "2025-09-08"}, {}, {"as_of": "2025-09-11"}, None),
     ({"latest_date": "2025-09-08"}, {"date": NAN}, {"as_of": "2025-09-08"}, None),
@@ -368,6 +381,19 @@ def test_command_oversizedinteger_returnsjsonerror(tmp_path):
     result = _run_ta_compute(tmp_path, {}, "--input", str(raw))
     assert result.stdout, result.stderr
     assert "error" in json.loads(result.stdout)
+
+
+def test_deep_nesting_still_prints_json(tmp_path):
+    """The depth that fails, and whether parsing or printing fails there, depends
+    on the Python version: 2,000 fails to print on 3.12 and 120,000 on 3.15."""
+    raw = tmp_path / "raw.json"
+    for depth in (2_000, 120_000, 200_000):
+        ticker = "[" * depth + "]" * depth
+        raw.write_text('{"history": [{"close": 1}], "ticker": ' + ticker + "}")
+        result = _run_ta_compute(tmp_path, {}, "--input", str(raw))
+        assert result.stdout, result.stderr[-300:]
+        assert ("error" in json.loads(result.stdout)) == (result.returncode == 1)
+    assert result.returncode == 1
 
 
 def test_ta_compute_writes_no_files(tmp_path):

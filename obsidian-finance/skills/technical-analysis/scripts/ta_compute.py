@@ -34,6 +34,7 @@ from ta_client import (  # noqa: E402
     compute_macd,
     compute_rsi,
     macd_crossover,
+    price_vs_average,
     rsi_signal,
     sma,
     trend_alignment,
@@ -107,15 +108,15 @@ def _row_field(row, *keys: str):
     return None
 
 
-def _number(value) -> float | None:
-    """The value as a finite float, or None when it is not one."""
+def _price(value) -> float | None:
+    """The value as a float, or None when it is not a finite, non-zero number."""
     if isinstance(value, bool):
         return None
     try:
         number = float(value)
     except (TypeError, ValueError, OverflowError):
         return None
-    return number if math.isfinite(number) else None
+    return number if math.isfinite(number) and number != 0 else None
 
 
 def _printable(value) -> bool:
@@ -147,8 +148,8 @@ def _as_of(last_row, latest_date):
     return next((d for d in supplied if _printable(d)), None)
 
 
-def _calculate(name: str, warnings: list[str], function, *args, digits: int = 4):
-    """The function's rounded number or tuple of numbers.
+def _calculate(name: str, warnings: list[str], function, *args):
+    """The function's unrounded number or tuple of numbers.
 
     None plus a warning when it overflows or any number is not finite.
     """
@@ -160,8 +161,12 @@ def _calculate(name: str, warnings: list[str], function, *args, digits: int = 4)
     if not all(math.isfinite(v) for v in values):
         warnings.append(f"{name} unavailable: the result is not a finite number")
         return None
-    rounded = tuple(round(v, digits) for v in values)
-    return rounded if isinstance(result, tuple) else rounded[0]
+    return result
+
+
+def _rounded(value: float | None, digits: int = 4) -> float | None:
+    """For output only: signals and derived figures use the unrounded value."""
+    return None if value is None else round(value, digits)
 
 
 def _has_enough(
@@ -181,14 +186,14 @@ def _read_rows(ohlcv_json) -> list:
     """The row list of the input; ValueError names the expected shape."""
     if not isinstance(ohlcv_json, dict):
         raise ValueError(
-            "Invalid input shape: expected a JSON object with a row list under "
+            "expected a JSON object with a row list under "
             "'history', 'data' or 'bars'"
         )
     for key in ("history", "data", "bars"):
         rows = ohlcv_json.get(key)
         if rows:
             if not isinstance(rows, list):
-                raise ValueError(f"Invalid input shape: '{key}' must be a list of rows")
+                raise ValueError(f"'{key}' must be a list of rows")
             return rows
     return []
 
@@ -209,9 +214,9 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
         }
 
     # Build aligned series. Accept both capitalised and lower-case keys.
-    closes = [_number(_row_field(r, "Close", "close")) for r in rows]
-    highs = [_number(_row_field(r, "High", "high")) for r in rows]
-    lows = [_number(_row_field(r, "Low", "low")) for r in rows]
+    closes = [_price(_row_field(r, "Close", "close")) for r in rows]
+    highs = [_price(_row_field(r, "High", "high")) for r in rows]
+    lows = [_price(_row_field(r, "Low", "low")) for r in rows]
 
     out_indicators: dict = {}
     out_signals: dict = {}
@@ -225,10 +230,10 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             "close unavailable: the latest bar has a missing or invalid close"
         )
     elif supplied_close is not None:
-        number = _number(supplied_close)
+        number = _price(supplied_close)
         if number is None:
             warnings.append(
-                "latest_close ignored: not a finite number; "
+                "latest_close ignored: not a finite, non-zero number; "
                 "using the latest bar's close"
             )
         else:
@@ -251,7 +256,7 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
                 warnings.append("rsi_14 unavailable: the price did not move")
             else:
                 rsi_val = _calculate("rsi_14", warnings, compute_rsi, close_run)
-        out_indicators["rsi_14"] = rsi_val
+        out_indicators["rsi_14"] = _rounded(rsi_val)
         out_signals["rsi_signal"] = _normalize(rsi_signal(rsi_val), _RSI_SIGNAL_MAP)
 
     if "macd" in indicators:
@@ -260,9 +265,9 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             result = _calculate("macd", warnings, compute_macd, close_run)
         macd_val, sig_val, hist_val = result or (None, None, None)
         out_indicators["macd"] = {
-            "line": macd_val,
-            "signal": sig_val,
-            "histogram": hist_val,
+            "line": _rounded(macd_val),
+            "signal": _rounded(sig_val),
+            "histogram": _rounded(hist_val),
         }
         out_signals["macd_crossover"] = _normalize(
             macd_crossover(macd_val, sig_val), _MACD_CROSSOVER_MAP
@@ -279,10 +284,10 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
                 "bb_pct_b", warnings, lambda: (close - bb_l) / (bb_u - bb_l)
             )
         out_indicators["bollinger"] = {
-            "upper": bb_u,
-            "mid": bb_m,
-            "lower": bb_l,
-            "pct_b": pct_b,
+            "upper": _rounded(bb_u),
+            "mid": _rounded(bb_m),
+            "lower": _rounded(bb_l),
+            "pct_b": _rounded(pct_b),
         }
         out_signals["bb_signal"] = _normalize(
             bb_signal(close, bb_u, bb_l), _BB_SIGNAL_MAP
@@ -296,10 +301,10 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             atr_val = _calculate("atr_14", warnings, compute_atr, bar_run)
         if atr_val is not None and close > 0:
             atr_pct = _calculate(
-                "atr_pct", warnings, lambda: atr_val / close * 100, digits=2
+                "atr_pct", warnings, lambda: atr_val / close * 100
             )
-        out_indicators["atr_14"] = atr_val
-        out_indicators["atr_pct"] = atr_pct
+        out_indicators["atr_14"] = _rounded(atr_val)
+        out_indicators["atr_pct"] = _rounded(atr_pct, 2)
 
     if "sma" in indicators:
         averages = {}
@@ -308,16 +313,10 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             averages[period] = None
             if enough_closes(name, period):
                 averages[period] = _calculate(name, warnings, sma, close_run, period)
-        out_indicators["sma"] = {str(n): value for n, value in averages.items()}
-        sma200_val = averages[200]
-        if close and sma200_val and close > sma200_val:
-            out_signals["price_vs_sma200"] = "above"
-        elif close and sma200_val:
-            out_signals["price_vs_sma200"] = "below"
-        else:
-            out_signals["price_vs_sma200"] = "n/a"
+        out_indicators["sma"] = {str(n): _rounded(value) for n, value in averages.items()}
+        out_signals["price_vs_sma200"] = price_vs_average(close, averages[200])
         out_signals["trend_alignment"] = _normalize(
-            trend_alignment(close, averages[20], averages[50], sma200_val),
+            trend_alignment(close, averages[20], averages[50], averages[200]),
             _TREND_ALIGNMENT_MAP,
         )
 
@@ -375,23 +374,22 @@ def main() -> None:
         )
         sys.exit(2)
 
-    if args.input == "-":
-        raw = sys.stdin.read()
-    else:
-        raw = Path(args.input).read_text()
-
+    # Readable input always gets JSON. ValueError covers bad text or JSON,
+    # integers over Python's digit limit and a wrong input shape;
+    # RecursionError covers nesting too deep to parse or to print.
     try:
-        ohlcv_json = json.loads(raw)
-    except json.JSONDecodeError as e:
-        print(json.dumps({"error": f"Invalid JSON input: {e}"}))
+        if args.input == "-":
+            raw = sys.stdin.read()
+        else:
+            raw = Path(args.input).read_text()
+        output = json.dumps(
+            compute(json.loads(raw), requested),
+            ensure_ascii=False, indent=2, allow_nan=False,
+        )
+    except (ValueError, RecursionError) as e:
+        print(json.dumps({"error": f"Invalid input: {e}"}))
         sys.exit(1)
-
-    try:
-        output = compute(ohlcv_json, requested)
-    except ValueError as e:
-        print(json.dumps({"error": str(e)}))
-        sys.exit(1)
-    print(json.dumps(output, ensure_ascii=False, indent=2, allow_nan=False))
+    print(output)
 
 
 if __name__ == "__main__":

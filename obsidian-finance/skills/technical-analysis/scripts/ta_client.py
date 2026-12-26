@@ -17,14 +17,25 @@ import math
 # Core TA computations
 # ---------------------------------------------------------------------------
 
+def _mean(values: list[float]) -> float:
+    """Arithmetic mean; exact when all values are equal, so flat prices stay flat.
+
+    An overflowing sum stays non-finite.
+    """
+    mean = sum(values) / len(values)
+    if math.isfinite(mean) and min(values) == max(values):
+        return values[0]
+    return mean
+
+
 def _smooth(values: list[float], period: int, alpha: float) -> list[float]:
     """Exponential smoothing seeded with the mean of the first `period` values.
 
     The first result belongs to values[period - 1].
     """
-    result = [sum(values[:period]) / period]
+    result = [_mean(values[:period])]
     for value in values[period:]:
-        result.append(value * alpha + result[-1] * (1 - alpha))
+        result.append(result[-1] + alpha * (value - result[-1]))
     return result
 
 
@@ -40,7 +51,7 @@ def wilder(values: list[float], period: int) -> list[float]:
 
 def sma(values: list[float], period: int) -> float:
     """Simple moving average of the last `period` values."""
-    return sum(values[-period:]) / period
+    return _mean(values[-period:])
 
 
 def compute_rsi(closes: list[float], period: int = 14) -> float:
@@ -97,15 +108,20 @@ def compute_atr(
 
 
 # ---------------------------------------------------------------------------
-# Signals
+# Signals — these take unrounded values
 # ---------------------------------------------------------------------------
+
+def _exceeds(a: float, b: float) -> bool:
+    """a > b, counting a difference within floating-point noise as a tie."""
+    return a > b and not math.isclose(a, b, rel_tol=1e-9)
+
 
 def rsi_signal(val: float | None) -> str:
     if val is None:
         return "N/A"
-    if val >= 70:
+    if not _exceeds(70, val):
         return "Overbought"
-    if val <= 30:
+    if not _exceeds(val, 30):
         return "Oversold"
     return "Neutral"
 
@@ -113,18 +129,18 @@ def rsi_signal(val: float | None) -> str:
 def macd_crossover(macd_val: float | None, signal_val: float | None) -> str:
     if macd_val is None or signal_val is None:
         return "N/A"
-    return "Bullish" if macd_val > signal_val else "Bearish"
+    return "Bullish" if _exceeds(macd_val, signal_val) else "Bearish"
 
 
 def bb_signal(close: float | None, upper: float | None, lower: float | None) -> str:
     if any(v is None for v in [close, upper, lower]):
         return "N/A"
-    if close >= upper:
+    if not _exceeds(upper, close):
         return "Above Upper"
-    if close <= lower:
+    if not _exceeds(close, lower):
         return "Below Lower"
     mid = (upper + lower) / 2
-    if close >= mid:
+    if not _exceeds(mid, close):
         return "Upper Half"
     return "Lower Half"
 
@@ -137,10 +153,17 @@ def trend_alignment(
 ) -> str:
     if any(v is None for v in [close, sma20, sma50, sma200]):
         return "N/A"
-    if close > sma20 > sma50 > sma200:
+    averages = [close, sma20, sma50, sma200]
+    if all(_exceeds(a, b) for a, b in zip(averages, averages[1:])):
         return "Strong Bullish"
-    if close > sma200:
+    if _exceeds(close, sma200):
         return "Bullish"
-    if close < sma20 < sma50 < sma200:
+    if all(_exceeds(b, a) for a, b in zip(averages, averages[1:])):
         return "Strong Bearish"
     return "Mixed"
+
+
+def price_vs_average(close: float | None, average: float | None) -> str:
+    if close is None or average is None:
+        return "n/a"
+    return "above" if _exceeds(close, average) else "below"
