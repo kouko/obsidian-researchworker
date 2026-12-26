@@ -375,8 +375,15 @@ the input lives beside files that must stay untouched.
 ```
 
 An unavailable indicator is `null` and its signals are `"n/a"`; the other
-indicators are still reported. `as_of` is the last row's date, or the
-top-level `latest_date` when that row has no valid date. `close` is the
+indicators are still reported. `macd`, `bollinger` and `sma` always keep their
+keys; their unavailable members are `null`. When the Bollinger Bands are equal
+(flat prices), `pct_b` is the only `null` in `bollinger`: the bands and
+`bb_signal` are still reported.
+
+`as_of` is the last row's date, or the top-level `latest_date` when that row
+has no printable date. It is `"N/A"` when neither date was supplied, and
+`null` when a date was supplied but none can be printed as JSON (such as NaN).
+The script does not check that a date is a real one. `close` is the
 top-level `latest_close` when it is valid, otherwise the last row's close; it
 is `null` whenever the last row has no usable close. The output is strict
 JSON, without NaN or Infinity. Input with no rows, or JSON in the wrong
@@ -391,7 +398,7 @@ shape, returns an `error` message instead of indicators.
 | `ta_client_role` | Role of this skill's local `ta_client.py` copy: `"canonical-master"`. |
 | `rows_consumed` | Number of OHLCV rows received from the input. |
 | `indicators_requested` | Sorted list of indicator slugs requested via `--indicators`. |
-| `warnings` | Human-readable strings, empty when everything requested was computed. `"<name> unavailable: …"` names a `null` value and its reason: too few usable bars (e.g. `"sma_200 unavailable: rows_consumed=50 < 200"`, where the first number is the usable bars in the latest run and a note is added when a missing or invalid value cut it short), a price that did not move (RSI), a result that is not a finite number, or no usable latest close. `"latest_close ignored: …"` means the supplied value was invalid and the last row's close was used. Present a value named unavailable as unavailable, with its reason, not as a computed value. |
+| `warnings` | Human-readable strings. An empty list does not mean that every value was computed: `pct_b` is `null` without a warning when the bands are equal (flat prices), and so is `atr_pct` when `close` is negative. `"<name> unavailable: …"` names a `null` value and its reason: too few usable bars (e.g. `"sma_200 unavailable: rows_consumed=50 < 200"`, where the first number is the usable bars in the latest run and a note is added when a missing or invalid value cut it short), a price that did not move (RSI), a result that is not a finite number, or no usable latest close. `"latest_close ignored: …"` means the supplied value was invalid and the last row's close was used. Present a value named unavailable as unavailable, with its reason, not as a computed value. |
 
 ### Signal vocabulary (closed enums)
 
@@ -405,9 +412,9 @@ All signal values are lowercase snake_case. Signal-name → allowed values:
 | `price_vs_sma200` | `"above"` / `"below"` / `"n/a"` |
 | `trend_alignment` | `"strong_bullish"` / `"bullish"` / `"neutral"` / `"bearish"` / `"strong_bearish"` / `"n/a"` |
 
-`ta_client.py` emits Title-Case strings; `ta_compute.py` translates them to
-this closed enum at the output boundary so consumers get a stable
-vocabulary.
+`ta_client.py` emits Title-Case strings, except for `price_vs_sma200`;
+`ta_compute.py` translates them to this closed enum at the output boundary so
+consumers get a stable vocabulary.
 
 ### Indicator reference
 
@@ -432,13 +439,19 @@ Signal interpretation:
 
 | Indicator | Signal | Meaning |
 |-----------|--------|---------|
-| RSI < 30 | `oversold` | Potential reversal up |
-| RSI > 70 | `overbought` | Potential reversal down |
+| RSI ≤ 30 | `oversold` | Potential reversal up |
+| RSI ≥ 70 | `overbought` | Potential reversal down |
 | MACD line > signal | `bullish` | Upward momentum |
-| MACD line < signal | `bearish` | Downward momentum |
-| %B > 1.0 | `above_upper` | Statistically extended |
-| %B < 0.0 | `below_lower` | Statistically compressed |
+| MACD line ≤ signal | `bearish` | Downward momentum when below; a tie does not show it |
+| close ≥ upper band | `above_upper` | Statistically extended, unless the bands are equal |
+| close ≤ lower band | `below_lower` | Statistically compressed, unless the bands are equal |
 | close > SMA20 > SMA50 > SMA200 | `strong_bullish` | Full uptrend stack |
+
+Signals compare unrounded values, and a relative difference of up to 1e-9
+counts as a tie. MACD ties when prices are flat or change by the same amount
+every day, even in a steady rise: check `histogram` before calling `bearish`
+downward momentum. With flat prices, a close on the equal bands gives
+`above_upper`. A close equal to SMA-200 gives `price_vs_sma200` = `below`.
 
 ### Limitations
 
