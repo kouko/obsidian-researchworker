@@ -26,14 +26,35 @@ def affirmative_instruction(text, literal, verbs):
 
 
 def test_packaged_contract_parity_and_runtime_links():
-    canonical = ROOT / 'obsidian-finance/references/research-paths.md'
-    assert canonical.read_bytes() == (ROOT / 'obsidian/references/research-paths.md').read_bytes()
+    for shipped, original in (
+            ('research-paths.md', 'obsidian/references/research-paths.md'),
+            ('research-note-rules.md', 'obsidian/references/research-note-rules.md'),
+            ('sentence-clarity.md', 'obsidian/skills/obsidian-markdown/references/sentence-clarity.md')):
+        assert (ROOT / 'obsidian-finance/references' / shipped).read_bytes() == (ROOT / original).read_bytes(), shipped
     for plugin, skills in RESEARCH.items():
         for skill in skills:
             entry = ROOT / plugin / 'skills' / skill / 'SKILL.md'
             assert affirmative_instruction(entry.read_text(),
                 '[research-paths](../../references/research-paths.md)', ('load', 'follow'))
             assert (entry.parent / '../../references/research-paths.md').resolve().is_file()
+
+
+def test_note_rules_stated_once():
+    # Guards against: ordinary research notes losing a moved rule, a second copy
+    # drifting from the shared one, or a link that opens from only one plugin.
+    rules = (ROOT / 'obsidian/references/research-note-rules.md').read_text()
+    research = (ROOT / 'obsidian/skills/obsidian-research/SKILL.md').read_text()
+    assert affirmative_instruction(
+        research, '[research-note-rules](../../references/research-note-rules.md)', ('load', 'follow'))
+    for rule in ('written register of an analytical report', 'native `> [!summary]` callout',
+                 '`[[#<exact heading text>|<label>]]`', 'Every non-obvious claim cites a numbered source `[n]`',
+                 '`1. Title — publisher — URL — language — accessed YYYY-MM-DD`', 'time sensitivity',
+                 'define terms on first use', 'every link target matches a heading character for character'):
+        assert ' '.join(rules.split()).count(rule) == 1, rule
+        assert rule.lower() not in research.lower(), rule
+    # The research skill repeats these words to say what they cover there.
+    assert 'what was not found' in rules
+    assert '](' not in rules
 
 
 # Guards against: the industry skill hiding pending companies in machine data,

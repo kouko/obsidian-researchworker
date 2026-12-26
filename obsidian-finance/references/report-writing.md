@@ -31,7 +31,7 @@ headings and metadata, using suitable subsections for context.
 State the research question and supported conclusion. Develop each material
 argument through evidence, comparison, interpretation and consequence. Explain
 why the evidence favors the conclusion, its strongest competing explanation,
-and what would change the answer. Source links alone do not explain reasoning.
+and what would change the answer. Naming sources alone does not explain reasoning.
 Synthesis must carry enough key evidence to explain its own combined judgment,
 even when detailed calculations remain in other sections or linked reports.
 
@@ -66,6 +66,10 @@ table. Separate reported values, recalculations, management guidance and
 analyst assumptions. Show material inputs and formulas so results can be
 recomputed. Distinguish period flows from closing balances, percentages from
 percentage points, and subcomponents from totals to prevent double counting.
+Distinguish the event date from the document publication or version date, and
+the quote date from the earnings-release date; when a pre-cutoff version or
+timezone cannot be verified, disclose the gap and withhold any price-dependent
+valuation or conclusion.
 
 Use prose to explain implications, mechanisms and uncertainty rather than
 recite each cell. Numbers may remain in a sentence when needed for a definition,
@@ -122,6 +126,17 @@ report, not just its headings:
 - Does a quarterly revision explain how new evidence changes earlier findings,
   or explicitly identify a missing prior comparison?
 - Are missing inputs and their impact visible without overstating completion?
+- Are source version and timing clear: event date vs publication/version date
+  and quote date vs earnings-release date are not conflated; unverified
+  pre-cutoff versions or missing timezones are disclosed and excluded from
+  valuation?
+- Are high-frequency primary-filing disclosures checked against original
+  passages: material customer concentration (keeping direct and indirect shares
+  separate without summing), inventory provisions, purchase or supply
+  obligations (including cancellable or adjustable terms), and company-defined
+  vs simplified cash-flow definitions?
+- Is each forecast in `Forecast` recorded in the 7-column table required by
+  [research notes](research-notes.md) rather than prose or bullets alone?
 
 Correct failures or retain the affected scope as pending, except a full company
 note's horizon conclusions, which are still given under the rule above. A

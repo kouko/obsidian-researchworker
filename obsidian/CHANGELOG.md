@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.3.2
+
+- Move the form rules of `obsidian-research` (register, summary box, table of contents, citations, method section, source list) into `references/research-note-rules.md`, shared with `obsidian-finance`. Ordinary research notes keep their form.
+
 ## 5.3.1
 
 - `obsidian-research` claim-check tables now cover every Step 4 claim (refuted and outdated included), with the row count matching the method section; every table declares its basis — evidence tables cite sources, synthesis tables are labelled as the author's synthesis with their source range instead of carrying padded citations. Step 6 checks both. Based on a 30-note retrospective plus three trial notes under 5.3.0.

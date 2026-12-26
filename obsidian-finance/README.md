@@ -1,6 +1,6 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 3.2.1 provides `us-equity-research` for quarterly
+Optional `obsidian-finance` 3.3.0 provides `us-equity-research` for quarterly
 research saved as plain Obsidian notes, with bundled SEC filing
 metadata and financial observation acquisition when required evidence is missing.
 The package also provides
@@ -25,7 +25,7 @@ for independently readable analysis, purpose-specific context and numerical
 tables, together with the [saving rules](#saved-research).
 
 Earlier revisions were verified in isolated Codex installations and fresh sessions.
-The evidence below describes those revisions, not 3.2.1.
+The evidence below describes those revisions, not 3.3.0.
 
 The [actual host-session evidence](../docs/loom/2026-11-16-finance-research-continuation/evidence/host-sessions.md)
 records source-invoked Codex CLI tests using public isolated fixtures. The
@@ -80,6 +80,15 @@ The quarterly skills save one ordinary Obsidian note per quarter directly in the
 company or industry folder. The cited official documents of the company or market
 studied and data files a reader can use, up to 5 MB each, go in `data/<YYYYQq>/` beside it. The next
 quarter continues from them, including quarters saved earlier as several notes.
+A new note opens with its conclusion in a summary box and a table of contents, cites
+sources by number and ends with a numbered source list. Notes saved in the earlier form
+keep it.
+
+After writing or updating a note, the skill asks a second AI reader to check it, which
+takes about twice the time and cost. The check is often skipped unless your request
+allows subagents (separate AI helpers): add 「你可以使用 subagent」 (you may use subagents)
+to enable it. The reply says when it was skipped, and so does the note's method section.
+
 [Research notes](references/research-notes.md) defines the files, note form,
 forecast comparison and update rules; [research paths](references/research-paths.md)
 defines the folders. Research saved by earlier versions stays readable, and

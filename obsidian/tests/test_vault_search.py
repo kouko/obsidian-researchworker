@@ -564,8 +564,8 @@ def test_inventory_includes_obsidian_knowledge():
     entries = {entry["name"]: entry for entry in marketplace["plugins"]}
     # Guards against: version records disagreeing, or current docs naming the previous release.
     migration_opening = (REPO_ROOT / "docs/migration.md").read_text().split("\n\n")[1]
-    for name, version, previous, count in (("obsidian", "5.3.1", "5.3.0", 17),
-                                           ("obsidian-finance", "3.2.1", "3.2.0", 18)):
+    for name, version, previous, count in (("obsidian", "5.3.2", "5.3.1", 17),
+                                           ("obsidian-finance", "3.3.0", "3.2.1", 18)):
         package_dir = REPO_ROOT / name
         skills = {path.parent.name for path in (package_dir / "skills").glob("*/SKILL.md")}
         assert len(skills) == count

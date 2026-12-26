@@ -42,7 +42,8 @@ standalone industry study; it is not a lighter prerequisite pass.
 
 ## Dates and the cutoff
 
-Cite every used item with its URL and actual publication date. Verify the date
+Cite every used item, and give its URL and actual publication date in its source
+entry. Verify the date
 of each page before use; a search result snippet or crawl date is not a
 publication date. Anything published after the cutoff is excluded from that
 quarter's analysis and forecast. A later-dated page about an earlier event is
