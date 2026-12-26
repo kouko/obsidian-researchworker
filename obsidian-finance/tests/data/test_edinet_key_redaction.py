@@ -141,6 +141,8 @@ def edinet(tmp_path, monkeypatch) -> Edinet:
     ])
     with zipfile.ZipFile(stubs / "document.zip", "w") as z:
         z.writestr("XBRL_TO_CSV/jpcrp030000.csv", rows.getvalue().encode("utf-16"))
+    with zipfile.ZipFile(stubs / "no_csv.zip", "w") as z:
+        z.writestr("readme.txt", "no figures")
 
     monkeypatch.setenv("PYTHONPATH", str(stubs))
     monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "1")
@@ -168,6 +170,7 @@ DOWNLOAD = ("--action", "fetch-statements", "--doc-id", "S1")
     (BODY_500, "HTTP 500"),
     # A 200 body with neither a status nor a filing list, echoing the key.
     ({"json": {"message": f"Access denied for {KEY}"}}, "the response is not a"),
+    ({"file": "no_csv.zip"}, "the response is not a"),
 ])
 def test_http_error_names_status_without_key(edinet, answer, cause):
     """Both kinds of request report operation and cause, and cache nothing."""
