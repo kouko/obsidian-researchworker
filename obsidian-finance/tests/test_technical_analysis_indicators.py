@@ -1,3 +1,4 @@
+# concern: an invalid price or a rounded value yields a wrong trading signal, or readable input yields no JSON.
 """Indicator computation merged into the technical-analysis skill."""
 
 from datetime import date, timedelta
@@ -282,6 +283,7 @@ def _bars(closes):
     (_latest(Close=float("inf")), ALL_INDICATORS, None, "missing or invalid close"),
     (_latest(Close="n/a"), ALL_INDICATORS, None, "missing or invalid close"),
     (_latest(Close=True), ALL_INDICATORS, None, "missing or invalid close"),
+    (_latest(Close=0), ALL_INDICATORS, None, "missing or invalid close"),
     ([*PRICES, None], ALL_INDICATORS, None, "missing or invalid close"),
     (_latest(High=None), {"atr_14"}, 95.7063, "missing or invalid high, low or close"),
     (_latest(Low=float("nan")), {"atr_14"}, 95.7063,
@@ -294,7 +296,7 @@ def _bars(closes):
      "not a finite number"),
 ], ids=[
     "no-close", "nan-close", "infinite-close", "text-close", "boolean-close",
-    "non-object-row", "no-high", "nan-low", "14-bars", "34-bars", "flat",
+    "zero-close", "non-object-row", "no-high", "nan-low", "14-bars", "34-bars", "flat",
     "overflow",
 ])
 def test_unusable_input_is_unavailable_valid_json(
@@ -314,6 +316,9 @@ def test_one_directional_and_flat_prices(tmp_path):
     rising = _compute(tmp_path, {"history": _bars(range(100, 320))})
     assert rising["indicators"]["rsi_14"] == 100.0
     assert rising["signals"]["rsi_signal"] == "overbought"
+    # Steady growth keeps the MACD line above its average at any price level.
+    cheap = _compute(tmp_path, {"history": _bars([0.02 * 1.002**i for i in range(60)])})
+    assert cheap["signals"]["macd_crossover"] == "bullish"
     # Flat Bollinger output is pinned to what the command printed before.
     flat = _compute(tmp_path, {"history": _bars([100] * 220)})
     assert flat["indicators"]["bollinger"] == {
@@ -354,6 +359,15 @@ def test_summary_fields(tmp_path, top, last_row, expected, warning):
 ])
 def test_malformed_shape_is_json_error(tmp_path, payload, shape):
     assert shape in _compute(tmp_path, payload, returncode=1)["error"]
+
+
+def test_command_oversizedinteger_returnsjsonerror(tmp_path):
+    """An integer beyond Python's digit limit gives a JSON error, not a traceback."""
+    raw = tmp_path / "raw.json"
+    raw.write_text('{"history": [{"close": ' + "9" * 5000 + "}]}")
+    result = _run_ta_compute(tmp_path, {}, "--input", str(raw))
+    assert result.stdout, result.stderr
+    assert "error" in json.loads(result.stdout)
 
 
 def test_ta_compute_writes_no_files(tmp_path):

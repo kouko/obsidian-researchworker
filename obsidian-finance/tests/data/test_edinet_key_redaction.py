@@ -1,3 +1,4 @@
+# concern: an EDINET failure is reported as a successful empty result, crashes without JSON, or is cached.
 """EDINET failures name their cause and never carry the API key.
 
 Runs the real edinet_client.py in a subprocess, directly or through
@@ -165,6 +166,8 @@ DOWNLOAD = ("--action", "fetch-statements", "--doc-id", "S1")
     (TIMEOUT, "ReadTimeout"),
     (BODY_401, "EDINET_API_KEY"),
     (BODY_500, "HTTP 500"),
+    # A 200 body with neither a status nor a filing list, echoing the key.
+    ({"json": {"message": f"Access denied for {KEY}"}}, "the response is not a"),
 ])
 def test_http_error_names_status_without_key(edinet, answer, cause):
     """Both kinds of request report operation and cause, and cache nothing."""
@@ -185,6 +188,18 @@ def test_http_error_names_status_without_key(edinet, answer, cause):
     edinet.routes(listings=[listing(("S1", "120"))], S1=DOCUMENT)
     assert edinet.run(*DOWNLOAD)[0] == 0
     assert edinet.run(*SCAN)[1]["filings"][0]["doc_id"] == "S1"
+
+
+def test_download_unreadablezip_reportserror(edinet):
+    """A cut-off ZIP gives a JSON error and does not block a later retry."""
+    archive = edinet.stubs / "document.zip"
+    complete = archive.read_bytes()
+    archive.write_bytes(complete[:60])
+    edinet.routes(S1=DOCUMENT)
+    code, result = edinet.run(*DOWNLOAD)
+    assert code == 1 and "S1" in result["error"]
+    archive.write_bytes(complete)
+    assert edinet.run(*DOWNLOAD)[0] == 0
 
 
 def test_error_raised_to_python_callers_has_no_key_in_its_context(edinet):
