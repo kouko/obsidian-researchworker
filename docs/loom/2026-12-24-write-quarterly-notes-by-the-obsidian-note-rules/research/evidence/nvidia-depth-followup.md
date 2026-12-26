@@ -1,0 +1,23 @@
+# NVIDIA FY2025 Q2: deeper filing-based follow-up
+
+Investigation 2026-12-26; historical cutoff end of 2024-08-29 U.S. date. This is a shared source expansion after both short comparison passes, not a fresh or independent paired run. Search terms included `NVIDIA fiscal 2025 10q July 28 2024 Blackwell inventory customer concentration`, equivalents in Japanese, and cash flow. The authoritative source read here is NVIDIA's [investor-hosted Q2 Form 10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/f29e4bb3-3c09-435c-8580-9d0ea12c973e.html), received 2024-08-28. The additional issuer-hosted [filing PDF](https://s201.q4cdn.com/141608511/files/doc_financials/2025/q2/78501ce3-7816-4c4d-8688-53dd140df456.pdf) corroborates its cash-flow table. No SEC website was used in this follow-up.
+
+## Findings omitted by both compact passes
+
+### Margin and transition risk
+
+Q2 GAAP gross margin decreased to 75.1% from the previous quarter's 78.4%. Management attributes the sequential decline primarily to inventory provisions for low-yield Blackwell materials and a higher mix of new data-center products. The filing reports Q2 inventory and excess-purchase-obligation provisions of $908m, partially offset by $85m of releases, with a reported net 2.7 percentage point gross-margin impact; prior-year Q2 had a 3.6-point negative impact. These figures show material current cost and a historical comparison, not a forecast of final product economics or a causal decomposition of the entire 3.3-point quarter-on-quarter margin movement. [10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/f29e4bb3-3c09-435c-8580-9d0ea12c973e.html).
+
+### Customer and supply concentration
+
+Four direct customers each supplied at least 10% of Q2 total revenue: 14%, 11%, 11% and 10%, totaling approximately 46% of total quarterly revenue. The filing also estimates two indirect customers at 10% or more each, but those sales pass through direct customers: **do not add** the indirect shares to the direct total. End-customer estimates carry uncertainty. Three customers accounted for 23%, 15% and 11% of period-end accounts receivable; this is a different metric and date, not their sales share. [10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/f29e4bb3-3c09-435c-8580-9d0ea12c973e.html).
+
+The company reported $27.8bn of outstanding inventory purchases and long-term supply/capacity obligations and a further $12.0bn of other purchase obligations at July 28. Some agreements are cancellable, reschedulable or adjustable before firm orders, with possible costs; they are commitments with differing terms, not a single immediate payable or an incurred loss. Exposure to changes in demand or product specifications is a risk, while demand and the extent of any cancellation costs remain uncertain. [10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/f29e4bb3-3c09-435c-8580-9d0ea12c973e.html).
+
+### Cash generation and a counterpoint
+
+In the **first six months** of FY2025, operating cash flow was $29.833bn and purchases of property, equipment and intangible assets were $1.346bn, leaving $28.487bn by this defined subtraction, compared with $8.722bn from $9.259bn less $0.537bn a year earlier. This is not necessarily comprehensive free cash flow. Repurchases paid in that six-month cash-flow statement were $14.898bn; the new $50bn buyback authorization is capacity approved by the board, not executed buybacks. As of July 28, cash, cash equivalents and marketable securities totaled $34.8bn. These facts support an assessment of current liquidity but do not prove sustainable future demand. [10-Q cash flow](https://s201.q4cdn.com/141608511/files/doc_financials/2025/q2/78501ce3-7816-4c4d-8688-53dd140df456.pdf); [10-Q management discussion](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/f29e4bb3-3c09-435c-8580-9d0ea12c973e.html); [company results](https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2025/).
+
+## Implication for the experiment
+
+Both short outputs recognized a product-ramp risk and revenue concentration by segment but did not quantify customer concentration, obligations, underlying provisions or cash-flow support. This follow-up helps identify substantive evaluation criteria and demonstrates the value of examining the underlying filing in this case. It cannot attribute the omissions to continuous versus question-led research because both original passes were given the same limited, preselected sources and neither independently researched the filing. Historical price, competitive alternatives, eligible past-quarter thesis, scenario valuation, full call and independently reviewed complete paired runs remain missing.

@@ -1,0 +1,23 @@
+# Apple FY2024 Q3: deeper source follow-up
+
+Investigation 2026-12-26; historical cutoff end of 2024-08-02 U.S. date. A shared source expansion after both short comparison passes; it is not a new independent paired run. Search terms included Apple FY2024 Q3 cash flow, DMA and gross margin; Apple May 2024 June-quarter outlook; and Japanese-language coverage of the same quarter. Sources are public. Source availability to both future passes should be held equal. This follow-up did not access the SEC site.
+
+## Previous guidance and this quarter
+
+During the 2024-05-02 earnings call, as reported contemporaneously by [MacRumors](https://www.macrumors.com/2024/05/02/apple-q2-2024-earnings-call-takeaways/), management anticipated low-single-digit total revenue growth and double-digit iPad and services growth in the June quarter. The [June-quarter 10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/503882c0-ea91-499f-a786-dd6f502ce434.html), received on August 2, reports revenue growth of about 4.87%, iPad growth of 23.67%, and services growth of 14.14%. The iPad and services results fit the qualitative double-digit outlook; the total is near the upper end of a loosely defined low-single-digit range. Avoid treating the phrase as a precisely specified numeric interval. This comparison uses reported management guidance, not a saved user's prior forecast.
+
+## Profit mix and cash allocation
+
+The 10-Q reports Q3 product gross margin of 35.3% versus 35.4% a year before and services gross margin of 74.0% versus 70.5%; total gross margin rose from 44.5% to 46.3%. Services gross profit was $17.917bn versus $14.965bn. The company attributes the increase in services gross margin percentage primarily to a different services mix. These are aggregate segments; the filing does not establish profits for each individual service.
+
+For the first **nine months**, operating cash flow was $91.443bn and purchases of property, plant and equipment were $6.539bn, leaving $84.904bn by that defined subtraction. Cash dividends and equivalents paid were $11.430bn and stock repurchases paid were $69.866bn, totaling $81.296bn. Their difference is $3.608bn, but this is not a complete cash-flow reconciliation or proof that dividends and buybacks are automatically sustainable. Nine-month cash flows must not be represented as quarterly flows; the August 1 [company release](https://www.apple.com/newsroom/2024/08/apple-reports-third-quarter-results/) separately reports nearly $29bn in quarterly operating cash flow. [10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/503882c0-ea91-499f-a786-dd6f502ce434.html).
+
+## Risk, interpretation and source limits
+
+As of the filing, EU digital-market investigations included preliminary findings on App Store rules and a third investigation into new terms. The European Commission could impose remedies and fines if it ultimately found a violation; the process had not resolved and Apple said it complied. The U.S. DOJ's civil antitrust case alleged smartphone monopolization and sought relief; liability was not established in the source. The earlier 2024-07-25 [Reuters report](https://www.investing.com/news/economy-news/huaweis-china-smartphone-shipments-leap-while-apple-share-dips-3535574) cites mainland China shipment estimates; shipments are not interchangeable with the company's Greater China revenue. Together these sources motivate analysis of dependence on services and Chinese demand without supporting a numerical forecast of regulatory loss or attributing all regional declines to competitors.
+
+The search found historical quote sources published after the cutoff or dynamically adjusted after the fact. The unadjusted U.S. August 2 close remains unverified from a version demonstrably available by the cutoff; do not use post-cutoff sources to silently complete a historical valuation. Original call replay, the user's own prior-quarter thesis, full competitor work and long-range valuation assumptions are also missing.
+
+## Implication for the experiment
+
+The earlier continuous output disclosed quarterly and nine-month operating cash flow and regulation; the question-led output also distinguished periods, but neither evaluated management's previous qualitative guidance or quantified nine-month repurchase/dividend allocation against the stated cash-flow subtraction. Both had a deliberately constrained common source set. The added evidence identifies coverage requirements for a more representative pair, not a demonstrated advantage of either method. Complete raw outputs from two full-depth passes, equal source access and a common review remain necessary.
