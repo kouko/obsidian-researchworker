@@ -1,6 +1,6 @@
 # Installation, updates and transition
 
-The `obsidian` 5.3.1 package provides 17 skills. The independently installable
+The `obsidian` 5.3.2 package provides 17 skills. The independently installable
 `obsidian-finance` 3.3.0 package provides eighteen skills, including
 `tw-equity-research`. The Obsidian release retires File Intel and the generated
 OpenCode slash commands. All remaining skill definitions and bundled resources
