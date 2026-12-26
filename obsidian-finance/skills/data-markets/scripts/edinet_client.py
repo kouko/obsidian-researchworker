@@ -51,6 +51,7 @@ import re
 import sys
 import time
 import zipfile
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -246,25 +247,85 @@ def _throttle() -> None:
     _last_call_ts = time.time()
 
 
-def _http_get(url: str, *, params: dict | None = None,
-              headers: dict | None = None, timeout: int = 60) -> requests.Response:
+STATUS_HINTS = {
+    "401": " Unauthorized; check that the EDINET_API_KEY setting is valid",
+    "429": " Too Many Requests; wait about 60 minutes before retrying",
+}
+
+
+class EdinetError(Exception):
+    """A failed EDINET request, described without its URL or the API key."""
+
+    def __init__(self, operation: str, cause: str, status: str | None = None) -> None:
+        super().__init__(f"{operation} failed: {cause}")
+        self.cause = cause
+        self.status = status
+
+
+def _parse_json(content: bytes):
+    """Return the parsed body, or None when it is not JSON (e.g. a ZIP)."""
+    try:
+        return json.loads(content)
+    except ValueError:
+        return None
+
+
+def _reported_error_status(body) -> str | None:
+    """Return the status of an EDINET error body, None for any other body.
+
+    EDINET API v2 (spec 3-3) sends its errors with HTTP status 200 and puts
+    the real status in `StatusCode` or `metadata.status`.
+    """
+    if not isinstance(body, dict):
+        return None
+    metadata = body.get("metadata")
+    reported = [
+        body.get("StatusCode"),
+        metadata.get("status") if isinstance(metadata, dict) else None,
+    ]
+    return next((str(s) for s in reported if s is not None and str(s) != "200"), None)
+
+
+def _is_zip(content: bytes) -> bool:
+    return content.startswith(b"PK")
+
+
+def _http_get(url: str, *, operation: str, params: dict | None = None,
+              headers: dict | None = None, timeout: int = 60) -> bytes:
+    """Return the response body, or raise EdinetError naming `operation`.
+
+    The library's exceptions carry the full URL, API key included. Any of them
+    is reduced to its type name, and EdinetError is raised after the handler
+    ends so the original is not chained as its context.
+    """
     _throttle()
     hdr = {"User-Agent": DEFAULT_USER_AGENT}
     if headers:
         hdr.update(headers)
-    r = requests.get(url, params=params, headers=hdr, timeout=timeout)
-    if r.status_code == 401:
-        raise SystemExit(
-            f"EDINET API returned 401 Unauthorized. Check EDINET_API_KEY is "
-            f"valid (url={url})."
-        )
-    if r.status_code == 429:
-        raise SystemExit(
-            "EDINET API returned 429 Too Many Requests. Community guidance: "
-            "wait ~60 min before retrying; reduce parallelism."
-        )
-    r.raise_for_status()
-    return r
+    failure = None
+    try:
+        r = requests.get(url, params=params, headers=hdr, timeout=timeout)
+    except Exception as e:
+        failure = type(e).__name__
+    if failure:
+        raise EdinetError(operation, failure)
+
+    if r.status_code >= 400:
+        status = str(r.status_code)
+    else:
+        status = _reported_error_status(_parse_json(r.content))
+    if status:
+        # `status` may come from the body, so print it only when it is a number.
+        cause = f"HTTP {status}" if status.isdigit() else "unrecognized error status"
+        raise EdinetError(operation, cause + STATUS_HINTS.get(status, ""), status)
+    return r.content
+
+
+def _http_get_zip(url: str, *, operation: str, **kwargs) -> bytes:
+    content = _http_get(url, operation=operation, **kwargs)
+    if not _is_zip(content):
+        raise EdinetError(operation, "the response is not a ZIP file")
+    return content
 
 
 # ---------------------------------------------------------------------------
@@ -281,8 +342,8 @@ def _load_code_list(refresh: bool = False) -> dict[str, dict]:
 
     import pandas as pd
 
-    r = _http_get(CODE_LIST_URL)
-    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+    content = _http_get_zip(CODE_LIST_URL, operation="EDINET code list download")
+    with zipfile.ZipFile(io.BytesIO(content)) as z:
         # File name is 'EdinetcodeDlInfo.csv' in the ZIP root.
         names = [n for n in z.namelist() if n.endswith("EdinetcodeDlInfo.csv")]
         if not names:
@@ -356,12 +417,15 @@ def _fetch_documents_list(target_date: date) -> dict:
     date_str = target_date.strftime("%Y-%m-%d")
     cache = cache_util.cache_path("edinet", f"documents_{date_str}")
     cached = cache_util.load_cache(cache, DOCUMENTS_LIST_TTL_SECONDS)
-    if cached is not None:
+    # Earlier versions cached EDINET's error bodies; those count as a miss.
+    if cached is not None and _reported_error_status(cached) is None:
         return cached
 
     api_key = _require_api_key()
-    r = _http_get(
+    operation = f"EDINET filing list for {date_str}"
+    content = _http_get(
         f"{API_BASE}/documents.json",
+        operation=operation,
         params={
             "date": date_str,
             "type": 2,  # 提出書類一覧及び取得
@@ -369,7 +433,9 @@ def _fetch_documents_list(target_date: date) -> dict:
         },
         timeout=30,
     )
-    data = r.json()
+    data = _parse_json(content)
+    if not isinstance(data, dict):
+        raise EdinetError(operation, "the response is not a filing list")
     cache_util.save_cache(cache, data)
     return data
 
@@ -388,6 +454,7 @@ def list_filings(
     today = date.today()
     form_filter = set(forms) if forms else None
     results: list[dict] = []
+    failed_dates: Counter[str] = Counter()  # cause → number of dates
 
     for offset in range(days):
         target = today - timedelta(days=offset)
@@ -395,15 +462,22 @@ def list_filings(
             _log(f"list-filings [day {offset}/{days}]", f"{len(results)} hit(s) so far")
         try:
             listing = _fetch_documents_list(target)
-        except SystemExit:
-            raise
         except Exception as e:
+            status = e.status if isinstance(e, EdinetError) else None
+            if status == "401":
+                raise
             # Non-fatal — one bad date shouldn't stop the scan
             print(
                 f"[edinet_client] warn: documents.json fetch failed for "
                 f"{target.isoformat()}: {e}",
                 file=sys.stderr,
             )
+            cause = e.cause if isinstance(e, EdinetError) else type(e).__name__
+            if status == "429":
+                # More requests would prolong the limit: count the rest as failed.
+                failed_dates[cause] += days - offset
+                break
+            failed_dates[cause] += 1
             continue
 
         for item in listing.get("results", []) or []:
@@ -430,9 +504,21 @@ def list_filings(
         if len(results) >= limit:
             break
 
+    scan_failures = {
+        "failed_dates": failed_dates.total(),
+        "causes": dict(failed_dates),
+    }
+    if failed_dates and failed_dates.total() == days:
+        return {
+            "error": f"EDINET filing list failed for all {days} dates: "
+                     + "; ".join(f"{cause} ({n} dates)" for cause, n in failed_dates.items()),
+            "scan_failures": scan_failures,
+            "fetched_at": _now_iso(),
+        }
+
     results.sort(key=lambda r: r.get("submit_datetime") or "", reverse=True)
     _log("list-filings done", f"{ticker} {len(results)} filings in {time.monotonic() - t0:.1f}s")
-    return {
+    listing_result = {
         "ticker": ticker,
         "edinet_code": edinet_code,
         "name": resolved.get("name"),
@@ -446,6 +532,9 @@ def list_filings(
             if results else None,
         ),
     }
+    if failed_dates:
+        listing_result["scan_failures"] = scan_failures
+    return listing_result
 
 
 # ---------------------------------------------------------------------------
@@ -458,17 +547,21 @@ def _fetch_document_csv_zip(doc_id: str) -> bytes:
     `resolve_cache_dir()` for the writable base directory, lazily)."""
     cache = cache_util.resolve_cache_dir() / "edinet" / f"doc_{doc_id}_csv.zip"
     if cache.exists() and time.time() - cache.stat().st_mtime < DOCUMENT_CSV_ZIP_TTL_SECONDS:
-        return cache.read_bytes()
+        cached = cache.read_bytes()
+        # Earlier versions cached EDINET's error bodies; those count as a miss.
+        if _is_zip(cached):
+            return cached
 
     api_key = _require_api_key()
-    r = _http_get(
+    content = _http_get_zip(
         f"{API_BASE}/documents/{doc_id}",
+        operation=f"EDINET document download for {doc_id}",
         params={"type": 5, "Subscription-Key": api_key},
         timeout=120,
     )
     cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_bytes(r.content)
-    return r.content
+    cache.write_bytes(content)
+    return content
 
 
 def _extract_main_csv(zip_bytes: bytes) -> tuple[str, list[dict]]:
@@ -607,6 +700,8 @@ def filing_summary(ticker: str, days: int = 365) -> dict:
         "latest_quarterly": None,
         "_provenance": _make_provenance(tier="tier_a"),
     }
+    if "scan_failures" in filings:
+        summary["scan_failures"] = filings["scan_failures"]
 
     latest_annual = next(
         (f for f in filings["filings"] if f["doc_type_code"] == "120"), None,
@@ -687,10 +782,21 @@ def main() -> None:
     global _QUIET
     _QUIET = args.quiet
 
+    try:
+        result = _run_action(args)
+    except EdinetError as e:
+        result = {"error": str(e), "fetched_at": _now_iso()}
+
+    print(json.dumps(result, default=str, ensure_ascii=False, indent=2))
+
+    if "error" in result:
+        sys.exit(1)
+
+
+def _run_action(args: argparse.Namespace) -> dict:
     if args.refresh_code_list:
         _load_code_list(refresh=True)
-        print(json.dumps({"ok": True, "message": "Code list refreshed"}, indent=2))
-        return
+        return {"ok": True, "message": "Code list refreshed"}
 
     if args.action == "resolve-code":
         if not args.ticker:
@@ -713,11 +819,7 @@ def main() -> None:
         result = filing_summary(args.ticker, days=args.days)
     else:
         raise SystemExit(f"Unknown action: {args.action}")
-
-    print(json.dumps(result, default=str, ensure_ascii=False, indent=2))
-
-    if "error" in result:
-        sys.exit(1)
+    return result
 
 
 if __name__ == "__main__":

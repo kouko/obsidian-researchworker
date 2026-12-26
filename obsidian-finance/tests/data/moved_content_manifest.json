@@ -618,6 +618,7 @@
     },
     "obsidian-finance/skills/data-markets/scripts/edinet_client.py": {
       "sha256": "e2de38b4f64431ab0d76da747d60ee9a6e95dceb29eb73b5201824f7b2aa2230",
+      "shipped_sha256": "26cb6bb06bffbb9c6fbe3f81a3ed17f517e097193830f724f3fb263b54dbebf8",
       "source": "investing-toolkit/skills/data-markets/scripts/edinet_client.py"
     },
     "obsidian-finance/skills/data-markets/scripts/estat_client.py": {
