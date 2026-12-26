@@ -152,9 +152,9 @@ price 0.005-0.1: series=1500 band/average differences=0 %B differences=1482 max=
 - Other finance skills, same input to base and head, timestamps masked:
   identical output for DCF (3 inputs), comps, portfolio, screener, xval and
   macro-regime (US and TW), and for the technical-analysis outlook report on real
-  KO prices. EDINET success output and its progress lines also matched base. The
-  diff touches only `edinet_client.py` and the technical-analysis skill among
-  shipped skills.
+  KO prices. EDINET success output and its progress lines also matched base. At
+  cdd153d the diff touched only `edinet_client.py` and the technical-analysis
+  skill among shipped skills; 77a187a added `pack_jp.py` (see that re-run).
 - Versions: 3.3.1 in `package.json`, both `plugin.json` files, the root
   marketplace entry, the root README, the finance README and `docs/migration.md`.
   The finance plugin has no changelog.
@@ -163,7 +163,9 @@ price 0.005-0.1: series=1500 band/average differences=0 %B differences=1482 max=
   `python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider`.
   I ran only the seven test files covering this change: `120 passed in 7.15s`.
 
-## 5. 操作流程：日本財報資料
+## 流程：日本財報資料
+
+Listed as 5 in the re-runs at 33bcf37 and 77a187a.
 
 | case | what came back |
 |---|---|
@@ -187,7 +189,9 @@ Known limitations, tried where possible:
   error body were all fetched again successfully. The disclosed case of a broken
   listing showing as a failed date for up to a day was not reproduced.
 
-## 6. 操作流程：技術指標
+## 流程：技術指標
+
+Listed as 6 in the re-runs at 33bcf37 and 77a187a.
 
 All eight cases are in sections 2 and 3: success (KO, no warnings), recent gap,
 older gap, too short, no movement, invalid summary price, malformed, empty.
@@ -291,8 +295,8 @@ head-429-after5: exit=2 status=partial leaks=[] key_sent=9 doc_requests=2
     sent one more list request.
 - 4: re-tested.
   - 7,500 generated series: bands and averages identical to base; %B and signal
-    figures as in the seed 3 table above. The %B difference is awaiting the
-    user's decision; no answer is recorded here.
+    figures as in the seed 3 table above. The %B difference was awaiting
+    the user's decision at that time; see the re-run at 52032b5 for the answer.
   - Other packs, 33bcf37 against 77a187a: exit code and status block identical for
     `snapshot` and `comps-multiples` of AAPL, 2330.TW, 005930.KS, 600519.SS and
     7203, and for the Japan pack without a key. The 2330.TW snapshot was `partial`
@@ -313,3 +317,45 @@ head-429-after5: exit=2 status=partial leaks=[] key_sent=9 doc_requests=2
   download, rate limit and rejected key in the table; progress lines identical to
   base; connection failures `ReadTimeout`, `ConnectionError`, `ProxyError` and
   `SSLError` in the repeated client runs.
+
+## Re-run on 2026-12-27, at 52032b5
+
+New clone at `52032b5fb7dccb87a4f4ad5cff8d933fd620ddca`. Downloaded packages were
+reused from the previous run's package cache; the EDINET, Yahoo and TDnet caches
+were new. `git diff --stat 77a187a HEAD` lists only this report, this evidence
+file, `attestation.json` and `spec.md`. Nothing under `obsidian/`,
+`obsidian-finance/` or `.claude-plugin/`, and neither the README nor
+`docs/migration.md`, changed. In `spec.md`, REQ-4 now excepts %B and the signals,
+one `user-decided` bullet was added, the flat-price bullet now says "bands", and
+the `confirmed-behavior` line was updated. The intent's wording is unchanged.
+
+- Setup check: from the new clone, a stubbed filing summary returned the expected
+  figures (exit 0), and a stubbed HTTP 500 gave `EDINET filing list failed for all
+  2 dates: HTTP 500 (2 dates)` (exit 1). No key in any output or file.
+- 1, 2, 3 and both 流程 rows: carried over — no shipped file changed since 77a187a,
+  and the diff leaves REQ-1, REQ-2, REQ-3 and the UI flows unchanged.
+- 4: re-tested against the intent's wording, compared with the base commit.
+  - Bands and averages: identical to base in 152 command-line comparisons and in
+    15,000 generated series (seeds 3 and 99).
+  - %B and signals: the same figures as the two-seed table in the re-run at
+    33bcf37. At seed 3, 1 of 3,000 series at prices of 10 and above and 90 of
+    1,500 below 0.1 changed a signal, which matches the figures in the new spec
+    bullet. Head was at least as close as base to the exact %B in every differing
+    series.
+  - DCF, comps, portfolio, screener, xval, macro-regime (US and TW) and the
+    outlook report on real KO prices: identical to base.
+  - Other packs against base: exit code and status block identical for `snapshot`
+    and `comps-multiples` of AAPL, 2330.TW, 005930.KS, 600519.SS and 7203, and for
+    the Japan pack without a key. The 2330.TW snapshot and the pack without a key
+    were `partial` in both, for the stub reasons given in the previous re-run.
+  - Versions: 3.3.1 in every location listed in section 4.
+  - Related tests run by me (ten files): `191 passed, 7 skipped`; the seven
+    skipped ones need network access.
+  - **Complete suite:** passed at 52032b5, and both adversarial test files passed
+    (23 and 40). Run by the main agent and reported to me; I did not run them.
+  - Verdict: still `partly`. The intent says the Bollinger values stay unchanged,
+    and %B is one of them. The behaviour does meet the amended REQ-4.
+- User's answer on %B: the main agent reported that it offered "accept and merge"
+  (exception written into the spec first) or "reject", and that kouko replied
+  「合併吧」 on 2026-12-27 (Asia/Taipei). I did not see that exchange myself.
+  `spec.md` records the decision as `user-decided`.
