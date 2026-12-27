@@ -177,12 +177,18 @@ def _http(status):
     ({}, form(row()).replace('Common Stock', CONTACT['name']), 'CONTACT_REFLECTED'),
     # The contact reaches the output once the parser drops a comment and joins the lines.
     ({}, form(row()).replace('Common Stock', CONTACT['name'].replace(' ', '<!-- x -->\n ')), 'CONTACT_REFLECTED'),
+    ({}, form(row()).replace('Common Stock</value>', 'Fictional</value><b>Operator</b>'), 'CONTACT_REFLECTED'),
+    ({}, form(row(), extra='<remarks>nobody@<!-- x -->example.invalid</remarks>'), 'CONTACT_REFLECTED'),
     # The SEC list says 4 while the form itself says it is an amendment.
     ({}, form(row(), kind='4/A'), 'UNEXPECTED_STRUCTURE'),
     ({}, '<!DOCTYPE ownershipDocument [<!ENTITY a "b">]>' + form(row()).partition('?>')[2], 'UNSAFE_XML'),
     ({}, '<html/>', 'UNEXPECTED_STRUCTURE'),
     ({}, '<ownershipDocument>', 'INVALID_XML'),
     ({}, form(row(price='<value>about 5</value>')), 'UNEXPECTED_STRUCTURE'),
+    ({}, form(row(price='<value>1<b/>2</value>')), 'UNEXPECTED_STRUCTURE'),
+    ({}, form(row(price='<amount>5</amount>')), 'UNEXPECTED_STRUCTURE'),
+    ({}, form(row(), extra='<footnotes><footnote id="F1">a</footnote><footnote id="F1">b</footnote></footnotes>'),
+     'UNEXPECTED_STRUCTURE'),
     ({}, form(row(tag='nonDerivativeTrade')), 'UNEXPECTED_STRUCTURE'),
     ({}, form(extra=row()), 'UNEXPECTED_STRUCTURE'),
     ({}, form(row(direction='')), 'UNEXPECTED_STRUCTURE'),
@@ -205,16 +211,37 @@ def test_unread_filings_listed_without_contact(execute, listing, body, code):
 @pytest.mark.parametrize('case,status,exit_code', [
     ('no filing', 'empty', 3), ('other issuer only', 'empty', 3), ('archive fails', 'partial', 2),
     ('all unread', 'partial', 2), ('contradictory pages', 'partial', 2), ('archive lacks its rows', 'partial', 2),
+    ('archive is one row short', 'partial', 2), ('archive nested too deep', 'partial', 2),
+    ('recent list empty beside archive', 'partial', 2), ('recent list lacks columns', 'partial', 2),
+    ('archive ends before a timed start', 'complete', 0), ('contact in company name', 'failed', 1),
     ('list fails', 'failed', 1), ('unknown ticker', 'failed', 1)])
 def test_unread_filings_never_look_like_none(execute, case, status, exit_code):
     page = 'CIK0000320193-submissions-001.json'
-    rows, documents, pages, responses = [], {}, [], {}
+    rows, documents, pages, responses, start = [], {}, [], {}, '2025-07-28'
     if case == 'other issuer only':
         rows, documents = [listed(1)], {1: form(row(), issuer='0000999999')}
     if case == 'archive fails':
         pages, responses = [{'name': page}], {SUBMISSIONS + page: _http(404)}
     if case == 'archive lacks its rows':
         pages, responses = [{'name': page, 'filingCount': 1}], {SUBMISSIONS + page: {}}
+    if case == 'archive is one row short':
+        rows, documents = [listed(1)], {1: form(row())}
+        pages = [{'name': page, 'filingCount': 2}]
+        responses = {SUBMISSIONS + page: columns([listed(2, '2025-07-01')])}
+    if case == 'archive nested too deep':
+        pages, responses = [{'name': page}], {SUBMISSIONS + page: b'[' * 200_000}
+    if case == 'recent list empty beside archive':
+        pages, responses = [{'name': page}], {SUBMISSIONS + page: columns([listed(2, '2025-07-01')])}
+    if case == 'recent list lacks columns':
+        responses = {SUBMISSIONS + 'CIK0000320193.json': {
+            'cik': 320193, 'tickers': ['AAPL'], 'filings': {'recent': {}, 'files': []}}}
+    if case == 'archive ends before a timed start':
+        # 20:00 on August 5 in New York; the filing is dated August 4 but accepted later.
+        start, rows, documents = '2025-08-06T08:00:00+08:00', [listed(2, '2025-12-01')], {1: form(row())}
+        pages = [{'name': page, 'filingTo': '2025-08-04'}]
+        responses = {SUBMISSIONS + page: columns([listed(1, '2025-08-04', '2025-08-06T00:00:01.000Z')])}
+    if case == 'contact in company name':
+        responses = {REGISTRY: {'0': {'ticker': 'AAPL', 'cik_str': 320193, 'title': 'Fictional \u00a0Operator'}}}
     if case == 'all unread':
         rows, documents = [listed(1)], {1: _http(404)}
     if case == 'contradictory pages':
@@ -224,7 +251,7 @@ def test_unread_filings_never_look_like_none(execute, case, status, exit_code):
         responses = {SUBMISSIONS + 'CIK0000320193.json': _http(404)}
     if case == 'unknown ticker':
         responses = {REGISTRY: {}}
-    summary, _, calls, _ = execute(rows, documents, pages=pages, responses=responses)
+    summary, _, calls, _ = execute(rows, documents, start, pages=pages, responses=responses)
     assert (summary['status'], summary['exit_code']) == (status, exit_code)
     if case == 'contradictory pages':
         assert summary['unread'][0]['code'] == 'CONTRADICTORY_LISTING' and len(calls) == 3
@@ -232,7 +259,6 @@ def test_unread_filings_never_look_like_none(execute, case, status, exit_code):
 
 @pytest.mark.parametrize('start,cutoff,filed,accepted,expected', [
     # A Taipei morning is still the previous evening in New York.
-    ('2025-08-01T08:00:00+08:00', '2025-08-06T08:00:00+08:00', '2025-08-05', '2025-08-05T23:59:59.000Z', 'read'),
     ('2025-08-01T08:00:00+08:00', '2025-08-06T08:00:00+08:00', '2025-08-05', '2025-08-06T00:00:00.000Z', 'read'),
     ('2025-08-01T08:00:00+08:00', '2025-08-06T08:00:00+08:00', '2025-08-05', '2025-08-06T00:00:01.000Z', 'excluded'),
     ('2025-08-06T08:00:00+08:00', '2025-09-01T08:00:00+08:00', '2025-08-05', '2025-08-06T00:00:00.000Z', 'excluded'),

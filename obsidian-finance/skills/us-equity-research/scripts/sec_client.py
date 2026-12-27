@@ -13,6 +13,7 @@ import re
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from xml.etree import ElementTree
 
 TICKERS = 'https://www.sec.gov/files/company_tickers.json'
 BASE = 'https://data.sec.gov'
@@ -50,7 +51,9 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documen
 
     documents=(since, read) reads filing documents instead of companyfacts and
     skips archive pages ending before the since date. read(result, download) runs
-    once the filing list is ready; download(source_id, url) returns the source.
+    once the filing list is ready; download(source_id, url) returns the source,
+    whose payload is the parsed XML root, or None when the document is unusable.
+    A list that may lack filings adds an INCOMPLETE_LIST error and keeps its rows.
     """
     if not isinstance(identity, str) or not re.search(r'\S+@[^\s@]+\.[^\s@]+', identity) or any(c in identity for c in '\r\n'):
         raise ValueError('SEC_IDENTITY_REQUIRED: supply an identifying name and contact email')
@@ -69,6 +72,8 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documen
     result = dict(company=None, identity_valid=True, sources=[], filings=[], facts=None, errors=[])
     transport = fetch or _fetch
     name, _, email = identity.rpartition(' ')
+    if documents:
+        name = ' '.join(name.split())
     bounded_name = rf'(?<!\w){re.escape(name)}(?!\w)'
     phrase = re.compile(bounded_name, re.IGNORECASE) if ' ' in name else None
     token = re.compile(bounded_name) if len(name) > 1 and phrase is None else None
@@ -81,8 +86,11 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documen
 
     def reflects_contact(text, *, decoded_field=False):
         text = html_entities.unescape(text)
+        if documents:
+            # Values read from documents are reported with their whitespace joined.
+            text = ' '.join(text.split())
         folded = text.casefold()
-        return (bool(folded_email and folded_email in folded)
+        return (bool(folded_email and folded_email in (folded.replace(' ', '') if documents else folded))
                 or bool(folded_name and folded.strip() == folded_name)
                 or bool(phrase and phrase.search(text))
                 or bool(decoded_field and token and token.search(text)))
@@ -172,7 +180,7 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documen
                 detail = f'HTTP {exc.code}'
             except (OSError, URLError) as exc:
                 retry, code, detail = True, 'SOURCE_UNAVAILABLE', type(exc).__name__
-            except (ValueError, TypeError, KeyError, AttributeError):
+            except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
                 error(source, 'INVALID_SOURCE_DATA', 'Malformed or inconsistent SEC response')
                 return None
             if not retry or attempt == 2:
@@ -220,9 +228,17 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documen
         if not isinstance(payload['filings']['files'], list):
             raise ValueError()
 
+    def note_missing_rows(source_id, block, expected):
+        if documents and (len(_rows(block)) < expected
+                          or not {'accessionNumber', 'form', 'filingDate'} <= block.keys()):
+            result['errors'].append(dict(source=source_id, code='INCOMPLETE_LIST',
+                                         detail='The SEC list lacks filings or columns it should have'))
+
     submissions = get('submissions', f'{BASE}/submissions/CIK{cik:010d}.json', submissions_valid)
     if submissions is not None:
         result['filings'].extend(dict(row, source_id='submissions') for row in _rows(submissions['filings']['recent']))
+        # SEC moves only older filings to archive pages, so recent cannot be empty beside them.
+        note_missing_rows('submissions', submissions['filings']['recent'], 1 if submissions['filings']['files'] else 0)
         seen = set()
         for index, page in enumerate(submissions['filings']['files']):
             if isinstance(page, dict):
@@ -249,6 +265,8 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documen
             payload = get(source_id, f'{BASE}/submissions/{name}', _rows)
             if payload is not None:
                 result['filings'].extend(dict(row, source_id=source_id) for row in _rows(payload))
+                count = page.get('filingCount')
+                note_missing_rows(source_id, payload, count if type(count) is int else 1)
 
     def facts_valid(payload):
         issuer(payload)
@@ -265,9 +283,28 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documen
                 e['code'] = 'ISSUER_MISMATCH'
     elif documents and submissions is not None:
         def download(source_id, url):
-            # The HTML path also finds the contact in XML text and attributes.
-            get(source_id, url, lambda value: None, html=True, accept='application/xml')
-            return result['sources'][-1]
+            text = get(source_id, url, lambda value: None, html=True, accept='application/xml')
+            source = result['sources'][-1]
+            source['payload'] = None
+            if text is None:
+                return source
+            if '<!DOCTYPE' in text or '<!ENTITY' in text:
+                error(source, 'UNSAFE_XML', 'The XML declares a document type or entities')
+                return source
+            try:
+                root = ElementTree.fromstring(text)
+            except ElementTree.ParseError:
+                error(source, 'INVALID_XML', 'The document is not well-formed XML')
+                return source
+            # Check what the reader will see: the parser drops comments and decodes text.
+            parts = list(root.itertext())
+            names = [word for item in root.iter() for word in (item.tag, *item.attrib, *item.attrib.values())]
+            if any(reflects_contact(part, decoded_field=True)
+                   for part in (*parts, *names, ''.join(parts), ' '.join(parts), ' '.join(names))):
+                error(source, 'CONTACT_REFLECTED', 'Response withheld because it reflected operator contact')
+            else:
+                source['payload'] = root
+            return source
 
         documents[1](result, download)
     elif fiscal_quarter:

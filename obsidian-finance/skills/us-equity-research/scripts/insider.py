@@ -8,7 +8,6 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from xml.etree import ElementTree
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import sec_client
@@ -69,6 +68,10 @@ class _Period:
                              'or the tzdata package') from None
         self.start, self.first_day = self._boundary(start)
         self.cutoff, self.last_day = self._boundary(cutoff)
+        # A filing can be accepted days after its filing date, so a page ending just
+        # before a timed start can still hold one published after it.
+        margin = 7 if isinstance(self.start, datetime) else 0
+        self.list_from = date.fromordinal(max(1, self.first_day.toordinal() - margin))
         now = datetime.now(timezone.utc)
         timed = isinstance(self.cutoff, datetime)
         if self.cutoff > (now if timed else now.astimezone(self.eastern).date()):
@@ -199,6 +202,10 @@ def _text(parent, path, *, required=False):
     element = _one(parent, path)
     if element is not None:
         value = _one(element, 'value')
+        # Text in or after any other child would be lost without notice.
+        if (value is not None and len(value)) or any(
+                child.tag not in ('value', 'footnoteId') or (child.tail or '').strip() for child in element):
+            raise _unexpected(f'unknown content in {path}')
         element = element if value is None else value
     text = ' '.join((element.text or '').split()) if element is not None else ''
     if required and not text:
@@ -274,14 +281,8 @@ def _row(element, notes):
     return row
 
 
-def _parse(text, cik, form, period):
+def _parse(root, cik, form, period):
     """Return the form's details, or None when it is about another issuer."""
-    if '<!DOCTYPE' in text or '<!ENTITY' in text:
-        raise _Unreadable('UNSAFE_XML', 'The XML declares a document type or entities')
-    try:
-        root = ElementTree.fromstring(text)
-    except ElementTree.ParseError:
-        raise _Unreadable('INVALID_XML', 'The document is not well-formed XML') from None
     if root.tag != 'ownershipDocument':
         raise _unexpected('not an ownership document')
     issuer = _text(root, 'issuer/issuerCik', required=True)
@@ -289,11 +290,13 @@ def _parse(text, cik, form, period):
         raise _unexpected('invalid issuerCik')
     if int(issuer) != cik:
         return None
-    if _text(root, 'documentType', required=True) not in ('4', '4/A'):
-        raise _unexpected('not a Form 4')
+    if _text(root, 'documentType', required=True) != form:
+        raise _unexpected('the form type differs from the SEC list')
 
-    notes = {note.get('id'): ' '.join(''.join(note.itertext()).split())
-             for note in root.findall('footnotes/footnote')}
+    footnotes = root.findall('footnotes/footnote')
+    notes = {note.get('id'): ' '.join(''.join(note.itertext()).split()) for note in footnotes}
+    if len(notes) != len(footnotes):
+        raise _unexpected('repeated footnote id')
     details = dict(owners=[_owner(owner) for owner in root.findall('reportingOwner')],
                    plan_10b5_1=_flag(root, 'aff10b5One'), remarks=_text(root, 'remarks'))
     if not details['owners']:
@@ -324,7 +327,7 @@ def _read(data, download, period, outcome):
     for index, listing in enumerate(selected, 1):
         source = download('form4-' + listing['accession'], listing['source_url'])
         try:
-            if source['status'] != 'valid':
+            if source['payload'] is None:
                 problem = data['errors'][-1]
                 raise _Unreadable(problem['code'], problem['detail'])
             details = _parse(source['payload'], cik, listing['form'], period)
@@ -353,10 +356,11 @@ def _save_raw(run_path, sources):
     for source in sources:
         source = dict(source, path=None)
         raw = source.pop('raw_bytes')
-        source.pop('payload')
         is_form = source['id'].startswith('form4-')
-        # Undecodable form bytes cannot be fully checked for the contact.
-        if raw is not None and (source['status'] == 'valid' or not is_form):
+        # Bytes that could not be parsed cannot be fully checked for the contact.
+        if source.pop('payload') is None or raw is None:
+            source['sha256'] = None
+        else:
             source['path'] = (f'raw/form4/{source["id"].removeprefix("form4-")}.xml' if is_form
                               else f'raw/{source["id"]}.json')
             with (run_path / source['path']).open('xb') as handle:
@@ -438,7 +442,7 @@ def run(argv=None, fetch=None):
         print('Acquiring the SEC filing list', file=sys.stderr, flush=True)
         data = sec_client.acquire(
             args['ticker'], period.last_day.isoformat(), f'{contact["name"]} {contact["email"]}', transport,
-            documents=(period.first_day, lambda data, download: _read(data, download, period, outcome)))
+            documents=(period.list_from,lambda data, download: _read(data, download, period, outcome)))
         return _finish(run_path, data, period, outcome)
     except (OSError, ValueError, TypeError):
         # Never include exception messages: they could carry source content or the contact.
