@@ -92,3 +92,39 @@ the marketplace and no full research session was run.
 
 ## 7. UI flow: trend label
 - Success, mixed, tie and too few prices: section 3. Unusable prices: `test_unusable_input_is_unavailable_valid_json` passed.
+
+## Re-run on 2026-12-28, at cf505d3
+Same clean clone, checked out at cf505d3578635e8ac45339f162801a862994bc8f; it stayed clean. The fix diff is
+6ccdb37..cf505d3. No new live SEC run: `insider.py` ran on the SEC responses saved by live runs A, B and C, with
+a fictional contact. Sections 1 to 7 above describe the first run at 7dab940.
+
+- 1: carried over — the only skill text changed is the insider part of `us-equity-research`; the Taiwan and
+  industry skills and `research-notes.md` are unchanged.
+- 2: re-tested.
+  - Window A: complete, exit 0, read 1, the real 4/A (original 2026-09-11, outside the period).
+  - Window B: complete, exit 0, read 4 (1 gift, 3 tax withholding); 4 forms requested, later same-day ones not.
+  - Window C: empty, exit 3, no form requested. Date, code, shares and price matched the raw XML in A and B.
+  - One form fails: partial, exit 2, unread 1 with `HTTP_ERROR`. Retry with SEC healthy: complete, read 4.
+  - One form with an unexpected structure: partial, exit 2, `UNEXPECTED_STRUCTURE`, which the guide says not to retry.
+  - Older list page fails: partial, `HTTP_ERROR` in `errors`. Main list fails: failed, exit 1.
+  - Purchases and option exercises: `test_reads_every_filing_in_range_with_form_details` passed.
+  - Start after the cutoff, and start equal to a timed cutoff: exit 64, no request. The new start rule avoids
+    this: it falls back to the first day of the researched fiscal quarter and keeps the cutoff. An example start
+    of 2026-04-27 with window B's cutoff was accepted: 8 forms selected, 4 read, 4 listed unread because
+    those forms were not among the saved files.
+  - New limitation text appears in the output. With an older page ending 2020-12-10, a timed start on 2020-12-17
+    requested that page and one on 2020-12-18 did not, as the text implies.
+  - Note text, read as a researcher: it must state the period covered, or the period attempted when nothing was
+    obtained; unread filings with date and reason; a possibly incomplete list; and each amendment with its
+    original's date. No note was produced.
+- 3: carried over — no technical-analysis file is in the fix diff.
+- 4: re-tested.
+  - The 150 random series again gave 0 differences from base 319f3a8 outside the trend label and version tag.
+  - 3.4.0 is still in every location listed in section 4.
+  - Targeted run of `test_insider.py`, `test_technical_analysis_indicators.py`, `test_research_notes_contract.py`,
+    `test_acquire.py` and `test_inventory_includes_obsidian_knowledge`: 267 passed.
+  - Package suite at cf505d3: run by the orchestrator, not by me; its output, which I read, says "package-tests: passed" and exit 0.
+- 5: carried over — the saving instructions are unchanged; still not exercised.
+- 6: re-tested — the command cases under 2, plus no saved contact (exit 64 `SEC_CONTACT_REQUIRED`). Several people
+  on one filing and a price not given: named test only. The question to the user and the finished note: not exercised.
+- 7: carried over — no technical-analysis file is in the fix diff.
