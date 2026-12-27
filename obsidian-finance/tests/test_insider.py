@@ -1,4 +1,5 @@
 """Insider filings through the insider.py entry point with an injected transport."""
+# concern: a filing lost or misreported without notice, or the saved SEC contact reaching an output
 
 from http.client import IncompleteRead
 import json
@@ -174,6 +175,10 @@ def _http(status):
     ({}, _http(404), 'HTTP_ERROR'),
     ({}, IncompleteRead(b''), 'SOURCE_UNAVAILABLE'),
     ({}, form(row()).replace('Common Stock', CONTACT['name']), 'CONTACT_REFLECTED'),
+    # The contact reaches the output once the parser drops a comment and joins the lines.
+    ({}, form(row()).replace('Common Stock', CONTACT['name'].replace(' ', '<!-- x -->\n ')), 'CONTACT_REFLECTED'),
+    # The SEC list says 4 while the form itself says it is an amendment.
+    ({}, form(row(), kind='4/A'), 'UNEXPECTED_STRUCTURE'),
     ({}, '<!DOCTYPE ownershipDocument [<!ENTITY a "b">]>' + form(row()).partition('?>')[2], 'UNSAFE_XML'),
     ({}, '<html/>', 'UNEXPECTED_STRUCTURE'),
     ({}, '<ownershipDocument>', 'INVALID_XML'),
@@ -199,7 +204,7 @@ def test_unread_filings_listed_without_contact(execute, listing, body, code):
 
 @pytest.mark.parametrize('case,status,exit_code', [
     ('no filing', 'empty', 3), ('other issuer only', 'empty', 3), ('archive fails', 'partial', 2),
-    ('all unread', 'partial', 2), ('contradictory pages', 'partial', 2),
+    ('all unread', 'partial', 2), ('contradictory pages', 'partial', 2), ('archive lacks its rows', 'partial', 2),
     ('list fails', 'failed', 1), ('unknown ticker', 'failed', 1)])
 def test_unread_filings_never_look_like_none(execute, case, status, exit_code):
     page = 'CIK0000320193-submissions-001.json'
@@ -208,6 +213,8 @@ def test_unread_filings_never_look_like_none(execute, case, status, exit_code):
         rows, documents = [listed(1)], {1: form(row(), issuer='0000999999')}
     if case == 'archive fails':
         pages, responses = [{'name': page}], {SUBMISSIONS + page: _http(404)}
+    if case == 'archive lacks its rows':
+        pages, responses = [{'name': page, 'filingCount': 1}], {SUBMISSIONS + page: {}}
     if case == 'all unread':
         rows, documents = [listed(1)], {1: _http(404)}
     if case == 'contradictory pages':
