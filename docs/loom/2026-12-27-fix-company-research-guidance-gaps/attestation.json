@@ -1,0 +1,79 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-27-fix-company-research-guidance-gaps",
+  "content_digest": "86c709783123bf63b1d5805c45bf5a856840cb9d",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "python3 -m pytest obsidian/tests obsidian-finance/tests -q -p no:cacheprovider",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "529f214eca3f0bb89314fc01e204d79ad84cf23fef5323000a70128d57a496c4",
+      "reused_run": {
+        "head_sha": "cf505d3578635e8ac45339f162801a862994bc8f",
+        "ran_at": "2026-12-27T18:43:28.299036+00:00",
+        "content_digest": "86c709783123bf63b1d5805c45bf5a856840cb9d"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "python3 -m pytest obsidian-finance/tests/test_insider.py",
+      "artifact": "obsidian-finance/tests/test_insider.py",
+      "result": "pass",
+      "command_digest": "e471329d72f646c1c26f8d6f0afc9a87ec033bcaec553d49e34bd0c30674fc23"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "claude",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewed_sha": "319f3a841b6b42563f374e6ec22b760909a25d05",
+      "review_target_sha": "7f94ac94045cfd9c04b876cc67171b53763de95c"
+    },
+    {
+      "reviewer": "reviewer-skill-docs",
+      "vendor": "claude",
+      "model": "claude-opus-5-6",
+      "lens": "skill",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "obsidian-finance/skills/us-equity-research/SKILL.md:176",
+          "text": "suggestion (non-blocking): Round 1 finding, unfixed by design. A permanently unreadable filing makes every later period start from its date. Results stay correct, the user confirmed the rule, and the acceptance report discloses the effect.",
+          "fix": "If the user chooses to change it, carry such a filing forward as unread and start at the previous cutoff, updating the spec sentence too."
+        }
+      ],
+      "reviewed_sha": "319f3a841b6b42563f374e6ec22b760909a25d05",
+      "review_target_sha": "7f94ac94045cfd9c04b876cc67171b53763de95c"
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "bfe443284de4e913be0e73ea11d49a130f95c70d",
+  "tested_commit": "cf505d3",
+  "reviewed_commit": "fdf706e5ea93196e3566cf44b72ba16402d7a9db",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    }
+  ]
+}
