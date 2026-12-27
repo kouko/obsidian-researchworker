@@ -327,6 +327,46 @@ def test_one_directional_and_flat_prices(tmp_path):
     assert flat["signals"]["bb_signal"] == "above_upper"
 
 
+def _steps(oldest, middle, recent):
+    """200 bars: 150 at one price, then 30, then 20 at the latest."""
+    return _bars([oldest] * 150 + [middle] * 30 + [recent] * 20)
+
+
+RISING, RISING_SMA = _steps(100, 120, 140), [140, 128, 107]
+FALLING, FALLING_SMA = _steps(200, 180, 160), [160, 172, 193]
+
+
+@pytest.mark.parametrize("history, averages, close, label", [
+    (RISING, RISING_SMA, 150, "strong_bullish"),
+    (RISING, RISING_SMA, 130, "bullish"),
+    (RISING, RISING_SMA, 110, "neutral"),
+    (RISING, RISING_SMA, 100, "neutral"),
+    (FALLING, FALLING_SMA, 150, "strong_bearish"),
+    (FALLING, FALLING_SMA, 165, "bearish"),
+    (FALLING, FALLING_SMA, 180, "neutral"),
+    (FALLING, FALLING_SMA, 200, "neutral"),
+    (RISING[1:], [140, 128, None], 150, "n/a"),
+    (RISING, RISING_SMA, 140, "bullish"),
+    (RISING, RISING_SMA, 128, "neutral"),
+    (RISING, RISING_SMA, 128 * (1 + 1e-10), "neutral"),
+    (FALLING, FALLING_SMA, 160, "bearish"),
+    (FALLING, FALLING_SMA, 172, "neutral"),
+    (_steps(100, 80, 130), [130, 100, 100], 140, "neutral"),
+    (_steps(100, 120, 70), [70, 100, 100], 60, "neutral"),
+], ids=[
+    "full-rise", "pullback-below-sma20", "below-sma20-and-sma50",
+    "below-all-in-rising-stack", "full-fall", "bounce-above-sma20",
+    "above-sma20-and-sma50", "rebound-above-all-in-falling-stack", "199-bars",
+    "tie-sma20-rising", "tie-sma50-rising", "tie-within-float-noise",
+    "tie-sma20-falling", "tie-sma50-falling", "tie-averages-close-above",
+    "tie-averages-close-below",
+])
+def test_trend_label_conditions(tmp_path, history, averages, close, label):
+    output = _compute(tmp_path, {"history": history, "latest_close": close})
+    assert list(output["indicators"]["sma"].values()) == averages
+    assert output["signals"]["trend_alignment"] == label
+
+
 def test_signals_do_not_depend_on_price_scale(tmp_path):
     """Quoting the same history in a larger unit keeps every signal and ratio."""
     scaled = [

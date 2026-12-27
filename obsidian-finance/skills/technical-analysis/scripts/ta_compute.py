@@ -85,8 +85,6 @@ _TREND_ALIGNMENT_MAP = {
     "Bullish": "bullish",
     "Mixed": "neutral",
     "Strong Bearish": "strong_bearish",
-    # Note: ta_client does not currently emit a plain "Bearish" tier, but
-    # we map it defensively in case ta_client evolves.
     "Bearish": "bearish",
     "N/A": "n/a",
 }
@@ -332,7 +330,8 @@ def compute(ohlcv_json: dict, indicators: set[str]) -> dict:
             # a calculation or its data rule changes so consumers can tell.
             # v1.17.0: standard EMA for MACD, seeded Wilder smoothing for RSI
             # and ATR, and only the latest unbroken run of usable bars counts.
-            "ta_client_version": "v1.17.0",
+            # v1.18.0: trend labels need close, SMA50 and SMA200 to agree.
+            "ta_client_version": "v1.18.0",
             # Role of this skill's local ta_client.py copy. This is the single
             # packaged copy in obsidian-finance; no other skill in the package
             # embeds or imports ta_client.

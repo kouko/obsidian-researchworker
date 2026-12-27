@@ -365,7 +365,7 @@ the input lives beside files that must stay untouched.
   },
   "_provenance": {
     "skill": "technical-analysis",
-    "ta_client_version": "v1.17.0",
+    "ta_client_version": "v1.18.0",
     "ta_client_role": "canonical-master",
     "rows_consumed": 252,
     "indicators_requested": ["atr", "bb", "macd", "rsi", "sma"],
@@ -394,7 +394,7 @@ shape, returns an `error` message instead of indicators.
 | Field | Description |
 |-------|-------------|
 | `skill` | Always `"technical-analysis"` (the producing skill). |
-| `ta_client_version` | Version tag for the indicator logic shipped in this skill. Bumped whenever a calculation or its data rule changes so consumers can detect it. `v1.17.0` corrected MACD, RSI and ATR; values from earlier versions are not comparable. |
+| `ta_client_version` | Version tag for the indicator logic shipped in this skill. Bumped whenever a calculation or its data rule changes so consumers can detect it. `v1.17.0` corrected MACD, RSI and ATR; values from earlier versions are not comparable. `v1.18.0` changed the conditions for `trend_alignment`; trend labels from earlier versions are not comparable. |
 | `ta_client_role` | Role of this skill's local `ta_client.py` copy: `"canonical-master"`. |
 | `rows_consumed` | Number of OHLCV rows received from the input. |
 | `indicators_requested` | Sorted list of indicator slugs requested via `--indicators`. |
@@ -446,6 +446,11 @@ Signal interpretation:
 | close ≥ upper band | `above_upper` | Statistically extended, unless the bands are equal |
 | close ≤ lower band | `below_lower` | Statistically compressed, unless the bands are equal |
 | close > SMA20 > SMA50 > SMA200 | `strong_bullish` | Full uptrend stack |
+| close > SMA50 > SMA200, but not `strong_bullish` | `bullish` | Price and the 50/200-day averages agree upward; SMA20 is out of order |
+| close < SMA20 < SMA50 < SMA200 | `strong_bearish` | Full downtrend stack |
+| close < SMA50 < SMA200, but not `strong_bearish` | `bearish` | Price and the 50/200-day averages agree downward; SMA20 is out of order |
+| any other order of close, SMA50 and SMA200, including a tie between close and SMA50 or between SMA50 and SMA200 | `neutral` (`trend_alignment`) | Price and the 50/200-day averages do not agree on a direction |
+| close, SMA20, SMA50 or SMA200 is unavailable | `n/a` (`trend_alignment`) | No trend label; see `warnings` for the reason |
 
 Signals compare unrounded values, and a relative difference of up to 1e-9
 counts as a tie. MACD ties when prices are flat or change by the same amount
