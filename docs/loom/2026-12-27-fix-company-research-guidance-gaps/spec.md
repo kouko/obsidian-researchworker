@@ -1,6 +1,6 @@
 # Fix company research saving, insider filings and trend labels — spec
 intent: 2026-12-27-fix-company-research-guidance-gaps@d0910f2
-confirmed-behavior: 2026-12-28 @f7f8feb
+confirmed-behavior: 2026-12-28 @1ddf6b3
 pre-build-review: required — the change sends the saved SEC contact in a new kind of request and changes a published signal
 
 ## Requirements
