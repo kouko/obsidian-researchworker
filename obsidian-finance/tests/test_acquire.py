@@ -116,7 +116,7 @@ def test_status_precedence(tmp_path, monkeypatch, mode, status, code):
 
 
 @pytest.mark.parametrize('section,bad', [
-    (1, b'bad'), (2, b'bad'),
+    (1, b'bad'), (2, b'bad'), pytest.param(2, b'[' * 200_000, id='nested too deep'),
     ('accession', '../untrusted'), ('accession', None),
     ('accession', []), ('accession', {}), ('accession', True),
     ('accession', '００００３２０１９３-２４-０００００１'),
@@ -129,7 +129,8 @@ def test_unavailable_sections(tmp_path, monkeypatch, section, bad):
         data[section] = bad
     summary, path, _ = execute(tmp_path, monkeypatch, data)
     assert summary['status'] == 'partial'
-    assert read(path, 'manifest.json')['errors'][0]['code'] == 'INVALID_SOURCE_DATA'
+    manifest = read(path, 'manifest.json')
+    assert manifest['finalized'] and manifest['errors'][0]['code'] == 'INVALID_SOURCE_DATA'
     if section == 'accession':
         assert read(path, 'filings.json') == []
         assert read(path, 'coverage.json')['filing_excluded']['invalid_accession'] == 1

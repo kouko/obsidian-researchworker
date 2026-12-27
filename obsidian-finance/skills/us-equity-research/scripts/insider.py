@@ -32,6 +32,8 @@ LIMITATIONS = [
     'Purchases and sales (codes P and S) can be open-market or private transactions.',
     'No totals are given: an amendment can repeat rows of the original filing.',
     'Forms 3 and 5 are not covered.',
+    'With a timed start, a filing accepted more than seven days after its filing date can be '
+    'missed when it is on an older list page.',
 ]
 
 
@@ -69,7 +71,8 @@ class _Period:
         self.start, self.first_day = self._boundary(start)
         self.cutoff, self.last_day = self._boundary(cutoff)
         # A filing can be accepted days after its filing date, so a page ending just
-        # before a timed start can still hold one published after it.
+        # before a timed start can still hold one published after it. Ceiling: a filing
+        # accepted over seven days late on a skipped page is missed; raise margin to cover it.
         margin = 7 if isinstance(self.start, datetime) else 0
         self.list_from = date.fromordinal(max(1, self.first_day.toordinal() - margin))
         now = datetime.now(timezone.utc)
@@ -442,7 +445,7 @@ def run(argv=None, fetch=None):
         print('Acquiring the SEC filing list', file=sys.stderr, flush=True)
         data = sec_client.acquire(
             args['ticker'], period.last_day.isoformat(), f'{contact["name"]} {contact["email"]}', transport,
-            documents=(period.list_from,lambda data, download: _read(data, download, period, outcome)))
+            documents=(period.list_from, lambda data, download: _read(data, download, period, outcome)))
         return _finish(run_path, data, period, outcome)
     except (OSError, ValueError, TypeError):
         # Never include exception messages: they could carry source content or the contact.
