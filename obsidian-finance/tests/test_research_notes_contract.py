@@ -923,7 +923,9 @@ def test_us_guidance_covers_insider_filings():
     assert instructs(skill, "the previous saved quarter's exact cutoff time", 'start at')
     assert instructs(skill, 'the earliest such date', 'filings unread', 'start at')
     assert instructs(skill, 'the first day of its fiscal quarter', 'states', 'coverage', 'start at')
-    assert instructs(skill, 'the first day of the researched fiscal quarter', 'start at')
+    # Guards against: a start at or after the cutoff, which the command refuses.
+    assert instructs(skill, 'the first day of the researched fiscal quarter', 'lacks an earlier saved quarter',
+                     "falls on or after this note's cutoff", 'start at')
     assert instructs(skill, 'the period covered', 'state in the note')
     assert instructs(skill, 'every filing left unread, with its date and reason', 'state in the note')
     assert instructs(skill, 'only when the status is `empty`', 'none was found')

@@ -159,18 +159,9 @@ python3 obsidian-finance/skills/us-equity-research/scripts/insider.py \
   --output-dir /private/tmp/sec-insider-sample
 ```
 
-All four options are required. `--from` and `--as-of` each take a plain date or a
-time with an offset. A plain date is compared with SEC's filing date and is
-included. A time is compared with the publication time; the start is excluded and
-the cutoff included.
-
-Exit codes are 0 `complete`; 2 `partial`, when some filings or part of SEC's list
-could not be read; 3 `empty`, when the complete list has no filing about the
-company in the period; 1 `failed`, when SEC's main list or the company's identity
-was unavailable or output could not be written; and 64 for a contact, input or
-destination error, before any request. The
-[insider filings guide](skills/us-equity-research/references/sec-acquisition.md#insider-filings)
-explains the output. The two sections below describe `acquire.py` only.
+The [insider filings guide](skills/us-equity-research/references/sec-acquisition.md#insider-filings)
+explains the options, exit codes and output. The two sections below describe
+`acquire.py` only.
 
 ## Fiscal-period evidence
 

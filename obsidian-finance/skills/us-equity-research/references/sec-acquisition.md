@@ -176,7 +176,12 @@ summary on stdout gives `status`, `counts`, `unread` and `errors`:
   output could not be written. This says nothing about whether filings exist.
 - exit 64: correct the contact, input or destination error in `error`.
 
-After `partial` or `failed`, run it again to retry. When reading `insider-filings.json`:
+Retry once after `failed`, or after `partial` when a `code` in `unread` or `errors` is
+`HTTP_ERROR`, `RATE_LIMITED` or `SOURCE_UNAVAILABLE`. Do not retry for other reasons, such as
+no XML document or an unexpected structure, because a retry is not expected to change them.
+Record what is still unread or missing in the note and continue.
+
+When reading `insider-filings.json`:
 
 - **Kind.** `purchase` (code P) and `sale` (S) can be open-market or private, so do not
   call them open-market trades unless the form's notes say so. `tax_withholding`, `grant`,

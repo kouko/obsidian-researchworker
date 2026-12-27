@@ -178,12 +178,13 @@ date is given, except:
   that is the start of its period.
 - When it states nothing about insider coverage, start at the first day of its fiscal
   quarter.
-- When this is the company's first saved quarter, start at the first day of the
-  researched fiscal quarter.
+- When the company lacks an earlier saved quarter, or the start found above falls on or
+  after this note's cutoff, start at the first day of the researched fiscal quarter.
+  Never move the cutoff.
 
 State in the note:
 
-- the period covered;
+- the period covered, or the period attempted when nothing was obtained;
 - every filing left unread, with its date and reason;
 - when the filing list was incomplete, that filings may be missing for the period;
 - each amendment with its original's date, and whether that original is outside the period.
