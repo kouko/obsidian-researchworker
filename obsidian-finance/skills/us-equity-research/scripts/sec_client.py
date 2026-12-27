@@ -40,13 +40,17 @@ def _rows(block):
             for i in range(count)]
 
 
-def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None):
+def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None, documents=None):
     """Return company, identity_valid, sources, filings, facts and errors.
 
     Each source has id/url/status/retrieved_at/payload/raw_bytes/sha256; errors carry
     source/code/detail. Filings retain SEC column names plus source_id.
     A mismatched issuer invalidates the entire result's analytical inputs.
     Input errors raise ValueError before any request. No files are written.
+
+    documents=(since, read) reads filing documents instead of companyfacts and
+    skips archive pages ending before the since date. read(result, download) runs
+    once the filing list is ready; download(source_id, url) returns the source.
     """
     if not isinstance(identity, str) or not re.search(r'\S+@[^\s@]+\.[^\s@]+', identity) or any(c in identity for c in '\r\n'):
         raise ValueError('SEC_IDENTITY_REQUIRED: supply an identifying name and contact email')
@@ -115,7 +119,7 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None):
         source['status'] = 'error'
         result['errors'].append(dict(source=source['id'], code=code, detail=detail))
 
-    def get(source_id, url, validate, *, html=False):
+    def get(source_id, url, validate, *, html=False, accept=None):
         source = dict(id=source_id, url=url, status='error', retrieved_at=None, payload=None, raw_bytes=None, sha256=None)
         result['sources'].append(source)
         # URLs are constructed here; remote archive names must pass the
@@ -123,7 +127,7 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None):
         for attempt in range(3):
             try:
                 time.sleep(0.11)
-                raw = transport(url, {'User-Agent': identity, 'Accept': 'text/html' if html else 'application/json'})
+                raw = transport(url, {'User-Agent': identity, 'Accept': accept or ('text/html' if html else 'application/json')})
                 if not isinstance(raw, bytes):
                     raise ValueError('transport must return JSON bytes')
                 source['retrieved_at'] = datetime.now(timezone.utc).isoformat()
@@ -227,6 +231,11 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None):
                         continue
                 except (TypeError, ValueError):
                     pass
+                try:
+                    if documents and date.fromisoformat(page.get('filingTo')) < documents[0]:
+                        continue
+                except (TypeError, ValueError):
+                    pass
             name = page.get('name') if isinstance(page, dict) else None
             source_id = f'archive-{index}'
             if not isinstance(name, str) or not re.fullmatch(rf'CIK{cik:010d}-submissions-\d+\.json', name):
@@ -246,13 +255,21 @@ def acquire(ticker, as_of, identity, fetch=None, *, fiscal_quarter=None):
         if not isinstance(payload.get('facts'), dict) or not isinstance(payload.get('entityName'), str):
             raise ValueError()
 
-    result['facts'] = get('companyfacts', f'{BASE}/api/xbrl/companyfacts/CIK{cik:010d}.json', facts_valid)
+    if documents is None:
+        result['facts'] = get('companyfacts', f'{BASE}/api/xbrl/companyfacts/CIK{cik:010d}.json', facts_valid)
     if not result['identity_valid']:
         result['facts'] = None
         result['filings'] = []
         for e in result['errors']:
             if e['source'] in ('submissions', 'companyfacts') and e['code'] == 'INVALID_SOURCE_DATA':
                 e['code'] = 'ISSUER_MISMATCH'
+    elif documents and submissions is not None:
+        def download(source_id, url):
+            # The HTML path also finds the contact in XML text and attributes.
+            get(source_id, url, lambda value: None, html=True, accept='application/xml')
+            return result['sources'][-1]
+
+        documents[1](result, download)
     elif fiscal_quarter:
         from fiscal_quarter import candidates
         try:
