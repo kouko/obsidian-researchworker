@@ -20,8 +20,8 @@ Before reading, saving or citing research, load and follow the packaged
 1. 只讀能確定公司、季度與截至時間的資料：使用者的要求、公司資料夾與來源檔案的檔名。此時先不打開來源檔案。在[新舊兩處位置](../../references/research-notes.md#finding-saved-quarters)確認該季是否已存、檔名是否已被占用。公司或最新財務期間不明時，只查清這一點。歷史季度缺少截至時間、財報發布日也未知時，先查財報發布日，只查這一項，再依下節的預設規則設定截至時間。發布日查證失敗時，請使用者提供截至時間，得到答覆後再建立筆記。
 2. 資料夾獲准後立刻建立筆記，依[保存與更新](../../references/research-notes.md#saving-and-updating)寫入標示研究尚未完成的摘要框與 `Update in progress` 標記。筆記存檔後，才載入其他參考文件並打開來源。查最新情況時，`as_of` 先填目前時間，取數完成後改為回傳的截至時間。
 3. 再讀其餘資料：先前研究、財報、月營收、股價與其他來源。
-4. 寫完一節、存進筆記後才開始下一節，每一節各自寫入一次。
-5. 寫好結論後，啟動一個全新的 subagent 執行必做的[讀者檢查](../../references/research-notes.md#reader-check)，依該節的限制修正列出的問題，再移除標記。
+4. 撰寫各節，依[保存與更新](../../references/research-notes.md#saving-and-updating)分階段存進筆記，或全部備妥後一次寫入。
+5. 最後寫結論。寫好後，啟動一個全新的 subagent 執行必做的[讀者檢查](../../references/research-notes.md#reader-check)，依該節的限制修正列出的問題，再移除標記。
 
 ## 確定公司、期間與截至時間
 

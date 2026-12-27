@@ -70,7 +70,8 @@ On `SEC_CONTACT_INPUT_UNAVAILABLE`, report the input channel problem without
 claiming the profile was saved. The dedicated
 profile directory must be a real directory at its configured location.
 
-The command covers only 10-K and 10-Q filings and companyfacts. Read 8-K exhibits,
+`acquire.py` covers only 10-K and 10-Q filings and companyfacts. For insider
+transactions use the command under [Insider filings](#insider-filings). Read 8-K exhibits,
 such as the press release or CFO commentary, on the issuer's site, or on the SEC
 filing page only when the SEC contact rule allows using SEC.
 
@@ -138,3 +139,63 @@ publication cutoffs, while malformed or impossible chronology stays excluded.
 The acquisition cutoff is not a recommendation date or a universal freeze on
 later market/macro research; that research and its assessment timing are outside
 this operation.
+
+## Insider filings
+
+`scripts/insider.py` reads every Form 4 and amendment (4/A) about the company that SEC
+published in a period:
+
+```sh
+python3 '<skill-directory>/scripts/insider.py' --ticker NVDA \
+  --from 2025-08-27T16:00:00-04:00 --as-of 2025-12-03T23:59:59-05:00 \
+  --output-dir /private/tmp/sec-insider-sample
+```
+
+All four options are required. `--ticker` and `--output-dir` work as above. `--from` and
+`--as-of` each take one of two forms:
+
+- A plain date is compared with SEC's filing date, and that day is included.
+- A time with an offset is compared with the publication time: SEC's acceptance time, or
+  00:00 U.S. Eastern on the filing date if later. The start is excluded and the cutoff
+  included. Pass a note's cutoff time this way, without converting it to a date.
+
+The command uses the same saved contact, and the same
+[SEC contact](../SKILL.md#sec-contact) rule applies. On an `SEC_CONTACT` error, follow
+[Configure contact](#configure-contact-on-first-use), which uses `acquire.py`. Never open
+or download Form 4 documents by hand, including those the command could not read.
+
+Each run creates its own `insider-run-*` directory: `insider-filings.json` holds the
+filings read, `raw/form4/` their original XML, and `manifest.json` the sources. The JSON
+summary on stdout gives `status`, `counts`, `unread` and `errors`:
+
+- `complete` / exit 0: every listed filing in the period was read.
+- `partial` / exit 2: `unread` lists each filing that could not be used, with its date and
+  reason. Entries in `errors` mean that part of SEC's list failed, so filings may be missing.
+- `empty` / exit 3: the list is complete and has no filing about this company in the period.
+- `failed` / exit 1: SEC's main list or the company's identity was unavailable, or the
+  output could not be written. This says nothing about whether filings exist.
+- exit 64: correct the contact, input or destination error in `error`.
+
+After `partial` or `failed`, run it again to retry. When reading `insider-filings.json`:
+
+- **Kind.** `purchase` (code P) and `sale` (S) can be open-market or private, so do not
+  call them open-market trades unless the form's notes say so. `tax_withholding`, `grant`,
+  `option_exercise`, `gift` and `other` are other changes, not purchases or sales.
+  Derivative rows are separate.
+- **People.** `owners` lists everyone on the form. Count its transactions once, however
+  many names it has.
+- **Holdings.** `shares_owned_after` covers only that row's direct or indirect ownership
+  line, named in `ownership_through`. It is not the person's total.
+- **Price.** `not stated` means the form gives none. Never write it as zero; give the
+  form's footnote when it has one.
+- **Amendments.** `original_submission` dates the original. `original_in_period` is `false`
+  when it is outside the period and `null` when that cannot be determined. The command
+  gives no totals because an amendment can repeat the original's rows; do not add the
+  two together.
+- **Plan.** `plan_10b5_1` is `true` when the form marks a pre-arranged Rule 10b5-1 trading
+  plan, `false` when it marks none, and `null` when it lacks the mark.
+
+Write the findings in the note as readable text or a table: who traded and their role, the
+date, kind, shares, price, holding left on that ownership line and any plan mark. Keep the run directory outside
+the vault, and save only the originals the note cites, as
+[Files](../../../references/research-notes.md#files) allows.

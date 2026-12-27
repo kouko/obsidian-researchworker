@@ -23,7 +23,8 @@ one-off questions without a quarterly research record, answer directly.
 **Order of work for a new quarter**, as in
 [saving and updating](../../references/research-notes.md#saving-and-updating): read only
 what identifies the study, quarter and cutoff, and create the note before opening any
-source. Then read the rest, save each section on its own, write the conclusion and run the
+source. Then read the rest, save the sections in stages or as a whole once ready, write the
+conclusion last and run the
 [reader check](../../references/research-notes.md#reader-check). Settle the
 [company question](#quarterly-cycle-with-company-studies) next, then remove the marker.
 

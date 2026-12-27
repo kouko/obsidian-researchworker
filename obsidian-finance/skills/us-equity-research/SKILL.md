@@ -35,9 +35,9 @@ workflow.
    marker, as [saving and updating](../../references/research-notes.md#saving-and-updating)
    says. Load the other references and open the sources only once it is on disk.
 3. Read the rest: earlier research, filings, prices and other sources.
-4. Write one section, save it into the note before starting the next, and repeat. Each
-   section gets its own write.
-5. Write the conclusion. Start a fresh subagent for the required
+4. Write the sections and save them in stages or as a whole once ready, as
+   [saving and updating](../../references/research-notes.md#saving-and-updating) says.
+5. Write the conclusion last. Start a fresh subagent for the required
    [reader check](../../references/research-notes.md#reader-check), fix what it lists
    within that section's limits, then remove the marker.
 
@@ -165,6 +165,31 @@ while another `SEC_CONTACT` error leaves the contact unusable:
 - When the user declined or asked to leave SEC out, a gap row for data only SEC has
   is acceptable without consulting SEC. While the request is unanswered or the error
   remains, say that the item still waits for the contact.
+
+### Insider filings
+
+When the search scope calls for insider transactions, run the
+[insider command](references/sec-acquisition.md#insider-filings) through the note's
+cutoff. Start at the previous saved quarter's exact cutoff time, or its date when only a
+date is given, except:
+
+- When that note leaves filings unread or part of its period uncovered, start at the
+  earliest such date. If its filing list was incomplete or an unread filing has no date,
+  that is the start of its period.
+- When it states nothing about insider coverage, start at the first day of its fiscal
+  quarter.
+- When this is the company's first saved quarter, start at the first day of the
+  researched fiscal quarter.
+
+State in the note:
+
+- the period covered;
+- every filing left unread, with its date and reason;
+- when the filing list was incomplete, that filings may be missing for the period;
+- each amendment with its original's date, and whether that original is outside the period.
+
+Say that none was found only when the status is `empty`. When it is `failed`, say that
+insider transactions were not obtained and why. Leave earlier notes as they are.
 
 ### Select the analysis framework
 
