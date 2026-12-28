@@ -166,7 +166,7 @@ def test_marker_remaining():
     # Guards against: a stopped note whose marker or contents ignore the sections it already has.
     assert instructs(CONVENTION, 'update the contents and marker to match', 'whenever you save a stage')
     assert instructs(CONVENTION, 'each section still to do by name in the marker', 'list')
-    # Guards against: a skill saving the whole note once at the end, or reading its sources first.
+    # Guards against: a skill reading its sources before the note exists.
     assert instructs(INDUSTRY, 'before opening any source', 'read only', 'study, quarter and cutoff', 'create the note')
     # Guards against: a historical quarter saved with a guessed cutoff, or over a file already there.
     assert instructs(CONVENTION, 'look up that date alone first, and ask the user when it cannot be verified',
@@ -179,9 +179,7 @@ def test_marker_remaining():
     us, tw = (US / 'SKILL.md').read_text(), (TW / 'SKILL.md').read_text()
     assert instructs(US / 'SKILL.md', 'identifies the company, quarter and cutoff', 'read only')
     assert instructs(US / 'SKILL.md', 'only once it is on disk', 'open the sources')
-    assert instructs(US / 'SKILL.md', 'save it into the note before starting the next', 'write one section')
     assert us.index('Create the note') < us.index('Read the rest') < us.index('## 1.')
-    assert affirms(tw, '存進筆記後才開始下一節', ('寫完一節',))
     assert tw.index('只讀能確定公司、季度與截至時間的資料') < tw.index('建立筆記') < tw.index('才載入其他參考文件並打開來源') < tw.index('再讀其餘資料') < tw.index('## 確定')
     assert instructs(CONVENTION, 'heading, and its line in the contents, only when its content is ready', 'add',
                      'other section')
@@ -903,4 +901,32 @@ def test_research_notes_flexible_staging_without_mandatory_per_section_save():
     text = ' '.join(CONVENTION.read_text().split())
     assert 'Save each section before starting the next' not in text
     assert 'optional, not mandatory' in text
+    # Guards against: a skill's order of work restating the retired rule beside the shared one.
+    assert instructs(US / 'SKILL.md', 'in stages or as a whole once ready', 'save')
+    assert instructs(INDUSTRY, 'in stages or as a whole once ready', 'save')
+    assert affirms((TW / 'SKILL.md').read_text(), '或全部備妥後一次寫入', ('分階段存進筆記',))
+    per_section = re.compile(r'own write|before starting the next, and repeat|save each section|write one section'
+                             r'|才開始下一節|每一節各自', re.I)
+    for skill in (US, TW, INDUSTRY.parent):
+        assert not per_section.findall(' '.join((skill / 'SKILL.md').read_text().split())), skill.name
+
+
+def test_us_guidance_covers_insider_filings():
+    # Guards against: each run improvising how Form 4 is fetched or which period it covers,
+    # and a note passing a partly read period off as complete.
+    skill = US / 'SKILL.md'
+    guide = ' '.join(SEC_GUIDE.read_text().split())
+    assert "/scripts/insider.py' --ticker" in guide.replace(' \\', '')
+    assert all(f'`{option}`' in guide for option in ('--ticker', '--from', '--as-of', '--output-dir'))
+    assert 'Never open or download Form 4 documents by hand' in guide
+    assert instructs(skill, '[insider command](references/sec-acquisition.md#insider-filings)', 'run')
+    assert instructs(skill, "the previous saved quarter's exact cutoff time", 'start at')
+    assert instructs(skill, 'the earliest such date', 'filings unread', 'start at')
+    assert instructs(skill, 'the first day of its fiscal quarter', 'states', 'coverage', 'start at')
+    # Guards against: a start at or after the cutoff, which the command refuses.
+    assert instructs(skill, 'the first day of the researched fiscal quarter', 'lacks an earlier saved quarter',
+                     "falls on or after this note's cutoff", 'start at')
+    assert instructs(skill, 'the period covered', 'state in the note')
+    assert instructs(skill, 'every filing left unread, with its date and reason', 'state in the note')
+    assert instructs(skill, 'only when the status is `empty`', 'none was found')
 

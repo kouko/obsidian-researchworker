@@ -153,13 +153,12 @@ def trend_alignment(
 ) -> str:
     if any(v is None for v in [close, sma20, sma50, sma200]):
         return "N/A"
-    averages = [close, sma20, sma50, sma200]
-    if all(_exceeds(a, b) for a, b in zip(averages, averages[1:])):
-        return "Strong Bullish"
-    if _exceeds(close, sma200):
-        return "Bullish"
-    if all(_exceeds(b, a) for a, b in zip(averages, averages[1:])):
-        return "Strong Bearish"
+    if _exceeds(close, sma50) and _exceeds(sma50, sma200):
+        full_stack = _exceeds(close, sma20) and _exceeds(sma20, sma50)
+        return "Strong Bullish" if full_stack else "Bullish"
+    if _exceeds(sma50, close) and _exceeds(sma200, sma50):
+        full_stack = _exceeds(sma20, close) and _exceeds(sma50, sma20)
+        return "Strong Bearish" if full_stack else "Bearish"
     return "Mixed"
 
 

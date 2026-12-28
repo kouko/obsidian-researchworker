@@ -1,8 +1,8 @@
 # Obsidian Finance
 
-Optional `obsidian-finance` 3.3.1 provides `us-equity-research` for quarterly
-research saved as plain Obsidian notes, with bundled SEC filing
-metadata and financial observation acquisition when required evidence is missing.
+Optional `obsidian-finance` 3.4.0 provides `us-equity-research` for quarterly
+research saved as plain Obsidian notes, with bundled acquisition of SEC filing
+metadata, financial observations and insider filings when required evidence is missing.
 The package also provides
 `tw-equity-research` for Taiwan Stock Exchange-listed companies,
 `industry-research` for quarterly industry and market studies,
@@ -25,7 +25,7 @@ for independently readable analysis, purpose-specific context and numerical
 tables, together with the [saving rules](#saved-research).
 
 Earlier revisions were verified in isolated Codex installations and fresh sessions.
-The evidence below describes those revisions, not 3.3.1.
+The evidence below describes those revisions, not 3.4.0.
 
 The [actual host-session evidence](../docs/loom/2026-11-16-finance-research-continuation/evidence/host-sessions.md)
 records source-invoked Codex CLI tests using public isolated fixtures. The
@@ -97,11 +97,11 @@ or coordinate two runs on the same study.
 
 ## Run directly
 
-The SEC acquisition command below uses Python 3.11+ and the standard library.
+The SEC acquisition commands below use Python 3.11+ and the standard library.
 Live SEC acquisition uses the operator or organization name
 and contact email saved in the private local file
 `~/.config/obsidian-finance/sec-contact.json`. The us-equity-research skill asks for these
-values in the current conversation when live acquisition first requires them. The bundled script accepts
+values in the current conversation when live acquisition first requires them. `acquire.py` accepts
 `--setup-contact` with a separate non-echoing stdin JSON payload containing
 the `name` and `email` fields. See the [SEC acquisition guide](skills/us-equity-research/references/sec-acquisition.md)
 for setup and failure handling. Requests send the contact and public issuer
@@ -144,6 +144,24 @@ research and previous runs remain unchanged. stdout is one JSON summary;
 stderr carries progress. Missing identity or invalid input returns exit 64
 before any request.
 Quarter and date-range selectors cannot be mixed.
+
+### Insider filings
+
+`insider.py` reads every insider transaction report (Form 4) and amendment (4/A)
+about a company that SEC published in a chosen period. It uses the same saved
+contact, set up through `acquire.py`, and sends it only to SEC.
+
+```sh
+python3 obsidian-finance/skills/us-equity-research/scripts/insider.py \
+  --ticker NVDA \
+  --from 2025-08-27T16:00:00-04:00 \
+  --as-of 2025-12-03 \
+  --output-dir /private/tmp/sec-insider-sample
+```
+
+The [insider filings guide](skills/us-equity-research/references/sec-acquisition.md#insider-filings)
+explains the options, exit codes and output. The two sections below describe
+`acquire.py` only.
 
 ## Fiscal-period evidence
 
